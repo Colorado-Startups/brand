@@ -13,6 +13,8 @@
   #band { width: 90%; height: 200px; background: #6675A9; }
   #late { display: none; width: 120px; height: 40px; background: #000A33; }
   #late.on { display: block; }
+  #late2 { display: none; width: 120px; height: 40px; background: #001049; }
+  #late2.on { display: block; }
   #darkonly { color: #001970; }
   @media (prefers-color-scheme: dark) { #darkonly { color: #0D1117; } }
 </style>
@@ -23,6 +25,8 @@
 <p><button id="native" type="button">A native button</button>
 <button id="reveal" type="button" onclick="document.getElementById('late').classList.add('on')">Show the late box</button></p>
 <div id="late"></div>
+<svg width="60" height="30" viewBox="0 0 60 30"><rect id="svghit" role="button" tabindex="0" aria-label="Show the second late box" width="60" height="30" fill="#001970" onclick="document.getElementById('late2').classList.add('on')"/></svg>
+<div id="late2"></div>
 <hr id="rule">
 <p><input id="name" placeholder="A native placeholder"> <input id="tick" type="checkbox" aria-label="A native checkbox"></p>
 <div id="shadow"></div>

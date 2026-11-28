@@ -94,6 +94,17 @@ def assess(entries, floor):
     return found
 
 
+def worst(found, n=5):
+    """The worst n distinct problems: the first finding of each kind and color, so one cause shows once."""
+    out, seen = [], set()
+    for f in found:
+        key = (f["kind"], f.get("hex") or f.get("value"))
+        if key not in seen:
+            seen.add(key)
+            out.append(f)
+    return out[:n]
+
+
 def tally(found, key):
     out = {}
     for f in found:
@@ -140,9 +151,10 @@ def run(path, block):
     by_rule, by_kind = tally(found, "rule"), tally(found, "kind")
     pages = sorted({f.get("page", "?") for f in found})
     status, rc = raster(os.path.join(os.path.dirname(path), "shots"))
+    top = worst(found)
     report = {"version": 1, "colors": len(entries), "total": len(found), "by_rule": by_rule, "by_kind": by_kind,
               "pages": {p: sum(1 for f in found if f.get("page") == p) for p in pages}, "raster": status,
-              "notes": data.get("notes", []), "findings": found}
+              "notes": data.get("notes", []), "worst": top, "findings": found}
     with open(os.path.join(os.path.dirname(path), "findings.json"), "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1)
         fh.write("\n")
@@ -154,7 +166,7 @@ def run(path, block):
           f"({'block' if block else 'warn mode, exit 0'})")
     print("render-audit: by rule:", ", ".join(f"{k} {v}" for k, v in by_rule.items()) or "none")
     print("render-audit: by kind:", ", ".join(f"{k} {v}" for k, v in by_kind.items()) or "none")
-    for i, f in enumerate(found[:5], 1):
+    for i, f in enumerate(top, 1):
         print(f"render-audit: worst {i}: {show(f)}")
     print("render-audit:", status)
     if rc == 3:
@@ -191,6 +203,10 @@ def self_test():
     order = [f["rule"] for f in assess([c[0] for c in cases], floor)]
     if order != sorted(order, key=ORDER.index) or order[:3] != ["black", "black", "black"]:
         errors.append(f"worst first is wrong: {order}")
+    dup = assess([{"kind": "color", "hex": "#000000", "group": "a"}, {"kind": "color", "hex": "#000000", "group": "b"},
+                  {"kind": "fill", "hex": "#333333"}], floor)
+    if [f["kind"] for f in worst(dup)] != ["color", "fill"]:
+        errors.append(f"worst five repeat a cause: {[f['kind'] for f in worst(dup)]}")
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "colors.json")
         with open(path, "w", encoding="utf-8") as fh:

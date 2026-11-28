@@ -380,7 +380,9 @@ async function inPage({ mode, where, max }) {
         notes.push(`click pass: stopped after 60 s, ${done} of ${list.length} controls clicked`);
         break;
       }
-      e.click();
+      // An SVG shape acting as a button has no click(); a dispatched click reaches the same listeners.
+      if (typeof e.click === "function") e.click();
+      else e.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
       done++;
       await frame();
       walk(document);
@@ -610,6 +612,7 @@ async function audit({ site, base, out, port, notes, pages, label }) {
   fs.writeFileSync(file, JSON.stringify({ version: 1, generated: new Date().toISOString(), site: label, base,
     widths: WIDTHS, pages: records, media, notes: [...new Set(notes)], entries }, null, 1) + "\n");
   console.log(`render-audit: ${entries.length} colors from ${pages.length} page(s) in ${path.relative(ROOT, file)}`);
+  console.log(`render-audit: ${fs.readdirSync(shots).length} screenshot and poster file(s) in ${path.relative(ROOT, shots)}`);
   return file;
 }
 
@@ -633,6 +636,7 @@ const EXPECT = [
   ["background-color", "div#band", ["ground"], "a mid-blue band as a ground"],
   ["color", "p#darkonly", ["floor"], "near-black only when dark is preferred"],
   ["background-color", "div#late", ["floor"], "near-black shown only after a click"],
+  ["background-color", "div#late2", ["floor"], "near-black shown only after clicking an SVG shape"],
   ["theme-color", "meta", ["black"], "a black theme-color"],
   ["manifest background_color", "link", ["floor"], "a near-black manifest color"],
   ["color-scheme", "html", ["scheme"], "no color-scheme: only light"],
