@@ -59,10 +59,11 @@ NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this
 # pixels within SPREAD px to its own lightness. With that, the MP4s passed in 2 to 4 rounds and the WebMs (VP9) still
 # had 1 to 14 frames with a patch of 17 to 24 px after 6 (actions/runs/46189704214). Lifting every frame each round
 # kept moving frames that already passed (photonics.webm: 6 failing at round 5, 9 at round 10, actions/runs/46190480691),
-# so only the frames that fail are settled, as the unit's brief says, a clip gets ROUNDS encodes, not navy_point's 6, and
-# the settle stops at the first round in which every frame passes the raster test.
+# so only the frames that fail are settled, as the unit's brief says. That left photonics.webm with 1 failing frame at
+# round 10 (actions/runs/46191398103; failing frames by round 8, 4, 7, 3, 3, 1), so a clip gets ROUNDS encodes, not
+# navy_point's 6, and the settle stops at the first round in which every frame passes the raster test.
 SPREAD = 2
-ROUNDS = 10
+ROUNDS = 16
 
 
 def need_numpy():
