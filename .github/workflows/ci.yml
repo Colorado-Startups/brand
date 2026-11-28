@@ -2,7 +2,9 @@ name: ci
 
 # From Git Crafter templates/ci/ci.yml at v7.0.0: the CI standard on GitHub's standard hosted runners (free on a
 # public repo). ci-ok is the one check the ruleset requires. tools/verify.sh runs every check: dashes, the franchise
-# gate on files that ship, and the vendored leak scan of the tracked tree.
+# gate on files that ship, and the vendored leak scan of the tracked tree. Python and tools/requirements.txt (Pillow,
+# numpy and PyYAML, pinned exactly) come in through the standard's own inputs, so the raster test, the navy point and
+# the token builds run here instead of printing "could not check" (decision 99).
 on:
   pull_request:
   push:
@@ -21,5 +23,7 @@ jobs:
     with:
       paths: |
         **
+      python-version: "3.15"
+      pip-requirements: tools/requirements.txt
       short: bash tools/verify.sh
       standard: bash tools/verify.sh
