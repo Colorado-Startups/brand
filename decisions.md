@@ -375,6 +375,25 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Measured: 0 computed black colors (text, background, border, fill, stroke, shadow, filter) on load and after every chip, 0 console errors, at 375 px and 1280 px, and with the browser in dark mode. Evidence: `docs/brand-update/units/U12.md`.
     - Supersedes decision 15's "both themes" and decision 52's two-theme word count. Reverse: revert this decision's PR.
+84. **2026-11-28, Claude, applying Paul's calls 67, 70 to 72, 75 and 76 (unit U15b). The regions as Paul wrote them, in `data/architecture.yaml` and `data/world.yaml`.** Plan: `docs/brand-update-plan.md` sections 5, 7 and 13 (conflicts 4 to 18 and 26).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | All three regions carry `site`, `built_by: [colorado-startups, colorado-compute]` and `joint_line`: "Built jointly by Colorado Startups and Colorado Compute." Space Peak's `supported_by` and `support_line` go | `data/architecture.yaml` region nodes, `lockups.colorado-compute.rules` | Decision 76 replaces decision 66's wording. The order and the type-only, never-merged rule are the existing `colorado-compute` lockup's | Restore the two Space Peak keys from this PR's parent |
+    | Each region's creature crest is its site's `logo`. The Summit Sun and the two-walls mark are recorded as retired; the endorsement lockup and `one-name-two-hats` now set the crest on both hats | `data/architecture.yaml` region and project nodes, `lockups.endorsement`, `naming.one-name-two-hats`; `data/world.yaml` `crests.retired_site_marks` | Decision 72 | Restore the marks' lines from this PR's parent |
+    | Partner and sponsor logos are shown as sent, one to one and in a group row; the one-ink group row goes | `data/architecture.yaml` `lockups.sponsor.color`, `lockups.co-host.rules` | Decision 75 | Restore the one-ink line |
+    | Each region gets `meaning`, `symbol`, `theme`, `slice` and `slice_label` as the plan's section 7 table sets them, plus at least three real industries and three real places, each with a source opened 2026-11-28 | `data/world.yaml` `regions` | Paul's words; "Colorado first, theme second" | Delete the fields |
+    | Labels: Space Peak reads "Southern Colorado". Photon Mountain reads "the Boulder, Golden and Denver corridor", with Arvada still in its towns. Fusion Canyon reads "Fort Collins" | both files' `plain_label` | Plan section 7 "Where" row and conflict 10 | Restore the labels |
+    | Fusion Canyon's towns: Fort Collins leads; Loveland and Windsor stay with `branding: on hold`; Greeley leaves the region and the towns list | both files | Plan conflict 11 | Restore Greeley from this PR's parent |
+    | The stone rule for region colors is superseded by the slices. Each stone stays as a fact; the stone color proposals and their separation check are dropped from the file (they stay in tag `v4.5.0`) | `data/world.yaml` `regions.rule` | Plan conflict 15; decision 68 | Restore the blocks from `v4.5.0` |
+    | Crests: "never a sun" holds (rays, no disc). Flat one-color navy seals are now made, in FIBO 2.0. The navy ground note goes; crests sit on light grounds, no reversed variant. New charges: dragon head with rays, phoenix with a star, griffin with no peak | `data/world.yaml` `crests` | Plan section 7 and conflicts 3, 16 and 26; decisions 69 and 73 | Restore the block from this PR's parent |
+    | Griffin, never gryphon, in these files, the city captions included; their designs are untouched | `data/world.yaml` | Conflict 17; decision 71 keeps the designs | Respell |
+
+    - Readings noted, as the plan asks. Space Peak: only the label changes to Southern Colorado; its mapped loop and its towns list (Colorado Springs, Manitou Springs) wait for Paul's word. Fusion Canyon: "on hold" means Loveland and Windsor stay on the region's map and in its towns list as real places, with no art, crest or lore.
+    - Not changed: the five city `place_art` designs (decision 71), the region tokens (their unit moves them to the slices), the Blanca Peak and Crestones exclusions (already absent from both files).
+    - REQUEST to S10: the plan says the builder checks three industries and three places per region; `tools/build_guide_data.py` does not yet.
+    - Reverse: revert this decision's PR.
+
 85. **2026-11-28, Claude (U15c), under decision 4, applying Paul's writing rules of 2026-11-28. Voice for the land of light.** Paul's brief: no em dashes anywhere; social copy uses humor that still lands the point; no self-deprecating humor (plan section 8 row 19).
 
     | Call | Where | Why | Reverse |
