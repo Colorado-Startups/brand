@@ -12,23 +12,23 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Unit | Status | PR | Next action |
 |---|---|---|---|
-| U00 Save plan, log, decisions, backup | doing | | Merge |
-| U06 Record Meshy and Rive in compute and logins | todo | | After U00 |
-| U01 Navy floor lint, warn mode | todo | | After U00 |
-| U02 Plumbing: downloads, pages copy, dash `--dir`, feature form | todo | | After U00 |
-| U03 Quality baseline: `color` tab, pins | todo | | After U01 |
-| U04 File issues, recolor black labels | todo | | After U00 |
-| U05 Project fields, views, workflows, cards | todo | | After U02, U04 |
-| U12 Guide goes light | todo | | After U01 |
-| U10 Prism tokens | todo | | After U12 |
+| U00 Save plan, log, decisions, backup | done | [#53](https://github.com/Colorado-Startups/brand/pull/53) `1fc11a7` | None |
+| U06 Record Meshy and Rive in compute and logins | done | compute [#33](https://github.com/Colorado-Startups/compute/pull/33) `7536dd4`, logins [#88](https://github.com/paul-co-startups/logins/pull/88) `f29a6b9`, issue compute#34 | None |
+| U01 Navy floor lint, warn mode | done | [#56](https://github.com/Colorado-Startups/brand/pull/56) `080d455` | Blocking mode turns on per folder as each unit cleans it |
+| U02 Plumbing: downloads, pages copy, dash `--dir`, feature form | done | [#54](https://github.com/Colorado-Startups/brand/pull/54) `508308a` | None |
+| U03 Quality baseline: `color` tab, pins | doing |  | Worker running |
+| U04 File issues, recolor black labels | done | No PR: 43 issues, label backup brand#58 | None |
+| U05 Project fields, views, workflows, cards | doing |  | Worker running |
+| U12 Guide goes light | done | [#57](https://github.com/Colorado-Startups/brand/pull/57) `c679b37` | A dark-mode device keeps old night values until U10 |
+| U10 Prism tokens | doing |  | Worker running |
 | U11 Exports and `quality-tokens.css` | todo | | After U10 |
-| U13 Navy-point regrade | todo | | After U01 |
-| U14 Rendered audit | todo | | After U12 |
-| U15a Strategy data | todo | | After U00 |
-| U15b Architecture and world data | todo | | After U00 |
-| U15c Voice and words data | todo | | After U00 |
-| U16 Art direction v6 | todo | | After U15b |
-| U17 Brand skill and `CLAUDE.md` block | todo | | After U15a to U15c |
+| U13 Navy-point regrade | doing |  | Worker running |
+| U14 Rendered audit | doing |  | Worker running |
+| U15a Strategy data | done | [#59](https://github.com/Colorado-Startups/brand/pull/59) `c4d60ae` | None |
+| U15b Architecture and world data | done | [#66](https://github.com/Colorado-Startups/brand/pull/66) `a08b487` | None |
+| U15c Voice and words data | done | [#61](https://github.com/Colorado-Startups/brand/pull/61) `6ddc05a` | None |
+| U16 Art direction v6 | doing |  | Worker running |
+| U17 Brand skill and `CLAUDE.md` block | doing |  | Worker running |
 | U20 Master crest, banner, icon | todo | | After U16 |
 | U21 Region crests | todo | | After U20 and Paul's pick |
 | U22 Seals, favicons, channel kit, icon set | todo | | After U21 and Paul's pick |
@@ -89,7 +89,7 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Lane | Before | After | Note |
 |---|---|---|---|
-| FIBO calls this month | 136 of 1,950 (`art/fibo-calls.yaml`) | | Standing yes: 120 for this plan |
+| FIBO calls this month | 136 of 1,950 (`art/fibo-calls.yaml`) | 136 (no render yet) | Standing yes: 120 for this plan |
 | LTX calls | | | Standing yes: 12 |
 | Meshy credits | not subscribed | | Paul's step |
 | Rive | not subscribed | | Paul's step |
