@@ -15,8 +15,9 @@ clip what tools/navy_point.py does for a still, with navy_point's own curve and 
 
 Grade, per file: decode every frame to RGB with ffmpeg; map it through navy_point.NavyPoint; encode with the original's
 codec and the export's settings; then settle as navy_point.settle_jpeg does: decode what was encoded, lift each pixel the
-encoder pushed under the floor (navy_point.lift), encode again, up to navy_point.SETTLE_ROUNDS times. Last, decode the file
-as written and test every frame: 0.1% of its pixels under the floor or less, no 8-connected patch over 16 px. The curve
+encoder pushed under the floor (navy_point.lift) and the darker pixels within SPREAD px of it to the same lightness, and
+encode again, until every frame passes or after ROUNDS encodes. Last, decode the file as written and test every frame:
+0.1% of its pixels under the floor or less, no 8-connected patch over 16 px. The curve
 and floor are held in 2^24 tables whose every entry near the line comes from navy_point's and check_ink's own Python.
 A file the record says is already graded is refused: grade from the export (art/render/ltx_clips.py export).
 
@@ -53,6 +54,11 @@ COLOR = (("color_space", "-colorspace"), ("color_range", "-color_range"), ("colo
 MATRIX = {"bt709": "bt709", "smpte170m": "smpte170m", "bt470bg": "bt470", "fcc": "fcc", "smpte240m": "smpte240m",
           "bt2020nc": "bt2020", "bt2020c": "bt2020"}  # ffprobe's color_space to swscale's matrix; untagged is bt601
 NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this close to a line gets the exact answer
+# The settle for video. A codec smooths a lone lifted pixel away (one run: 6 rounds of navy_point's per-pixel lift left
+# 0.05% to 0.25% of a frame under the floor), so a lifted pixel also lifts the darker pixels within SPREAD px to its
+# own lightness. The settle stops when every frame passes the raster test, after ROUNDS encodes at most.
+SPREAD = 2
+ROUNDS = navy_point.SETTLE_ROUNDS
 
 
 def need_numpy():
@@ -89,13 +95,8 @@ class Tables:
         self.floor = _Table(np.zeros(1 << 24, bool), lambda c: floor.under(rgb_of(c)), self._near_floor)
 
     def _L(self, packed):
-        import numpy as np
-        r, g, b = (self.lin[(packed >> s) & 255] for s in (16, 8, 0))
-        lms = [k[0] * r + k[1] * g + k[2] * b for k in ((0.4122214708, 0.5363325363, 0.0514459929),
-                                                        (0.2119034982, 0.6806995451, 0.1073969566),
-                                                        (0.0883024619, 0.2817188376, 0.6299787005))]
-        l_, m_, s_ = (np.cbrt(v) for v in lms)
-        return 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_, 0.2126 * r + 0.7152 * g + 0.0722 * b
+        L, _, _, Y = oklab(packed, self.lin)
+        return L, Y
 
     def _near_floor(self, new):
         L, Y = self._L(new)
@@ -104,6 +105,31 @@ class Tables:
 
 def _pack1(rgb):
     return (rgb[0] << 16) | (rgb[1] << 8) | rgb[2]
+
+
+def oklab(packed, lin):
+    """check_ink.oklch's OKLab, and WCAG luminance, for packed sRGB in numpy: (L, a, b, Y)."""
+    import numpy as np
+    r, g, b = (lin[(packed >> s) & 255] for s in (16, 8, 0))
+    lms = [k[0] * r + k[1] * g + k[2] * b for k in ((0.4122214708, 0.5363325363, 0.0514459929),
+                                                    (0.2119034982, 0.6806995451, 0.1073969566),
+                                                    (0.0883024619, 0.2817188376, 0.6299787005))]
+    l_, m_, s_ = (np.cbrt(v) for v in lms)
+    return (0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
+            1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
+            0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_, 0.2126 * r + 0.7152 * g + 0.0722 * b)
+
+
+def oklab_to_rgb(L, a, b):
+    """check_ink.oklch_to_rgb in numpy, from OKLab: sRGB as uint8, out-of-gamut channels clamped as it clamps them."""
+    import numpy as np
+    l, m, s = ((L + ka * a + kb * b) ** 3 for ka, kb in ((0.3963377774, 0.2158037573), (-0.1055613458, -0.0638541728),
+                                                         (-0.0894841775, -1.2914855480)))
+    lin = np.clip(np.stack((4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                            -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                            -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s), axis=-1), 0.0, 1.0)
+    enc = np.where(lin <= 0.0031308, 12.92 * lin, 1.055 * lin ** (1 / 2.4) - 0.055)
+    return np.round(enc * 255).astype(np.uint8)
 
 
 class _Table:
@@ -287,32 +313,63 @@ def grade(frames, tables):
     return out
 
 
-def lift_pixels(work, dec, bad):
-    """navy_point.lift on every pixel the encoder pushed under the floor, once per (sent, decoded) pair."""
+def lift_pixels(work, dec, bad, lin, spread=SPREAD):
+    """navy_point.lift on every pixel the encoder pushed under the floor, once per (sent, decoded) pair. Then each
+    lifted pixel's lightness becomes a local floor: any pixel within `spread` px of it (a square) that is darker is
+    lifted to it, its OKLab a and b kept. Returns (pixels lifted, neighbours lifted)."""
     import numpy as np
     idx = np.nonzero(bad)
     key = (pack(work[idx]).astype(np.int64) << 24) | pack(dec[idx])
     pairs, inv = np.unique(key, return_inverse=True)
     lifted = np.array([navy_point.lift(rgb_of(k >> 24), rgb_of(k & 0xFFFFFF)) for k in pairs.tolist()], np.uint8)
     work[idx] = lifted[inv.ravel()]
-    return int(len(inv))
+    if not spread:
+        return int(len(inv)), 0
+    target = np.zeros(bad.shape, np.float64)
+    target[idx] = oklab(pack(work[idx]), lin)[0]
+    near = 0
+    for i in np.nonzero(bad.any(axis=(1, 2)))[0]:
+        t = target[i]
+        for axis in (0, 1):  # a square max filter, as two passes of shifted maxima
+            out = t.copy()
+            for d in range(1, spread + 1):
+                for sl_dst, sl_src in ((slice(d, None), slice(None, -d)), (slice(None, -d), slice(d, None))):
+                    dst, src = [slice(None)] * 2, [slice(None)] * 2
+                    dst[axis], src[axis] = sl_dst, sl_src
+                    np.maximum(out[tuple(dst)], t[tuple(src)], out=out[tuple(dst)])
+            t = out
+        L, a, b, _ = oklab(pack(work[i]), lin)
+        need = t > L + 1e-4
+        if need.any():
+            work[i][need] = oklab_to_rgb(t[need], a[need], b[need])
+            near += int(need.sum())
+    return int(len(inv)), near
+
+
+def passes(stats, px):
+    return all(u / px <= check_ink.RASTER_SHARE and p <= check_ink.RASTER_PATCH for u, p in stats)
 
 
 def settle(graded, info, path, tables):
-    """Encode; where the encode put a pixel under the floor, lift it and encode again (navy_point.settle_jpeg)."""
+    """Encode; where the encode put a pixel under the floor, lift it and the darker pixels around it, and encode
+    again (navy_point.settle_jpeg, with the spread for video); stop when every frame passes the raster test or after
+    ROUNDS encodes."""
     work, rounds = graded.copy(), []
-    for r in range(1, navy_point.SETTLE_ROUNDS + 1):
+    px = work.shape[1] * work.shape[2]
+    for r in range(1, ROUNDS + 1):
         encode(work, info, path)
         dec = decode(path, info)
         if dec.shape != work.shape:
             raise ValueError(f"encoded {work.shape[0]} frames, decoded {dec.shape[0]}")
-        _, bad = frame_stats(dec, tables)
+        stats, bad = frame_stats(dec, tables)
         under = int(bad.sum())
         rounds.append({"round": r, "bytes": os.path.getsize(path), "under_px": under,
-                       "frames_with_under": int(bad.any(axis=(1, 2)).sum())})
-        if not under or r == navy_point.SETTLE_ROUNDS:
+                       "frames_with_under": int(bad.any(axis=(1, 2)).sum()),
+                       "frames_failing": sum(1 for u, p in stats if u / px > check_ink.RASTER_SHARE
+                                             or p > check_ink.RASTER_PATCH)})
+        if passes(stats, px) or r == ROUNDS:
             break
-        rounds[-1]["lifted_px"] = lift_pixels(work, dec, bad)
+        rounds[-1]["lifted_px"], rounds[-1]["neighbours_lifted_px"] = lift_pixels(work, dec, bad, tables.lin)
     return rounds
 
 
@@ -500,9 +557,17 @@ def self_test():
     bad = np.zeros(dec.shape[:3], bool)
     bad[0, 3:9, 4:20] = True
     want = [navy_point.lift(tuple(w), tuple(d)) for w, d in zip(work[bad].tolist(), dec[bad].tolist())]
-    lift_pixels(work, dec, bad)
-    if [tuple(p) for p in work[bad].tolist()] != want:
-        errors.append("lift_pixels differs from navy_point.lift")
+    before = work.copy()
+    lift_pixels(work, dec, bad, tables.lin, spread=0)
+    if [tuple(p) for p in work[bad].tolist()] != want or (work[~bad] != before[~bad]).any():
+        errors.append("lift_pixels without the spread differs from navy_point.lift")
+    errors += _spread_tests(tables)
+    for rgb in colors[:3000]:
+        L, a, b, _ = (float(v[0]) for v in oklab(np.array([_pack1(rgb)]), tables.lin))
+        back = tuple(oklab_to_rgb(np.array([L]), np.array([a]), np.array([b]))[0].tolist())
+        L2, C2, H2 = check_ink.oklch(rgb)
+        if back != check_ink.oklch_to_rgb(L2, C2, H2):
+            errors.append(f"oklab_to_rgb({rgb}) gives {back}, check_ink gives {check_ink.oklch_to_rgb(L2, C2, H2)}")
     note = "no ffmpeg here (CI unset or no ffmpeg): the encode round trip and the settled clip were not run, a note"
     if have_ffmpeg():
         errors += _clip_tests(tables)
@@ -513,6 +578,34 @@ def self_test():
           f"({len(colors)} colors, {len(masks)} masks, {tables.curve.exact_calls + tables.floor.exact_calls} exact "
           f"entries; {note})")
     return 0 if not errors else 1
+
+
+def _spread_tests(tables):
+    """One failing pixel in a navy field with a bright stripe: its 5 x 5 square of darker pixels rises to its lifted
+    lightness, keeping a and b; the bright stripe and everything outside the square stay as they were."""
+    import numpy as np
+    errors = []
+    work = np.zeros((1, 20, 20, 3), np.uint8)
+    work[...] = (0, 29, 125)
+    work[0, :, 11] = (250, 240, 200)
+    dec, bad = work.copy(), np.zeros((1, 20, 20), bool)
+    dec[0, 9, 9], bad[0, 9, 9] = (0, 20, 100), True
+    before = work.copy()
+    lift_pixels(work, dec, bad, tables.lin, spread=2)
+    target = check_ink.oklch(tuple(work[0, 9, 9].tolist()))[0]
+    if tuple(work[0, 9, 9].tolist()) != navy_point.lift((0, 29, 125), (0, 20, 100)):
+        errors.append("spread: the failing pixel is not navy_point.lift's")
+    for y in range(20):
+        for x in range(20):
+            got, was = tuple(work[0, y, x].tolist()), tuple(before[0, y, x].tolist())
+            inside = abs(y - 9) <= 2 and abs(x - 9) <= 2 and x != 11
+            if not inside and got != was:
+                errors.append(f"spread: ({y}, {x}) moved, outside the square or bright")
+            if inside and (y, x) != (9, 9):
+                L, C, H = check_ink.oklch(got)
+                if abs(L - target) > 0.005 or abs(H - check_ink.oklch(was)[2]) > 3:
+                    errors.append(f"spread: ({y}, {x}) at L {L:.3f} H {H:.0f}, want L {target:.3f} and its own hue")
+    return errors[:5]
 
 
 def _clip_tests(tables):
