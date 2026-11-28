@@ -677,6 +677,7 @@ def icon(kinds: str = "shield,winged", seeds: str = "5,9"):
 # tools/navy_point.py before it is placed (the toe, or the flat clamp for icons), and the sheet is graded again as its
 # last step. White ground, navy type in Atkinson Hyperlegible (guide/public/fonts). Pillow only, seconds, no model call.
 SHEET_MIST = ("Bluebird mist", (0xEB, 0xF5, 0xFE))
+SHEET_MAX = 4 * 1024 * 1024  # tools/vendor/export_scan.py reads no file over 4 MB (MAX_BYTES), so a bigger sheet goes JPEG
 LIGHT_REFS = ("References named in every prompt (decision 70): World of Warcraft's faction crests, like the Crest of the "
               "Alliance; its Alliance banners of Stormwind; its flat faction icons. Style: World of Warcraft, hand-painted.")
 SHEETS = {
@@ -775,11 +776,17 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
         y += rh
     sheet_im = grade(sheet_im)
     out = root / dest; out.mkdir(parents=True, exist_ok=True)
-    info = PngInfo()
-    info.add_itxt("XML:com.adobe.xmp", xmp_packet({"type": "compositeWithTrainedAlgorithmicMedia",
-                                                    "source": f"contact sheet of art/render/out/ candidates, {spec['source']} (decision 88)"}).decode())
-    sheet_im.save(out / f"{symbol}.png", "PNG", optimize=True, pnginfo=info)
-    print(f"{symbol}.png", sheet_im.size, (out / f"{symbol}.png").stat().st_size // 1024, "KB,", len(rows), "candidates")
+    prov = {"type": "compositeWithTrainedAlgorithmicMedia", "source": f"contact sheet of art/render/out/ candidates, {spec['source']} (decision 88)"}
+    info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
+    buf = io.BytesIO(); sheet_im.save(buf, "PNG", optimize=True, pnginfo=info)
+    name, data = f"{symbol}.png", buf.getvalue()
+    if len(data) > SHEET_MAX:  # JPEG at quality 92, full chroma, settled over the floor by the navy point (decision 82)
+        buf = io.BytesIO(); sheet_im.save(buf, "JPEG", quality=92, subsampling=0, optimize=True, progressive=True)
+        name, data = f"{symbol}.jpg", navy_point.grade_bytes(with_provenance(buf.getvalue(), prov), navy_point.NavyPoint(navy, flat=spec["flat"]))[0]
+    for old in (out / f"{symbol}.png", out / f"{symbol}.jpg"):
+        old.unlink(missing_ok=True)
+    (out / name).write_bytes(data)
+    print(name, sheet_im.size, len(data) // 1024, "KB,", len(rows), "candidates")
 
 
 # Region crests (decision 60): the game's factions fly one banner and each race has its own crest, so each region's
