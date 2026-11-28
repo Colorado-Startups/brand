@@ -18,9 +18,10 @@
 #                translation and where each lands
 #   colorado_cues  fresh and overused Colorado cues
 #   materials    what the world's magic is made of (from baseline/v2/lore.md)
-#   regions      the three regions, each with a real Colorado stone and a color proposal
+#   regions      the three regions: meaning, symbol, theme, spectrum slice, real industries
+#                and real places, each sourced, and each region's stone
 #   towns        every town in lore.md plus the Wave 1 additions, with sourced facts
-#   crests       how each region and town crest is built from the master crest (decision 60)
+#   crests       how each region and town crest is built from the master crest (decisions 60, 72, 84)
 #   keepers      name, kind, title, role and disclosure, copied from baseline/v2/dwarves.yaml
 #   rituals      the monthly forge theme, the newcomer's stone and honors
 #   real_places  facts about real places (decision 38 deleted the rules)
@@ -36,7 +37,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-11-15: region color tokens, region crafts and the characters' disclosures (decision 64)"
+  updated: "2026-11-28: regions as Paul wrote them, slices, real industries and places, crests on light grounds (decision 84)"
   decided_by: Claude, under decision 4 (Claude makes every design call and logs it)
   sources_note: >-
     "Read 2026-11-02" means the session opened the page or file that day. "Via the
@@ -157,25 +158,75 @@ materials:
 
 regions:
   rule: >-
-    Each region gets one real Colorado stone or mineral from inside its own area, and
-    one color proposal drawn from it. The color marks the region's crest field and its
-    map dot. The region's name always rides beside the color, because color alone is a
-    weak recognition asset (digest section 2, Fame x Uniqueness).
+    Colorado first, theme second. Each region leads with its real towns, industries and
+    places; its symbol and theme come second and never make the headline (plan section 7).
+    Each region takes one slice of the Prism spectrum (decision 68). The slice marks the
+    region's crest and its map dot. The region's name always rides beside the color,
+    because color alone is a weak recognition asset (digest section 2, Fame x Uniqueness).
+    The slices supersede the earlier rule of one real stone per region (decision 84); each
+    stone stays below as a fact about the region, not as its color.
   colors_status: >-
-    Set as tokens (decision 64): tokens/brand_tokens.yaml region-photon-mountain,
-    region-space-peak and region-fusion-canyon, each with an on-region ink and a night
-    value. Each token is the hue of its crest's painted field, measured on
-    dist/crests/<region>-512.png. Each color_proposal below is kept as the record of its stone.
+    The slice names are Prism hue stems (light, aspen-gold, red-rocks, alpenglow, bluebird,
+    columbine). tokens/brand_tokens.yaml wins on every hex. Its region-<region> tokens
+    still carry the stone-era values of decision 64 until the tokens unit moves them to
+    the slices.
   craft_rule: >-
     Each region's craft is what its own people are painted at work on in the place
     paintings v2 (decision 64; art/render-queue.yaml places-v2).
+  facts_rule: >-
+    Each region lists at least three real industries and three real places, each with a
+    source opened on the date it names (plan section 7, "Colorado first").
   list:
     - id: photon-mountain
       name: Photon Mountain
-      plain_label: the Colorado Startups chapter for Boulder, Golden, Arvada and Denver
+      plain_label: the Colorado Startups chapter for the Boulder, Golden and Denver corridor
+      site: photonmountain.co
+      # Arvada stays a corridor town: on the map and in this list, never a headline city (plan section 7).
       towns: [boulder, golden, arvada, denver]
+      meaning: The mountain of light
+      symbol: white dragon
+      theme: the dragon and angels
+      slice: [light, aspen-gold]
+      slice_label: White and Aspen Gold
       craft: light
-      area_source: website data/regions/photon-mountain.yaml (origin/main c6f10bc), read 2026-11-02
+      area_source: website data/regions/photon-mountain.yaml (origin/main c6f10bc), read 2026-11-02; plan section 7, read 2026-11-28
+      industries:
+        - name: quantum technology
+          fact: >-
+            Elevate Quantum, the EDA's Tech Hub for quantum in Colorado and the Mountain West,
+            was awarded more than $127 million in federal and state funding on 2024-07-02.
+          source: https://www.elevatequantum.org/news/elevate-quantum-awarded-127-million-to-secure-us-leadership-in-quantum-technology (read 2026-11-28)
+        - name: energy research
+          fact: >-
+            Golden's national lab, the National Renewable Energy Laboratory, was renamed the
+            National Laboratory of the Rockies on 2025-12-01. Its applied energy work spans
+            the energy system, from power generation to final use.
+          source: https://www.energy.gov/cmei/articles/energy-department-renames-nrel-national-lab-rockies (read 2026-11-28)
+        - name: lasers and quantum measurement
+          fact: >-
+            JILA, a joint institute of CU Boulder and NIST on the Boulder campus since 1962,
+            works on precision lasers and quantum measurement. The first Bose-Einstein
+            condensate was made there in 1995.
+          source: https://en.wikipedia.org/wiki/JILA (read 2026-11-28)
+      places:
+        - name: the Flatirons
+          town: boulder
+          fact: >-
+            Five numbered slabs of Fountain Formation sandstone on Green Mountain above
+            Boulder, about 290 to 296 million years old, with Chautauqua Park at their base.
+          source: https://en.wikipedia.org/wiki/Flatirons (read 2026-11-28)
+        - name: the "M" on Mount Zion
+          town: golden
+          fact: >-
+            Each new Colorado School of Mines student adds a rock to the white "M" above
+            Golden, a tradition since 1908; the M has been lit since 1932.
+          source: https://en.wikipedia.org/wiki/Mount_Zion_(Colorado) (read 2026-11-28)
+        - name: Confluence Park
+          town: denver
+          fact: >-
+            Denver began in 1858 where Cherry Creek meets the South Platte River. The site of
+            its first towns is now Confluence Park.
+          source: https://en.wikipedia.org/wiki/Denver (read 2026-11-28)
       stone:
         name: Jamestown fluorite
         what: >-
@@ -188,78 +239,62 @@ regions:
           Fluorite gave fluorescence its name: George Gabriel Stokes coined the word from
           "fluor-spar" in 1852. A light word for the region named for light.
         story_source: https://en.wikipedia.org/wiki/Fluorescence (read 2026-11-02)
-      color_proposal:
-        name: fluorite violet
-        hex: "#4A2C84"
-        mark_ink: ground role, 10.25:1 on this field (computed here)
-        contrast_vs_v2_ground: 10.25 (computed here, WCAG 2.2 relative luminance)
-        rationale:
-          role: data and wayfinding; the crest field and the map dot for this region
-          distinctiveness: >-
-            The only violet among the three regions. Assumed distinct from Colorado
-            ecosystem peers until the color audit in research/color/ arrives.
-          heritage_equity: >-
-            Sits near the 2014 shield's purple (OKLab distance 0.076 from v2 brand-purple,
-            computed here). The logo keeps that purple in the emblem's C (decision 50), so
-            the final value moves toward blue-violet, keeping the region apart from the master.
-          concept_fit: A deep jewel note, set in the crest only, set against the world's forge colors of gold, fire and light.
-          access: Ground-colored ink on it reaches 10.25:1; the crest rim carries the boundary on any ground.
-          cliche_check: Not brown, forest green, "Colorado blue" or flag red and gold.
-
-    - id: space-peak
-      name: Space Peak
-      plain_label: the Colorado Startups chapter for Colorado Springs and Fountain
-      # towns: the towns the brand paints and writes about (decision 63); Manitou Springs is a nearby town.
-      towns: [colorado-springs, manitou-springs]
-      craft: flight and stars
-      area_source: website data/regions/space-peak.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15
-      stone:
-        name: Pikes Peak granite
-        what: >-
-          The granite that makes up Pikes Peak, the mountain this region sits under. It is
-          1.08 billion years old, very coarse-grained, and ranges from light pink to almost
-          red, mostly from its microcline feldspar.
-        sources:
-          - https://en.wikipedia.org/wiki/Pikes_Peak_granite (read 2026-11-02)
-        story: The region's color is the rock of its own landmark.
-      color_proposal:
-        name: granite pink
-        hex: "#C0707A"
-        mark_ink: text role, 4.54:1 on this field (computed here)
-        contrast_vs_v2_ground: 3.48 (computed here, WCAG 2.2 relative luminance)
-        rationale:
-          role: data and wayfinding; the crest field and the map dot for this region
-          distinctiveness: >-
-            The lightest of the three, so it separates from the other two by value as well
-            as hue. Assumed distinct from ecosystem peers until the color audit arrives.
-          heritage_equity: No overlap with the 2014 shield's teal or purple.
-          concept_fit: Warm, and close to the alpenglow the art already paints on the peaks.
-          access: Clears 3:1 on the v2 ground for a map dot; bronze text ink on it reaches 4.54:1.
-          cliche_check: Not brown, forest green, "Colorado blue" or flag red and gold.
-        alternate_considered:
-          name: amazonite
-          hex: "#33998C"
-          what: >-
-            The blue-green microcline of the same Pikes Peak batholith. Its Crystal Peak
-            area near Lake George is "world-renowned" for amazonite and smoky quartz (Kile
-            and Eberl, 1999, https://pubs.usgs.gov/publication/70021621, read 2026-11-02).
-          why_not_first: >-
-            Crystal Peak lies outside the region's towns, while Pikes Peak granite is the
-            region's own landmark. Amazonite also sits near the 2014 teal (OKLab distance
-            0.129 from v2 brand-teal, computed here).
-          keep_for: >-
-            S12 may swap it in if the v3 palette needs one cool region note. It separates
-            from the other two at least as well (minimum OKLab distance 0.110 across
-            normal and simulated vision, computed here).
 
     - id: fusion-canyon
       name: Fusion Canyon
-      plain_label: the Colorado Startups chapter for Fort Collins, Loveland and Windsor
-      # towns: the towns the brand paints and writes about (decision 63); Greeley is a nearby town.
-      towns: [fort-collins, loveland, windsor, greeley]
+      plain_label: the Colorado Startups chapter for Fort Collins
+      site: fusioncanyon.co
+      # Fort Collins leads every surface. Loveland and Windsor stay on the map with no
+      # fantasy branding (on hold, decision 84). Greeley is not in the region.
+      towns: [fort-collins, loveland, windsor]
+      lead_town: fort-collins
+      on_hold: [loveland, windsor]
+      on_hold_rule: >-
+        On hold means the town stays on the region's map and in its towns list, as a real
+        place with its real facts, and gets no art, crest or lore of its own.
+      meaning: The place of fusion energy, the place of stars
+      symbol: phoenix
+      theme: gnomes that build things, and gnomes and halflings in nature
+      slice: [red-rocks, alpenglow]
+      slice_label: Red Rocks and Alpenglow
       craft: fire and energy
-      area_source: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15
-      note: Named for Poudre Canyon, which its place art paints (decision 44); its towns sit on the plain.
+      area_source: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15; plan section 7, read 2026-11-28
+      note: Named for Poudre Canyon, which its place art paints (decision 44); Fort Collins sits where the river leaves the foothills.
+      industries:
+        - name: laser fusion research
+          fact: >-
+            ATLAS, a $160 million laser facility on Colorado State University's Foothills
+            Campus, joins CSU's petawatt laser with two from Marvel Fusion to drive fusion
+            reactions. It topped out on 2026-04-24 and is due in early 2027.
+          source: https://bizwest.com/2026/05/10/csus-new-atlas-facility-aims-to-accelerate-fusion-energy-breakthrough/ (read 2026-11-28)
+        - name: craft brewing
+          fact: >-
+            Fort Collins has over 20 breweries, among them New Belgium Brewing Company and
+            Odell Brewing Company.
+          source: https://en.wikipedia.org/wiki/Fort_Collins,_Colorado (read 2026-11-28)
+        - name: energy and aerospace controls
+          fact: >-
+            Woodward, Inc., with about 1,350 employees, is among the city's largest employers
+            in 2024, after Colorado State University with about 8,850.
+          source: https://en.wikipedia.org/wiki/Fort_Collins,_Colorado (read 2026-11-28)
+      places:
+        - name: Horsetooth Rock
+          town: fort-collins
+          fact: >-
+            A pegmatite summit about 7 miles west of downtown Fort Collins, a landmark of the
+            city that appears on its official seal.
+          source: https://en.wikipedia.org/wiki/Horsetooth_Mountain (read 2026-11-28)
+        - name: Poudre Canyon and the Cache la Poudre River
+          town: fort-collins
+          fact: >-
+            The river runs east through Poudre Canyon, leaves the foothills north of Fort
+            Collins and flows through the city. 76 miles of it were designated Wild and
+            Scenic on 1986-10-30.
+          source: https://en.wikipedia.org/wiki/Cache_la_Poudre_River (read 2026-11-28)
+        - name: Old Town Fort Collins
+          town: fort-collins
+          fact: The historic downtown, with Old Town Square, beside the site of the original 1864 fort.
+          source: https://en.wikipedia.org/wiki/Fort_Collins,_Colorado (read 2026-11-28)
       stone:
         name: Stout sandstone
         what: >-
@@ -274,42 +309,74 @@ regions:
         story: >-
           Stone cut in the foothills and built into the towns of the plain, as the region
           is named for the canyon and built on the plain.
-      color_proposal:
-        name: Stout red
-        hex: "#8C4A3F"
-        mark_ink: ground role, 6.43:1 on this field (computed here)
-        contrast_vs_v2_ground: 6.43 (computed here, WCAG 2.2 relative luminance)
-        rationale:
-          role: data and wayfinding; the crest field and the map dot for this region
-          distinctiveness: >-
-            The middle value of the three, so it separates from granite pink by value as
-            well as hue. Assumed distinct from ecosystem peers until the color audit arrives.
-          heritage_equity: No overlap with the 2014 shield's teal or purple.
-          concept_fit: >-
-            Fire-warm, and it echoes the "sandstone rim" accent in Fusion Canyon's own
-            draft palette (Fusion Canyon project_context.md, read 2026-11-02).
-          access: Ground-colored ink on it reaches 6.43:1.
-          cliche_check: >-
-            A brick red, not flag red; it never appears beside flag gold as a flag. It sits
-            near the v2 bronze and copper roles (OKLab distance 0.051 and 0.057, computed
-            here), so S12 keeps it apart from the v3 equivalents.
 
-  separation_check:
-    what: >-
-      Pairwise OKLab distance between the three proposals, in normal vision and in
-      protan, deutan, tritan and achromat simulation (Machado, Oliveira and Fernandes
-      2009 matrices at full severity).
-    minimum: 0.110 (fluorite violet against Stout red, achromat; computed here)
-    pairs:
-      photon-vs-space: {normal: 0.298, protan: 0.252, deutan: 0.313, tritan: 0.299, achromat: 0.257}
-      photon-vs-fusion: {normal: 0.205, protan: 0.178, deutan: 0.218, tritan: 0.175, achromat: 0.110}
-      space-vs-fusion: {normal: 0.152, protan: 0.149, deutan: 0.150, tritan: 0.149, achromat: 0.146}
-    source: computed here, 2026-11-02, against the v2 ground #FFFBF3 from baseline/v2/brand_tokens.yaml
+    - id: space-peak
+      name: Space Peak
+      plain_label: the Colorado Startups chapter for Southern Colorado
+      site: spacepeak.co
+      # The label reads Southern Colorado. The mapped loop and this towns list wait for
+      # Paul's word (decision 84); Manitou Springs is a nearby town (decision 63).
+      towns: [colorado-springs, manitou-springs]
+      meaning: The peak of flight, the gateway to space
+      meaning_source: decisions.md, decision 67
+      symbol: griffin, modeled on golden eagles
+      theme: dwarves, dwarven flying machines and griffins
+      slice: [bluebird, columbine]
+      slice_label: Bluebird and Columbine
+      craft: flight and stars
+      area_source: website data/regions/space-peak.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15; plan section 7, read 2026-11-28
+      industries:
+        - name: military space operations
+          fact: >-
+            Peterson Space Force Base in Colorado Springs, renamed from an Air Force base on
+            2021-07-26, hosts the headquarters of NORAD and U.S. Northern Command, and Space
+            Base Delta 1.
+          source: https://en.wikipedia.org/wiki/Peterson_Space_Force_Base (read 2026-11-28)
+        - name: the space industry's meeting place
+          fact: >-
+            The Space Foundation's Space Symposium, founded in 1984, ran for the 41st time in
+            Colorado Springs on 2026-04-13 to 16, with about 12,000 people expected from more
+            than 60 countries.
+          source: https://coloradospringschamberedc.com/global-space-and-defense-industry-descends-on-colorado-springs-for-2026-space-symposium/ (read 2026-11-28)
+        - name: Olympic sport
+          fact: >-
+            Colorado Springs hosts the U.S. Olympic and Paralympic Committee headquarters, its
+            training center and the U.S. Anti-Doping Agency, and is called "Olympic City USA".
+          source: https://en.wikipedia.org/wiki/Colorado_Springs,_Colorado (read 2026-11-28)
+      places:
+        - name: Garden of the Gods
+          town: colorado-springs
+          fact: >-
+            Red, pink and white sandstone fins on the city's western edge, a National Natural
+            Landmark since 1971. Ute oral traditions tell of their creation here, so it is a
+            sacred place and never decoration.
+          source: https://en.wikipedia.org/wiki/Garden_of_the_Gods (read 2026-11-28)
+        - name: Cheyenne Mountain Complex
+          town: colorado-springs
+          fact: >-
+            Built inside Cheyenne Mountain from 1961 to 1966 and running since 1967, it holds
+            the alternate command center for NORAD and U.S. Northern Command.
+          source: https://en.wikipedia.org/wiki/Cheyenne_Mountain_Complex (read 2026-11-28)
+        - name: the Manitou and Pike's Peak Railway
+          town: manitou-springs
+          fact: >-
+            A cog railway that climbs 8.9 miles from Manitou Springs to the 14,115-foot summit
+            of Pikes Peak. Its first train reached the top on 1891-06-30. Pikes Peak is Tava,
+            sacred to the Ute (real_places), so the peak itself is never decoration.
+          source: https://en.wikipedia.org/wiki/Manitou_and_Pike%27s_Peak_Railway (read 2026-11-28)
+      stone:
+        name: Pikes Peak granite
+        what: >-
+          The granite that makes up Pikes Peak, the mountain this region sits under. It is
+          1.08 billion years old, very coarse-grained, and ranges from light pink to almost
+          red, mostly from its microcline feldspar.
+        sources:
+          - https://en.wikipedia.org/wiki/Pikes_Peak_granite (read 2026-11-02)
 
   elsewhere:
     name: Elsewhere in Colorado
     plain_label: founders outside the three regions
-    rule: Shown with the master mark and no crest or stone color.
+    rule: Shown with the master mark and no crest or slice color.
     source: website decision 45
 
 towns:
@@ -391,6 +458,7 @@ towns:
     - id: loveland
       name: Loveland
       region: fusion-canyon
+      branding: on hold, so no art, crest or lore; it stays on the region's map (decision 84)
       facts:
         - fact: A large population of artists has drawn three foundries to the city.
           source: https://en.wikipedia.org/wiki/Loveland,_Colorado (read 2026-11-02)
@@ -402,51 +470,58 @@ towns:
     - id: windsor
       name: Windsor
       region: fusion-canyon
+      branding: on hold, so no art, crest or lore; it stays on the region's map (decision 84)
       facts:
         - fact: Platted in 1882, between Greeley and Fort Collins.
           source: https://en.wikipedia.org/wiki/Windsor,_Colorado (read 2026-11-02)
         - fact: A factory for making sugar from sugar beets was built here in 1903.
           source: https://en.wikipedia.org/wiki/Windsor,_Colorado (read 2026-11-02)
 
-    - id: greeley
-      name: Greeley
-      region: fusion-canyon
-      facts:
-        - fact: Founded in 1869 as the Union Colony by Nathan C. Meeker, and later renamed for Horace Greeley.
-          source: https://en.wikipedia.org/wiki/Greeley,_Colorado (read 2026-11-02)
-        - fact: The Cache la Poudre River flows through north Greeley, which is home to the University of Northern Colorado.
-          source: https://en.wikipedia.org/wiki/Greeley,_Colorado (read 2026-11-02)
-
 crests:
   status: >-
-    The three region crests ship in dist/crests/ as <region>-1024.png and -512.png
-    (decision 60). Each is a FIBO 2.0 edit of the master crest (dist/logo/emblem-1024.png,
-    decision 59), as each race in the game carries its own crest under the faction's
-    banner. Town crests wait; a town adds a row, not a new design.
+    Each region's creature crest is its site's logo (decision 72): the white dragon for
+    photonmountain.co, the phoenix for fusioncanyon.co and the griffin for spacepeak.co.
+    The crests that ship today in dist/crests/ as <region>-1024.png and -512.png
+    (decision 60) are the earlier designs on a deep navy ground; they are regraded for
+    alpha.1 and re-rendered on light grounds with the new charges for beta.1 (plan
+    sections 7 and 13). Each is a FIBO 2.0 edit of the master crest (dist/logo/emblem-1024.png,
+    decision 59). Town crests wait; a town adds a row, not a new design.
+  retired_site_marks:
+    - mark: the Summit Sun
+      region: photon-mountain
+      locked: "2026-07-05"
+      status: Retired by the dragon crest (decision 72); kept as history in Colorado-Startups/photon-mountain.
+    - mark: the two-walls mark
+      region: fusion-canyon
+      set: "2026-11-16"
+      status: Retired by the phoenix crest (decision 72); kept as history in Fusion Canyon's own files.
   parts:
     - id: rim
       rule: >-
         The master crest's frame, the same on every crest: the gold rim, the two gold
-        wings and the 2014 shield's outline, on the crest's own deep navy ground. The
-        navy ground and the gold rim carry the boundary on any page (decisions 59 and 60).
+        wings and the 2014 shield's outline. Crests sit on light grounds; no tone in a
+        crest falls below navy #001970 (decisions 68, 69 and 84). The gold rim carries the
+        boundary on any page.
     - id: field
-      rule: The region's stone color, as glossy enamel. Its UI token is region-<region> in tokens/brand_tokens.yaml (decision 64).
+      rule: >-
+        The region's slice of the spectrum (regions[].slice), as glossy enamel on a light
+        field. Its UI token is region-<region> in tokens/brand_tokens.yaml (decision 64).
     - id: charge
       rule: >-
         The region's own creature, described in our own words (decision 60). Photon
-        Mountain: a white-and-gold light dragon. Space Peak: a golden eagle under a
-        white star. Fusion Canyon: a ring of fire in a canyon; its phoenix did not
-        read at 48 px, so it fell back. Never a project mark such as the Summit Sun, never a sun, never letters
-        (data/architecture.yaml lockups.endorsement.never). Only the master crest
-        carries the C. Decision 60 replaced the earlier rule of the master mark in
-        every field.
+        Mountain: a white and gold dragon head in profile, rays of light behind it and no
+        disc. Fusion Canyon: an orange and gold phoenix rising, a white-gold star in its
+        chest; it replaces the ring of fire. Space Peak: a gold and violet griffin rampant,
+        golden eagle head, wings and talons on a mountain lion body, one star above, and no
+        peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places).
+        Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
         Town crests only, and only at 64 px and up: a ledge under the field in the rim
         ink, carrying the town's real name in Core type. Below that size the town crest
-        is its region's crest.
+        is its region's crest. Loveland and Windsor get none while on hold.
   variation:
-    allowed: [the field color (one per region), the charge (one per region), the town name on the band]
+    allowed: [the field slice (one per region), the charge (one per region), the town name on the band]
     reason: >-
       MIT Media Lab's generative logo had 40,000 variants that looked too alike to tell
       its groups apart, and was replaced after about three years. Mozilla lets
@@ -462,15 +537,16 @@ crests:
     goal: true
     note: >-
       Checked by eye at 128, 48 and 32 px on art/render/sheets/region-crests.png
-      (decision 60). The dragon and eagle read at 48 px; at 32 px each keeps its field color
-      and a bird or dragon shape, and Space Peak's gold on pink is the weakest. The
-      earlier goal of 24 px was never checked, so below 32 px use the logo's icon alone.
+      (decision 60) for the earlier designs. The new charges are judged on a contact sheet
+      at 128, 48 and 32 px before Paul picks the finals (plan section 7). Below 32 px use
+      the flat seal or the logo's icon.
   variants:
     one_color: >-
-      Not made: the crests are painted, not drawn (decision 37). Where one ink is
-      needed, use the logo's icon with the region's name beside it.
-    reversed: Not needed; each crest carries its own deep navy ground.
-  source: decisions.md, decisions 11, 12, 59 and 60
+      Made: a flat one-color navy seal of each crest for small sizes, print and merch,
+      rendered with FIBO 2.0 like every image (decisions 73 and 84). It replaces the
+      earlier rule that no one-color variant is made.
+    reversed: Not made. Crests sit on light grounds only, and there is no dark mode (decision 69).
+  source: decisions.md, decisions 11, 12, 59, 60, 69, 72, 73 and 84
 
 keepers:
   source: >-
@@ -608,18 +684,18 @@ place_art:
   - file: places/denver.jpg
     town: Denver
     region: Photon Mountain
-    caption: The skyline behind a walled castle town, with knights on white horses and white gryphons
+    caption: The skyline behind a walled castle town, with knights on white horses and white griffins
     credit: Public-domain photo by USFWS Mountain-Prairie
     people: knights and horse lords of the plains, with dwarves
-    creature: white gryphons with bald-eagle heads
+    creature: white griffins with bald-eagle heads
     mount: white horses glowing with holy light
   - file: places/springs.jpg
     town: Colorado Springs
     region: Space Peak
-    caption: Pikes Peak's rock spires as tower aeries, with gyrocopters and a gryphon
+    caption: Pikes Peak's rock spires as tower aeries, with gyrocopters and a griffin
     credit: Photo by Huttarl, CC BY 2.5, edited
     people: wild, tattooed dwarves of the high aeries
-    creature: gryphons with golden-eagle heads
+    creature: griffins with golden-eagle heads
     mount: dwarven gyrocopters
   - file: places/fortcollins.jpg
     town: Fort Collins

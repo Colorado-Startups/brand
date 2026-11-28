@@ -30,6 +30,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
+  updated: "2026-11-28: the joint line on all three regions, each creature crest as its site's logo, partner logos as sent (decision 84)"
   decided_by: Claude, under decision 4 (Claude makes every design call and logs it)
   sources_note: >-
     "Read 2026-11-02" means the session opened the page or file that day. Local files
@@ -177,53 +178,79 @@ nodes:
       - A person organizes each region; the keepers never do (baseline/v2/lore.md).
       - A town gets its own region lockup only where a person runs Colorado Startups gatherings there.
       - Places outside the three regions show as "Elsewhere in Colorado", with the master mark and no crest (website decision 45).
+      - Each region's creature crest is its site's logo (decision 72).
+      - >-
+        Every region site carries the joint line "Built jointly by Colorado Startups and
+        Colorado Compute." in type only, Colorado Startups first, marks never merged
+        (decision 76; lockups.colorado-compute).
     see: data/world.yaml (regions, towns, crests)
     source: baseline/v2/lore.md; website decision 45; decisions.md, decision 12
 
   - id: region-photon-mountain
     name: Photon Mountain
-    plain_label: the Colorado Startups chapter for Boulder, Golden, Arvada and Denver
+    plain_label: the Colorado Startups chapter for the Boulder, Golden and Denver corridor
     parent: regions
     aaker: branded-house
     reason: The community hat of the Photon Mountain name. See naming.one-name-two-hats.
     same_name_as: project-photon-mountain
-    lockups: [region]
+    lockups: [region, colorado-compute]
+    # Arvada stays a corridor town, never a headline city (plan section 7).
     towns: [boulder, golden, arvada, denver]
-    source: website data/regions/photon-mountain.yaml (origin/main c6f10bc), read 2026-11-02
+    site: https://photonmountain.co
+    # In this order, as lockups.colorado-compute.fixed_order sets: Colorado Startups first.
+    built_by: [colorado-startups, colorado-compute]
+    joint_line: Built jointly by Colorado Startups and Colorado Compute.
+    logo: the white dragon crest; it replaces the Summit Sun, now retired (decision 72)
+    source: >-
+      Area: website data/regions/photon-mountain.yaml (origin/main c6f10bc), read 2026-11-02.
+      Joint line, logo and label: decisions.md, decisions 72, 76 and 84; plan sections 5 and 7, read 2026-11-28
 
   - id: region-space-peak
     name: Space Peak
-    plain_label: the Colorado Startups chapter for Colorado Springs and Fountain
+    plain_label: the Colorado Startups chapter for Southern Colorado
     parent: regions
     aaker: branded-house
     reason: >-
       Space Peak is a region, and its only hat is the region's (decision 66). Its own site
       wears the region's crest and art. See naming.one-name-two-hats.
     lockups: [region, colorado-compute]
+    # The label reads Southern Colorado; this towns list and the mapped loop wait for Paul's word (decision 84).
     towns: [colorado-springs, manitou-springs]
     site: https://spacepeak.co
     # In this order, as lockups.colorado-compute.fixed_order sets: Colorado Startups first.
-    supported_by: [colorado-startups, colorado-compute]
-    support_line: Supported by Colorado Startups and Colorado Compute
+    built_by: [colorado-startups, colorado-compute]
+    joint_line: Built jointly by Colorado Startups and Colorado Compute.
+    logo: the griffin crest; it replaces the eagle crest (decision 72)
     source: >-
       Area: website data/regions/space-peak.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187),
       read 2026-11-15. Region and supporters: Paul on 2026-11-16, "Space Peak is a region, and
       it's supported by Colorado Startups and Colorado Compute", quoted in
       Colorado-Startups/space-peak#156. Site and support line: Colorado-Startups/space-peak
-      site/src/components/Support.astro and brand.lock.json (main b58c17a), read 2026-11-27
+      site/src/components/Support.astro and brand.lock.json (main b58c17a), read 2026-11-27.
+      Joint line, logo and label: decisions.md, decisions 72, 76 and 84 (decision 76 replaces
+      decision 66's "Supported by" wording), read 2026-11-28
 
   - id: region-fusion-canyon
     name: Fusion Canyon
-    plain_label: the Colorado Startups chapter for Fort Collins, Loveland and Windsor
+    plain_label: the Colorado Startups chapter for Fort Collins
     parent: regions
     aaker: branded-house
     reason: The community hat of the Fusion Canyon name. See naming.one-name-two-hats.
     same_name_as: project-fusion-canyon
-    lockups: [region]
-    towns: [fort-collins, loveland, windsor, greeley]
+    lockups: [region, colorado-compute]
+    # Fort Collins leads. Loveland and Windsor stay on the map with no fantasy branding (on hold); Greeley is out.
+    towns: [fort-collins, loveland, windsor]
+    site: https://fusioncanyon.co
+    # In this order, as lockups.colorado-compute.fixed_order sets: Colorado Startups first.
+    built_by: [colorado-startups, colorado-compute]
+    joint_line: Built jointly by Colorado Startups and Colorado Compute.
+    logo: the phoenix crest; it replaces the two-walls mark, now retired (decision 72)
     rules:
       - Named for the canyon. Its place art is Poudre Canyon at Fort Collins, with the town built into the canyon floor (decisions 44 and 45).
-    source: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15
+      - Fort Collins leads every surface. Loveland and Windsor get no art, crest or lore while on hold (decision 84).
+    source: >-
+      Area: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15.
+      Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
 
   - id: projects
     name: Colorado Startups projects
@@ -302,11 +329,14 @@ nodes:
     parent: projects
     aaker: endorsed-brand
     reason: >-
-      Its identity is locked and complete: the Summit Sun mark, Space Grotesk, Inter
-      and Space Mono, and its own palette (locked 2026-07-05). It keeps all of it.
+      Its identity was locked on 2026-07-05: the Summit Sun mark, Space Grotesk, Inter
+      and Space Mono, and its own palette. It keeps its type (decision 11). The white
+      dragon crest replaces the Summit Sun as its logo; the Summit Sun is retired and
+      stays as history in its repo (decision 72).
     same_name_as: region-photon-mountain
     lockups: [endorsement]
-    status: identity locked
+    status: type kept; logo is the dragon crest (decision 72)
+    retired_mark: Summit Sun
     source: Colorado-Startups/photon-mountain, 01_doctrine/brand_identity.md (head 3f8a11a), read 2026-11-02
 
   - id: project-fusion-canyon
@@ -315,11 +345,13 @@ nodes:
     parent: projects
     aaker: endorsed-brand
     reason: >-
-      It is a draft with a proposed mark and palette and no repo. Its endorsement
-      lockup lives in this repo until it has one (plan, session S17).
+      It is a draft with no repo. The phoenix crest replaces its two-walls mark of
+      2026-11-16 as its logo; the two-walls mark is retired and stays as history
+      (decision 72). Its endorsement lockup lives in this repo until it has one (plan, session S17).
     same_name_as: region-fusion-canyon
     lockups: [endorsement]
-    status: draft, nothing locked
+    status: draft; logo is the phoenix crest (decision 72)
+    retired_mark: two walls
     source: Fusion Canyon project_context.md (draft v0, 2026-09-22, local folder), read 2026-11-02
 
   - id: events
@@ -453,7 +485,7 @@ lockups:
     sizes:
       crest_height: x (the crest takes the mark's place at the mark's size)
       source: Spec set here (S2, 2026-11-02); reverse by editing this file.
-    plain_label_on_first_use: "A region name takes one, such as Photon Mountain (the Colorado Startups region for Boulder, Golden, Arvada and Denver). A town's real name needs none."
+    plain_label_on_first_use: "A region name takes one, such as Photon Mountain (the Colorado Startups region for the Boulder, Golden and Denver corridor). A town's real name needs none."
     never:
       - Put the place name first, or drop "Colorado Startups".
       - Add a hub word to the place, such as Outpost, HQ or Hall (decision 58).
@@ -482,14 +514,15 @@ lockups:
       endorsement line and never inside it.
     per_project:
       project-photon-mountain: >-
-        Under the Summit Sun horizontal lockup, in Inter and its Granite text color.
-        Source: Colorado-Startups/photon-mountain, 01_doctrine/brand_identity.md, read 2026-11-02.
+        Under the dragon crest and the name, in Inter and its text color (decision 72;
+        the Summit Sun lockup is retired). Source: Colorado-Startups/photon-mountain,
+        01_doctrine/brand_identity.md, read 2026-11-02; decisions.md, decision 72.
       project-fusion-canyon: >-
-        Under the name set alone, until Fusion Canyon locks a mark. The lockup file
-        stays in this repo until Fusion Canyon has a repo (plan, session S17).
+        Under the phoenix crest and the name (decision 72). The lockup file stays in this
+        repo until Fusion Canyon has a repo (plan, session S17).
     never:
       - Rephrase the line ("powered by", "a project of", "brought to you by").
-      - Put a project mark inside a Colorado Startups crest, or a crest inside a project lockup.
+      - Put a retired site mark (the Summit Sun, the two walls) on a new piece, or inside a crest (decision 72).
       - Mix the project's look and the community look in one piece (naming.one-name-two-hats).
 
   sponsor:
@@ -526,8 +559,9 @@ lockups:
       logo, https://www.techstars.com/communities/startup-week/license-agreement
       (read 2026-11-02).
     color: >-
-      One to one, the sponsor's logo keeps its own colors. In a group row every sponsor
-      logo is set in one ink (the text role), so no sponsor outshouts another.
+      A sponsor's or partner's logo is shown as sent, in its own colors, one to one and in
+      a group row, even when it is black. It is the one place black may appear (decision 75,
+      which replaces the earlier one-ink group row).
     tier_names_reason: >-
       Tiers use plain words, not lore words, because sponsor pieces are always in the
       Core register (decision 11).
@@ -547,6 +581,7 @@ lockups:
       source: Spec set here (S2, 2026-11-02); reverse by editing this file.
     rules:
       - Each logo keeps its own look; the partner's own guidelines govern its mark.
+      - The partner's logo is shown as sent, even when black (decision 75).
       - No merged mark and no shared name.
     never:
       - Call two organizations one group or coalition.
@@ -606,6 +641,10 @@ lockups:
     rules:
       - Each logo keeps its own look; never merge the marks.
       - >-
+        On the three region sites the tie is the joint line "Built jointly by Colorado
+        Startups and Colorado Compute.", in type only, in this order (decision 76). It
+        replaces "Supported by" (decision 66) and "A joint effort with".
+      - >-
         Never call the two a coalition. Colorado Compute retired that framing on
         2026-06-15 (its standalone_org_sync_punchlist.md, item 1, in the
         colorado-compute-movement repo, read 2026-11-02).
@@ -658,12 +697,13 @@ naming:
       Photon Mountain and Fusion Canyon each wear two hats. As a community chapter
       (meetups, a Slack channel, a region page on the Colorado Startups website) it is a
       region: its crest, master type, region lockup. As a corridor place brand (its own
-      site, maps, vision decks) it is a project: its own look and the endorsement line.
-      One piece wears one hat. Space Peak wears only the region's, on spacepeak.co too
-      (decision 66).
-    example: The Golden meetup card uses the Photon Mountain crest; the Photon Mountain vision deck uses Summit Sun.
-    counterexample: Summit Sun inside a region crest, or a region crest on a corridor map
-    source: nodes.projects.relationship (this file); website decision 45; decisions.md, decision 66
+      site, maps, vision decks) it is a project: its own type and the endorsement line.
+      Both hats carry the same creature crest, because the crest is the site's logo
+      (decision 72). One piece wears one hat. Space Peak wears only the region's, on
+      spacepeak.co too (decision 66).
+    example: The Golden meetup card sets the dragon crest in master type; the Photon Mountain vision deck sets the same crest in Space Grotesk with the endorsement line.
+    counterexample: The retired Summit Sun on a new vision deck, or master type and its own type mixed on one piece
+    source: nodes.projects.relationship (this file); website decision 45; decisions.md, decisions 66 and 72
 
   - id: plain-labels
     rule: >-
