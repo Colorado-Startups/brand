@@ -25,10 +25,17 @@ run python3 -I tools/check_ink.py
 run python3 -I tools/check_ink.py --dir tokens --block
 run python3 -I tools/check_ink.py --dir dist --block
 # Pixels (decision 82): the navy point and the raster test on every shipped image, as shipped. Both need Pillow;
-# without it each exits 3 and is reported as a note, not a finding. The raster scan is in warn mode too.
+# without it each exits 3 and is reported as a note, not a finding. CI installs Pillow from tools/requirements.txt
+# (decision 99), so there they always run. The scan of every shipped folder warns; the scan of dist/ blocks.
 run python3 -I tools/navy_point.py --self-test
 run python3 -I tools/check_ink.py --raster --self-test
 run python3 -I tools/check_ink.py --raster
+run python3 -I tools/check_ink.py --raster --dir dist --block
+# The clips (decision 99): the clip grade's tables against navy_point and check_ink, then the raster test on every
+# frame of dist/clips/. Needs numpy and Pillow; the frames also need ffmpeg, used only where CI is set, so on the Mac
+# and on runners without ffmpeg the check exits 3, a note. cloud-test's clip-check runs it with ffmpeg.
+run python3 -I tools/grade_clips.py --self-test
+run python3 -I tools/grade_clips.py --check
 # The rendered audit's judge (U14), which reuses check_ink's rules. The browser half runs in the cloud only:
 # gh workflow run cloud-test.yml --ref <branch> -f script=rendered-audit
 run python3 -I tools/render-audit/judge.py --self-test

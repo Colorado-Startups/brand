@@ -42,9 +42,11 @@ floor), on the file as shipped, after its encoding. Needs Pillow:
   check_ink.py --raster --self-test
 A fully transparent pixel is not seen, so it is not judged; any other pixel
 is judged by its color, whatever its alpha. Every frame of an ICO or an
-animation is read. Video is listed as a note: its frames need ffmpeg. A
-raster finding has no line text, so no exception row matches it yet;
-partner logos (decision 75) bring raster exceptions with them.
+animation is read. Video is listed as a note here: tools/grade_clips.py
+--check reads its every frame, with ffmpeg (decision 99). A raster finding
+has no line text, so no exception row matches it yet; outside logos and
+photos of real people, kept as they are (decisions 75 and 98), bring raster
+exceptions with them.
 
 Exit contract: 0 clean (or warn mode), 1 finding (block mode) or broken
 exception, 2 usage error, 3 could not check (navy unreadable, file list
@@ -448,7 +450,7 @@ def scan_raster(path, rel, floor, ground=False):
 def scan_video(path, rel, floor):
     if not os.path.exists(path):
         return [], []
-    return [], [f"NOTE: {rel}: video, frames not checked here (needs ffmpeg)"]
+    return [], [f"NOTE: {rel}: video, frames not checked here (tools/grade_clips.py --check, with ffmpeg)"]
 
 
 def raster_scanners(ground):
