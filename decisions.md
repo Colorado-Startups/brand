@@ -406,3 +406,18 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Not changed: the five city `place_art` designs (decision 71), the region tokens (their unit moves them to the slices), the Blanca Peak and Crestones exclusions (already absent from both files).
     - REQUEST to S10: the plan says the builder checks three industries and three places per region; `tools/build_guide_data.py` does not yet.
     - Reverse: revert this decision's PR.
+
+85. **2026-11-28, Claude (U15c), under decision 4, applying Paul's writing rules of 2026-11-28. Voice for the land of light.** Paul's brief: no em dashes anywhere; social copy uses humor that still lands the point; no self-deprecating humor (plan section 8 row 19).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | "Bright" means light and color, not gold, fire and light; the four traits stay | `data/voice.yaml` `traits` | Decisions 68, 69 and 77 | Restore the old line |
+    | Twelve social rules: the joke carries the point; aim it at weather, altitude, traffic or physics, never at a member, the community or the brand; no self-deprecation; a lore word rides beside its plain label in every post; real Colorado first; the line of copy once a post at most | `data/voice.yaml` `social.rules` | Paul's rules, plan sections 6 and 7 | Edit the rules |
+    | 20 example posts, five each for LinkedIn, Slack, Luma and the newsletter. "Where light breaks into color." is in three; every figure names its source; names, dates and venues are `{placeholders}` | `data/voice.yaml` `social.posts` | Examples a person or agent can copy; placeholders so nothing invented reads as fact | Delete the list |
+    | A land-of-light line beside the three boilerplates, which stay | `data/voice.yaml` `boilerplates` | Decision 77 | Delete the item |
+    | Glossary: the land of light, the Prism, mist, glow, mark, ink, the navy point, halflings, griffin | `data/voice.yaml`, `dist/brand.json` | Plan section 6; decision 70 | Delete the terms |
+    | `banned_phrases` with "300 days of sunshine"; a warning on the "gryphon" spelling | `data/words.yaml` | The state climatologist calls the sunshine claim misleading (CBS Colorado, 2015); plan section 13 row 17 | Delete the entries |
+
+    - The em dash and spaced en dash were already blocked in `data/words.yaml` `style.no-em-dash` and by `tools/check_dashes.py`. The file has no separate banned-characters list, so none was added.
+    - Kept: the `never` list, with its trademarked words (decision 70).
+    - Not here: `dist/brand.json` carries the glossary, traits and boilerplates, not the posts or rules. Getting those into the brand skill is U17's job.
