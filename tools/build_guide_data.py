@@ -18,6 +18,9 @@ if any ink or mark in the contrast matrix is under 4.5 or 3 on a ground (plan se
 come closer than the separation minimum in normal vision, protan, deutan, tritan or grayscale. Its color math is
 tools/check_ink.py's, so the lint and the builder measure alike.
 
+It also builds the code theme, chart theme and map style (decision 94) through tools/build_themes.py, from
+tokens/code_theme.yaml, tokens/chart_theme.yaml and data/map-style.yaml, with that file's gates.
+
 Needs PyYAML; the other tools are stdlib only, so whoever changes a source reruns this in the same PR, as with the
 art (decision 21).
 """
@@ -119,7 +122,7 @@ def build(blobs):
         "color": {"source": {k: (state["source"][0] if isinstance(state["source"], list) else state["source"])[k] for k in ("title", "url", "read")},
                   "primary": [{k: c[k] for k in ("name", "hex", "pms", "rgb", "cmyk")} for c in state["primary"]],
                   "never": state["never"]},
-        "type": [{"role": role, **{k: typ[role][k] for k in ("family", "use", "licence")}} for role in ("display", "body", "text") if role in typ],
+        "type": [{"role": role, **{k: typ[role][k] for k in ("family", "use", "licence")}} for role in ("display", "body", "text", "mono") if role in typ],
         "places": w["place_art"],
         "characters": w["characters"],
         "keepers": [{k: x[k] for k in ("name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
@@ -149,19 +152,35 @@ MACHADO = {
     "tritan": ((1.255528, -0.076749, -0.178779), (-0.078411, 0.930809, 0.147602), (0.004733, 0.691367, 0.303900)),
 }
 VISIONS = ("normal", "protan", "deutan", "tritan", "grayscale")
-_INK = []
+_TOOLS = {}
+
+
+def tool(name):
+    """A sibling file in tools/, loaded by path once, because python3 -I leaves this folder off sys.path."""
+    if name not in _TOOLS:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, "tools", f"{name}.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _TOOLS[name] = mod
+    return _TOOLS[name]
 
 
 def ink_tool():
-    """tools/check_ink.py, the one home of the navy floor's color math (OKLCH, linear sRGB). Loaded by path, because
-    python3 -I leaves this folder off sys.path."""
-    if not _INK:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("check_ink", os.path.join(ROOT, "tools", "check_ink.py"))
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        _INK.append(mod)
-    return _INK[0]
+    """tools/check_ink.py, the one home of the navy floor's color math (OKLCH, linear sRGB)."""
+    return tool("check_ink")
+
+
+def theme_tool():
+    """tools/build_themes.py: the code theme, chart theme and map style (decision 94)."""
+    return tool("build_themes")
+
+
+def theme_api():
+    """What tools/build_themes.py uses from this file: the loader and the color math, so both measure alike."""
+    import types
+    return types.SimpleNamespace(ROOT=ROOT, load=load, ink_tool=ink_tool, rgb_of=rgb_of, contrast_ratio=contrast_ratio,
+                                 seen_as=seen_as, VISIONS=VISIONS)
 
 
 def luminance(hx):
@@ -499,8 +518,11 @@ def outputs():
     """Every file this tool owns, as {path under dist/: text}. The tokens are built first: brand.json hashes them."""
     m = token_model()
     files = {"tokens.css": tokens_css(m), "tokens.json": tokens_json(m)}
+    themes, lines = theme_tool().build(m, theme_api())
+    files.update(themes)
     files["brand.json"] = dump(build({k: v.encode("utf-8") for k, v in files.items()}))
-    print(summary(m))
+    for line in [summary(m)] + lines:
+        print(line)
     return files
 
 
@@ -554,9 +576,12 @@ def self_test():
         except SystemExit as exc:
             if words not in str(exc):
                 errors.append(f"{what}: failed for another reason: {exc}")
+    theme_errors, theme_bad = theme_tool().self_test(token_model(*copy.deepcopy(base)), theme_api())
+    errors += [f"themes: {e}" for e in theme_errors]
     for e in errors:
         print("build_guide_data self-test:", e)
-    print("build_guide_data self-test:", "pass" if not errors else f"FAIL ({len(errors)})", f"(1 clean, {len(bad)} bad)")
+    print("build_guide_data self-test:", "pass" if not errors else f"FAIL ({len(errors)})",
+          f"(1 clean, {len(bad)} bad; themes 1 clean, {theme_bad} bad)")
     return 1 if errors else 0
 
 
@@ -577,6 +602,7 @@ def main(argv):
             print(f"build_guide_data: dist/{name} is " + ("fresh" if fresh else "stale; rerun the tool"))
             stale += not fresh
         else:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
             print(f"build_guide_data: wrote dist/{name} ({len(text) // 1024 + 1} KB)")
