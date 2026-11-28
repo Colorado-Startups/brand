@@ -1,0 +1,215 @@
+{
+  "$description": "Colorado Startups map style (decision 94), built by tools/build_themes.py from data/map-style.yaml. A light basemap; each region a mist fill, a navy-cased line in its map mark, its own pattern, dash and label. Light only.",
+  "version": "1.0.0",
+  "basemap": {
+    "land": "#FFFFFF",
+    "water": "#EBF5FE",
+    "park": "#E8F9E7",
+    "building": "#E6E8F1",
+    "roads": {
+      "minor": {
+        "line": "#FFFFFF",
+        "edge": "#D6DAE8",
+        "width": 2,
+        "edge_width": 1
+      },
+      "major": {
+        "line": "#FFFFFF",
+        "edge": "#AEC1CB",
+        "width": 4,
+        "edge_width": 1
+      },
+      "highway": {
+        "line": "#FAF3DD",
+        "edge": "#AEC1CB",
+        "width": 6,
+        "edge_width": 1
+      }
+    },
+    "rail": {
+      "line": "#6675A9",
+      "width": 1,
+      "dash": [
+        3,
+        3
+      ]
+    },
+    "county_line": {
+      "line": "#6675A9",
+      "width": 1,
+      "dash": [
+        6,
+        3
+      ]
+    },
+    "state_line": {
+      "line": "#001970",
+      "width": 1.5
+    },
+    "labels": {
+      "place": {
+        "text": "#001970",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      },
+      "road": {
+        "text": "#384C8F",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      },
+      "water": {
+        "text": "#0568A4",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      }
+    }
+  },
+  "regions": {
+    "photon-mountain": {
+      "name": "Photon Mountain",
+      "fill": "#FAF3DD",
+      "line": "#FFD100",
+      "line_step": "aspen-gold.glow",
+      "casing": "#001970",
+      "width": 3,
+      "casing_width": 1.5,
+      "dash": [],
+      "pattern": {
+        "name": "dots",
+        "ink": "#786101",
+        "line_width": 1,
+        "gap": 8
+      },
+      "label": {
+        "text": "Photon Mountain",
+        "ink": "#001970",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      }
+    },
+    "fusion-canyon": {
+      "name": "Fusion Canyon",
+      "fill": "#FEF0E9",
+      "line": "#DE565D",
+      "line_step": "red-rocks.mark",
+      "casing": "#001970",
+      "width": 3,
+      "casing_width": 1.5,
+      "dash": [
+        8,
+        4
+      ],
+      "pattern": {
+        "name": "diagonal",
+        "ink": "#C3002F",
+        "line_width": 1,
+        "gap": 8
+      },
+      "label": {
+        "text": "Fusion Canyon",
+        "ink": "#001970",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      }
+    },
+    "space-peak": {
+      "name": "Space Peak",
+      "fill": "#F4F1FF",
+      "line": "#6D47B8",
+      "line_step": "columbine.ink",
+      "casing": "#001970",
+      "width": 3,
+      "casing_width": 1.5,
+      "dash": [
+        2,
+        3
+      ],
+      "pattern": {
+        "name": "crosshatch",
+        "ink": "#6D47B8",
+        "line_width": 1,
+        "gap": 8
+      },
+      "label": {
+        "text": "Space Peak",
+        "ink": "#001970",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      }
+    }
+  },
+  "band_exempt": {
+    "photon-mountain": "The gold glow is drawn only inside the navy casing, which gives the line its contrast on every fill; the band's upper end guards against a light mark fading on a light ground, which the casing prevents."
+  },
+  "checks": {
+    "casing_lowest": {
+      "ratio": 12.51,
+      "on": "building"
+    },
+    "lightness_floor": 0.9,
+    "marks": {
+      "photon-mountain": {
+        "oklch": [
+          0.875,
+          0.179
+        ],
+        "in_band": false,
+        "over_chroma_floor": true,
+        "on_land": 1.46,
+        "casing_on_land": 15.29
+      },
+      "fusion-canyon": {
+        "oklch": [
+          0.633,
+          0.17
+        ],
+        "in_band": true,
+        "over_chroma_floor": true,
+        "on_land": 3.75,
+        "casing_on_land": 15.29
+      },
+      "space-peak": {
+        "oklch": [
+          0.5,
+          0.171
+        ],
+        "in_band": true,
+        "over_chroma_floor": true,
+        "on_land": 6.47,
+        "casing_on_land": 15.29
+      }
+    },
+    "validator": {
+      "band": [
+        0.43,
+        0.77
+      ],
+      "chroma": 0.1,
+      "inside": [
+        "fusion-canyon",
+        "space-peak"
+      ]
+    },
+    "separation": {
+      "distance": 0.13,
+      "pair": "fusion-canyon/space-peak",
+      "vision": "grayscale"
+    }
+  },
+  "issue_41": {
+    "url": "https://github.com/Colorado-Startups/brand/issues/41",
+    "gaps": [
+      {
+        "finding": "Photon Mountain's gold is faint on the light surface",
+        "fix": "The gold glow rides inside the navy casing; each zone also has its own label, pattern and dash",
+        "status": "closed"
+      },
+      {
+        "finding": "The three region colors miss the validator's lightness band and chroma floor",
+        "fix": "Red Rocks mark and Columbine ink sit inside the band and over the floor; the gold glow clears the floor and sits above the band, exempt above",
+        "status": "open for the gold glow's band only"
+      }
+    ],
+    "night_finding": "Retired with the night theme (decision 69)"
+  }
+}
