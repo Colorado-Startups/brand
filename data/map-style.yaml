@@ -1,0 +1,83 @@
+# data/map-style.yaml: how the three region sites and coloradostartups.org draw a map (decision 94). The one source
+# of dist/map-style.json, which tools/build_themes.py builds with every value resolved to its hex. Plan:
+# docs/brand-update-plan.md section 6 (region mode, "Accessibility of the palette") and section 8, row 17.
+#
+# Precedence: tokens/brand_tokens.yaml wins on every hex and on region mode; data/world.yaml wins on region ids and
+# names. The builder fails when this file disagrees with either, so fix this file in the same PR.
+#
+# Values are spectrum steps ("bluebird.mist", "navy") or color roles ("surface-2", "border"); widths are px.
+#
+# Gates, checked on every build:
+#   light       every area fill (land, water, parks, buildings, region fills) at OKLCH lightness 0.90 or more.
+#   casing      every region line wears the navy casing, and the casing clears 3:1 on every area fill (WCAG 1.4.11).
+#   regions     each region's fill is its region-ground and its line its map-mark, from region mode.
+#   told apart  each region has its own label, pattern and dash, so hue is never the only cue (WCAG 1.4.1).
+#   labels      label text clears 4.5:1 on its halo and on its region's fill; pattern lines clear 3:1 on the fill.
+#   validator   every region line sits in the dataviz validator's lightness band and over its chroma floor, except a
+#               line listed in band_exempt, which must name its reason and wear the casing.
+
+meta:
+  version: 1.0.0
+  date: "2026-11-28"
+  decided_by: Claude, under decision 4 (decision 94)
+  used_by: [coloradostartups.org, photonmountain.co, fusioncanyon.co, spacepeak.co]
+
+basemap:
+  land: light
+  water: bluebird.mist
+  park: meadow.mist
+  building: surface-2
+  roads:
+    minor:   {line: light, edge: rule, width: 2, edge_width: 1}
+    major:   {line: light, edge: stone-edge, width: 4, edge_width: 1}
+    highway: {line: aspen-gold.mist, edge: stone-edge, width: 6, edge_width: 1}
+  rail: {line: border, width: 1, dash: [3, 3]}
+  county_line: {line: border, width: 1, dash: [6, 3]}
+  state_line: {line: navy, width: 1.5}
+  labels:
+    place: {text: navy, halo: light, halo_width: 2}
+    road: {text: text-dim, halo: light, halo_width: 2}
+    water: {text: bluebird.ink, halo: light, halo_width: 2}
+
+# Region zones. A zone is a filled loop with a cased line on its edge and its name inside. The casing replaces the
+# dark casing the sites drew before (brand#41): navy, the darkest color, so it is the only edge darker than a mark.
+region_line: {width: 3, casing: navy, casing_width: 1.5}
+regions:
+  photon-mountain:
+    fill: aspen-gold.mist
+    line: aspen-gold.glow
+    dash: []
+    pattern: {name: dots, ink: aspen-gold.ink, line_width: 1, gap: 8}
+    label: {text: navy, halo: light, halo_width: 2}
+  fusion-canyon:
+    fill: alpenglow.mist
+    line: red-rocks.mark
+    dash: [8, 4]
+    pattern: {name: diagonal, ink: red-rocks.ink, line_width: 1, gap: 8}
+    label: {text: navy, halo: light, halo_width: 2}
+  space-peak:
+    fill: columbine.mist
+    line: columbine.ink
+    dash: [2, 3]
+    pattern: {name: crosshatch, ink: columbine.ink, line_width: 1, gap: 8}
+    label: {text: navy, halo: light, halo_width: 2}
+
+# The dataviz validator (its validate_palette.py) asks each mark for OKLCH lightness 0.43 to 0.77 and chroma 0.10 or
+# more. The gold glow is lighter than the band on purpose: it is the lightest of the three lightness steps that keep
+# the marks 0.110 apart in grayscale (brand_tokens.yaml separation_check).
+band_exempt:
+  photon-mountain: >-
+    The gold glow is drawn only inside the navy casing, which gives the line its contrast on every fill; the band's
+    upper end guards against a light mark fading on a light ground, which the casing prevents.
+
+# brand#41 named two gaps on the website's maps (dataviz validator, 2026-11-15). Status as of this file.
+issue_41:
+  url: https://github.com/Colorado-Startups/brand/issues/41
+  gaps:
+    - finding: Photon Mountain's gold is faint on the light surface
+      fix: The gold glow rides inside the navy casing; each zone also has its own label, pattern and dash
+      status: closed
+    - finding: The three region colors miss the validator's lightness band and chroma floor
+      fix: Red Rocks mark and Columbine ink sit inside the band and over the floor; the gold glow clears the floor and sits above the band, exempt above
+      status: open for the gold glow's band only
+  night_finding: Retired with the night theme (decision 69)

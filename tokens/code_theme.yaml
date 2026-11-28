@@ -1,0 +1,543 @@
+# Colorado Light: the brand's code theme (decision 94). The one source of dist/code-theme/colorado-light.shiki.json and
+# dist/code-theme/colorado-light.vscode.json. Built by tools/build_themes.py, which tools/build_guide_data.py runs.
+# Edit here, never in dist/. Plan: docs/brand-update-plan.md section 6, "Code themes".
+#
+# White ground, navy text, the seven ink steps for syntax. Every value is a spectrum step ("bluebird.ink", "light",
+# "navy") or a color role from tokens/brand_tokens.yaml ("text-dim", "surface"). "step / 0.30" is that color at 30%
+# alpha, for the overlays VS Code needs to be see-through. Nothing is darker than navy, chrome included: the builder
+# runs every color through tools/check_ink.py's navy floor.
+#
+# Gates, checked on every build:
+#   syntax      every token color, comments included, at 4.5:1 or more on every ground in text_grounds, each
+#               composited bottom to top over editor.background as VS Code draws it.
+#   text_pairs  every chrome text pair at its min: 4.5 for text, 3 for icons, borders and the bright ANSI colors.
+#   areas       nothing darker than OKLCH lightness 0.70 fills a key listed in areas (plan section 6, "Grounds").
+
+name: Colorado Light
+id: colorado-light
+
+# Syntax: each rule is one TextMate scope group. The step is a token color; style is italic, bold or underline.
+syntax:
+  - {name: Comments, step: text-dim, style: italic, scope: [comment, punctuation.definition.comment, string.comment]}
+  - {name: Keywords and storage, step: columbine.ink, scope: [keyword, keyword.control, storage, storage.type, storage.modifier, keyword.operator.new, keyword.operator.expression, keyword.operator.logical.python]}
+  - {name: Strings, step: meadow.ink, scope: [string, string.quoted, string.template, punctuation.definition.string]}
+  - {name: Regular expressions and escapes, step: aspen-gold.ink, scope: [string.regexp, constant.character.escape, constant.other.placeholder]}
+  - {name: Numbers and constants, step: alpenglow.ink, scope: [constant.numeric, constant.language, constant.other, support.constant, variable.other.constant, variable.other.enummember, entity.name.constant]}
+  - {name: Functions, step: bluebird.ink, scope: [entity.name.function, support.function, meta.function-call.generic, variable.function]}
+  - {name: Types and classes, step: hanging-lake.ink, scope: [entity.name.type, entity.name.class, entity.name.namespace, support.type, support.class, entity.other.inherited-class, storage.type.class.jsdoc]}
+  - {name: Tags and invalid code, step: red-rocks.ink, scope: [entity.name.tag, invalid, invalid.illegal, invalid.deprecated, markup.deleted]}
+  - {name: Attributes and decorators, step: aspen-gold.ink, scope: [entity.other.attribute-name, meta.decorator, punctuation.decorator, entity.name.function.decorator]}
+  - {name: Keys and properties, step: bluebird.ink, scope: [support.type.property-name, meta.object-literal.key, entity.name.tag.yaml, string.unquoted.key]}
+  - {name: Language variables, step: columbine.ink, style: italic, scope: [variable.language, variable.parameter.function.language.special]}
+  - {name: Variables and parameters, step: navy, scope: [variable, variable.parameter, variable.other, meta.definition.variable]}
+  - {name: Operators and punctuation, step: text-dim, scope: [keyword.operator, punctuation, meta.brace, punctuation.separator, punctuation.terminator]}
+  - {name: Headings, step: bluebird.ink, style: bold, scope: [markup.heading, entity.name.section]}
+  - {name: Bold, step: navy, style: bold, scope: [markup.bold]}
+  - {name: Italic, step: navy, style: italic, scope: [markup.italic]}
+  - {name: Links, step: bluebird.ink, style: underline, scope: [markup.underline.link, string.other.link]}
+  - {name: Inline code, step: hanging-lake.ink, scope: [markup.inline.raw, markup.fenced_code.block, markup.raw]}
+  - {name: Quotes, step: text-dim, style: italic, scope: [markup.quote]}
+  - {name: Inserted, step: meadow.ink, scope: [markup.inserted]}
+  - {name: Changed, step: alpenglow.ink, scope: [markup.changed]}
+
+# Semantic tokens (VS Code's semanticTokenColors, used when a language server sends them). Same steps as above.
+semantic:
+  namespace: hanging-lake.ink
+  type: hanging-lake.ink
+  class: hanging-lake.ink
+  enum: hanging-lake.ink
+  interface: hanging-lake.ink
+  struct: hanging-lake.ink
+  typeParameter: hanging-lake.ink
+  function: bluebird.ink
+  method: bluebird.ink
+  macro: bluebird.ink
+  property: navy
+  variable: navy
+  parameter: navy
+  variable.readonly: alpenglow.ink
+  enumMember: alpenglow.ink
+  number: alpenglow.ink
+  keyword: columbine.ink
+  string: meadow.ink
+  regexp: aspen-gold.ink
+  decorator: aspen-gold.ink
+  comment: text-dim
+
+# Editor and window chrome: each value lists the VS Code color keys it fills. Grouped by value, so one line says what
+# navy, white or a mist is used for. Every key here is in VS Code's theme color reference
+# (code.visualstudio.com/api/references/theme-color, read 2026-11-28). A key left out falls back to VS Code's own.
+chrome:
+  navy:
+    - foreground
+    - focusBorder
+    - editor.foreground
+    - editorCursor.foreground
+    - editorLineNumber.activeForeground
+    - editorWidget.foreground
+    - editorSuggestWidget.foreground
+    - editorSuggestWidget.focusHighlightForeground
+    - editorHoverWidget.foreground
+    - activityBar.foreground
+    - activityBar.activeBorder
+    - activityBarBadge.foreground
+    - badge.foreground
+    - sideBar.foreground
+    - sideBarTitle.foreground
+    - sideBarSectionHeader.foreground
+    - tab.activeForeground
+    - titleBar.activeForeground
+    - statusBar.foreground
+    - statusBar.debuggingForeground
+    - statusBar.noFolderForeground
+    - statusBarItem.remoteForeground
+    - statusBarItem.warningForeground
+    - panelTitle.activeForeground
+    - panelTitle.activeBorder
+    - input.foreground
+    - inputOption.activeBorder
+    - inputValidation.errorForeground
+    - inputValidation.warningForeground
+    - inputValidation.infoForeground
+    - dropdown.foreground
+    - checkbox.foreground
+    - list.activeSelectionForeground
+    - list.inactiveSelectionForeground
+    - list.hoverForeground
+    - list.focusOutline
+    - list.focusHighlightForeground
+    - peekViewResult.selectionForeground
+    - peekViewTitleLabel.foreground
+    - breadcrumb.focusForeground
+    - breadcrumb.activeSelectionForeground
+    - menu.foreground
+    - menu.selectionForeground
+    - menubar.selectionForeground
+    - quickInput.foreground
+    - quickInputList.focusForeground
+    - notifications.foreground
+    - keybindingLabel.foreground
+    - settings.headerForeground
+    - charts.foreground
+    - terminal.foreground
+    - terminalCursor.foreground
+    - terminal.ansiBlack
+    - button.background
+    - button.secondaryForeground
+  light:
+    - editor.background
+    - editorGutter.background
+    - editorPane.background
+    - editorStickyScroll.background
+    - editorSuggestWidget.background
+    - tab.activeBackground
+    - panel.background
+    - input.background
+    - dropdown.background
+    - dropdown.listBackground
+    - checkbox.background
+    - breadcrumb.background
+    - breadcrumbPicker.background
+    - menu.background
+    - quickInput.background
+    - notifications.background
+    - minimap.background
+    - terminal.background
+    - button.foreground
+    - statusBarItem.errorForeground
+  surface:
+    - activityBar.background
+    - sideBar.background
+    - editorGroupHeader.tabsBackground
+    - tab.inactiveBackground
+    - titleBar.activeBackground
+    - titleBar.inactiveBackground
+    - editor.lineHighlightBackground
+    - editorWidget.background
+    - editorHoverWidget.background
+    - editorInlayHint.background
+    - textBlockQuote.background
+    - textCodeBlock.background
+    - list.hoverBackground
+    - peekViewResult.background
+    - quickInputTitle.background
+    - notificationCenterHeader.background
+    - keybindingLabel.background
+    - debugToolBar.background
+  surface-2:
+    - sideBarSectionHeader.background
+    - tab.hoverBackground
+    - list.inactiveSelectionBackground
+    - peekViewTitle.background
+    - menubar.selectionBackground
+    - button.secondaryBackground
+    - terminal.ansiBrightWhite
+  rule:
+    - activityBar.border
+    - sideBar.border
+    - sideBarSectionHeader.border
+    - editorGroup.border
+    - editorGroupHeader.tabsBorder
+    - tab.border
+    - titleBar.border
+    - statusBar.border
+    - panel.border
+    - terminal.border
+    - editorWidget.border
+    - editorSuggestWidget.border
+    - editorHoverWidget.border
+    - editorRuler.foreground
+    - editorIndentGuide.background1
+    - editorOverviewRuler.border
+    - textBlockQuote.border
+    - textSeparator.foreground
+    - menu.border
+    - menu.separatorBackground
+    - pickerGroup.border
+    - notifications.border
+    - keybindingLabel.border
+    - debugToolBar.border
+  text-dim:
+    - descriptionForeground
+    - icon.foreground
+    - editorLineNumber.foreground
+    - editorCodeLens.foreground
+    - editorInlayHint.foreground
+    - activityBar.inactiveForeground
+    - tab.inactiveForeground
+    - tab.unfocusedActiveForeground
+    - titleBar.inactiveForeground
+    - panelTitle.inactiveForeground
+    - input.placeholderForeground
+    - peekViewTitleDescription.foreground
+    - breadcrumb.foreground
+    - charts.lines
+    - terminal.ansiBrightBlack
+  border:
+    - disabledForeground
+    - editorGhostText.foreground
+    - input.border
+    - dropdown.border
+    - checkbox.border
+    - keybindingLabel.bottomBorder
+    - gitDecoration.ignoredResourceForeground
+  stone-edge:
+    - editorWhitespace.foreground
+    - editorIndentGuide.activeBackground1
+    - tree.indentGuidesStroke
+    - terminal.ansiWhite
+  bluebird.mist:
+    - statusBar.background
+    - button.secondaryHoverBackground
+    - inputOption.activeBackground
+    - inputValidation.infoBackground
+    - list.dropBackground
+    - editorBracketMatch.background
+    - peekViewEditor.background
+  bluebird.glow:
+    - list.activeSelectionBackground
+    - editorSuggestWidget.selectedBackground
+    - peekViewResult.selectionBackground
+    - menu.selectionBackground
+    - quickInputList.focusBackground
+    - statusBarItem.hoverBackground
+  bluebird.mark:
+    - editorGutter.modifiedBackground
+    - editorOverviewRuler.infoForeground
+    - editorBracketMatch.border
+    - editorLightBulbAutoFix.foreground
+    - peekView.border
+    - progressBar.background
+    - sash.hoverBorder
+    - settings.modifiedItemIndicator
+    - charts.blue
+    - terminal.ansiBrightBlue
+  bluebird.ink:
+    - textLink.foreground
+    - editorLink.activeForeground
+    - editorInfo.foreground
+    - list.highlightForeground
+    - editorSuggestWidget.highlightForeground
+    - pickerGroup.foreground
+    - notificationLink.foreground
+    - notificationsInfoIcon.foreground
+    - inputValidation.infoBorder
+    - gitDecoration.modifiedResourceForeground
+    - editorBracketHighlight.foreground1
+    - terminal.ansiBlue
+    - button.hoverBackground
+  columbine.ink:
+    - textLink.activeForeground
+    - gitDecoration.conflictingResourceForeground
+    - editorBracketHighlight.foreground2
+    - terminal.ansiMagenta
+  columbine.mark:
+    - charts.purple
+    - terminal.ansiBrightMagenta
+  columbine.mist:
+    - statusBar.noFolderBackground
+  hanging-lake.ink:
+    - textPreformat.foreground
+    - editorBracketHighlight.foreground5
+    - terminal.ansiCyan
+  hanging-lake.mark:
+    - terminal.ansiBrightCyan
+  meadow.ink:
+    - editorHint.foreground
+    - gitDecoration.addedResourceForeground
+    - gitDecoration.untrackedResourceForeground
+    - editorBracketHighlight.foreground3
+    - terminal.ansiGreen
+  meadow.mark:
+    - editorGutter.addedBackground
+    - charts.green
+    - terminal.ansiBrightGreen
+  aspen-gold.glow:
+    - badge.background
+    - activityBarBadge.background
+    - statusBarItem.remoteBackground
+  aspen-gold.mark:
+    - tab.activeBorderTop
+    - editor.findMatchBorder
+    - editorLightBulb.foreground
+    - charts.yellow
+    - terminal.ansiBrightYellow
+  aspen-gold.ink:
+    - terminal.ansiYellow
+  alpenglow.glow:
+    - statusBar.debuggingBackground
+    - statusBarItem.warningBackground
+  alpenglow.mist:
+    - inputValidation.warningBackground
+  alpenglow.mark:
+    - editorOverviewRuler.warningForeground
+    - charts.orange
+  alpenglow.ink:
+    - editorWarning.foreground
+    - list.warningForeground
+    - notificationsWarningIcon.foreground
+    - inputValidation.warningBorder
+    - editorBracketHighlight.foreground4
+  red-rocks.mist:
+    - inputValidation.errorBackground
+  red-rocks.mark:
+    - editorGutter.deletedBackground
+    - editorOverviewRuler.errorForeground
+    - charts.red
+    - terminal.ansiBrightRed
+  red-rocks.ink:
+    - errorForeground
+    - editorError.foreground
+    - list.errorForeground
+    - list.invalidItemForeground
+    - notificationsErrorIcon.foreground
+    - inputValidation.errorBorder
+    - statusBarItem.errorBackground
+    - editorBracketHighlight.foreground6
+    - editorBracketHighlight.unexpectedBracket.foreground
+    - terminal.ansiRed
+  "bluebird.glow / 0.30":
+    - selection.background
+    - editor.selectionBackground
+    - terminal.selectionBackground
+  "bluebird.glow / 0.15":
+    - editor.inactiveSelectionBackground
+    - editor.selectionHighlightBackground
+    - editor.hoverHighlightBackground
+  "columbine.glow / 0.20":
+    - editor.wordHighlightBackground
+  "columbine.glow / 0.25":
+    - editor.wordHighlightStrongBackground
+  "aspen-gold.glow / 0.50":
+    - editor.findMatchBackground
+  "aspen-gold.glow / 0.30":
+    - editor.findMatchHighlightBackground
+    - peekViewEditor.matchHighlightBackground
+  "aspen-gold.glow / 0.15":
+    - editor.rangeHighlightBackground
+  "meadow.glow / 0.15":
+    - diffEditor.insertedLineBackground
+  "meadow.glow / 0.25":
+    - diffEditor.insertedTextBackground
+  "red-rocks.glow / 0.08":
+    - diffEditor.removedLineBackground
+  "red-rocks.glow / 0.12":
+    - diffEditor.removedTextBackground
+  "navy / 0.16":
+    - widget.shadow
+    - scrollbar.shadow
+    - scrollbarSlider.background
+  "navy / 0.24":
+    - scrollbarSlider.hoverBackground
+  "navy / 0.32":
+    - scrollbarSlider.activeBackground
+  "navy / 0.10":
+    - minimapSlider.background
+
+# Grounds syntax text sits on. Each list is drawn bottom to top over editor.background, alpha and all, and every
+# syntax color must clear 4.5:1 on the result. The line highlight never sits under a selection: VS Code draws it in
+# the text only while the selection is empty (currentLineHighlight.ts, _shouldRenderInContent, read 2026-11-28).
+# The cap is Meadow ink, the lightest ink: no selection tint can pass 1.24:1 on white and keep it at 4.5.
+text_grounds:
+  - [editor.background]
+  - [editor.lineHighlightBackground]
+  - [editor.selectionBackground]
+  - [editor.inactiveSelectionBackground]
+  - [editor.selectionHighlightBackground]
+  - [editor.wordHighlightBackground]
+  - [editor.wordHighlightStrongBackground]
+  - [editor.findMatchBackground]
+  - [editor.findMatchHighlightBackground]
+  - [editor.rangeHighlightBackground]
+  - [editor.hoverHighlightBackground]
+  - [editorBracketMatch.background]
+  - [diffEditor.insertedLineBackground, diffEditor.insertedTextBackground]
+  - [diffEditor.removedLineBackground, diffEditor.removedTextBackground]
+  - [peekViewEditor.background]
+  - [peekViewEditor.background, peekViewEditor.matchHighlightBackground]
+
+# Chrome pairs: [foreground key, background key, min]. 4.5 for text; 3 for icons, borders, squiggles, gutter marks and
+# the bright ANSI colors (WCAG 1.4.11). A see-through background is drawn over editor.background first.
+text_pairs:
+  - [foreground, editor.background, 4.5]
+  - [descriptionForeground, editor.background, 4.5]
+  - [disabledForeground, editor.background, 3]
+  - [focusBorder, editor.background, 3]
+  - [focusBorder, sideBar.background, 3]
+  - [textLink.foreground, editor.background, 4.5]
+  - [textLink.activeForeground, editor.background, 4.5]
+  - [textPreformat.foreground, textCodeBlock.background, 4.5]
+  - [settings.headerForeground, editor.background, 4.5]
+  - [editorLineNumber.foreground, editor.background, 4.5]
+  - [editorLineNumber.activeForeground, editor.lineHighlightBackground, 4.5]
+  - [editorCursor.foreground, editor.background, 3]
+  - [editorCodeLens.foreground, editor.background, 4.5]
+  - [editorInlayHint.foreground, editorInlayHint.background, 4.5]
+  - [editorGhostText.foreground, editor.background, 3]
+  - [editorError.foreground, editor.background, 3]
+  - [editorWarning.foreground, editor.background, 3]
+  - [editorInfo.foreground, editor.background, 3]
+  - [editorHint.foreground, editor.background, 3]
+  - [editorGutter.addedBackground, editorGutter.background, 3]
+  - [editorGutter.modifiedBackground, editorGutter.background, 3]
+  - [editorGutter.deletedBackground, editorGutter.background, 3]
+  - [editorBracketHighlight.foreground1, editor.background, 4.5]
+  - [editorBracketHighlight.foreground2, editor.background, 4.5]
+  - [editorBracketHighlight.foreground3, editor.background, 4.5]
+  - [editorBracketHighlight.foreground4, editor.background, 4.5]
+  - [editorBracketHighlight.foreground5, editor.background, 4.5]
+  - [editorBracketHighlight.foreground6, editor.background, 4.5]
+  - [editorWidget.foreground, editorWidget.background, 4.5]
+  - [editorSuggestWidget.foreground, editorSuggestWidget.background, 4.5]
+  - [editorSuggestWidget.foreground, editorSuggestWidget.selectedBackground, 4.5]
+  - [editorSuggestWidget.highlightForeground, editorSuggestWidget.background, 4.5]
+  - [editorSuggestWidget.focusHighlightForeground, editorSuggestWidget.selectedBackground, 4.5]
+  - [editorHoverWidget.foreground, editorHoverWidget.background, 4.5]
+  - [activityBar.foreground, activityBar.background, 4.5]
+  - [activityBar.inactiveForeground, activityBar.background, 4.5]
+  - [activityBarBadge.foreground, activityBarBadge.background, 4.5]
+  - [badge.foreground, badge.background, 4.5]
+  - [sideBar.foreground, sideBar.background, 4.5]
+  - [sideBarTitle.foreground, sideBar.background, 4.5]
+  - [sideBarSectionHeader.foreground, sideBarSectionHeader.background, 4.5]
+  - [tab.activeForeground, tab.activeBackground, 4.5]
+  - [tab.inactiveForeground, tab.inactiveBackground, 4.5]
+  - [tab.unfocusedActiveForeground, tab.activeBackground, 4.5]
+  - [tab.activeBorderTop, tab.activeBackground, 3]
+  - [titleBar.activeForeground, titleBar.activeBackground, 4.5]
+  - [titleBar.inactiveForeground, titleBar.inactiveBackground, 4.5]
+  - [statusBar.foreground, statusBar.background, 4.5]
+  - [statusBar.foreground, statusBarItem.hoverBackground, 4.5]
+  - [statusBar.debuggingForeground, statusBar.debuggingBackground, 4.5]
+  - [statusBar.noFolderForeground, statusBar.noFolderBackground, 4.5]
+  - [statusBarItem.remoteForeground, statusBarItem.remoteBackground, 4.5]
+  - [statusBarItem.errorForeground, statusBarItem.errorBackground, 4.5]
+  - [statusBarItem.warningForeground, statusBarItem.warningBackground, 4.5]
+  - [panelTitle.activeForeground, panel.background, 4.5]
+  - [panelTitle.inactiveForeground, panel.background, 4.5]
+  - [panelTitle.activeBorder, panel.background, 3]
+  - [button.foreground, button.background, 4.5]
+  - [button.foreground, button.hoverBackground, 4.5]
+  - [button.secondaryForeground, button.secondaryBackground, 4.5]
+  - [button.secondaryForeground, button.secondaryHoverBackground, 4.5]
+  - [input.foreground, input.background, 4.5]
+  - [input.placeholderForeground, input.background, 4.5]
+  - [input.border, input.background, 3]
+  - [inputOption.activeBorder, inputOption.activeBackground, 3]
+  - [inputValidation.errorForeground, inputValidation.errorBackground, 4.5]
+  - [inputValidation.warningForeground, inputValidation.warningBackground, 4.5]
+  - [inputValidation.infoForeground, inputValidation.infoBackground, 4.5]
+  - [inputValidation.errorBorder, inputValidation.errorBackground, 3]
+  - [inputValidation.warningBorder, inputValidation.warningBackground, 3]
+  - [inputValidation.infoBorder, inputValidation.infoBackground, 3]
+  - [dropdown.foreground, dropdown.background, 4.5]
+  - [dropdown.border, dropdown.background, 3]
+  - [checkbox.foreground, checkbox.background, 4.5]
+  - [checkbox.border, checkbox.background, 3]
+  - [list.activeSelectionForeground, list.activeSelectionBackground, 4.5]
+  - [list.focusHighlightForeground, list.activeSelectionBackground, 4.5]
+  - [list.inactiveSelectionForeground, list.inactiveSelectionBackground, 4.5]
+  - [list.hoverForeground, list.hoverBackground, 4.5]
+  - [list.highlightForeground, sideBar.background, 4.5]
+  - [list.errorForeground, sideBar.background, 4.5]
+  - [list.warningForeground, sideBar.background, 4.5]
+  - [list.invalidItemForeground, sideBar.background, 4.5]
+  - [gitDecoration.addedResourceForeground, sideBar.background, 4.5]
+  - [gitDecoration.modifiedResourceForeground, sideBar.background, 4.5]
+  - [gitDecoration.untrackedResourceForeground, sideBar.background, 4.5]
+  - [gitDecoration.conflictingResourceForeground, sideBar.background, 4.5]
+  - [gitDecoration.ignoredResourceForeground, sideBar.background, 3]
+  - [peekViewTitleLabel.foreground, peekViewTitle.background, 4.5]
+  - [peekViewTitleDescription.foreground, peekViewTitle.background, 4.5]
+  - [peekViewResult.selectionForeground, peekViewResult.selectionBackground, 4.5]
+  - [peekView.border, editor.background, 3]
+  - [breadcrumb.foreground, breadcrumb.background, 4.5]
+  - [breadcrumb.focusForeground, breadcrumb.background, 4.5]
+  - [menu.foreground, menu.background, 4.5]
+  - [menu.selectionForeground, menu.selectionBackground, 4.5]
+  - [menubar.selectionForeground, menubar.selectionBackground, 4.5]
+  - [quickInput.foreground, quickInput.background, 4.5]
+  - [quickInputList.focusForeground, quickInputList.focusBackground, 4.5]
+  - [pickerGroup.foreground, quickInput.background, 4.5]
+  - [notifications.foreground, notifications.background, 4.5]
+  - [notificationLink.foreground, notifications.background, 4.5]
+  - [notificationsErrorIcon.foreground, notifications.background, 3]
+  - [notificationsWarningIcon.foreground, notifications.background, 3]
+  - [notificationsInfoIcon.foreground, notifications.background, 3]
+  - [keybindingLabel.foreground, keybindingLabel.background, 4.5]
+  - [progressBar.background, editor.background, 3]
+  - [charts.foreground, editor.background, 4.5]
+  - [charts.lines, editor.background, 3]
+  - [charts.red, editor.background, 3]
+  - [charts.blue, editor.background, 3]
+  - [charts.yellow, editor.background, 3]
+  - [charts.orange, editor.background, 3]
+  - [charts.green, editor.background, 3]
+  - [charts.purple, editor.background, 3]
+  - [terminal.foreground, terminal.background, 4.5]
+  - [terminal.foreground, terminal.selectionBackground, 4.5]
+  - [terminalCursor.foreground, terminal.background, 3]
+  - [terminal.ansiBlack, terminal.background, 4.5]
+  - [terminal.ansiRed, terminal.background, 4.5]
+  - [terminal.ansiGreen, terminal.background, 4.5]
+  - [terminal.ansiYellow, terminal.background, 4.5]
+  - [terminal.ansiBlue, terminal.background, 4.5]
+  - [terminal.ansiMagenta, terminal.background, 4.5]
+  - [terminal.ansiCyan, terminal.background, 4.5]
+  - [terminal.ansiBrightBlack, terminal.background, 4.5]
+  - [terminal.ansiBrightRed, terminal.background, 3]
+  - [terminal.ansiBrightGreen, terminal.background, 3]
+  - [terminal.ansiBrightYellow, terminal.background, 3]
+  - [terminal.ansiBrightBlue, terminal.background, 3]
+  - [terminal.ansiBrightMagenta, terminal.background, 3]
+  - [terminal.ansiBrightCyan, terminal.background, 3]
+
+# Keys that fill an area wider than a control: each at OKLCH lightness 0.70 or more (plan section 6, "Grounds").
+# Navy and the inks fill only controls: buttons, badges and status items.
+areas: [editor.background, editor.lineHighlightBackground, editorPane.background, editorGutter.background, minimap.background,
+        sideBar.background, sideBarSectionHeader.background, activityBar.background, panel.background, terminal.background,
+        statusBar.background, statusBar.debuggingBackground, statusBar.noFolderBackground, titleBar.activeBackground,
+        titleBar.inactiveBackground, editorGroupHeader.tabsBackground, tab.activeBackground, tab.inactiveBackground,
+        editorWidget.background, editorSuggestWidget.background, editorHoverWidget.background, peekViewEditor.background,
+        peekViewResult.background, peekViewTitle.background, menu.background, quickInput.background, notifications.background,
+        breadcrumb.background, editorStickyScroll.background]
