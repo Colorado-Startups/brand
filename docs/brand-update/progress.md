@@ -20,7 +20,7 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | U04 File issues, recolor black labels | done | No PR: 43 issues, label backup brand#58 | None |
 | U05 Project fields, views, workflows, cards | partly done | No PR; see [`units/U05.md`](units/U05.md) | Four board settings need the browser: Paul's queue |
 | U12 Guide goes light | done | [#57](https://github.com/Colorado-Startups/brand/pull/57) `c679b37` | A dark-mode device keeps old night values until U10 |
-| U10 Prism tokens | done | [#96](https://github.com/Colorado-Startups/brand/pull/96) `5e9cb35` | Gate hardening moves to U11 (brand#100) |
+| U10 Prism tokens | done | [#96](https://github.com/Colorado-Startups/brand/pull/96) `5e9cb35` | Gate hardening moves to U11: issue [brand#100](https://github.com/Colorado-Startups/brand/issues/100) |
 | U11 Exports and `quality-tokens.css` | doing | | Worker running; then one `quality/` PR for `tokens_css` |
 | U13 Navy-point regrade | doing | [#99](https://github.com/Colorado-Startups/brand/pull/99) | Review, then Paul sees one graded portrait |
 | U14 Rendered audit | done | [#95](https://github.com/Colorado-Startups/brand/pull/95) `01d6ff2` | None |
