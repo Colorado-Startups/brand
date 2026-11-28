@@ -1,6 +1,6 @@
-# Art direction v5: Colorado, transformed with magic: Characters and cards
+# Art direction v6: the land of light: Characters and cards
 
-Part 4 of 11 of [`DIRECTION.md`](../DIRECTION.md).
+Part 4 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
 ## Characters and cards
 
@@ -29,7 +29,9 @@ The characters borrow costume cues and carry their own gear (decision 39):
 |---|---|
 | The three character cards in `v3.0.0-alpha.4` | A first pass in a cinematic, realistic style, replaced in the next release |
 | Characters in the game style | Done (decision 50): Claudius, Linken and Legallas, re-rendered like the places, with their cards recomposed |
-| Region art, place heroes and the keepers | Deferred (decisions 44 and 48) |
+| Region art and region crests | In scope: prompts in `art/prompts/region-*.txt` (decision 86); renders in units U21 and U23 |
+| Place heroes and the keepers | Deferred (decisions 44 and 48) |
+| The character cards' navy skies | Regraded by the navy point (unit U13) and shown in a frame on a light page (plan section 6). A new render takes the light of [Part 12](12-light-and-color.md) |
 
 ## Layout
 

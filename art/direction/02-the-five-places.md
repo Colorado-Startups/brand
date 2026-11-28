@@ -1,6 +1,32 @@
-# Art direction v5: Colorado, transformed with magic: The five places
+# Art direction v6: the land of light: The three regions and the five places
 
-Part 2 of 11 of [`DIRECTION.md`](../DIRECTION.md).
+Part 2 of 13 of [`DIRECTION.md`](../DIRECTION.md).
+
+## The three regions
+
+Each region is real Colorado first, with its theme on top (plan section 7). Its creature crest is its site's logo (decision 72). The prompts for each crest, region painting and 3D statue live in `art/prompts/`, and they name their references outright (decisions 70 and 86).
+
+| | 🐉 Photon Mountain | 🐦‍🔥 Fusion Canyon | 🦅 Space Peak |
+|---|---|---|---|
+| Where | The Boulder, Golden and Denver corridor | Fort Collins | Southern Colorado |
+| Meaning | The mountain of light | The place of fusion energy, the place of stars | The peak of flight, the gateway to space (decision 67) |
+| Symbol and logo | White dragon | Phoenix | Griffin, modeled on golden eagles |
+| Theme | The dragon and angels | Gnomes that build things; gnomes and halflings in nature | Dwarves, dwarven flying machines, griffins |
+| Slice ([Part 12](12-light-and-color.md#the-slices-per-region)) | White and Aspen Gold | Red Rocks and Alpenglow | Bluebird and Columbine |
+| Real Colorado in the art | The Flatirons at first light; a bighorn ram's horns on the dragon; Fountain Formation sandstone under the statue | Poudre Canyon; a red-tailed hawk's build; Stout sandstone under the statue | The golden eagle and the mountain lion in the griffin; the bluebird sky; Cheyenne Mountain |
+| References (art/ only) | The Light Fury of How to Train Your Dragon: The Hidden World with World of Warcraft: Dragonflight's dragons; the Kyrian of World of Warcraft: Shadowlands with Diablo's archangels | World of Warcraft's New Tinkertown with The Lord of the Rings' Shire (decision 44); Al'ar, World of Warcraft's phoenix | World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie (decision 44); the Wildhammer gryphons with the Great Eagles' heads |
+| Prompts | [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | [`region-fusion-canyon.txt`](../prompts/region-fusion-canyon.txt) | [`region-space-peak.txt`](../prompts/region-space-peak.txt) |
+| Held | Arvada is a corridor town, never a headline city | Loveland and Windsor: no art, crest or lore while on hold (decision 84) | No peak in the crest: Pikes Peak is Tava, sacred to the Ute |
+
+| Crest rule | Detail | Source |
+|---|---|---|
+| Light ground | Plain white or the region's mist; never navy, never reversed | Decisions 69 and 84 |
+| One frame | The master crest's gold rim, gold wings and 2014 shield outline on every crest | `data/world.yaml` `crests.parts.rim` |
+| One bold silhouette | One creature, outlined in navy, readable at 32 px on a contact sheet at 128, 48 and 32 px | `data/world.yaml` `crests.sizes`; plan section 7 |
+| Never a sun | Rays of light are allowed; a disc is not | `data/world.yaml` `crests.parts.charge` |
+| No peak in the griffin crest | Tava is never decoration | Decision 84; [Part 13](13-photography.md#sacred-places-are-never-decoration) |
+| No letters | Only the master crest carries the C | `data/world.yaml` `crests.parts.charge` |
+| Small sizes | Below 32 px, the flat one-color navy seal, made in FIBO 2.0 | `data/world.yaml` `crests.variants` |
 
 ## The five places
 
@@ -10,11 +36,11 @@ Each place keeps its real landmark and blends two named worlds into one city (de
 |---|---|---|---|---|---|
 | Boulder (Photon Mountain) | Flatirons | Mount Hyjal and its World Tree + Rivendell | Night elves + Noldor | Green dragons | Hippogryphs, golden-eagle style |
 | Golden (Photon Mountain) | North and South Table Mountain | Ironforge + Erebor | Ironforge dwarves and gnomes + Durin's folk | Stone wyrms of boulders veined with gold | Dwarven steam tank drills |
-| Denver (Photon Mountain) | Downtown skyline, Front Range | Stromgarde + Edoras | Humans + Rohirrim, with dwarves | White gryphons with bald-eagle heads | White horses glowing with the Light |
-| Colorado Springs (Space Peak) | Pikes Peak | Aerie Peak + the Eagles' Eyrie | Wildhammer dwarves | Gryphons, golden-eagle style | Dwarven gyrocopters |
+| Denver (Photon Mountain) | Downtown skyline, Front Range | Stromgarde + Edoras | Humans + Rohirrim, with dwarves | White griffins with bald-eagle heads | White horses glowing with the Light |
+| Colorado Springs (Space Peak) | Pikes Peak | Aerie Peak + the Eagles' Eyrie | Wildhammer dwarves | Griffins, golden-eagle style | Dwarven gyrocopters |
 | Fort Collins (Fusion Canyon) | Poudre Canyon | New Tinkertown + the Shire | Gnomes + hobbits | Mechanical dragonlings | Mechanostriders |
 
-Source: decisions 39 and 44. The prompts are in `PAINTED` in `art/render/fibo_cards.py`.
+Source: decisions 39 and 44. The prompts are in `PAINTED` in `art/render/fibo_cards.py`. The city designs stay as they are (decision 71); griffin is the spelling for our creature (decision 84).
 
 ## Places v2: builders at work (queued)
 
@@ -34,7 +60,7 @@ Decision 64 queues a second edit of each painting. Each place's own people are s
 | Borrow and blend; do not copy outright. "Similar enough that people get it" | Paul, decision 39 |
 | The place first, epic; its community second, everywhere; the two creatures as small accents | Decision 44 |
 | No place is a dark one. Photon Mountain is about light, so the Dark Iron dwarves and their forge city, and Moria, are left out | Decisions 39 and 40 |
-| Kept for later: each place's hero creature, and Photon Mountain's region art (a white-and-gold light dragon, angels, paladins) | Decisions 44 and 48 |
+| Kept for later: each place's hero creature. Photon Mountain's region art (the white dragon and angels) is now in scope, in `art/prompts/region-photon-mountain.txt` | Decisions 44, 48 and 86 |
 
 ## What binds
 
@@ -45,5 +71,7 @@ Decision 64 queues a second edit of each painting. Each place's own people are s
 | Bria's terms | We hold the rights to every image we upload, so no franchise art as input. One attribution call per image. No training on outputs. An AI-made label |
 | Photo credits | CC BY credits ride in each image's metadata (decision 46) |
 | LTX-2.5 licence | The duties for video are in `art/LICENSES.md` |
+| Meshy's terms | Only our own FIBO stills go in, with plain-word text; models stay private; the training opt-out comes first (`art/LICENSES.md`) |
+| People and sacred places | No real person is generated; no sacred place is decoration ([Part 13](13-photography.md)) |
 
-Source: decision 44, "What binds now".
+Source: decision 44, "What binds now", with decisions 74 and 86.

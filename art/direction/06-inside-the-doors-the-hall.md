@@ -1,6 +1,6 @@
-# Art direction v5: Colorado, transformed with magic: Inside the Hall
+# Art direction v6: the land of light: Inside the Hall
 
-Part 6 of 11 of [`DIRECTION.md`](../DIRECTION.md).
+Part 6 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
 **Retired by decision 58 (2026-11-15).** There is no single Hall, and its rooms are gone: the places are equals, and each website page takes its plain name. This part stays as the record of the v4 interior look; nothing renders from it.
 

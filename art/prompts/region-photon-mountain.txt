@@ -1,0 +1,53 @@
+region-photon-mountain.txt: the crest, the region art and the 3D statue for Photon Mountain (owner S7, decision 86).
+
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The render entry points in art/render/fibo_cards.py take this text when units U21, U23 and U24 run. Nothing here has rendered.
+
+REGION
+name: Photon Mountain (photonmountain.co)
+where: the Boulder, Golden and Denver corridor
+meaning: The mountain of light
+symbol and logo: the white dragon (decision 72)
+theme: the dragon and angels
+slice: White and Aspen Gold. Fill Aspen Gold glow #FFD100; ink Aspen Gold ink #786101; ground gold mist #FAF3DD; accents Alpenglow #FF9B5A and Columbine #B296FF, used sparingly; navy #001970 is the darkest value
+real Colorado first: the Flatirons above Boulder at first light, Rocky Mountain bighorn horns, snow and sun, the lasers of NIST and JILA in Boulder (data/world.yaml)
+
+REFERENCES (Claude's pick, decision 86)
+dragon: the Light Fury of How to Train Your Dragon: The Hidden World (DreamWorks, 2019), blended with the dragons of World of Warcraft: Dragonflight
+  why: the Light Fury is a white dragon named for light, so a viewer gets it at once (decision 39: "similar enough that people get it"). Dragonflight keeps it in the brand's game look, and its capital, Valdrakken, is already Boulder's pairing (decision 39).
+angels: the Kyrian of Bastion in World of Warcraft: Shadowlands, blended with the archangels of the Diablo games, Tyrael and the Angiris Council
+  why: the Kyrian are winged guardians in white, gold and sky blue, the region's slice, painted in the brand's game look. Diablo's archangels have wings of streaming light and no visible faces, so they read as "light-winged guardians" (plan section 7) and never as a real person.
+left out: any dark dragon (Deathwing, Wrathion, the black dragonflight) and any fallen angel or Val'kyr. Photon Mountain is light, as decisions 39 and 40 left out the Dark Iron dwarves and Moria. Paladins wait; Paul's theme is the dragon and angels.
+
+CREST (FIBO 2.0 edit of the light-ground master crest from unit U20; entry region_crest)
+style:
+  style_medium: digital illustration
+  artistic_style: World of Warcraft, hand-painted
+  context: World of Warcraft race crest for one region of a community; no text, no letters
+edit_instruction:
+  Turn this crest into a World of Warcraft race crest for Photon Mountain, on a plain white background. Inside the thick gleaming gold rim, make the shield's enamel field glossy Aspen Gold (#FFD100), with paler white-gold rays of light fanning up from behind the charge and no sun disc anywhere. Place one bold white dragon inside the field: only its head and long neck in profile, rising from the bottom of the shield, shaped like the Light Fury of How to Train Your Dragon: The Hidden World and painted like the dragons of World of Warcraft: Dragonflight. Give it smooth white scales with pearly highlights, curled gold horns like a Rocky Mountain bighorn ram's, a short gold mane and one bright eye. Outline the dragon in bold navy (#001970) and shade it in soft gold and pale violet, never black. Make it one single clear silhouette that reads at 32 pixels. Keep the thick gold rim, the two great golden wings and the shield's outline, size and position exactly as they are. Remove anything else inside the rim. No sun, no disc, no mountains, no peak, no text, no letters, no numbers.
+checks before Paul sees it (plan section 7): a contact sheet at 128, 48 and 32 px; three blind judges, legibility first; the raster test on the exported PNG; no letters at full size.
+
+REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry painted or a new region entry)
+source photo: a credited real photo of the Flatirons above Boulder at first light from the shot list in art/direction/13-photography.md, not the photo the Boulder city painting used, so the region art and the city art differ. Choose a frame with no identifiable person: no real person's photo goes into FIBO (Part 13).
+style:
+  style_medium: digital illustration
+  artistic_style: World of Warcraft, hand-painted
+edit_instruction:
+  Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent morning light, in the look of World of Warcraft: Dragonflight and the Bastion of World of Warcraft: Shadowlands. Keep the tilted Flatirons slabs, their red-orange Fountain Formation sandstone and Green Mountain exactly as they are and clearly recognisable. Add one great white dragon of light gliding high over the slabs with its wings spread, like the Light Fury of How to Train Your Dragon: The Hidden World, its scales glowing white and gold, trailing a soft ribbon of light that breaks into the seven colors of the spectrum. Add four angels as light-winged guardians, like the Kyrian of World of Warcraft: Shadowlands and the archangels of Diablo: white and gold armour, hooded faces hidden in light, wings of streaming white-gold light. Set two on the ridge and two flying with the dragon, all small in the frame. Make the sky luminous: white near the sun, gold mist (#FAF3DD) and bluebird (#71BFFF) above. Shade everything with soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black. Keep the town and the plains below as they are. No night, no stars, no dark sky. No text, letters or signs.
+order: the Flatirons first and largest; the dragon second; the angels small accents (decision 44's order of importance)
+
+3D STATUE (FIBO 2.0 text to image, then Meshy image to 3D with texture; unit U24)
+fibo structured_prompt:
+  short_description: A three-quarter view of a full-body statue of a white dragon of light, standing on a low plinth of red sandstone, on a plain white background.
+  objects: one. A white dragon like the Light Fury of How to Train Your Dragon: The Hidden World, painted like a World of Warcraft: Dragonflight collectible statue: four legs planted, wings half open, head raised, curled gold horns like a Rocky Mountain bighorn ram's, smooth white scales with pearly gold highlights, a short gold mane. It stands on a low round plinth of red-orange Fountain Formation sandstone, like the Flatirons. Whole body in frame with an even margin, nothing cropped.
+  background_setting: a plain white studio background, nothing else
+  lighting: soft, even daylight from the upper left; soft colored shadows in pale violet and sky blue; a faint navy-tinted contact shadow under the plinth only
+  aesthetics: centred single object; color_scheme white, Aspen Gold (#FFD100), red sandstone, navy (#001970) as the darkest value; mood heroic, luminous
+  photographic_characteristics: camera at eye level, three-quarter view from the front left; deep depth of field; sharp focus on the whole statue
+  style_medium: stylized hand-painted 3D game statue
+  artistic_style: World of Warcraft, hand-painted
+  text_render: none
+meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "a white dragon statue with gold horns on a red sandstone plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community. Before upload, confirm the picked still does not read as the franchise creature, because Meshy's Acceptable Use Policy rule 3 bars reference images with third-party art.
+
+NEVER (all three)
+black or near-black anywhere; a navy or dark ground; a sun disc; letters; a real person; a sacred place as decoration; franchise art as an input image (decision 44).
