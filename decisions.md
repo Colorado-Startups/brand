@@ -375,6 +375,19 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Measured: 0 computed black colors (text, background, border, fill, stroke, shadow, filter) on load and after every chip, 0 console errors, at 375 px and 1280 px, and with the browser in dark mode. Evidence: `docs/brand-update/units/U12.md`.
     - Supersedes decision 15's "both themes" and decision 52's two-theme word count. Reverse: revert this decision's PR.
+
+83. **2026-11-28, Claude (unit U15a). The light idea and the six "state of" pillars live in `data/strategy.yaml`.** New key `idea` holds Paul's core idea, the copy line "Where light breaks into color." (`kind: copy`, never a tagline; decision 46 stands), the proof line and the line on black, all from decision 77. New key `state_of` holds the six pillars from the plan's section 6, each with its emoji, its Prism hue and sourced Colorado proof; every source was opened on 2026-11-28 (`research/strategy/state-of-pillars.md`).
+
+    | Call | Why | Reverse |
+    |---|---|---|
+    | The key is `state_of`, not `pillars` | `messaging.pillars` already names the three messaging pillars | Rename the key |
+    | Open weight ships as proven, not as an aim | NSF NCAR in Boulder links CAMulator's open weights (Apache 2.0) from its own CREDIT page; the files sit on a CREDIT author's Hugging Face account | Set `status: aim` and drop the NCAR proof |
+    | Open source leads with WRF, NSF NCAR's weather model, in the public domain by its licence | A Colorado-made project with a licence anyone can read; CREDIT and this repo's CC0 follow | Swap the first proof |
+    | The solar figure is EIA data as The Colorado Sun reported it (0.5% in 2015, nearly 10% in 2025) | SEIA's and EIA's own pages refused the fetch (403) or held no solar sentence; the Sun names EIA in the same sentence | Replace with EIA's Electric Power Annual for 2025 once it is published |
+    | The fusion proof drops the plan's "opens mid-2026" | The status could not be confirmed on 2026-11-28; only the groundbreaking and the research focus are stated | Add the opening once a source confirms it |
+
+    - `dist/brand.json` does not change: the builder reads only the pyramid keys. Showing `idea` and `state_of` in the guide is a builder change (`tools/`), outside the S1 row.
+
 84. **2026-11-28, Claude, applying Paul's calls 67, 70 to 72, 75 and 76 (unit U15b). The regions as Paul wrote them, in `data/architecture.yaml` and `data/world.yaml`.** Plan: `docs/brand-update-plan.md` sections 5, 7 and 13 (conflicts 4 to 18 and 26).
 
     | Call | Where | Why | Reverse |
