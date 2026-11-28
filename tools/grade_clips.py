@@ -54,11 +54,13 @@ COLOR = (("color_space", "-colorspace"), ("color_range", "-color_range"), ("colo
 MATRIX = {"bt709": "bt709", "smpte170m": "smpte170m", "bt470bg": "bt470", "fcc": "fcc", "smpte240m": "smpte240m",
           "bt2020nc": "bt2020", "bt2020c": "bt2020"}  # ffprobe's color_space to swscale's matrix; untagged is bt601
 NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this close to a line gets the exact answer
-# The settle for video. A codec smooths a lone lifted pixel away (one run: 6 rounds of navy_point's per-pixel lift left
-# 0.05% to 0.25% of a frame under the floor), so a lifted pixel also lifts the darker pixels within SPREAD px to its
-# own lightness. The settle stops when every frame passes the raster test, after ROUNDS encodes at most.
+# The settle for video. A codec smooths a lone lifted pixel away (actions/runs/46188706693: 6 rounds of navy_point's
+# per-pixel lift left 0.05% to 0.25% of the worst frames under the floor), so a lifted pixel also lifts the darker
+# pixels within SPREAD px to its own lightness. With that, the MP4s passed in 2 to 4 rounds and the WebMs (VP9) still
+# had 1 to 14 frames with a patch of 17 to 24 px after 6 (actions/runs/46189704214), so a clip gets ROUNDS encodes,
+# not navy_point's 6, and the settle stops at the first round in which every frame passes the raster test.
 SPREAD = 2
-ROUNDS = navy_point.SETTLE_ROUNDS
+ROUNDS = 10
 
 
 def need_numpy():
