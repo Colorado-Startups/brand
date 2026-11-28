@@ -1,0 +1,12 @@
+{
+  "_how": "Exceptions to tools/check_ink.py (decision 79). path is a glob from the scan root; pattern is a literal string. scope line (the default) exempts findings on lines holding the pattern; scope file exempts every finding in a file holding it. python3 -I tools/check_ink.py --check-exempt fails if a path is gone or no longer holds its pattern. Partner logos (decision 75) are added here by the unit that ships the first one (U27).",
+  "exceptions": [
+    {"path": "decisions.md", "pattern": "The brand's decision log.", "scope": "file", "reason": "History: older decisions name the dark theme that decision 69 removed"},
+    {"path": "docs/brand-update-plan.md", "pattern": "### The navy floor", "scope": "file", "reason": "Quoted examples: the plan lists the colors and selectors this lint bans"},
+    {"path": "baseline/v2/brand_tokens.yaml", "pattern": "The Hall: design tokens", "scope": "file", "reason": "History: the v2 tokens as they shipped, kept as the baseline"},
+    {"path": "governance/audit/before.yaml", "pattern": "Before-audit", "scope": "file", "reason": "Quoted audit: colors as found on each surface before the overhaul"},
+    {"path": "governance/audit/after.yaml", "pattern": "After-audit", "scope": "file", "reason": "Quoted audit: colors as found at v3.0.0-alpha.5"},
+    {"path": "research/color/state.yaml", "pattern": "primary-darker: \"#001049\"", "reason": "Quoted source: the State's published web step, recorded as read; plan section 6 drops it from the tokens"},
+    {"path": "research/color/state.md", "pattern": "primary-darker #001049", "reason": "Quoted source: the same State web step, in the research summary"}
+  ]
+}

@@ -17,6 +17,10 @@ run python3 -I tools/check_dashes.py --self-test
 run python3 -I tools/check_dashes.py
 run python3 -I tools/franchise_gate.py --self-test
 run python3 -I tools/franchise_gate.py
+# The navy floor (decision 79): warn mode, so it prints findings and exits 0 until a later unit adds --block.
+run python3 -I tools/check_ink.py --self-test
+run python3 -I tools/check_ink.py --check-exempt
+run python3 -I tools/check_ink.py
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check
