@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light"><!-- turns off dist/tokens.css night block until U10 removes it -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,9 +11,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#001970">
+<meta name="color-scheme" content="only light">
 <link rel="stylesheet" href="dist/tokens.css">
 <link rel="stylesheet" href="guide.css">
-<script>try { const t = localStorage.getItem("cs-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <script src="guide.js" defer></script>
 </head>
 <body>
@@ -26,7 +26,6 @@
     <a href="#words">Words</a><a href="#world">World</a><a href="#characters">Characters</a>
     <a href="#family">Family</a><a href="#use">Use</a><a href="#downloads">Files</a>
   </nav>
-  <button id="theme" class="chip" type="button" aria-pressed="false">Night</button>
 </header>
 
 <main id="top">
