@@ -113,16 +113,20 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 The keepers are AI agents: every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
-## Templates (`templates/`, decision 54)
+## Templates (`templates/`, decisions 54 and 96)
 
-Built by `templates/build.py` from committed files in seconds (no model call). The guide's Files section lists them from `templates/kit.yaml`.
+Built by `templates/build.py` from committed files (no model call), on light grounds with navy type and no pixel under navy. Each template comes statewide and in the three regions, from the region mode roles; region pieces carry the joint line. The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
 
-| File | Size | Where it goes |
+| Files | Size | Where it goes |
 |---|---|---|
-| `square-512.png` | 512 × 512 | Slack workspace icon, LinkedIn Page logo, GitHub org avatar |
-| `linkedin-cover-1128x191.png` | 1128 × 191 | LinkedIn Page cover |
-| `slide-title-1920x1080.png`, `slide-closing-1920x1080.png` | 1920 × 1080 | Deck backgrounds |
-| `email-signature.html` | 600 px wide | Mail client signature; replace NAME and ROLE |
+| `social-square-*`, `social-landscape-*`, `social-story-*` | 1080 × 1080, 1200 × 630, 1080 × 1920 | Posts, link posts and stories |
+| `event-cover-*`, `event-poster-*`, `event-signage-*`, `event-table-card-*` | 1600 × 800; print at 100, 75 and 300 ppi | Event pages, posters, signs and tent cards |
+| `slide-title-*`, `slide-section-*`, `slide-content-*`, `slide-closing-*` | 1920 × 1080 | Deck backgrounds |
+| `name-badge-*`, `member-badge-*` | 4 × 3 in and 3 in round at 300 ppi | Badges, stickers and profile badges |
+| `swag-sheet-2400x1600.png`, `qr-style-1700x1000.png`, `qr-<site>.png` | | Merch print specs; the QR style and one code per site |
+| `newsletter.html`, `newsletter-crest-192.png` | 600 px wide | The Startupers email, light only |
+| `slots.json` | | Every file's text slots, crest slot and art box |
+| `square-512.png`, `linkedin-cover-1128x191.png`, `email-signature.html` | | The channel kit as it stood, until U22 |
 
 ## Clips (`clips/`, decisions 61, 62, 99)
 
