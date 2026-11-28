@@ -8,6 +8,7 @@
 | `check_ink.py` | The navy floor (decision 79): no color darker than navy `#001970`, no deep color without chroma, no pure grey; black by name or alpha, SVG black paint, Tailwind black and dark-grey classes, dark-scheme selectors. Scans `tokens/`, `dist/`, `guide/`, `templates/`, `data/`, `logo/`; `--dir DIR` for a built site or consumer repo. Warn mode by default; `--block` exits 1 on a finding, and `verify.sh` runs it on `tokens/` and `dist/` (decision 80). Exceptions: `check_ink_exempt.json`, kept honest by `--check-exempt`. Text only; U13 adds pixels | warn: 0; `--block`: 0 clean, 1 finding; 2 usage, 3 could not check |
 | `fibo_budget.py` | FIBO call guard: `reserve N` refuses past 1,950 a month (decision 35) | same |
 | `build_guide_data.py` | Builds `dist/brand.json` (the guide's data, from `data/`, `tokens/type.yaml`, `research/color/state.yaml` and `TRADEMARKS.md`), `dist/tokens.css` and `dist/tokens.json` (from `tokens/`, decisions 51 and 80). `brand.json` lists every `dist/` file but itself with its sha256. Fails if a recorded OKLCH value, contrast ratio or color-vision distance is wrong; if a role pair is under its min; if any ink or mark in the contrast matrix is under 4.5 or 3 on a ground; or if the region map marks come closer than 0.110 in normal vision, protan, deutan, tritan or grayscale. Uses `check_ink.py`'s color math. Needs PyYAML, so `verify.sh` runs `--check` and reports a missing PyYAML as a note | `--check`: 0 fresh, 1 stale or a token rule failed, 3 no PyYAML |
+| `build_skill.py` | Builds the brand skill for Claude sessions (decision 87): `dist/skill/colorado-startups-brand/SKILL.md`, its byte copy in `plugin/skills/`, `dist/skill/CLAUDE-block.md` for consumer `CLAUDE.md` files, and the plugin's `plugin/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. Reads `data/`, `dist/brand.json`, `dist/tokens.json` and `dist/tokens.css`; imports the navy floor, franchise and dash rules from the tools above, so a color under navy never reaches the skill. Fails on a path that does not exist, more than 400 lines, a dash, a franchise name or a flagged color. Rerun it in any PR that changes `data/` or `dist/tokens.*`. Needs PyYAML | `--check`: 0 fresh, 1 stale or a rule failed, 3 no PyYAML |
 | `vendor/` | Byte copies from the website at `b8d3a92`: `export_scan.py` (leak scan) and the franchise rule | same |
 
 ```mermaid
@@ -18,6 +19,7 @@ flowchart LR
   V --> Q[node --test color collector]
   V --> B[fibo_budget.py check]
   V --> D2[build_guide_data.py --check]
+  V --> S[build_skill.py --check]
   V --> E[vendor/export_scan.py]
 ```
 

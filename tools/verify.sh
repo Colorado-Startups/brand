@@ -34,6 +34,9 @@ run python3 -I tools/fibo_budget.py check
 # Needs PyYAML; without it each exits 3 and is reported as a note, not a finding.
 run python3 -I tools/build_guide_data.py --self-test
 run python3 -I tools/build_guide_data.py --check
+# The brand skill, its CLAUDE.md block and its plugin (decision 87) match data/ and dist/. Also needs PyYAML: exit 3 is a note.
+run python3 -I tools/build_skill.py --self-test
+run python3 -I tools/build_skill.py --check
 # The public tree, as git would publish it: names, keys, private links, image metadata.
 tree=$(mktemp -d)
 git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$tree"
