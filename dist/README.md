@@ -34,6 +34,18 @@ Built by `tools/build_themes.py`, which `tools/build_guide_data.py` runs, from `
 
 Set code in Atkinson Hyperlegible Mono (`tokens/type.yaml` `mono`), for example `"editor.fontFamily": "'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace"`.
 
+## Exports (decision 95)
+
+Built from the same checked tokens by `tools/build_exports.py`, through `tools/build_guide_data.py`. Each carries the Prism and the 35 live roles; the deprecated night names and old aliases stay in `tokens.css`.
+
+| File | Use |
+|---|---|
+| `tokens.tailwind.css` | Tailwind v4: `@import "tailwindcss";` then `@import` this file. Its `@theme` drops Tailwind's default palette, so `bg-bluebird-mist`, `text-navy` and `bg-region-fill` compile and black never does |
+| `tailwind.preset.js` | Tailwind v3: `presets: [require("./tailwind.preset.js")]`. The same colors; `theme.colors` replaces the default palette |
+| `figma/base.tokens.json` | Figma: import into a new collection named "Colorado Startups" (one mode) |
+| `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak` | Figma: drop all four into a second collection, "Region", for its four modes. Each value aliases a base variable |
+| `quality-tokens.css` | Git Crafter's Quality and Process pages: a repo's `quality/config.json` names it in `tokens_css`. Navy text on white; the page's strong fill is navy |
+
 ## Brand skill (`skill/`, decision 87)
 
 The brand as a skill any Claude session loads, built by `tools/build_skill.py` from `data/`, `brand.json` and `tokens.json`. Every hex in it is read from the tokens, and a color under navy is left out by name.

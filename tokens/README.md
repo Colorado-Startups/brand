@@ -10,6 +10,8 @@ flowchart LR
   B --> K[tools/build_guide_data.py<br/>contrast matrix, color-vision check]
   K --> C[dist/tokens.css]
   K --> J[dist/tokens.json]
+  K --> X[tools/build_exports.py]
+  X --> E[Tailwind v4 and v3, dist/figma/, dist/quality-tokens.css]
   C --> W[website, guide]
   J --> W
   CT[code_theme.yaml<br/>chart_theme.yaml] --> TH[tools/build_themes.py<br/>run by the builder]
@@ -34,6 +36,7 @@ flowchart LR
 | The navy floor | Nothing is darker than navy `#001970` (decision 79). `bash tools/verify.sh` runs `tools/check_ink.py --block` on `tokens/` and `dist/`. Never write the CSS keyword navy: it is #000080, darker than State Blue. Write `var(--cs-navy)` |
 | Role contrast | WCAG 2.2: the builder recomputes every recorded ratio and fails if one is wrong or under its `min` (4.5 for text, 3 for large text and UI parts) |
 | Contrast matrix | Every ink, navy included, and every mark on white, each of the 7 mists, `surface`, `surface-2` and `stone`, plus navy on every glow: 172 pairs, written to `dist/tokens.json`. The build fails on an ink under 4.5, a mark under 3, navy under 4.5 on a glow or 13.6 on a mist, or a mist under OKLCH lightness 0.95 (plan section 6). Lowest today: Meadow ink on stone 4.56, Alpenglow mark on stone 3.04 |
+| Floors | The builder holds these minimums itself, and the 0.110 map-mark distance and the role floors (4.5 text, 3 for `border`, `focus`, `focus-on-night`, `fire`) too. A `min` here can only raise one: the stricter wins. Leaving white, a mist, `surface`, `surface-2` or `stone` out of `matrix.grounds` fails the build (issue #100) |
 | Color vision | The three region map marks stay 0.110 or more apart (OKLab) in normal vision, protan, deutan, tritan (Machado 2009, full severity) and grayscale. Worst today: Fusion Canyon and Space Peak in grayscale, 0.130 |
 | Code theme | Every syntax color at 4.5:1 or more on every ground it sits on (white, the line highlight, the selection, find and word highlights, diff and peek grounds), alpha drawn as VS Code draws it. Every chrome text pair at 4.5, every icon, border and bright ANSI color at 3. No area wider than a control darker than OKLCH lightness 0.70. Lowest today: Meadow ink on the find match, 4.55 |
 | Chart theme | Neighboring series, and the ring pair (series 6 beside series 1), 0.110 or more apart in the five visions above, and 0.150 in normal vision (the dataviz validator's floor). Every series inside the validator's lightness band and over its chroma floor, at 3:1 on the surface and the panel. Worst today: 0.111, series 2 and 3 in grayscale |
@@ -47,6 +50,10 @@ flowchart LR
 | `dist/code-theme/colorado-light.vscode.json` | A VS Code color theme: `colors`, `tokenColors`, `semanticTokenColors` |
 | `dist/code-theme/colorado-light.shiki.json` | The same theme in the shape Shiki's bundled themes use (`name`, `displayName`, `type`, `colors`, `tokenColors`) |
 | `dist/chart-theme.json` | The series with hex, pattern, dash in px and marker; chrome, status and the ramp as hex; the checks |
+| `dist/tokens.tailwind.css` | Tailwind v4: one `@theme` that resets the default palette (`--color-*: initial`), then `--color-<hue>-<step>`, `--color-light`, `--color-navy`, `--color-white`, `--color-<role>` (35 live roles) and the statewide region mode; then one `[data-region]` block per region (decision 95) |
+| `dist/tailwind.preset.js` | Tailwind v3: the same colors as a preset in plain CommonJS; its plugin sets `--cs-region-*` on `:root` and per region |
+| `dist/figma/` | DTCG 2025.10, one file per Figma mode: `base.tokens.json` (the Prism, the live roles as aliases, space, radius, line, size and type in px) for a collection named "Colorado Startups", then `statewide`, `photon-mountain`, `fusion-canyon` and `space-peak` for one "Region" collection with four modes, each value aliased to the base by `com.figma.aliasData` |
+| `dist/quality-tokens.css` | Git Crafter's Quality page colors: every name its `quality/render/tokens.css` defines at v7.2.0, from a brand role or step. `--c-night` is navy there, the page's strong fill, since the brand's night band is light |
 
 Region mode in use:
 

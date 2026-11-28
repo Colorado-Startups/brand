@@ -33,6 +33,14 @@
       ],
       "run": ["python3", "-I", "tools/grade_clips.py", "--check"],
       "timeout": 10
+    },
+    "tailwind-exports": {
+      "$comment": "Unit U11: dist/tokens.tailwind.css compiles in Tailwind v4 and dist/tailwind.preset.js in v3. npm install of the exact pins in package.json, since no lockfile is committed; out/ keeps the lockfile this run resolved",
+      "cwd": "tools/tailwind-check",
+      "before": [["npm", "install", "--no-audit", "--no-fund"]],
+      "run": ["node", "check.mjs"],
+      "artifacts": ["tools/tailwind-check/out/"],
+      "timeout": 5
     }
   }
 }
