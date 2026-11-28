@@ -16,6 +16,7 @@
 | `build_exports.py` | The token exports (decision 95), called by `build_guide_data.py` on the checked token model, so they are written, `--check`ed and hashed with `dist/tokens.css`: `dist/tokens.tailwind.css` (Tailwind v4 `@theme`), `dist/tailwind.preset.js` (Tailwind v3, plain CommonJS), `dist/figma/` (one DTCG 2025.10 file per Figma mode) and `dist/quality-tokens.css` (every name Git Crafter's Quality page draws with, from a brand role or step). Gates each file; its self-test runs inside `build_guide_data.py --self-test` | as `build_guide_data.py` |
 | `tailwind-check/` | Proves the Tailwind exports compile (U11). `check.mjs` builds a page with every brand color as `bg-`, `text-` and `border-` classes, compiles it with Tailwind v4 (the CSS file) and v3 (the preset), checks every class against its value, that Tailwind's black and dark greys do not compile, and the region blocks. Cloud only (decision 16): `gh workflow run cloud-test.yml --ref <branch> -f script=tailwind-exports`; output in the run's artifact. No lockfile: this Mac's npm sets `allow-remote = none`, and with it `npm install --package-lock-only` refused to fetch the optional `@tailwindcss/oxide-wasm32-wasi` tarball, so the cloud entry runs `npm install` on the exact pins in `package.json` and keeps the lockfile it resolved in `out/` | 0 pass, 1 finding, 3 packages missing |
 | `build_skill.py` | Builds the brand skill for Claude sessions (decision 87): `dist/skill/colorado-startups-brand/SKILL.md`, its byte copy in `plugin/skills/`, `dist/skill/CLAUDE-block.md` for consumer `CLAUDE.md` files, and the plugin's `plugin/.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. Reads `data/`, `dist/brand.json`, `dist/tokens.json` and `dist/tokens.css`; imports the navy floor, franchise and dash rules from the tools above, so a color under navy never reaches the skill. Fails on a path that does not exist, more than 400 lines, a dash, a franchise name or a flagged color. Rerun it in any PR that changes `data/` or `dist/tokens.*`. Needs PyYAML | `--check`: 0 fresh, 1 stale or a rule failed, 3 no PyYAML |
+| `../templates/` | Not a tool here, but `verify.sh` runs its two self-tests: `qr.py` (standard library) and `build.py` (Pillow and PyYAML, else a note). The rebuild-and-diff of `dist/templates/` runs in the cloud: `gh workflow run cloud-test.yml --ref <branch> -f script=templates` (decision 96; `templates/README.md`) | same |
 | `vendor/` | Byte copies from the website at `b8d3a92`: `export_scan.py` (leak scan) and the franchise rule | same |
 
 ```mermaid
@@ -35,6 +36,8 @@ flowchart LR
   D2 --> X[build_exports.py]
   TW[cloud-test tailwind-exports] --> W[tailwind-check/check.mjs]
   V --> S[build_skill.py --check]
+  V --> TQ["templates/ self-tests"]
+  C2[cloud-test templates] --> TB["templates/build.py --check"]
   V --> E[vendor/export_scan.py]
 ```
 
