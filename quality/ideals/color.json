@@ -1,0 +1,33 @@
+{
+  "ideal": "Navy is the darkest color anywhere: nothing ships black, near-black or grey, and the tokens build within a second and stay small.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decisions 68, 69 and 79, the Prism palette, light only and the navy floor",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2, contrast and relative luminance",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "date": "2024-12-12"
+    },
+    {
+      "title": "W3C: CSS Color Module Level 4, the oklch() notation",
+      "url": "https://www.w3.org/TR/css-color-4/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    },
+    {
+      "title": "web.dev: Extract critical CSS",
+      "url": "https://web.dev/articles/extract-critical-css",
+      "date": "2026-11-28"
+    }
+  ],
+  "quality": "No shipped color sits under navy's lightness or luminance, and none is near-black or a pure grey.",
+  "speed": "The token build checks every color and contrast pair within a second.",
+  "consumption": "One token file serves every site, under 14,000 bytes before compression."
+}
