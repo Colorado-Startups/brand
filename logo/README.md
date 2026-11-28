@@ -6,7 +6,7 @@
 | Made by | FIBO 2.0 for the emblem, banner and icon (decision 37: no SVG marks). The wordmark is the name set in Aileron (CC0) |
 | Decided by | Decision 48 set the method and decision 50 chose the tiers. Decision 59 made the emblem a loud clan crest and added the banner, on Paul's call. Paul sees the winner and the two runners-up and may override it |
 | Built by | `art/render/fibo_cards.py`, entries `crest`, `banner`, `logo` and `logo_export` |
-| Rights | Nothing reserved; free to use and alter ([`TRADEMARKS.md`](../TRADEMARKS.md), decision 65) |
+| Rights | The wordmark is CC0. The emblem, banner and icon are drawn from the 2014 shield, so they keep their earlier, reserved terms until its maker is confirmed ([`LICENSING.md`](../LICENSING.md), decision 65). The mark is never enforced ([`TRADEMARKS.md`](../TRADEMARKS.md)) |
 | Status | Built. Paul kept the winged crest on 2026-11-15 (decision 59) |
 
 | Tier | Files | Use |

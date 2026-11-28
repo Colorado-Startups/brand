@@ -38,7 +38,7 @@ Every card is AI-made with FIBO 2.0 (decision 37) and shows only its name: no ta
 
 ## Logo (`logo/`, decisions 50 and 59)
 
-Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banner` and `logo`, then `logo_export`). The emblem, banner and icon are FIBO 2.0 edits of the 2014 shield, labelled AI-made in each PNG's XMP; the wordmark is type. Nothing is reserved (`TRADEMARKS.md`).
+Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banner` and `logo`, then `logo_export`). The emblem, banner and icon are FIBO 2.0 edits of the 2014 shield, labelled AI-made in each PNG's XMP; the wordmark is type. The mark is never enforced (`TRADEMARKS.md`); the files drawn from the shield keep their earlier terms until its maker is confirmed (`LICENSING.md`).
 
 | File | Tier | Use |
 |---|---|---|

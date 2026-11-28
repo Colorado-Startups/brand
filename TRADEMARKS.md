@@ -4,6 +4,8 @@
 
 Nothing is reserved. Anyone may use the name **Colorado Startups**, its logo (the emblem, banner, wordmark and icon in `dist/logo/`, decisions 48 and 59), its crests and lockups. The same goes for the keepers' and characters' names and likenesses (Communitas, Resourcus, Publicus, Claudius, Linken, Legallas) and the visual identity as a system. Colorado Startups will not enforce rights in any of them (Paul, 2026-11-12: "we're not gonna try and enforce it").
 
+One exception: the 2014 shield's artwork, and the logo and crest files drawn from it, keep their earlier terms until its maker is confirmed (`LICENSING.md`, Exceptions).
+
 ## Fine without asking
 
 - Use the name, the logo, a crest, a lockup, a keeper or a character for any purpose, including in your own brand, product, company or domain.
