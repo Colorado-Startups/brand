@@ -202,6 +202,22 @@
           "area": []
         },
         {
+          "doc": "dist/skill/*/SKILL.md",
+          "area": [
+            "tools/build_skill.py",
+            "data/",
+            "dist/tokens.json"
+          ]
+        },
+        {
+          "doc": "plugin/skills/*/SKILL.md",
+          "area": [
+            "tools/build_skill.py",
+            "data/",
+            "dist/tokens.json"
+          ]
+        },
+        {
           "doc": "**",
           "area": [
             "{dir}/"

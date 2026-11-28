@@ -20,6 +20,17 @@ The design tokens, built by `tools/build_guide_data.py` from `tokens/` (decision
 | `tokens.css` | `:root` custom properties (`--co-*` State primaries, `--co-web-*` the State's 22 web steps (decision 56), `--c-*` roles, `--s-*`, `--r-*`, `--line-*`, `--size-*`, `--sh-*`, `--t-*`), then the night set under `prefers-color-scheme: dark` and `[data-theme="dark"]` |
 | `tokens.json` | The same tokens in the Design Tokens format (DTCG 2025.10), with each role's night value and contrast records in `$extensions` |
 
+## Brand skill (`skill/`, decision 87)
+
+The brand as a skill any Claude session loads, built by `tools/build_skill.py` from `data/`, `brand.json` and `tokens.json`. Every hex in it is read from the tokens, and a color under navy is left out by name.
+
+| File | Use |
+|---|---|
+| `skill/colorado-startups-brand/SKILL.md` | The skill. The plugin ships a byte copy in `plugin/skills/`, because a plugin loads nothing outside its own folder |
+| `skill/CLAUDE-block.md` | The block a consumer repo pastes into its `CLAUDE.md`: this repo is the source and wins, and the plugin's install line |
+
+Install in a session: `/plugin marketplace add Colorado-Startups/brand`, then `/plugin install colorado-startups-brand@colorado-startups-brand`.
+
 ## Social cards (`social/`, 1280×640 JPEG)
 
 Every card is AI-made with FIBO 2.0 (decision 37) and shows only its name: no tagline (decision 46). The AI-made label and photo credit are in its IPTC metadata (decisions 8 and 46). Built by `art/render/fibo_cards.py` (decision 39); photo sources in `art/render/src/SOURCES.md`.
