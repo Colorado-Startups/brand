@@ -31,7 +31,7 @@ Paul's calls in `decisions.md`, the house rules in `~/.claude/rules/` (compute: 
 ## Git and pull requests
 
 - Work in your own worktree on a branch named for your session. Commits are signed.
-- Never push to `main`, never force-push, never merge. Open a PR to `main` as soon as `bash tools/verify.sh` passes.
+- Never push to `main` and never force-push. Open a PR to `main` as soon as `bash tools/verify.sh` passes. A thread reviews, corrects and squash-merges its own PR with the `merging` skill once CI is green (`~/.claude/rules/delegation.md`, which wins).
 - Outside PRs: before merging, the orchestrator runs `gh pr view <n> --json authorAssociation`. Anyone not `OWNER`, `MEMBER` or `COLLABORATOR` waits for Paul's yes in chat, quoted in the PR (decision 34). `dependabot[bot]` does not wait; it gets the normal review (decision 36).
 - The PR body lists what changed, the decisions you appended to `decisions.md`, and the commands that prove it.
 - End your turn with a short report. Put open questions on `QUESTION:` lines. The orchestrator, the session that started you, answers them.
