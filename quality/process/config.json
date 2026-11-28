@@ -1,5 +1,5 @@
 {
-  "comment": "The brand repo's Process page config and maps file, from coloradostartups.org at b8d3a92 (Git Crafter v7.0.0 templates/process). Ten library maps plus Guard from the Claudius pack. Decide is left out: every step is local-only. Keys: Git Crafter actions/pages/action.yml; maps: pages/maps/README.md.",
+  "comment": "The brand repo's Process page config and maps file, from coloradostartups.org at b8d3a92 (Git Crafter v7.0.0 templates/process). Ten library maps, Guard from the Claudius pack, and the brand's own Color map (unit U03), whose steps read the color tab (quality/targets/color.json). Decide is left out: every step is local-only. Keys: Git Crafter actions/pages/action.yml; maps: pages/maps/README.md.",
   "repos": [
     "brand"
   ],
@@ -40,6 +40,70 @@
     },
     {
       "use": "guard"
+    },
+    {
+      "id": "color",
+      "name": "Color",
+      "why": "A color, from the token source through the navy floor lint to the one token file that ships",
+      "ideal": "Navy is the darkest color anywhere: nothing ships black, near-black or grey, and the tokens build within a second and stay small.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decisions 68, 69 and 79, the Prism palette, light only and the navy floor",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-11-28"
+        },
+        {
+          "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2, contrast and relative luminance",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "date": "2024-12-12"
+        }
+      ],
+      "critical_path": [
+        "build",
+        "lint",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "build",
+          "name": "Build",
+          "actor": "worker",
+          "tools": [
+            "tools/build_guide_data.py",
+            "tokens/brand_tokens.yaml"
+          ],
+          "rule": "Every color comes from the token source; one build writes the token files and checks each contrast pair.",
+          "rule_ref": "tools/build_guide_data.py",
+          "metric": "color.token_build_seconds",
+          "icon": "build"
+        },
+        {
+          "id": "lint",
+          "name": "Lint",
+          "actor": "ci",
+          "tools": [
+            "tools/check_ink.py",
+            "tools/verify.sh"
+          ],
+          "rule": "Nothing shipped sits under the navy floor: no black, no near-black, no pure grey.",
+          "rule_ref": "tools/check_ink.py",
+          "metric": "color.navy_floor_violations",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "dist/tokens.css",
+            "The pages build"
+          ],
+          "rule": "One small token file serves the guide and every site that pulls the brand.",
+          "rule_ref": "dist/tokens.css",
+          "metric": "color.tokens_css_bytes",
+          "icon": "push"
+        }
+      ]
     }
   ],
   "data": "quality/process/data/org.json",
