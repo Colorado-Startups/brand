@@ -28,7 +28,9 @@
 #   keepers       the three AI keepers' voices and the disclosure rule.
 #   greeting      "Hi Startupers," and where it goes.
 #   closing       "The future is bright 🔆" and the big moments it marks.
-#   boilerplates  about-text at 25, 50 and 100 words. Marked pending: S1.
+#   boilerplates  about-text at 25, 50 and 100 words, and the land-of-light line.
+#   social        rules for social copy (humor, lore labels, the line of copy)
+#                 and 20 example posts for LinkedIn, Slack, Luma and the newsletter.
 #   vocabulary    the brand's own lore words, each with its plain label.
 #   glossary      brand and community terms in plain words.
 #   site_words    the website's words for its newcomer checklist, honors, AI
@@ -37,7 +39,7 @@
 meta:
   version: v3 draft
   owner: S3 Voice and words
-  updated: "2026-11-15: site_words for the website engagement plan (decision 64)"
+  updated: "2026-11-28: the land of light; social rules, 20 example posts, Prism glossary (decision 85)"
   sources:
     - id: v2-voice
       what: The v2 voice, baseline/v2/voice.md (website 01_doctrine/voice.md at 18b65a6).
@@ -54,7 +56,43 @@ meta:
     - id: claude-md
       what: This repo's CLAUDE.md, "What binds" (decision 38).
     - id: web-d21
-      what: Website decision 21 (2026-10-08). The brand is gold, fire and light, never dark.
+      what: Website decision 21 (2026-10-08). The brand is gold, fire and light, never dark. Its "never dark" stands; light and color replace gold and fire (decisions 68, 69 and 77).
+    - id: plan-u
+      what: The brand update plan, docs/brand-update-plan.md (approved 2026-11-28); section 6 for the Prism and the navy point, section 8 row 19 for voice.
+    - id: d68
+      what: Decision 68 (2026-11-28). The Prism palette, its four steps per hue, and navy as the darkest color.
+    - id: d69
+      what: Decision 69 (2026-11-28). Light only, no dark mode.
+    - id: d70
+      what: Decision 70 (2026-11-28). Trademarked words stay off public files; the public word is halflings.
+    - id: d77
+      what: Decision 77 (2026-11-28). "Colorado is the land of light." and the line of copy "Where light breaks into color."
+    - id: paul-writing
+      what: "Paul's writing rules in the brief of 2026-11-28 (plan section 8 row 19): no em dashes anywhere; social copy uses humor that still lands the point; no self-deprecating humor."
+    - id: nist
+      url: https://www.nist.gov/states/colorado
+      read: "2026-11-28"
+      what: NIST in Colorado. The Boulder campus houses NIST's primary standard atomic clock; JILA, with CU Boulder, researches optical and X-ray lasers.
+    - id: cbs-2015
+      url: https://www.cbsnews.com/colorado/news/300-days-of-sun-not-really-just-good-marketing/
+      read: "2026-11-28"
+      what: CBS Colorado (2015). The state climatologist says Colorado tends to brag about its sunshine and mislead folks; Denver averages about 115 clear days a year.
+    - id: rem-2026
+      url: https://www.renewableenergymagazine.com/geothermal/polis-administration-awards-12-4-million-to-20260421
+      read: "2026-11-28"
+      what: Renewable Energy Magazine (2026-04-21). The Colorado Energy Office awarded $12.4 million to seven geothermal projects.
+    - id: optics-2024
+      url: https://optics.org/news/15/10/37
+      read: "2026-11-28"
+      what: optics.org (October 2024). CSU broke ground on a laser fusion facility on its Foothills Campus.
+    - id: state-symbols
+      url: https://statesymbolsusa.org/symbol/colorado/name-origin/colorado-state-name-origin
+      read: "2026-11-28"
+      what: State Symbols USA. "Colorado" is Spanish for "colored red".
+    - id: openstax
+      what: OpenStax, College Physics, section 26.3 (color and color vision). An object under light it cannot reflect looks black. Cited in plan section 4.
+    - id: d65
+      what: Decision 65 (2026-11-27). Everything ours is CC0 1.0; the crests are kept back until their maker is recorded.
     - id: web-d43
       what: Website decision 43 (2026-10-18). People fill every moderator and organizer seat.
     - id: web-d45
@@ -137,9 +175,11 @@ traits:
 
   - id: bright
     name: Bright
-    means: Hopeful and lit by gold, fire and light. The lore is used lightly, and clarity always wins.
-    source: [v2-voice, lore, web-d21, claude-md]
+    means: Hopeful and full of light and color. Colorado is the land of light, and light makes color. The lore is used lightly, and clarity always wins.
+    source: [v2-voice, lore, web-d21, d68, d69, d77, claude-md]
     pairs:
+      - more_of: Light, color and the sky over the range
+        less_of: Black, night and darkness as a mood
       - more_of: Lore words in headings, keeper lines and art captions
         less_of: Lore in forms, buttons, policies and errors
       - more_of: A plain label beside each lore word on first use
@@ -161,7 +201,7 @@ archetypes:
       label: Creator
       value: 90
       goal: true
-      why: Founders build companies, and the brand's world is a forge.
+      why: Founders build companies, and the brand makes its colors from Colorado's light (decision 77).
     - id: everyperson
       label: Everyperson
       note: The book calls it the Regular Guy/Gal.
@@ -498,6 +538,190 @@ boilerplates:
       target_words: 100
       goal: true
       text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Three regions, Photon Mountain, Space Peak and Fusion Canyon, connect founders from Fort Collins to Colorado Springs. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
+    - id: light
+      note: One line to add after any of the three, or to use alone where a page needs the idea in one sentence (decision 77).
+      source: [d77, d68]
+      text: Colorado is the land of light, and light makes color, so Colorado Startups builds its look from white light and Colorado's colors, with nothing darker than navy.
+
+social:
+  source: [paul-writing, d77, plan-u, house, s3]
+  rules:
+    - id: humor-lands-the-point
+      rule: Social copy is funny, and the joke carries the point. Cut the joke and the post still says something. A post with a joke and no point never ships.
+      source: paul-writing
+    - id: aim-of-the-joke
+      rule: Aim the joke at weather, altitude, traffic, physics or the thing being built. Never at a member, a founder's setback, the community or Colorado Startups.
+      source: paul-writing
+    - id: no-self-deprecation
+      rule: No self-deprecating humor. The brand never jokes about its own size, mistakes, looks or late posts.
+      source: paul-writing
+    - id: never-at-a-people
+      rule: No joke about a town's people, a tribe or a sacred place. Pikes Peak is Tava, sacred to the Ute, and is never a punchline.
+      source: [plan-u, claude-md]
+    - id: one-joke
+      rule: One joke a post, at most. A second one hides the point.
+      source: s3
+    - id: lore-label
+      rule: A lore word always rides beside its plain label, in every post, because each post is read alone. "Fusion Canyon (the Fort Collins region)", "halflings (our nature characters)".
+      source: [plan-u, brand-decisions]
+    - id: colorado-first
+      rule: Real Colorado first, theme second. The first sentence names a real place, person, industry or fact before any creature or lore word.
+      source: plan-u
+    - id: line-of-copy
+      rule: '"Where light breaks into color." is a line of copy for posts and pages, used once a post at most and in 3 of the 20 examples below. It never rides with the logo or goes on a card (decision 46).'
+      source: [d77, plan-u]
+    - id: figures
+      rule: Every figure in a post names its source in its sentence, or it is cut.
+      source: [house, plan-u]
+    - id: keepers
+      rule: A post that names a keeper says "AI agent" and carries that keeper's disclosure word for word.
+      source: [web-seats-test, dwarves]
+    - id: mechanics
+      rule: No em dashes or spaced en dashes, one exclamation mark a page at most, no engagement bait, no black emoji, and never the phrase data/words.yaml bans in banned_phrases.
+      source: [house, v2-voice, d68]
+    - id: placeholders
+      rule: The examples use {braces} for names, dates and venues. Fill each with a real one and its source before posting; never post a brace.
+      source: s3
+  posts:
+    - id: li-clock
+      channel: linkedin
+      source: nist
+      text: >-
+        Boulder sets the country's clock. NIST's Boulder campus houses its primary standard atomic clock, and JILA, its joint
+        institute with CU Boulder, works on optical and X-ray lasers (NIST, "NIST in Colorado"). So when a Boulder founder says
+        the demo starts in a minute, that minute is certified. Colorado is the land of light, measured to the last digit.
+    - id: li-sunshine
+      channel: linkedin
+      source: [cbs-2015, nist, optics-2024]
+      text: >-
+        Colorado's state climatologist told CBS Colorado in 2015 that our sunshine bragging misleads folks. Denver averages about
+        115 clear days a year, by the same report, which is still a lot of sunglasses. So we brag about light we can prove: NIST
+        keeps time with it in Boulder (NIST), and CSU is building a laser fusion facility in Fort Collins (optics.org, 2024).
+    - id: li-geothermal
+      channel: linkedin
+      source: rem-2026
+      text: >-
+        The Colorado Energy Office awarded $12.4 million to seven geothermal projects (Renewable Energy Magazine, 2026-04-21).
+        Colorado has pulled value out of the ground since the mining days. This time the prize is heat, and nobody needs a pickaxe.
+        Founders building in clean energy: the community wants to meet you.
+    - id: li-fusion
+      channel: linkedin
+      source: optics-2024
+      text: >-
+        Fort Collins is working toward star power. CSU broke ground on a laser fusion facility on its Foothills Campus in October
+        2024 (optics.org). We named our Fort Collins region Fusion Canyon, and the name is aging well. Founders in fusion, lasers
+        and optics: say hello.
+    - id: li-new-look
+      channel: linkedin
+      source: [state-symbols, d68, d77]
+      uses_line: true
+      big_moment: true
+      text: >-
+        Colorado Startups has a new look, built from one idea: Colorado is the land of light, and light makes color. "Colorado"
+        is Spanish for "colored red" (State Symbols USA). We kept the red and added the rest of the spectrum: white grounds,
+        Colorado's colors, and navy as the darkest shade anywhere. Where light breaks into color. The future is bright 🔆
+    - id: slack-monday
+      channel: slack
+      source: [dwarves, lore]
+      text: >-
+        Morning, Startupers. What are you building in Colorado this week? One line each. Ship it before the afternoon storms roll
+        over the range (the Front Range) and you've beaten the weather too. Posted by Communitas, an AI agent. Communitas is an AI
+        agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+    - id: slack-wednesday
+      channel: slack
+      source: v2-voice
+      text: >-
+        Wednesday offers thread. Service providers: one offer for Colorado founders, with what it is, who it fits and what it
+        costs. Founders: ask for what you need. An offer fits in one message; if it needs a slide deck, it's a pitch.
+    - id: slack-welcome
+      channel: slack
+      source: [v2-voice, web-d46]
+      text: >-
+        Welcome, {name}. Founders come first here, and everyone else brings intros, advice and the occasional good snack. Tell
+        #introductions what you're building and which Colorado town you build it in. Fort Collins to Colorado Springs, every
+        town is on the map.
+    - id: slack-fusion-canyon
+      channel: slack
+      source: [plan-u, d70]
+      text: >-
+        Fort Collins founders meet {day} at {venue}, in Fusion Canyon (our Fort Collins region). The real agenda: short founder
+        updates, then questions. The lore agenda: the gnomes (our builder characters) bring tools and the halflings (our nature
+        characters) bring the trail map. Both agendas end at the same table.
+    - id: slack-space-peak
+      channel: slack
+      source: [plan-u, d68]
+      text: >-
+        Southern Colorado's aerospace founders have a new crest. Space Peak (our Southern Colorado region) now flies a griffin
+        (the region's crest creature), with a golden eagle's head and wings and a mountain lion's body. Both animals live here;
+        the griffin just combined them. Post your company below so we can put you on the map.
+    - id: luma-golden
+      channel: luma
+      source: plan-u
+      text: >-
+        Founders, and the people who back them: meet in Golden on {date} at {venue}. Bring what you're building and the one
+        question you're stuck on. We bring name tags, coffee and big windows. Photon Mountain (our Boulder to Denver region)
+        means the mountain of light, so we booked a room with plenty of it.
+    - id: luma-fort-collins
+      channel: luma
+      source: plan-u
+      text: >-
+        Demo night in Fort Collins, {date}, at {venue}. Founders show what they built this month, and you ask the questions
+        nobody asked at their last pitch. Short demos, no slide marathons. Fusion Canyon (our Fort Collins region) is named for
+        the energy of stars. The snacks aim lower.
+    - id: luma-colorado-springs
+      channel: luma
+      source: [plan-u, d68]
+      text: >-
+        Aerospace and space-tech founders, meet in Colorado Springs on {date} at {venue}. Short talks and long questions.
+        The altitude handles the cardio. Space Peak (our Southern Colorado region) means the peak of flight, the gateway
+        to space, and its griffin (the region's crest creature) approves of anything that flies.
+    - id: luma-clean-energy
+      channel: luma
+      source: plan-u
+      text: >-
+        Geothermal, solar and fusion founders: one evening in Denver, {date}, at {venue}. Colorado gets heat from below and light
+        from above. We provide the chairs in between. Bring a problem and leave with people who can help solve it.
+    - id: luma-clear-creek
+      channel: luma
+      source: d77
+      uses_line: true
+      text: >-
+        Golden hour in Golden: a founder walk along Clear Creek on {date}, starting at {meeting point}. Bring a phone and the
+        problem you're chewing on. Hard problems get easier with good light and a creek beside you. Where light breaks into
+        color, and now and then into a business plan.
+    - id: news-opener
+      channel: newsletter
+      source: [d68, d69, plan-u]
+      text: >-
+        Hi Startupers, this month the brand went light: white grounds, Colorado's colors, and navy as the darkest shade we use.
+        Black is where the light isn't, so we left it out. If your inbox looks brighter, that's on purpose.
+    - id: news-builder-lesson
+      channel: newsletter
+      source: openstax
+      text: >-
+        Builder lesson: check your product under real light. A red apple under pure blue light looks black, because there is no
+        red light for it to reflect (OpenStax, College Physics, 26.3). Products work the same way. Show yours to real customers,
+        not to your cofounder's favorite lamp.
+    - id: news-win
+      channel: newsletter
+      source: s3
+      text: >-
+        Colorado win: {founder} of {company} in Boulder {what they did} ({source}, {date}). {One plain clause on what the company
+        builds.} Congratulations to {founder} and the team. We'd send a cake, but the altitude ruins the frosting.
+    - id: news-events
+      channel: newsletter
+      source: [web-d45, plan-u]
+      text: >-
+        Every region meets this month. Photon Mountain (Boulder to Denver), Fusion Canyon (Fort Collins) and Space Peak (Southern
+        Colorado) each have a night on the calendar below. Pick the closest one. I-25 has opinions about the rest.
+    - id: news-open-source
+      channel: newsletter
+      source: [d65, d77]
+      uses_line: true
+      text: >-
+        The state of open source starts at home. This brand is public and CC0: take the colors, the tokens and the copy, no
+        permission needed (Colorado-Startups/brand, LICENSE). Sunlight costs nothing, so we priced the palette to match. Where
+        light breaks into color.
 
 vocabulary:
   rule: Lore words go in headings, keeper lines and art captions. Forms, buttons, policies and errors use the plain label. On a word's first use on a page, its plain label sits beside it.
@@ -638,6 +862,33 @@ glossary:
     - term: real-places rule
       means: Places that matter to the Ute and other tribes, such as Garden of the Gods, are never fantasy decoration.
       source: [claude-md, lore]
+    - term: the land of light
+      means: "The core idea: Colorado is the land of light, and light makes color. No light, no color."
+      source: d77
+    - term: the Prism
+      means: The palette. White light breaks into seven hues named for Colorado (Red Rocks, Alpenglow, Aspen Gold, Meadow, Hanging Lake, Bluebird, Columbine), and navy is the darkest color (decision 68).
+      source: [d68, plan-u]
+    - term: mist
+      means: A hue's lightest step, for page and panel grounds. Navy text on it reaches 13.6:1 or better (plan section 6).
+      source: [d68, plan-u]
+    - term: glow
+      means: A hue's bright step, a fill for bands and cards under navy text. It is never a lone mark on white.
+      source: [d68, plan-u]
+    - term: mark
+      means: A hue's middle step, for chart marks, icons, borders, map marks and large text. It reaches 3:1 or better on every ground (plan section 6).
+      source: [d68, plan-u]
+    - term: ink
+      means: A hue's text step. It reaches 4.5:1 or better on white, on its mist and on both panel colors (plan section 6).
+      source: [d68, plan-u]
+    - term: the navy point
+      means: The last grade on every photo, painting and clip. Tones darker than navy lift to just above it and take on navy's hue, so nothing ships black.
+      source: plan-u
+    - term: halflings
+      means: The public word for Fusion Canyon's small folk of the fields and woods, beside its gnomes. The trademarked word stays off public files (data/words.yaml never).
+      source: [d70, plan-u]
+    - term: griffin
+      means: Space Peak's crest creature, a golden eagle's head and wings on a mountain lion's body. Spelled griffin, as in Paul's brief.
+      source: plan-u
 
 site_words:
   source: b0

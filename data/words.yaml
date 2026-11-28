@@ -33,6 +33,8 @@
 #   ai_tells              phrasing that reads as machine-written (warn).
 #   hedges                hedge words (warn).
 #   off_limits_topics     subjects the brand never covers.
+#   banned_phrases        stock phrases the brand never uses, each with its
+#                         reason and what to say instead.
 #   style                 spelling, punctuation and naming rules.
 #
 # How to read a `never` entry:
@@ -53,7 +55,7 @@
 meta:
   version: v3 draft
   owner: S3 Voice and words
-  updated: "2026-11-14"
+  updated: "2026-11-28: banned_phrases, the griffin spelling (decision 85)"
   sources:
     - id: web-franchise-rule
       what: The website's franchise-name rule in 04_tools/cs_site_rules.json, origin/main c6f10bc, read 2026-11-02. Its _note gives the reason for each case-sensitive term and each name left out.
@@ -81,6 +83,12 @@ meta:
       what: tools/check_dashes.py, which blocks em dashes and spaced en dashes in this repo.
     - id: s3
       what: Decided here by S3, 2026-11-02, under decision 4 (Claude decides). The PR body gives the reason.
+    - id: cbs-2015
+      url: https://www.cbsnews.com/colorado/news/300-days-of-sun-not-really-just-good-marketing/
+      read: "2026-11-28"
+      what: CBS Colorado (2015). The state climatologist says Colorado tends to brag about its sunshine and mislead folks; Denver averages about 115 clear days a year.
+    - id: plan-u
+      what: The brand update plan, docs/brand-update-plan.md (approved 2026-11-28); section 6 on sunshine claims, section 13 row 17 on the griffin spelling.
 
 franchises:
   source: claude-md
@@ -706,6 +714,18 @@ off_limits_topics:
     - Any claim that a partner or government backs Colorado Startups, unless it is signed.
   source: [v2-voice, voice-card]
 
+banned_phrases:
+  rule: Never use these in brand copy, even to debunk them. Say the sourced fact instead.
+  severity: warn
+  case_sensitive: false
+  source: [plan-u, cbs-2015]
+  items:
+    - phrase: 300 days of sunshine
+      pattern: '\b300\+?\s+(?:sunny\s+days|days\s+(?:a\s+year\s+)?of\s+(?:sun|sunshine))\b'
+      why: The state climatologist calls Colorado's sunshine bragging misleading; Denver averages about 115 clear days a year (CBS Colorado, 2015).
+      instead: Name light you can prove, such as NIST's atomic clock in Boulder, with its source.
+      source: cbs-2015
+
 style:
   - id: colorado-not-co
     rule: Write "Colorado", never "CO".
@@ -747,6 +767,12 @@ style:
     case_sensitive: false
     severity: block
     source: web-site-rules
+  - id: griffin-spelling
+    rule: Write "griffin" for Space Peak's crest creature, never "gryphon".
+    pattern: '\bgryphons?\b'
+    case_sensitive: false
+    severity: warn
+    source: plan-u
   - id: keeper-disclosure
     rule: A sentence that names a keeper also says "AI agent". The full rule is keepers.disclosure_rule in data/voice.yaml.
     source: claude-md
