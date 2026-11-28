@@ -118,7 +118,7 @@ function main() {
   for (const cls of BANNED) if (rule(v3, cls) !== null) find(`v3: ${cls} compiled; the default palette should be gone`);
   for (const [sel, vars] of Object.entries(preset.plugins ? requireBase(preset) : {})) {
     for (const [k, hx] of Object.entries(vars)) {
-      if (!new RegExp(`${sel.replace(/[[\]"]/g, "\\$&")}\\s*\\{[^}]*${k}:\\s*${hx}`, "i").test(v3)) find(`v3: ${sel} does not set ${k} to ${hx}`);
+      if (!new RegExp(`${reEscape(sel)}\\s*\\{[^}]*${reEscape(k)}:\\s*${reEscape(hx)}`, "i").test(v3)) find(`v3: ${sel} does not set ${k} to ${hx}`);
     }
   }
   if (!(rule(v3, "bg-navy/50") || "").includes("0 25 112")) find("v3: the opacity modifier bg-navy/50 did not compile");
