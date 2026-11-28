@@ -51,5 +51,5 @@ jobs:
       ref: ${{ inputs.ref }}
       script: ${{ inputs.script || 'verify' }}
       shards: ${{ inputs.shards || '1' }}
-      # No node-version or python: tools/verify.sh needs only the runner's python3 and git, and this repo has no
-      # package.json or pip requirements.
+      # No node-version or python: the runner's own Node, python3 and git serve every entry. The one package.json,
+      # tools/render-audit's, is installed by its own entry's npm ci; there are no pip requirements.

@@ -1,12 +1,12 @@
-# Art direction v5: Colorado, transformed with magic: Prompts: FIBO 2.0 in VGL
+# Art direction v6: the land of light: Prompts: FIBO 2.0 in VGL
 
-Part 10 of 11 of [`DIRECTION.md`](../DIRECTION.md).
+Part 10 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
 ## Prompts: FIBO 2.0 in VGL
 
 FIBO 2.0 reads one JSON caption with a field per concern, in Bria's Visual GenAI Language (VGL guide, Sources). The shipped prompts, for the five places and the three characters, live in `art/render/fibo_cards.py` (`PAINTED`, `STYLE`, `PLACE_STYLE`, `CHARACTERS`, `REFS`). They set `style_medium` and `artistic_style` directly and name the game, the film and the place (decision 44).
 
-The four templates in `art/prompts/` write v4's fixed fields once, for the deferred hero, region, keeper and tile art. Their fixed look is v4's. When that art runs, the fixed `style_medium` and `artistic_style` change to the game look in Part 3.
+The four templates in `art/prompts/` write v4's fixed fields once, for the deferred hero, region, keeper and tile art. Their fixed look is v4's. When that art runs, the fixed `style_medium` and `artistic_style` change to the game look in Part 3, and the color and light fields take the words in [Part 12](12-light-and-color.md#prompt-words).
 
 | Template | Kind | Aspect ratio | Calm area |
 |---|---|---|---|
@@ -29,6 +29,24 @@ The ratios and sizes are v3's settings for the Bria node (recorded in v3), kept 
 6. Record the seed with every render. The same seed and caption recreate an image (recorded in v3). `art/render/out/runs.json` logs each call.
 
 **Edits.** Edits follow Bria's method (decision 41). Write `edit_instruction` as imperative commands that start with a verb, such as "Remove the extra finger from the founder's left hand." Bria's VGL step turns the instruction into a structured edit JSON, and `Fibo-2.0-edit-turbo` runs it. Place art uses one long instruction that repaints the whole photo (decision 43). A mask holds the rest of the picture still, and Bria allows a mask with one source image only, so a creature reference takes a second, unmasked pass (decision 42). Text to image runs 50 steps at guidance 5.0, and edits run 4 steps at guidance 1.0 (`STEPS`, `GUIDANCE`, `EDIT_STEPS` and `EDIT_GUIDANCE` in `art/render/fibo_cards.py`).
+
+## Region prompts
+
+Three text files hold each region's crest, region painting and 3D statue (decision 86). Each names its references outright, every time (decision 70), and blends them with real Colorado. They have not rendered: units U21, U23 and U24 move them into the entry points of `art/render/fibo_cards.py`.
+
+| File | Crest | Region art | 3D statue |
+|---|---|---|---|
+| [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | White dragon head in profile on Aspen Gold, rays and no disc | The white dragon and four angels over the Flatirons at first light | The dragon on Fountain Formation sandstone |
+| [`region-fusion-canyon.txt`](../prompts/region-fusion-canyon.txt) | Plasma phoenix rising, a white-gold star in its chest, on Alpenglow mist | The phoenix rising out of Poudre Canyon over gnome workshops and halfling gardens | The phoenix on Stout sandstone |
+| [`region-space-peak.txt`](../prompts/region-space-peak.txt) | Gold and violet griffin rampant on bluebird, one star above, no peak | Griffins, dwarf riders and gyrocopters climbing the bluebird sky over Cheyenne Mountain | The griffin on a flat drum of pink granite |
+
+| Rule for every region prompt | Source |
+|---|---|
+| Name the game, film or show and the creature outright | Decision 70 |
+| Keep the real landmark exactly as it is and clearly recognisable | Decision 43 |
+| Crests on a plain white background, navy outline, one silhouette | Part 2; decision 84 |
+| Shadows colored, the deepest in navy, never black; no night, no black space | Part 12 |
+| Meshy gets the FIBO still and plain words only, never a franchise name | `art/LICENSES.md`, Meshy's duties |
 
 ## Motion
 

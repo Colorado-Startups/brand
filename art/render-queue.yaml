@@ -73,9 +73,9 @@ in_progress: []
 
 deferred:
   - id: region-art
-    what: "Region art for Photon Mountain, Space Peak and Fusion Canyon. Photon Mountain's brings a white-and-gold light dragon, angels and paladins"
-    note: "Kept out of the city images for now"
-    decision: 44
+    what: "Region art for Photon Mountain, Space Peak and Fusion Canyon, one hero painting each: the white dragon and angels; the phoenix over Poudre Canyon; griffins and flying machines in the bluebird sky"
+    note: "Kept out of the city images (decision 71). Prompts, references named: art/prompts/region-*.txt (decision 86). Renders in unit U23, after the region crests"
+    decision: 86
   - id: place-heroes
     what: "Each place's giant hero creature, kept out of the place art for now"
     decision: 44
