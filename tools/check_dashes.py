@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Block em dashes and spaced en dashes in this repo's text files (house rule).
 
+  check_dashes.py              scan the files git lists in this repo
+  check_dashes.py --dir DIR    scan every file under DIR (a built site or a consumer repo), .git skipped
+  check_dashes.py --self-test  prove the checks below
+
 Exit contract: 0 clean, 1 finding, 2 usage error, 3 could not check.
 Third-party license texts (root LICENSE and LICENSES/) are not ours to edit,
 so they are skipped. --self-test proves both skips, both dash forms, the
 case-insensitive extension match and extensionless names such as Makefile.
 It also proves unreadable files become notes, deleted files are skipped,
 clean samples pass (an unspaced en dash range included), and verdict()
-returns 1, 3 and 0.
+returns 1, 3 and 0, and that --dir walks nested folders and skips .git.
 """
 import os
 import subprocess
@@ -61,6 +65,15 @@ def listed(root):
     return [p for p in out.stdout.decode("utf-8", "surrogateescape").split("\0") if p]
 
 
+def walked(root):
+    """Every file under root, as a path relative to it with / separators; .git folders are skipped."""
+    out = []
+    for folder, dirs, names in os.walk(root):
+        dirs[:] = sorted(d for d in dirs if d != ".git")
+        out += [os.path.relpath(os.path.join(folder, n), root).replace(os.sep, "/") for n in sorted(names)]
+    return out
+
+
 def self_test():
     seeds = {
         "bad-em.md": "one" + EM + "two\n",
@@ -80,11 +93,20 @@ def self_test():
         with open(os.path.join(d, "latin1.md"), "wb") as fh:
             fh.write(b"caf\xe9\n")
         got, notes = scan(d, list(seeds) + ["dir.md", "latin1.md", "deleted.md"])
+    with tempfile.TemporaryDirectory() as d:
+        for name, text in {"site/a/b/deep.html": "x" + EM + "y\n", "site/ok.css": "a{}\n",
+                           ".git/HEAD.md": "x" + EM + "y\n"}.items():
+            os.makedirs(os.path.dirname(os.path.join(d, name)), exist_ok=True)
+            with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        tree = walked(d)
+        dir_got, dir_notes = scan(d, tree)
     flagged = sorted(f.split(":")[0] for f in got)
     noted = sorted(n.replace("NOTE: ", "", 1).split(":")[0] for n in notes)
     codes = (verdict(got, notes), verdict([], notes), verdict([], []))
     ok = (flagged == ["Makefile", "bad-em.md", "bad-en.MD"] and noted == ["dir.md", "latin1.md"]
-          and codes == (1, 3, 0))
+          and codes == (1, 3, 0) and tree == ["site/ok.css", "site/a/b/deep.html"]
+          and [f.split(":")[0] for f in dir_got] == ["site/a/b/deep.html"] and not dir_notes)
     print("check_dashes self-test:", "pass" if ok else f"FAIL findings={got} notes={notes}")
     return 0 if ok else 1
 
@@ -92,12 +114,19 @@ def self_test():
 def main(argv):
     if argv[1:] == ["--self-test"]:
         return self_test()
-    if argv[1:]:
-        print("usage: check_dashes.py [--self-test]", file=sys.stderr)
+    if len(argv) == 3 and argv[1] == "--dir":
+        root = argv[2]
+        if not os.path.isdir(root):
+            print(f"check_dashes: --dir {root}: not a folder", file=sys.stderr)
+            return 2
+        lister = walked
+    elif argv[1:]:
+        print("usage: check_dashes.py [--self-test | --dir DIR]", file=sys.stderr)
         return 2
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    else:
+        root, lister = os.path.dirname(os.path.dirname(os.path.abspath(__file__))), listed
     try:
-        paths = listed(root)
+        paths = lister(root)
     except (OSError, subprocess.CalledProcessError) as exc:
         print(f"check_dashes: could not list files: {exc}", file=sys.stderr)
         return 3

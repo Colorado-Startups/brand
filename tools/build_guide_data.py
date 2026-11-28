@@ -7,7 +7,7 @@
 
 brand.json is the one file the guide in guide/public/ renders. It reads data/, templates/kit.yaml, tokens/type.yaml,
 research/color/state.yaml, TRADEMARKS.md and the files in dist/. It never reads data/words.yaml's franchise lists,
-because the franchise gate scans dist/ and the built site. Its downloads list every file in dist/ but itself.
+because the franchise gate scans dist/ and the built site. Its downloads list every file in dist/ but itself, one per line.
 
 The tokens come from tokens/brand_tokens.yaml, tokens/type.yaml and the State primaries in research/color/state.yaml.
 tokens.css is :root custom properties, a prefers-color-scheme block and a [data-theme="dark"] block. tokens.json is
@@ -26,7 +26,7 @@ import sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DIST = os.path.join(ROOT, "dist")
 REPO = "https://github.com/Colorado-Startups/brand"
-DOWNLOAD_TYPES = (".jpg", ".png", ".ico", ".css", ".json", ".html", ".webm", ".mp4")
+DOWNLOAD_TYPES = (".jpg", ".png", ".ico", ".css", ".json", ".html", ".webm", ".mp4", ".glb", ".riv", ".zip")
 EXT = "org.coloradostartups.brand"  # reverse-domain key for $extensions in tokens.json
 HEX = re.compile(r"#[0-9A-F]{6}")
 
@@ -288,8 +288,11 @@ def tokens_json(m):
 
 
 def dump(data):
-    """One top-level key per line: small diffs, few lines."""
-    items = [json.dumps(k) + ":" + json.dumps(val, ensure_ascii=False, separators=(",", ":")) for k, val in data.items()]
+    """One top-level key per line, and one downloads row per line, so two PRs that add files touch different lines."""
+    def line(val):
+        return json.dumps(val, ensure_ascii=False, separators=(",", ":"))
+    items = [json.dumps(k) + ":" + ("[\n" + ",\n".join(line(row) for row in val) + "\n]" if k == "downloads" else line(val))
+             for k, val in data.items()]
     return "{\n" + ",\n".join(items) + "\n}\n"
 
 
