@@ -1,0 +1,92 @@
+# The chart theme (decision 94). The one source of dist/chart-theme.json. Built by tools/build_themes.py, which
+# tools/build_guide_data.py runs. Edit here, never in dist/. Plan: docs/brand-update-plan.md section 6,
+# "Accessibility of the palette".
+#
+# Series take a fixed order and are never cycled. Neighbors alternate the mark and ink steps, so they differ in
+# lightness as well as hue, and each series carries its own pattern, dash and marker, so color is never the only cue
+# (WCAG 1.4.1). Values are spectrum steps or color roles from tokens/brand_tokens.yaml.
+#
+# Gates, checked on every build:
+#   neighbors   each pair of neighboring series, and the ring pair below, at the minimum OKLab distance in normal
+#               vision, protan, deutan, tritan (Machado 2009, full severity) and grayscale: the method and bar of
+#               brand_tokens.yaml's separation_check. Each recorded distance must be the computed one to 3 places.
+#   normal      the same pairs at normal_minimum in normal vision, the dataviz skill's normal-vision floor
+#               (its validate_palette.py: Delta E 15 in OKLab x100).
+#   band        every series color at OKLCH lightness 0.43 to 0.77 and chroma 0.10 or more (the same validator).
+#   contrast    every series color at 3:1 on the surface and the panel; pattern lines at 3:1 on their series color;
+#               text roles at 4.5:1, the axis at 3:1.
+#   steps       one series per hue; the steps alternate mark, ink, mark; no pattern, dash or marker repeats.
+#   sequential  lightness falls at every step.
+
+name: Colorado Light charts
+
+series:
+  - {step: aspen-gold.mark,   pattern: solid,         dash: solid,        marker: circle}
+  - {step: bluebird.ink,      pattern: diagonal,      dash: dash,         marker: square}
+  - {step: red-rocks.mark,    pattern: dots,          dash: dot,          marker: triangle}
+  - {step: alpenglow.ink,     pattern: crosshatch,    dash: dash-dot,     marker: diamond}
+  - {step: hanging-lake.mark, pattern: horizontal,    dash: long-dash,    marker: triangle-down}
+  - {step: columbine.ink,     pattern: back-diagonal, dash: dash-dot-dot, marker: cross}
+  - {step: meadow.mark,       pattern: vertical,      dash: short-dash,   marker: star}
+
+# Dash arrays in px, for lines. Patterns are drawn as pattern_ink lines over the series fill.
+dashes:
+  solid: []
+  dash: [6, 4]
+  dot: [2, 3]
+  dash-dot: [8, 3, 2, 3]
+  long-dash: [12, 4]
+  dash-dot-dot: [8, 3, 2, 3, 2, 3]
+  short-dash: [4, 4]
+pattern_ink: light
+pattern_line_px: 1.5
+pattern_gap_px: 6
+
+# A ring (pie, donut) puts the last series beside the first, so a ring stops at ring_max series and that pair is
+# gated too. With more, fold the rest into "Other".
+ring_max: 6
+
+minimum: 0.110
+normal_minimum: 0.150
+# Recorded neighbor distances, "a/b" by slot number; the builder recomputes each and fails on drift. Of the 10,080
+# orders that alternate the steps with one hue each, the best reaches 0.112 at worst, and the best that also clears
+# normal_minimum reaches 0.111: this one, which opens on the State's gold, blue and red (decision 94). Grayscale
+# binds, because every mark sits near gray lightness 0.61 and every ink near 0.50.
+neighbors:
+  1/2: {normal: 0.265, protan: 0.232, deutan: 0.276, tritan: 0.187, grayscale: 0.111}
+  2/3: {normal: 0.303, protan: 0.136, deutan: 0.249, tritan: 0.327, grayscale: 0.111}
+  3/4: {normal: 0.161, protan: 0.121, deutan: 0.139, tritan: 0.150, grayscale: 0.124}
+  4/5: {normal: 0.242, protan: 0.219, deutan: 0.165, tritan: 0.278, grayscale: 0.125}
+  5/6: {normal: 0.235, protan: 0.208, deutan: 0.168, tritan: 0.162, grayscale: 0.131}
+  6/7: {normal: 0.342, protan: 0.304, deutan: 0.269, tritan: 0.156, grayscale: 0.132}
+  6/1: {normal: 0.310, protan: 0.299, deutan: 0.308, tritan: 0.156, grayscale: 0.130}
+
+chrome:
+  surface: light            # the plot ground
+  panel: surface            # a card the chart sits in
+  grid: rule                # recessive gridlines, decoration only
+  axis: border              # axis lines and tick marks
+  tick-label: text-dim
+  label: navy               # values, direct labels and legend text: text tokens, never the series color
+  title: navy
+  tooltip-ground: light
+  tooltip-edge: rule
+  tooltip-text: navy
+  focus: navy
+
+# Status is reserved, never "series 4", and always shows an icon and a word (plan section 6).
+status:
+  danger:  {step: red-rocks.ink, icon: alert-triangle, word: Error}
+  warning: {step: alpenglow.ink, icon: alert-circle, word: Warning}
+  success: {step: meadow.ink, icon: check-circle, word: Done}
+  info:    {step: bluebird.ink, icon: info, word: Note}
+
+# Magnitude: one hue, light to dark.
+sequential: [bluebird.mist, bluebird.glow, bluebird.mark, bluebird.ink]
+
+# Mark specs from the dataviz skill (references/marks-and-anatomy.md), in px.
+marks: {line: 2, bar_end_radius: 4, gap: 2, marker: 8, overlap_ring: 2}
+
+type:
+  labels: Atkinson Hyperlegible
+  numbers: Atkinson Hyperlegible Mono  # tokens/type.yaml mono; even-width figures line up in tables and axes
