@@ -29,7 +29,7 @@ edit_instruction:
 checks before Paul sees it (plan section 7): a contact sheet at 128, 48 and 32 px; three blind judges, legibility first; the raster test on the exported PNG; no letters at full size. Gold on pink was the weakest at 32 px in decision 60, so the field is a clear sky blue and the keyline is violet.
 
 REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry painted or a new region entry)
-source photo: a credited real photo of the bluebird sky over Colorado Springs with Cheyenne Mountain in view, from the shot list in art/direction/13-photography.md. Choose a frame without Pikes Peak in it. If Tava falls in frame, leave it exactly as photographed.
+source photo: a credited real photo of the bluebird sky over Colorado Springs with Cheyenne Mountain in view, from the shot list in art/direction/13-photography.md. Choose a frame without Pikes Peak in it. If Tava falls in frame, leave it exactly as photographed. Choose a frame with no identifiable person: no real person's photo goes into FIBO (Part 13).
 style:
   style_medium: digital illustration
   artistic_style: World of Warcraft, hand-painted
@@ -48,7 +48,7 @@ fibo structured_prompt:
   style_medium: stylized hand-painted 3D game statue
   artistic_style: World of Warcraft, hand-painted
   text_render: none
-meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "a griffin statue with a golden eagle head and wings and a mountain lion body on a pink granite plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community.
+meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "a griffin statue with a golden eagle head and wings and a mountain lion body on a pink granite plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community. Before upload, confirm the picked still does not read as the franchise creature, because Meshy's Acceptable Use Policy rule 3 bars reference images with third-party art.
 
 NEVER (all three)
 black or near-black anywhere; a navy or dark ground; black space; a peak in the crest; Tava as decoration; a sun disc; letters; a real person; franchise art as an input image (decision 44).

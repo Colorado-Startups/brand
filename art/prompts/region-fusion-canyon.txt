@@ -28,7 +28,7 @@ reading noted: the plan's "red rim" is this Red Rocks keyline inside the gold ri
 checks before Paul sees it (plan section 7): a contact sheet at 128, 48 and 32 px; three blind judges, legibility first; the raster test on the exported PNG; no letters at full size. The old phoenix was red on red and failed at 48 px (decision 60), so the field stays light.
 
 REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry painted or a new region entry)
-source photo: a credited real photo of Poudre Canyon and the Cache la Poudre River from the shot list in art/direction/13-photography.md, not the Greyrock trail photo the Fort Collins city painting used, so the region art and the city art differ
+source photo: a credited real photo of Poudre Canyon and the Cache la Poudre River from the shot list in art/direction/13-photography.md, not the Greyrock trail photo the Fort Collins city painting used, so the region art and the city art differ Choose a frame with no identifiable person: no real person's photo goes into FIBO (Part 13).
 style:
   style_medium: digital illustration
   artistic_style: World of Warcraft, hand-painted
@@ -48,7 +48,7 @@ fibo structured_prompt:
   artistic_style: World of Warcraft, hand-painted
   text_render: none
   note: flames are sculpted as solid feather shapes, not loose wisps, so Meshy can build a closed mesh
-meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "an orange and gold phoenix statue with a white star in its chest on a red sandstone plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community.
+meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "an orange and gold phoenix statue with a white star in its chest on a red sandstone plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community. Before upload, confirm the picked still does not read as the franchise creature, because Meshy's Acceptable Use Policy rule 3 bars reference images with third-party art.
 
 NEVER (all three)
 black or near-black anywhere; a navy or dark ground; a ring of fire; a sun disc; letters; a real person; art, a crest or lore for Loveland or Windsor; the word hobbit in any shipped file; franchise art as an input image (decision 44).

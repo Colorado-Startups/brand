@@ -28,7 +28,7 @@ edit_instruction:
 checks before Paul sees it (plan section 7): a contact sheet at 128, 48 and 32 px; three blind judges, legibility first; the raster test on the exported PNG; no letters at full size.
 
 REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry painted or a new region entry)
-source photo: a credited real photo of the Flatirons above Boulder at first light from the shot list in art/direction/13-photography.md, not the photo the Boulder city painting used, so the region art and the city art differ
+source photo: a credited real photo of the Flatirons above Boulder at first light from the shot list in art/direction/13-photography.md, not the photo the Boulder city painting used, so the region art and the city art differ Choose a frame with no identifiable person: no real person's photo goes into FIBO (Part 13).
 style:
   style_medium: digital illustration
   artistic_style: World of Warcraft, hand-painted
@@ -47,7 +47,7 @@ fibo structured_prompt:
   style_medium: stylized hand-painted 3D game statue
   artistic_style: World of Warcraft, hand-painted
   text_render: none
-meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "a white dragon statue with gold horns on a red sandstone plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community.
+meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "a white dragon statue with gold horns on a red sandstone plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community. Before upload, confirm the picked still does not read as the franchise creature, because Meshy's Acceptable Use Policy rule 3 bars reference images with third-party art.
 
 NEVER (all three)
 black or near-black anywhere; a navy or dark ground; a sun disc; letters; a real person; a sacred place as decoration; franchise art as an input image (decision 44).
