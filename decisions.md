@@ -363,6 +363,23 @@ The brand's decision log. Any session appends its decisions here in its own PR (
 
 Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/progress.md` lists which unit holds which.
 
+80. **2026-11-28, Claude, under decision 4 (unit U10). The Prism tokens and the role map.** Applies decisions 68 and 69 to `tokens/brand_tokens.yaml`, `dist/tokens.css` and `dist/tokens.json`. Plan section 6 sets the palette, the gates and region mode; these are the calls it left open. `tokens/role-map.md` lists every role's old and new value.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Each role takes the Prism step nearest its old hue that does its job: mist for grounds, glow for fills under navy text, mark for decoration, ink for text. Neutral UI keeps its navy and teal tints; `accent-deep` stays the one shade. 25 of 42 roles change; 17 keep their values | `color` | One rule a consumer can predict, and names keep working | Restore the values from this PR's parent |
+    | `link` moves from State Red to Bluebird ink `#0568A4`; visited links take Columbine ink `#6D47B8` through `--cs-columbine-ink`, with no new role | `color.link` | Red means Fusion Canyon or danger, never a link. Keeping 42 roles keeps the count the website's sync test and brand#67 expect | Point `link` back at `@Red` |
+    | `community`, `brand-teal` take Hanging Lake ink; `brand-purple` and `bronze` take Columbine ink; `bronze-deep` takes navy; `pine` and the three washes take Meadow, Hanging Lake and Bluebird. `copper-wash` follows the link to Bluebird mist, though its name is v2's | `color` | Each keeps its job: a wash is the ground for its ink | Per role, from this PR's parent |
+    | The region roles become their slice's glow (Aspen Gold, Alpenglow, Bluebird) with navy text. Their 3:1 pairs as map dots go: a glow is never a lone mark. Map marks live in `region_mode` and are gated by the contrast matrix and the color-vision check | `color.region-*`, `region_mode` | Plan section 6 region mode; the old fills were stone-era (decision 64) | Restore the six roles |
+    | The night band flips: `night` is Bluebird mist, its text navy, `gold-on-night` Aspen Gold ink, `night-ceiling` navy. All seven carry `deprecated: v6.0.0`, a CSS comment and DTCG `$deprecated` | `color` | Decision 69 keeps the names one major | Remove the flag in v6 with the names |
+    | The State web step `primary-darker` is left out of `--co-web-*` by a `state_web_drop` list; `research/color/state.yaml` keeps it as read | `state_web_drop` | It is darker than navy (plan section 6) | Delete the list entry |
+    | The builder checks the matrix (every ink, navy included, and every mark on white, the 7 mists, `surface`, `surface-2` and `stone`; navy on every glow; mist lightness), region mode, and the map marks at 0.110 apart in five visions. It records OKLCH, the matrix and the distances and fails on drift. A `--self-test` breaks each gate in a copy | `tools/build_guide_data.py` | The house gates rule: one definition, a self-test with bad and clean samples | Revert the builder |
+    | The lint blocks on `tokens/` and the dist text files | `tools/verify.sh` | U10's done-when: 0 violations there | Drop the two `--block` lines |
+    | The CSS keyword navy is #000080, darker than State Blue. The lint caught it in this unit's own YAML; whys and region keys are worded so no CSS property meets the bare word, and the role map tells consumers to write `var(--cs-navy)` | `tokens/`, `role-map.md` | Navy is the floor; the keyword is under it | None needed |
+
+    - Measured: `tools/check_ink.py` over the shipped folders went from 55 findings in 5 files to 0. The matrix's 172 pairs clear their minimums; lowest ink 4.56 (Meadow ink on stone), lowest mark 3.04 (Alpenglow mark on stone). The map marks are 0.130 apart at worst (Fusion Canyon and Space Peak, grayscale), as the plan computed. Evidence: `docs/brand-update/units/U10.md`.
+    - Reverse: revert this decision's PR; the night set comes back from tag `v4.5.0` (decision 69).
+
 81. **2026-11-28, Claude (U12). The guide goes light only, before the tokens change.** Applies decision 69 to `guide/public/` ahead of U10, so the public guide never shows a half state.
 
     | Call | Where | Why | Reverse |

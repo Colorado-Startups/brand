@@ -13,12 +13,12 @@ Everything the [brand guide](https://colorado-startups.github.io/brand/) shows, 
 
 ## Tokens (`tokens.css`, `tokens.json`)
 
-The design tokens, built by `tools/build_guide_data.py` from `tokens/` (decision 51). The State of Colorado palette leads; every role name, space, radius, line and size value is the website's v2.
+The design tokens, built by `tools/build_guide_data.py` from `tokens/` (decisions 51, 68, 69 and 80). The Prism leads: seven hues in four steps on white, with navy the darkest color. Light only. Every role name, space, radius, line and size value is the website's v2; `tokens/role-map.md` gives each role's new value.
 
 | File | Holds |
 |---|---|
-| `tokens.css` | `:root` custom properties (`--co-*` State primaries, `--co-web-*` the State's 22 web steps (decision 56), `--c-*` roles, `--s-*`, `--r-*`, `--line-*`, `--size-*`, `--sh-*`, `--t-*`), then the night set under `prefers-color-scheme: dark` and `[data-theme="dark"]` |
-| `tokens.json` | The same tokens in the Design Tokens format (DTCG 2025.10), with each role's night value and contrast records in `$extensions` |
+| `tokens.css` | `:root` custom properties with `color-scheme: only light`: `--co-*` State primaries, `--co-web-*` the State's web steps minus the one darker than navy (21, decision 56), `--cs-*` the Prism (28 steps, light and navy), `--c-*` roles and aliases, `--s-*`, `--r-*`, `--line-*`, `--size-*`, `--sh-*`, `--t-*` and the statewide region mode; then one `[data-region]` block per region |
+| `tokens.json` | The same tokens in the Design Tokens format (DTCG 2025.10), with OKLCH, the role contrast records, the contrast matrix and the color-vision check in `$extensions` |
 
 ## Social cards (`social/`, 1280×640 JPEG)
 

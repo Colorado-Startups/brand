@@ -4,21 +4,27 @@
   python3 tools/build_guide_data.py           write the three files
   python3 tools/build_guide_data.py --check   exit 0 if all fresh, 1 if any is stale or a token rule fails,
                                               3 if PyYAML is missing (could not check)
+  python3 tools/build_guide_data.py --self-test   the token gates on today's sources and on altered copies
 
 brand.json is the one file the guide in guide/public/ renders. It reads data/, templates/kit.yaml, tokens/type.yaml,
 research/color/state.yaml, TRADEMARKS.md and the files in dist/. It never reads data/words.yaml's franchise lists,
 because the franchise gate scans dist/ and the built site. Its downloads list every file in dist/ but itself, one per line.
 
 The tokens come from tokens/brand_tokens.yaml, tokens/type.yaml and the State primaries in research/color/state.yaml.
-tokens.css is :root custom properties, a prefers-color-scheme block and a [data-theme="dark"] block. tokens.json is
-the same set in the Design Tokens format (DTCG 2025.10). The build fails if a recorded contrast ratio is not the
-ratio of its two colors, or is under its min (WCAG 2.2: 4.5 text, 3 large text and UI parts).
+tokens.css is :root custom properties (color-scheme: only light) and one [data-region] block per region; there is no
+dark theme (decision 69). tokens.json is the same set in the Design Tokens format (DTCG 2025.10). The build fails if a
+recorded OKLCH value, contrast ratio or color-vision distance is not the computed one; if a role pair is under its min;
+if any ink or mark in the contrast matrix is under 4.5 or 3 on a ground (plan section 6); or if two region map marks
+come closer than the separation minimum in normal vision, protan, deutan, tritan or grayscale. Its color math is
+tools/check_ink.py's, so the lint and the builder measure alike.
 
 Needs PyYAML; the other tools are stdlib only, so whoever changes a source reruns this in the same PR, as with the
 art (decision 21).
 """
 import hashlib
+import itertools
 import json
+import math
 import os
 import re
 import sys
@@ -133,6 +139,29 @@ def build(blobs):
 # ---- Tokens: tokens/brand_tokens.yaml, tokens/type.yaml and the State primaries -> dist/tokens.css and tokens.json ----
 
 GROUPS = (("space", "s"), ("radius", "r"), ("line", "line"), ("size", "size"), ("shadow", "sh"))  # after color, before type
+STEPS = ("mist", "glow", "mark", "ink")
+ROLE_KEYS = {"value", "why", "deprecated"}  # a night value is refused: light only (decision 69)
+REGION_VARS = ("region-fill", "region-ink", "region-ground", "on-region-fill")  # each is --cs-<name> in CSS
+# Color-vision simulation: Machado, Oliveira and Fernandes 2009, full severity, rows applied to linear sRGB.
+MACHADO = {
+    "protan": ((0.152286, 1.052583, -0.204868), (0.114503, 0.786281, 0.099216), (-0.003882, -0.048116, 1.051998)),
+    "deutan": ((0.367322, 0.860646, -0.227968), (0.280085, 0.672501, 0.047413), (-0.011820, 0.042940, 0.968881)),
+    "tritan": ((1.255528, -0.076749, -0.178779), (-0.078411, 0.930809, 0.147602), (0.004733, 0.691367, 0.303900)),
+}
+VISIONS = ("normal", "protan", "deutan", "tritan", "grayscale")
+_INK = []
+
+
+def ink_tool():
+    """tools/check_ink.py, the one home of the navy floor's color math (OKLCH, linear sRGB). Loaded by path, because
+    python3 -I leaves this folder off sys.path."""
+    if not _INK:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("check_ink", os.path.join(ROOT, "tools", "check_ink.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _INK.append(mod)
+    return _INK[0]
 
 
 def luminance(hx):
@@ -149,64 +178,214 @@ def contrast_ratio(a, b):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def color_value(value, primaries, where):
-    """'@Blue' is the State primary of that name; anything else must be #RRGGBB."""
+def rgb_of(hx):
+    return tuple(int(hx[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def seen_as(hx, vision):
+    """OKLab (L, a, b) of #RRGGBB as a reader with this vision sees it, clipped to the sRGB gamut."""
+    ink = ink_tool()
+    lin = [ink._lin(v / 255) for v in rgb_of(hx)]
+    if vision == "grayscale":
+        lin = [0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]] * 3
+    elif vision != "normal":
+        lin = [sum(k * v for k, v in zip(row, lin)) for row in MACHADO[vision]]
+    enc = [12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055 for v in (min(max(x, 0.0), 1.0) for x in lin)]
+    L, C, H = ink.oklch(tuple(255 * v for v in enc))
+    return L, C * math.cos(math.radians(H)), C * math.sin(math.radians(H))
+
+
+def color_value(value, primaries, where, steps=None):
+    """A spectrum step ('bluebird.ink', 'navy'), '@Blue' for the State primary of that name, or #RRGGBB."""
+    if steps and value in steps:
+        return steps[value]
     if value.startswith("@"):
         if value[1:] not in primaries:
             raise SystemExit(f"build_guide_data: {where}: no State primary named '{value[1:]}' in research/color/state.yaml")
         return primaries[value[1:]]
     if not HEX.fullmatch(value):
-        raise SystemExit(f"build_guide_data: {where}: '{value}' is not #RRGGBB in capitals or @Name")
+        raise SystemExit(f"build_guide_data: {where}: '{value}' is not a spectrum step, @Name or #RRGGBB in capitals")
     return value
 
 
-def check_contrast(rows, colors, theme):
-    """Every recorded ratio must be the computed ratio to two places, and must meet its min."""
+def spectrum(doc, primaries):
+    """Every step as {name: #RRGGBB}, each recorded OKLCH value checked against its color."""
+    sp, steps = doc["spectrum"], {}
+    entries = [(f"{hue}.{s}", h[s]) for hue, h in sp["hues"].items() for s in STEPS] + [(k, sp[k]) for k in ("light", "navy")]
+    for name, e in entries:
+        hx = color_value(e["hex"], primaries, f"spectrum.{name}")
+        L, C, H = ink_tool().oklch(rgb_of(hx))
+        got = [f"{L:.3f}", f"{C:.3f}", None if f"{C:.3f}" == "0.000" else f"{H:.1f}"]
+        rec = e["oklch"]
+        want = [f"{rec[0]:.3f}", f"{rec[1]:.3f}", None if rec[2] is None else f"{rec[2]:.1f}"]
+        if got != want:
+            raise SystemExit(f"build_guide_data: spectrum.{name} {hx}: recorded oklch {rec}, computed {got}")
+        steps[name] = hx
+    return steps
+
+
+def check_contrast(rows, colors):
+    """Every recorded role ratio must be the computed ratio to two places, and must meet its min."""
     for r in rows:
         for end in ("fg", "bg"):
             if r[end] not in colors:
-                raise SystemExit(f"build_guide_data: contrast ({theme}): '{r[end]}' is not a color role")
+                raise SystemExit(f"build_guide_data: contrast: '{r[end]}' is not a color role")
         got = contrast_ratio(colors[r["fg"]], colors[r["bg"]])
         if f"{got:.2f}" != f"{r['ratio']:.2f}":
-            raise SystemExit(f"build_guide_data: contrast ({theme}) {r['fg']} on {r['bg']}: recorded {r['ratio']}, computed {got:.2f}")
+            raise SystemExit(f"build_guide_data: contrast {r['fg']} on {r['bg']}: recorded {r['ratio']}, computed {got:.2f}")
         if got < r["min"]:
-            raise SystemExit(f"build_guide_data: contrast ({theme}) {r['fg']} on {r['bg']}: {got:.2f} is under {r['min']}")
+            raise SystemExit(f"build_guide_data: contrast {r['fg']} on {r['bg']}: {got:.2f} is under {r['min']}")
 
 
-def token_model():
-    doc, typ, state = load("tokens/brand_tokens.yaml"), load("tokens/type.yaml"), load("research/color/state.yaml")
+def contrast_matrix(doc, steps, roles):
+    """Every ink (navy included) and every mark on every ground, navy on every glow, and each mist's lightness.
+    Returns {fg: {bg: ratio}}; fails on any pair under its min (plan section 6, "Four steps per hue")."""
+    mx, hues = doc["matrix"], doc["spectrum"]["hues"]
+    lo, grounds, out, under = mx["min"], {}, {}, []
+    for g in mx["grounds"]:
+        if g not in steps and g not in roles:
+            raise SystemExit(f"build_guide_data: matrix ground '{g}' is not a spectrum step or a color role")
+        grounds[g] = steps.get(g) or roles[g]
+    pairs = [("navy", "ink", g) for g in grounds] + [(f"{h}.{s}", s, g) for h in hues for s in ("ink", "mark") for g in grounds]
+    pairs += [("navy", "navy-on-glow", f"{h}.glow") for h in hues]
+    for fg, kind, bg in pairs:
+        need = lo["navy-on-mist"] if fg == "navy" and bg.endswith(".mist") else lo[kind]
+        got = contrast_ratio(steps[fg], grounds.get(bg) or steps[bg])
+        out.setdefault(fg, {})[bg] = round(got, 2)
+        if got < need:
+            under.append(f"{fg} on {bg} {got:.2f} < {need}")
+    for h in hues:
+        L = ink_tool().oklch(rgb_of(steps[f"{h}.mist"]))[0]
+        if L < lo["mist-lightness"]:
+            under.append(f"{h}.mist lightness {L:.3f} < {lo['mist-lightness']}")
+    if under:
+        raise SystemExit("build_guide_data: contrast matrix: " + "; ".join(under))
+    return out
+
+
+def check_regions(doc, steps):
+    """Region mode: every value a spectrum step; text on the fill, and the ink on its ground and on white, at 4.5; the
+    map mark (or its keyline) at 3 on white."""
+    modes, lo = doc["region_mode"], doc["matrix"]["min"]
+    if "statewide" not in modes:
+        raise SystemExit("build_guide_data: region_mode needs statewide, the :root values")
+    for region, mode in modes.items():
+        for key, val in mode.items():
+            if val not in steps:
+                raise SystemExit(f"build_guide_data: region_mode.{region}.{key}: '{val}' is not a spectrum step")
+        missing = [k for k in REGION_VARS if k not in mode]
+        if missing:
+            raise SystemExit(f"build_guide_data: region_mode.{region} lacks {', '.join(missing)}")
+        checks = [(mode["on-region-fill"], mode["region-fill"], lo["ink"]), (mode["region-ink"], mode["region-ground"], lo["ink"]),
+                  (mode["region-ink"], "light", lo["ink"])]
+        if "map-mark" in mode:
+            checks += ([(mode["keyline"], "light", lo["mark"]), (mode["map-mark"], mode["keyline"], lo["mark"])]
+                       if "keyline" in mode else [(mode["map-mark"], "light", lo["mark"])])
+        for fg, bg, need in checks:
+            got = contrast_ratio(steps[fg], steps[bg])
+            if got < need:
+                raise SystemExit(f"build_guide_data: region_mode.{region}: {fg} on {bg} {got:.2f} is under {need}")
+
+
+def separation(doc, steps):
+    """The map marks stay apart in every vision: each recorded distance true to three places and at the minimum."""
+    sc = doc["separation_check"]
+    marks = {r: steps[m["map-mark"]] for r, m in doc["region_mode"].items() if "map-mark" in m}
+    want = {frozenset(p) for p in itertools.combinations(marks, 2)}
+    have = {frozenset(p.split("/")): p for p in sc["pairs"]}
+    if set(have) != want:
+        raise SystemExit(f"build_guide_data: separation_check.pairs must list each pair of map marks once: {sorted(marks)}")
+    worst = (9.0, "", "")
+    for pair, rec in sc["pairs"].items():
+        a, b = pair.split("/")
+        for vision in VISIONS:
+            got = math.dist(seen_as(marks[a], vision), seen_as(marks[b], vision))
+            if f"{got:.3f}" != f"{rec[vision]:.3f}":
+                raise SystemExit(f"build_guide_data: separation {pair} {vision}: recorded {rec[vision]}, computed {got:.3f}")
+            if got < sc["minimum"]:
+                raise SystemExit(f"build_guide_data: separation {pair} {vision}: {got:.3f} is under {sc['minimum']}")
+            worst = min(worst, (got, pair, vision))
+    return {"minimum": sc["minimum"], "visions": list(VISIONS), "marks": marks, "pairs": sc["pairs"],
+            "worst": {"distance": round(worst[0], 3), "pair": worst[1], "vision": worst[2]}}
+
+
+def token_model(doc=None, typ=None, state=None):
+    """The checked token set. The sources are read from disk unless given (the self-test passes altered copies)."""
+    doc = doc if doc is not None else load("tokens/brand_tokens.yaml")
+    typ = typ if typ is not None else load("tokens/type.yaml")
+    state = state if state is not None else load("research/color/state.yaml")
     primaries = {c["name"]: c["hex"].upper() for c in state["primary"]}
-    light, night = {}, {}
+    if "contrast-night" in doc:
+        raise SystemExit("build_guide_data: contrast-night is gone: light only (decision 69)")
+    steps = spectrum(doc, primaries)
+    roles = {}
     for name, c in doc["color"].items():
-        light[name] = color_value(c["light"], primaries, f"color.{name}.light")
-        night[name] = color_value(c["night"], primaries, f"color.{name}.night") if "night" in c else light[name]
+        if set(c) - ROLE_KEYS or "value" not in c:
+            raise SystemExit(f"build_guide_data: color.{name}: keys are value, why and deprecated (no night value: decision 69)")
+        roles[name] = color_value(c["value"], primaries, f"color.{name}", steps)
     for old, new in doc["alias"].items():
-        if new not in light:
+        if new not in roles:
             raise SystemExit(f"build_guide_data: alias {old} points at unknown color {new}")
-    check_contrast(doc["contrast"], light, "light")
-    check_contrast(doc["contrast-night"], night, "night")
-    return {"doc": doc, "type": typ["scale"], "state": state, "primaries": primaries, "light": light, "night": night}
+    check_contrast(doc["contrast"], roles)
+    matrix = contrast_matrix(doc, steps, roles)
+    check_regions(doc, steps)
+    sep = separation(doc, steps)
+    drop = doc.get("state_web_drop", {})
+    web = state.get("web", {})
+    if set(drop) - set(web):
+        raise SystemExit(f"build_guide_data: state_web_drop names a step research/color/state.yaml lacks: {sorted(set(drop) - set(web))}")
+    return {"doc": doc, "type": typ["scale"], "state": state, "primaries": primaries, "steps": steps, "roles": roles,
+            "web": {n: h.upper() for n, h in web.items() if n not in drop}, "matrix": matrix, "separation": sep}
+
+
+def summary(m):
+    """One line for the build log: the lowest pair of each kind and the closest map marks."""
+    lows = {}
+    for fg, row in m["matrix"].items():
+        kind = "mark" if fg.endswith(".mark") else "ink"
+        for bg, r in row.items():
+            if not bg.endswith(".glow"):
+                lows[kind] = min(lows.get(kind, (99, "")), (r, f"{fg} on {bg}"))
+    w = m["separation"]["worst"]
+    n = sum(len(row) for row in m["matrix"].values())
+    return (f"build_guide_data: contrast matrix {n} pairs at their min; lowest ink {lows['ink'][0]:.2f} ({lows['ink'][1]}), "
+            f"lowest mark {lows['mark'][0]:.2f} ({lows['mark'][1]}); map marks {w['distance']:.3f} apart at worst "
+            f"({w['pair']}, {w['vision']})")
 
 
 def css_name(s):
     return str(s).lower().replace(" ", "-")
 
 
+def css_step(name):
+    """'bluebird.ink' -> 'cs-bluebird-ink'; 'navy' -> 'cs-navy'."""
+    return "cs-" + name.replace(".", "-")
+
+
 def tokens_css(m):
-    doc = m["doc"]
+    doc, modes = m["doc"], m["doc"]["region_mode"]
     lines = ["/* Generated by tools/build_guide_data.py from tokens/brand_tokens.yaml, tokens/type.yaml and research/color/state.yaml. Do not edit. */",
-             ":root {", "  color-scheme: light;"]
+             "/* Light only (decision 69): no dark theme. Navy #001970 is the darkest color (decision 68). */",
+             ":root {", "  color-scheme: only light;"]
     lines += [f"  --co-{css_name(n)}: {h};" for n, h in m["primaries"].items()]
-    lines += [f"  --co-web-{n}: {h};" for n, h in m["state"].get("web", {}).items()]  # the State's web steps (decision 56)
-    lines += [f"  --c-{n}: {h};" for n, h in m["light"].items()]
+    lines += [f"  --co-web-{n}: {h};" for n, h in m["web"].items()]  # the State's web steps (decision 56), minus state_web_drop
+    lines += [f"  --{css_step(n)}: {h};" for n, h in m["steps"].items()]  # the Prism (decision 68)
+    live = [n for n, c in doc["color"].items() if "deprecated" not in c]
+    old = [n for n, c in doc["color"].items() if "deprecated" in c]
+    lines += [f"  --c-{n}: {m['roles'][n]};" for n in live]
+    if old:
+        lines.append(f"  /* Deprecated: the night band's names, light now (decision 69); removed in {doc['color'][old[0]]['deprecated']}. */")
+        lines += [f"  --c-{n}: {m['roles'][n]};" for n in old]
     for group, prefix in GROUPS:
         lines += [f"  --{prefix}-{n}: {v};" for n, v in doc[group].items()]
     lines += [f"  --t-{n}: {v};" for n, v in m["type"].items()]
-    lines += [f"  --c-{old}: var(--c-{new});" for old, new in doc["alias"].items()]
+    lines += [f"  --c-{old_name}: var(--c-{new});" for old_name, new in doc["alias"].items()]
+    lines.append("  /* Region mode: statewide here; each region below. */")
+    lines += [f"  --cs-{key}: var(--{css_step(modes['statewide'][key])});" for key in REGION_VARS]
     lines.append("}")
-    night = "\n".join(f"    --c-{n}: {h};" for n, h in m["night"].items() if h != m["light"][n])
-    lines += ["@media (prefers-color-scheme: dark) {", '  :root:not([data-theme="light"]) {', "    color-scheme: dark;", night, "  }", "}",
-              ':root[data-theme="dark"] {', "  color-scheme: dark;", night.replace("    --c-", "  --c-"), "}"]
+    for region, mode in modes.items():
+        if region != "statewide":
+            lines += [f'[data-region="{region}"] {{'] + [f"  --cs-{key}: var(--{css_step(mode[key])});" for key in REGION_VARS] + ["}"]
     return "\n".join(lines) + "\n"
 
 
@@ -255,24 +434,41 @@ def dtcg_shadow(css):
 
 
 def tokens_json(m):
-    doc = m["doc"]
+    doc, sp, modes = m["doc"], m["doc"]["spectrum"], m["doc"]["region_mode"]
     palette = {"$type": "color", "$description": "The State of Colorado primaries (research/color/state.yaml, decision 29)."}
     for c in m["state"]["primary"]:
         palette[css_name(c["name"])] = {"$value": dtcg_color(c["hex"].upper()), "$description": f"{c['name']}, PMS {c['pms']}"}
-    if m["state"].get("web"):
-        palette["web"] = {"$description": "The State's web steps (Digital Guidelines 1.8), decision 56.",
-                          **{n: {"$value": dtcg_color(h.upper())} for n, h in m["state"]["web"].items()}}
+    if m["web"]:
+        palette["web"] = {"$description": "The State's web steps (Digital Guidelines 1.8), decision 56, minus any darker than navy "
+                                          "(state_web_drop in tokens/brand_tokens.yaml).",
+                          **{n: {"$value": dtcg_color(h)} for n, h in m["web"].items()}}
+
+    def step(name, rec):
+        return {"$value": dtcg_color(m["steps"][name]), "$extensions": {EXT: {"oklch": rec["oklch"]}}}
+    spectrum_group = {"$type": "color", "$description": "The Prism (decision 68): seven hues in four steps (mist, glow, mark, ink), "
+                                                        "light and navy. Each step's OKLCH [lightness, chroma, hue] is under $extensions."}
+    for hue, h in sp["hues"].items():
+        spectrum_group[hue] = {"$description": h["name"], **{s: step(f"{hue}.{s}", h[s]) for s in STEPS}}
+    for k in ("light", "navy"):
+        spectrum_group[k] = {**step(k, sp[k]), "$description": sp[k]["name"]}
     color = {"$type": "color"}
     for name, c in doc["color"].items():
-        tok = {"$value": dtcg_color(m["light"][name]), "$description": c["why"]}
-        if m["night"][name] != m["light"][name]:
-            tok["$extensions"] = {EXT: {"night": dtcg_color(m["night"][name])}}
+        tok = {"$value": dtcg_color(m["roles"][name]), "$description": c["why"]}
+        if "deprecated" in c:
+            tok["$deprecated"] = f"Removed in {c['deprecated']} (decision 69)."
+        if c["value"] in m["steps"]:
+            tok["$extensions"] = {EXT: {"step": c["value"]}}
         color[name] = tok
-    alias = {"$type": "color", "$description": "Old names from the dark v1 palette; each points at a color role."}
+    alias = {"$type": "color", "$description": "Old names from the v1 palette; each points at a color role."}
     alias.update({old: {"$value": "{color." + new + "}"} for old, new in doc["alias"].items()})
-    out = {"$description": "Colorado Startups design tokens, v3, in the Design Tokens format (DTCG 2025.10). "
-                           "Each color's night (dark theme) value is under $extensions. Built by tools/build_guide_data.py.",
-           "palette": palette, "color": color, "alias": alias}
+    region = {"$type": "color", "$description": "Region mode: the statewide value, with each region's under $extensions modes. "
+                                                "In CSS, [data-region=\"<id>\"] sets them."}
+    for key in REGION_VARS:
+        region[key] = {"$value": "{spectrum." + modes["statewide"][key] + "}",
+                       "$extensions": {EXT: {"css": "--cs-" + key, "modes": {r: "{spectrum." + v[key] + "}" for r, v in modes.items() if r != "statewide"}}}}
+    out = {"$description": "Colorado Startups design tokens, v5 (the Prism), in the Design Tokens format (DTCG 2025.10). "
+                           "Light only (decision 69). Built by tools/build_guide_data.py.",
+           "palette": palette, "spectrum": spectrum_group, "color": color, "alias": alias, "region": region}
     for group in ("space", "radius", "line", "size"):
         out[group] = {"$type": "dimension", **{str(n): {"$value": dtcg_length(v)} for n, v in doc[group].items()}}
     out["shadow"] = {"$type": "shadow", **{n: {"$value": dtcg_shadow(v)} for n, v in doc["shadow"].items()}}
@@ -282,8 +478,11 @@ def tokens_json(m):
         typ[n] = ({"$type": "number", "$value": int(ch.group(1)), "$description": f"Characters per line (CSS {v})"} if ch
                   else {"$value": dtcg_length(v)})
     out["type"] = typ
-    pick = [[{k: r[k] for k in ("fg", "bg", "ratio", "min")} for r in doc[key]] for key in ("contrast", "contrast-night")]
-    out["$extensions"] = {EXT: {"contrast": {"light": pick[0], "night": pick[1]}}}
+    out["$extensions"] = {EXT: {
+        "contrast": [{k: r[k] for k in ("fg", "bg", "ratio", "min")} for r in doc["contrast"]],
+        "matrix": {"min": doc["matrix"]["min"], "grounds": doc["matrix"]["grounds"], "ratios": m["matrix"]},
+        "separation": m["separation"],
+    }}
     return json.dumps(out, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -301,7 +500,64 @@ def outputs():
     m = token_model()
     files = {"tokens.css": tokens_css(m), "tokens.json": tokens_json(m)}
     files["brand.json"] = dump(build({k: v.encode("utf-8") for k, v in files.items()}))
+    print(summary(m))
     return files
+
+
+def self_test():
+    """Known-clean: today's token sources pass every gate. Known-bad: each altered copy below must fail, with a
+    message naming the gate it broke. Nothing is written."""
+    import copy
+    base = (load("tokens/brand_tokens.yaml"), load("tokens/type.yaml"), load("research/color/state.yaml"))
+
+    def step(hx):  # a spectrum entry with its true OKLCH, so only the gate under test can fire
+        L, C, H = ink_tool().oklch(rgb_of(hx))
+        return {"hex": hx, "oklch": [round(L, 3), round(C, 3), round(H, 1)]}
+
+    def hue(d, name):
+        return d["spectrum"]["hues"][name]
+
+    def region(d, name):
+        return d["region_mode"][name]
+
+    def sep(d):
+        return d["separation_check"]
+
+    bad = [  # (what, how to break it, words the failure must contain)
+        ("a night value", lambda d: d["color"]["ground"].update(night="#FFFFFF"), "no night value"),
+        ("a contrast-night block", lambda d: d.update({"contrast-night": []}), "contrast-night"),
+        ("an OKLCH record that drifted", lambda d: hue(d, "meadow")["ink"]["oklch"].__setitem__(0, 0.6), "recorded oklch"),
+        ("a role ratio that drifted", lambda d: d["contrast"][0].update(ratio=15.0), "recorded"),
+        ("a role pair under its min", lambda d: d["contrast"][0].update(min=20), "is under 20"),
+        ("an ink under 4.5 on white", lambda d: hue(d, "alpenglow").update(ink=step("#D26600")), "contrast matrix"),
+        ("a mark under 3 on white", lambda d: hue(d, "columbine").update(mark=step("#B296FF")), "contrast matrix"),
+        ("navy under 4.5 on a glow", lambda d: hue(d, "red-rocks").update(glow=step("#DE565D")), "navy on red-rocks.glow"),
+        ("a mist too dark", lambda d: hue(d, "red-rocks").update(mist=step("#FAD2D2")), "red-rocks.mist"),
+        ("white text on a region glow", lambda d: region(d, "space-peak").update({"on-region-fill": "light"}), "region_mode.space-peak"),
+        ("a region value that is not a step", lambda d: region(d, "fusion-canyon").update({"region-ink": "#C3002F"}), "not a spectrum step"),
+        ("map marks under the minimum", lambda d: sep(d).update(minimum=0.2), "is under 0.2"),
+        ("a separation record that drifted", lambda d: sep(d)["pairs"]["fusion-canyon/space-peak"].update(grayscale=0.2), "recorded"),
+        ("a missing map-mark pair", lambda d: sep(d)["pairs"].pop("photon-mountain/space-peak"), "each pair"),
+        ("a State web drop with no such step", lambda d: d["state_web_drop"].update({"primary-darkest": "test"}), "state_web_drop"),
+    ]
+    errors = []
+    try:
+        token_model(*copy.deepcopy(base))
+    except SystemExit as exc:
+        errors.append(f"clean sources failed: {exc}")
+    for what, breaks, words in bad:
+        doc = copy.deepcopy(base[0])
+        breaks(doc)
+        try:
+            token_model(doc, *copy.deepcopy(base[1:]))
+            errors.append(f"{what}: passed, should fail")
+        except SystemExit as exc:
+            if words not in str(exc):
+                errors.append(f"{what}: failed for another reason: {exc}")
+    for e in errors:
+        print("build_guide_data self-test:", e)
+    print("build_guide_data self-test:", "pass" if not errors else f"FAIL ({len(errors)})", f"(1 clean, {len(bad)} bad)")
+    return 1 if errors else 0
 
 
 def main(argv):
@@ -310,6 +566,8 @@ def main(argv):
     except ImportError:
         print("build_guide_data: PyYAML is missing; could not build or check", file=sys.stderr)
         return 3
+    if argv == ["--self-test"]:
+        return self_test()
     files = outputs()
     stale = 0
     for name, text in files.items():
