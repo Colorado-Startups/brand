@@ -9,7 +9,7 @@
 
 ## Guide data (`brand.json`)
 
-Everything the [brand guide](https://colorado-startups.github.io/brand/) shows, one top-level key per line, with each image's sha256. Built by `tools/build_guide_data.py` (decision 47).
+Everything the [brand guide](https://colorado-startups.github.io/brand/) shows, one top-level key per line, with each image's sha256. The `downloads` list puts one file per line, so two PRs that add files do not conflict. Built by `tools/build_guide_data.py` (decision 47).
 
 ## Tokens (`tokens.css`, `tokens.json`)
 
