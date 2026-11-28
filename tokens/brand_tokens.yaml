@@ -1,76 +1,155 @@
-# Colorado Startups design tokens, v3. The one source of dist/tokens.css and dist/tokens.json.
-# Built by tools/build_guide_data.py. Edit here, never in dist/.
+# Colorado Startups design tokens, v5: the Prism. The one source of dist/tokens.css and dist/tokens.json.
+# Built by tools/build_guide_data.py. Edit here, never in dist/. Plan: docs/brand-update-plan.md section 6.
 #
-# Direction (decision 29): the State of Colorado palette leads the UI. A value written "@Blue" is the State primary
-# of that name in research/color/state.yaml; any other value is a tint or shade of one primary, named in its why.
-# The forge glow and the fantasy twist stay in the art, so no token here is gold-on-white or a glow color.
+# Direction (decisions 68 and 69): white light is the source, and navy #001970 (State Blue) is the darkest color
+# anywhere. Seven hues named for Colorado come in four steps: mist for grounds, glow for fills under navy text, mark
+# for chart marks, icons, borders and large text, and ink for text. Light only: there is no dark theme.
 #
-# Role names, space, radius, line and size values are v2's (baseline/v2/brand_tokens.yaml), so the website's code
-# keeps working. Only color values changed. The type scale is v2's, carried in tokens/type.yaml.
+# A value is a spectrum step ("bluebird.ink", "light", "navy"), a State primary ("@Red", from
+# research/color/state.yaml) or #RRGGBB in capitals. Role, space, radius, line and size names are v2's
+# (baseline/v2/brand_tokens.yaml), so consumers' code keeps working. tokens/role-map.md maps every role's old value
+# to its new one (decision 80).
 #
-# Each color role has light, optional night (the dark theme; the guide's night theme in guide/public/guide.css) and
-# a one-line why. A role with no night value keeps its light value in the dark theme. The contrast blocks record
-# the WCAG 2.2 ratio of every text and UI pairing; the builder recomputes each one and fails on any drift or any
-# ratio under its min (4.5 for text, 3 for large text and UI parts).
-#
-# Not carried over from v2: the texture block. It limits art tiles that the website draws itself, and the art is
-# not a token. The website keeps its own limits next to its tiles.
+# The builder recomputes every recorded OKLCH value, contrast ratio and color-vision distance and fails on any drift.
+# It also fails on any role pair under its min, any matrix pair under its min, and any map-mark pair under the
+# separation minimum.
+
+# The Prism (decision 68). oklch is [lightness, chroma, hue in degrees] to 3, 3 and 1 places; a hue with no chroma is
+# null. State Red, State Yellow and State Blue stay exact, so those steps name the State primary.
+spectrum:
+  hues:
+    red-rocks:
+      name: Red Rocks
+      mist: {hex: "#FEEFEF", oklch: [0.964, 0.016, 17.4]}
+      glow: {hex: "#FD7276", oklch: [0.720, 0.170, 20.6]}
+      mark: {hex: "#DE565D", oklch: [0.633, 0.170, 20.4]}
+      ink:  {hex: "@Red",    oklch: [0.517, 0.208, 20.7]}
+    alpenglow:
+      name: Alpenglow
+      mist: {hex: "#FEF0E9", oklch: [0.964, 0.018, 48.5]}
+      glow: {hex: "#FF9B5A", oklch: [0.781, 0.144, 52.1]}
+      mark: {hex: "#D26600", oklch: [0.629, 0.162, 51.9]}
+      ink:  {hex: "#9A4901", oklch: [0.500, 0.128, 51.7]}
+    aspen-gold:
+      name: Aspen Gold
+      mist: {hex: "#FAF3DD", oklch: [0.964, 0.030, 92.3]}
+      glow: {hex: "@Yellow", oklch: [0.875, 0.179, 92.7]}
+      mark: {hex: "#9E8107", oklch: [0.613, 0.124, 92.7]}
+      ink:  {hex: "#786101", oklch: [0.501, 0.102, 92.5]}
+    meadow:
+      name: Meadow
+      mist: {hex: "#E8F9E7", oklch: [0.965, 0.030, 143.8]}
+      glow: {hex: "#75E07C", oklch: [0.819, 0.169, 145.1]}
+      mark: {hex: "#269836", oklch: [0.597, 0.169, 145.0]}
+      ink:  {hex: "#03791F", oklch: [0.501, 0.156, 145.0]}
+    hanging-lake:
+      name: Hanging Lake
+      mist: {hex: "#DDFAFA", oklch: [0.964, 0.030, 196.7]}
+      glow: {hex: "#14DFE0", oklch: [0.819, 0.138, 195.4]}
+      mark: {hex: "#059394", oklch: [0.601, 0.102, 195.6]}
+      ink:  {hex: "#067272", oklch: [0.500, 0.084, 194.8]}
+    bluebird:
+      name: Bluebird
+      mist: {hex: "#EBF5FE", oklch: [0.965, 0.016, 245.1]}
+      glow: {hex: "#71BFFF", oklch: [0.780, 0.120, 245.0]}
+      mark: {hex: "#0689D7", oklch: [0.609, 0.152, 245.1]}
+      ink:  {hex: "#0568A4", oklch: [0.500, 0.124, 244.9]}
+    columbine:
+      name: Columbine
+      mist: {hex: "#F4F1FF", oklch: [0.965, 0.019, 295.9]}
+      glow: {hex: "#B296FF", oklch: [0.740, 0.150, 294.7]}
+      mark: {hex: "#926FE3", oklch: [0.629, 0.170, 295.0]}
+      ink:  {hex: "#6D47B8", oklch: [0.500, 0.171, 295.0]}
+  light: {name: Light, hex: "#FFFFFF", oklch: [1.000, 0.000, null]}
+  navy:  {name: Navy, hex: "@Blue", oklch: [0.277, 0.150, 263.6]}
+
+# The step gates (plan section 6, "Four steps per hue"), checked on every build. Every ink, navy included, and every
+# mark is measured on every ground below; the pairs are written to dist/tokens.json.
+matrix:
+  grounds: [light, red-rocks.mist, alpenglow.mist, aspen-gold.mist, meadow.mist, hanging-lake.mist, bluebird.mist,
+            columbine.mist, surface, surface-2, stone]
+  min: {ink: 4.5, mark: 3, navy-on-glow: 4.5, navy-on-mist: 13.6, mist-lightness: 0.95}
+
+# Region mode (plan section 6). One set of names that each region fills, so one component works everywhere:
+# dist/tokens.css sets --cs-<key> to the statewide values on :root and to each region's under [data-region="<id>"].
+# region-fill carries on-region-fill text; region-ink is text and the region's map mark unless map-mark says
+# otherwise. A map mark with a keyline is drawn inside that keyline. Every value is a spectrum step.
+region_mode:
+  statewide:       {region-fill: navy, on-region-fill: light, region-ink: navy, region-ground: light}
+  photon-mountain: {region-fill: aspen-gold.glow, on-region-fill: navy, region-ink: aspen-gold.ink, region-ground: aspen-gold.mist, map-mark: aspen-gold.glow, keyline: navy}
+  fusion-canyon:   {region-fill: alpenglow.glow, on-region-fill: navy, region-ink: red-rocks.ink, region-ground: alpenglow.mist, map-mark: red-rocks.mark}
+  space-peak:      {region-fill: bluebird.glow, on-region-fill: navy, region-ink: columbine.ink, region-ground: columbine.mist, map-mark: columbine.ink}
+
+# The three map marks must stay apart for every reader (plan section 6, "Accessibility of the palette"). Pairwise
+# OKLab distance in normal vision; in protan, deutan and tritan simulation (Machado, Oliveira and Fernandes 2009
+# matrices at full severity, on linear sRGB); and in grayscale (WCAG relative luminance). The bar is the repo's own
+# 0.110, from the separation check that data/world.yaml carried until decision 84 (tag v4.5.0).
+separation_check:
+  minimum: 0.110
+  pairs:
+    photon-mountain/fusion-canyon: {normal: 0.318, protan: 0.331, deutan: 0.263, tritan: 0.261, grayscale: 0.262}
+    photon-mountain/space-peak:    {normal: 0.508, protan: 0.486, deutan: 0.520, tritan: 0.378, grayscale: 0.392}
+    fusion-canyon/space-peak:      {normal: 0.267, protan: 0.203, deutan: 0.280, tritan: 0.272, grayscale: 0.130}
+
+# State web steps (research/color/state.yaml web) left out of --co-web-*, each with its reason.
+state_web_drop:
+  primary-darker: "Darker than navy, so it fails the navy floor (plan section 6); primary-dark, State Blue, is the darkest web step kept."
 
 color:
   # Grounds and surfaces
-  ground:         {light: "#FFFFFF", night: "#000A33", why: "Page ground: white, as on the State's own pages; night is State Blue taken to near black."}
-  surface:        {light: "#F2F4F8", night: "#061450", why: "Panels and cards: a 5% tint of State Blue on white; a deeper Blue at night."}
-  surface-2:      {light: "#E6E8F1", night: "#0D1F66", why: "Raised surface, hover and section band: a 10% tint of State Blue; one step lighter than surface at night."}
-  rule:           {light: "#D6DAE8", night: "#26357A", why: "Decorative rules only, never a UI boundary: a 16% tint of State Blue; the guide's night line."}
-  border:         {light: "#6675A9", night: "#7482C2", why: "Form fields and UI boundaries: a 60% tint of State Blue, dark enough for 3:1 on every ground."}
+  ground:         {value: light, why: "Page ground: white, the source of every color."}
+  surface:        {value: "#F2F4F8", why: "Panels and cards: a 5% tint of navy on white."}
+  surface-2:      {value: "#E6E8F1", why: "Raised surface, hover and section band: a 10% tint of navy."}
+  rule:           {value: "#D6DAE8", why: "Decorative rules only, never a UI boundary: a 16% tint of navy."}
+  border:         {value: "#6675A9", why: "Form fields and UI boundaries: a 60% tint of State Blue, dark enough for 3:1 on every ground."}
   # Text
-  text:           {light: "@Blue", night: "#F4F6FF", why: "Body text: State Blue; the guide's near-white ink at night."}
-  text-dim:       {light: "#384C8F", night: "#B8C2E8", why: "Secondary text: a 78% tint of State Blue; the guide's muted ink at night."}
+  text:           {value: navy, why: "Body text: navy, State Blue, the darkest color anywhere."}
+  text-dim:       {value: "#384C8F", why: "Secondary text: a 78% tint of navy."}
   # Accent
-  accent:         {light: "@Yellow", why: "Fill for buttons and highlights: State Yellow, always behind Blue text and never text on white."}
-  accent-deep:    {light: "#E0B800", why: "Pressed accent: State Yellow at 88% brightness."}
-  on-accent:      {light: "@Blue", why: "Text on Yellow: State Blue, the pairing the State guide sets for Yellow."}
+  accent:         {value: aspen-gold.glow, why: "Fill for buttons and highlights: Aspen Gold glow, State Yellow, always behind navy text and never text on white."}
+  accent-deep:    {value: "#E0B800", why: "Pressed accent: Aspen Gold glow at 88% brightness."}
+  on-accent:      {value: navy, why: "Text on the accent: navy, the pairing the State guide sets for Yellow."}
   # Links and status
-  link:           {light: "@Red", night: "@Yellow", why: "Links: State Red, underlined at rest so color is never the only cue; State Yellow at night."}
-  community:      {light: "@Right Mountain Teal", night: "#86A2B2", why: "Community links and tags: State Right Mountain Teal, set apart from the Red links; a 60% tint at night."}
-  fire:           {light: "@Red", night: "#DE738D", why: "Warm accent for decoration and large text; the forge glow itself stays in the art (decision 29)."}
-  focus:          {light: "@Blue", night: "@Yellow", why: "Keyboard focus ring: State Blue on light grounds, State Yellow at night."}
-  danger:         {light: "@Red", night: "#E48CA1", why: "Form errors: State Red, always shown with words or an icon; a 55% tint toward white at night."}
-  # Night band: the dark footer and city-lights sections, dark in both themes
-  night:          {light: "#000A33", night: "#00061F", why: "Dark band for footers and city lights: State Blue at 45% brightness; deeper in the night theme so the band still shows."}
-  on-night:       {light: "#FFFFFF", why: "Text on the night band: white."}
-  on-night-dim:   {light: "#B8C2E8", why: "Secondary text on the night band: the guide's muted night ink."}
-  gold-on-night:  {light: "@Yellow", why: "Links and accents on the night band: State Yellow (the name is v2's)."}
-  focus-on-night: {light: "@Yellow", why: "Keyboard focus ring on the night band: State Yellow."}
-  danger-on-night: {light: "#E48CA1", why: "Errors on the night band: State Red tinted 55% toward white."}
-  night-ceiling:  {light: "@Blue", why: "Lightest pixel a night-stone tile may paint, decoration only: State Blue."}
+  link:           {value: bluebird.ink, why: "Links: Bluebird ink, underlined at rest so color is never the only cue; red now means Fusion Canyon or danger, never a link. Visited links take Columbine ink, --cs-columbine-ink."}
+  community:      {value: hanging-lake.ink, why: "Community links and tags: Hanging Lake ink, the teal that follows State Right Mountain Teal, set apart from the Bluebird links."}
+  fire:           {value: red-rocks.ink, why: "Warm accent for decoration and large text: Red Rocks ink, State Red."}
+  focus:          {value: navy, why: "Keyboard focus ring: navy on every ground."}
+  danger:         {value: red-rocks.ink, why: "Form errors: Red Rocks ink, State Red, always shown with words or an icon."}
+  # Night band: kept for one major so the website's token sync test finds the names, now light (decision 69)
+  night:          {value: bluebird.mist, deprecated: v6.0.0, why: "Deprecated. Was the dark footer band; now a light band in Bluebird mist."}
+  on-night:       {value: navy, deprecated: v6.0.0, why: "Deprecated. Text on the band: navy."}
+  on-night-dim:   {value: "#384C8F", deprecated: v6.0.0, why: "Deprecated. Secondary text on the band: the text-dim value."}
+  gold-on-night:  {value: aspen-gold.ink, deprecated: v6.0.0, why: "Deprecated. Links and accents on the band: Aspen Gold ink, the gold that reads as text on a light ground."}
+  focus-on-night: {value: navy, deprecated: v6.0.0, why: "Deprecated. Keyboard focus ring on the band: navy."}
+  danger-on-night: {value: red-rocks.ink, deprecated: v6.0.0, why: "Deprecated. Errors on the band: Red Rocks ink."}
+  night-ceiling:  {value: navy, deprecated: v6.0.0, why: "Deprecated. Was the lightest pixel a night tile might paint; navy is now the darkest pixel anything may paint."}
   # Logo context
-  brand-teal:     {light: "@Right Mountain Teal", why: "Logo context only: State Right Mountain Teal stands in for the 2014 teal; logo files carry their own colors."}
-  brand-purple:   {light: "@Purple", why: "Logo context only: State Purple stands in for the 2014 purple; logo files carry their own colors."}
+  brand-teal:     {value: hanging-lake.ink, why: "Logo context only: Hanging Lake ink stands in for the 2014 teal; logo files carry their own colors."}
+  brand-purple:   {value: columbine.ink, why: "Logo context only: Columbine ink stands in for the 2014 purple; logo files carry their own colors."}
   # World materials (v2, L12)
-  stone:          {light: "#E3E9ED", night: "#0A1A5C", why: "Carved stone face for lintels and stone panels: a 14% tint of State Right Mountain Teal."}
-  stone-edge:     {light: "#AEC1CB", night: "#3A4A8F", why: "Carved edge and the ledge under stone, decoration only: a 40% tint of State Right Mountain Teal."}
-  bronze:         {light: "@Purple", why: "Secondary buttons and plaques: State Purple, the warmest State hue after Red."}
-  bronze-deep:    {light: "#4E2A43", why: "Bronze ledge and pressed bronze: State Purple at 72% brightness."}
-  on-bronze:      {light: "#FFFFFF", why: "Text on bronze: white."}
-  accent-ledge:   {light: "#B29200", why: "The forged ledge under Yellow, decoration only: State Yellow at 70% brightness."}
-  molten:         {light: "#FFE673", why: "Highlight in gradients: State Yellow tinted 45% toward white."}
-  brass:          {light: "@Left Mountain Green", why: "Gears and rivets, decoration only: State Left Mountain Green, the olive that reads as brass."}
+  stone:          {value: "#E3E9ED", why: "Carved stone face for lintels and stone panels, and the darkest ground in use: a 14% tint of State Right Mountain Teal."}
+  stone-edge:     {value: "#AEC1CB", why: "Carved edge and the ledge under stone, decoration only: a 40% tint of State Right Mountain Teal."}
+  bronze:         {value: columbine.ink, why: "Secondary buttons and plaques with white text: Columbine ink, in the hue family of the State Purple it replaces."}
+  bronze-deep:    {value: navy, why: "Bronze ledge and pressed bronze: navy, the darkest color."}
+  on-bronze:      {value: light, why: "Text on bronze: white."}
+  accent-ledge:   {value: aspen-gold.mark, why: "The ledge under the accent, decoration only: Aspen Gold mark."}
+  molten:         {value: aspen-gold.mist, why: "Highlight end of a gold gradient, which runs from glow to mist inside one hue: Aspen Gold mist."}
+  brass:          {value: aspen-gold.mark, why: "Gears and rivets, decoration only: Aspen Gold mark, the olive gold that reads as brass."}
   # Tag washes: a light ground paired with one ink, for badges
-  sky-wash:       {light: "#EBF0F2", night: "#101E26", why: "Badge ground for community ink: a 10% tint of State Right Mountain Teal; the same Teal at 30% brightness at night."}
-  copper-wash:    {light: "#FAEBEE", night: "#37000D", why: "Badge ground for link ink: an 8% tint of State Red; the same Red at 28% brightness at night."}
-  pine:           {light: "@Tree Green", night: "#87A692", why: "Ink for nature and green status: State Tree Green; a 55% tint at night."}
-  pine-wash:      {light: "#E9EFEB", night: "#0B1C11", why: "Badge ground for pine ink: a 10% tint of State Tree Green; the same Green at 30% brightness at night."}
-  # Regions (decision 64): each region's crest field, for map dots, region bands and chips. A fill, never text;
-  # the region's name always rides beside it in text ink. Hue from the crest's painted field (dist/crests/).
-  region-photon-mountain:    {light: "#4A2C84", night: "#A58FE6", why: "Photon Mountain's fluorite violet: the crest field's hue (painted median #1E0F54), lifted to the stone proposal so it stays apart from State Blue text; a light violet at night."}
-  on-region-photon-mountain: {light: "#FFFFFF", night: "#000A33", why: "Ink on Photon Mountain's fill: white; the night ground on the night fill."}
-  region-space-peak:         {light: "#C67273", night: "#E8A3B4", why: "Space Peak's granite pink: the crest field's painted median; a lighter pink at night."}
-  on-region-space-peak:      {light: "#000A33", night: "#000A33", why: "Ink on Space Peak's fill: the night ground, because State Blue reaches only 4.41 on it."}
-  region-fusion-canyon:      {light: "#7A2A1E", night: "#D9703F", why: "Fusion Canyon's Stout red: the crest field's hue (painted median #6F2117), one step lighter; an ember orange at night so it stays apart from Space Peak's pink."}
-  on-region-fusion-canyon:   {light: "#FFFFFF", night: "#000A33", why: "Ink on Fusion Canyon's fill: white; the night ground on the night fill."}
+  sky-wash:       {value: hanging-lake.mist, why: "Badge ground for community ink: Hanging Lake mist."}
+  copper-wash:    {value: bluebird.mist, why: "Badge ground for link ink: Bluebird mist, since the link moved to Bluebird; the name is v2's."}
+  pine:           {value: meadow.ink, why: "Ink for nature and green status: Meadow ink."}
+  pine-wash:      {value: meadow.mist, why: "Badge ground for pine ink: Meadow mist."}
+  # Regions: each region's fill, for region bands and chips with navy text on top. A fill, never text and never a
+  # lone map mark; the region's name always rides beside it. Map marks and region inks are in region_mode above.
+  region-photon-mountain:    {value: aspen-gold.glow, why: "Photon Mountain's fill: Aspen Gold glow, its slice of the spectrum (white and Aspen Gold)."}
+  on-region-photon-mountain: {value: navy, why: "Navy text on Photon Mountain's fill."}
+  region-space-peak:         {value: bluebird.glow, why: "Space Peak's fill: Bluebird glow, its slice of the spectrum (Bluebird and Columbine)."}
+  on-region-space-peak:      {value: navy, why: "Navy text on Space Peak's fill."}
+  region-fusion-canyon:      {value: alpenglow.glow, why: "Fusion Canyon's fill: Alpenglow glow, its slice of the spectrum (Red Rocks and Alpenglow)."}
+  on-region-fusion-canyon:   {value: navy, why: "Navy text on Fusion Canyon's fill."}
 
-# Old names from the dark v1 palette, kept as v2 kept them so lane code written against them still renders.
+# Old names from the v1 palette, kept as v2 kept them so lane code written against them still renders.
 alias:
   deepstone: ground
   granite: surface
@@ -119,121 +198,59 @@ size:
   check: "1.25rem"         # checkbox and radio box: rem, never the control font's em
   wrap: "1180px"           # widest content column
 
-# Shadows. glow is State Blue, not the v2 gold. The ledges are solid, the chunky painted depth of the world art, and name
-# a color token, so they follow the theme. A shadow may use a length from size and a color from color by var().
+# Shadows: navy at 8 to 16% alpha, never black (plan section 6). The ledges are solid, the chunky painted depth of the
+# world art, and name a color token. A shadow may use a length from size and a color from color by var().
 shadow:
   glow: "0 10px 30px rgb(0 25 112 / 0.16)"          # soft lift under raised items
   edge: "inset 0 1px 0 rgb(255 255 255 / 0.6)"      # lit top edge on panels
   ledge: "0 var(--size-ledge) 0 var(--c-stone-edge)"          # under carved stone
-  ledge-gold: "0 var(--size-ledge) 0 var(--c-accent-ledge)"   # under forged gold (State Yellow)
-  ledge-bronze: "0 var(--size-ledge) 0 var(--c-bronze-deep)"  # under hammered bronze
+  ledge-gold: "0 var(--size-ledge) 0 var(--c-accent-ledge)"   # under forged gold (Aspen Gold)
+  ledge-bronze: "0 var(--size-ledge) 0 var(--c-bronze-deep)"  # under bronze (navy)
 
-contrast:  # light theme: every text and UI pairing the components use; min 4.5 for text, 3 for large text and UI parts
+contrast:  # every text and UI pairing the components use; min 4.5 for text, 3 for large text and UI parts
   - { fg: text, bg: ground, ratio: 15.29, min: 4.5 }
   - { fg: text-dim, bg: ground, ratio: 8.08, min: 4.5 }
-  - { fg: link, bg: ground, ratio: 6.25, min: 4.5 }
-  - { fg: community, bg: ground, ratio: 6.41, min: 4.5 }
+  - { fg: link, bg: ground, ratio: 5.96, min: 4.5 }
+  - { fg: community, bg: ground, ratio: 5.74, min: 4.5 }
   - { fg: text, bg: surface, ratio: 13.89, min: 4.5 }
   - { fg: text-dim, bg: surface, ratio: 7.34, min: 4.5 }
-  - { fg: link, bg: surface, ratio: 5.67, min: 4.5 }
-  - { fg: community, bg: surface, ratio: 5.82, min: 4.5 }
+  - { fg: link, bg: surface, ratio: 5.41, min: 4.5 }
+  - { fg: community, bg: surface, ratio: 5.21, min: 4.5 }
   - { fg: text, bg: surface-2, ratio: 12.51, min: 4.5 }
   - { fg: text-dim, bg: surface-2, ratio: 6.61, min: 4.5 }
-  - { fg: link, bg: surface-2, ratio: 5.11, min: 4.5 }
-  - { fg: community, bg: surface-2, ratio: 5.24, min: 4.5 }
+  - { fg: link, bg: surface-2, ratio: 4.88, min: 4.5 }
+  - { fg: community, bg: surface-2, ratio: 4.70, min: 4.5 }
   - { fg: text, bg: stone, ratio: 12.49, min: 4.5 }
   - { fg: text-dim, bg: stone, ratio: 6.60, min: 4.5 }
-  - { fg: link, bg: stone, ratio: 5.10, min: 4.5 }
-  - { fg: community, bg: stone, ratio: 5.23, min: 4.5 }
+  - { fg: link, bg: stone, ratio: 4.87, min: 4.5 }
+  - { fg: community, bg: stone, ratio: 4.69, min: 4.5 }
   - { fg: danger, bg: ground, ratio: 6.25, min: 4.5 }
   - { fg: danger, bg: surface, ratio: 5.67, min: 4.5 }
+  - { fg: danger, bg: surface-2, ratio: 5.11, min: 4.5 }
   - { fg: danger, bg: stone, ratio: 5.10, min: 4.5 }
   - { fg: fire, bg: ground, ratio: 6.25, min: 3 }
   - { fg: fire, bg: surface, ratio: 5.67, min: 3 }
   - { fg: on-accent, bg: accent, ratio: 10.47, min: 4.5 }
-  - { fg: on-accent, bg: molten, ratio: 12.25, min: 4.5 }
+  - { fg: on-accent, bg: molten, ratio: 13.79, min: 4.5 }
   - { fg: on-accent, bg: accent-deep, ratio: 8.03, min: 4.5 }
-  - { fg: on-bronze, bg: bronze, ratio: 8.70, min: 4.5 }
-  - { fg: on-bronze, bg: bronze-deep, ratio: 12.10, min: 4.5 }
-  - { fg: ground, bg: link, ratio: 6.25, min: 4.5 }
-  - { fg: ground, bg: community, ratio: 6.41, min: 4.5 }
-  - { fg: on-night, bg: night, ratio: 19.24, min: 4.5 }
-  - { fg: on-night-dim, bg: night, ratio: 10.92, min: 4.5 }
-  - { fg: gold-on-night, bg: night, ratio: 13.17, min: 4.5 }
-  - { fg: danger-on-night, bg: night, ratio: 7.85, min: 4.5 }
-  - { fg: on-night, bg: night-ceiling, ratio: 15.29, min: 4.5 }
-  - { fg: on-night-dim, bg: night-ceiling, ratio: 8.68, min: 4.5 }
-  - { fg: community, bg: sky-wash, ratio: 5.58, min: 4.5 }
-  - { fg: link, bg: copper-wash, ratio: 5.41, min: 4.5 }
-  - { fg: pine, bg: pine-wash, ratio: 6.68, min: 4.5 }
+  - { fg: on-bronze, bg: bronze, ratio: 6.47, min: 4.5 }
+  - { fg: on-bronze, bg: bronze-deep, ratio: 15.29, min: 4.5 }
+  - { fg: ground, bg: link, ratio: 5.96, min: 4.5 }
+  - { fg: ground, bg: community, ratio: 5.74, min: 4.5 }
+  - { fg: on-night, bg: night, ratio: 13.86, min: 4.5 }
+  - { fg: on-night-dim, bg: night, ratio: 7.32, min: 4.5 }
+  - { fg: gold-on-night, bg: night, ratio: 5.42, min: 4.5 }
+  - { fg: danger-on-night, bg: night, ratio: 5.66, min: 4.5 }
+  - { fg: community, bg: sky-wash, ratio: 5.23, min: 4.5 }
+  - { fg: link, bg: copper-wash, ratio: 5.40, min: 4.5 }
+  - { fg: pine, bg: pine-wash, ratio: 5.09, min: 4.5 }
   - { fg: border, bg: ground, ratio: 4.48, min: 3 }
   - { fg: border, bg: surface, ratio: 4.07, min: 3 }
   - { fg: border, bg: stone, ratio: 3.66, min: 3 }
   - { fg: focus, bg: ground, ratio: 15.29, min: 3 }
   - { fg: focus, bg: surface, ratio: 13.89, min: 3 }
   - { fg: focus, bg: stone, ratio: 12.49, min: 3 }
-  - { fg: focus-on-night, bg: night, ratio: 13.17, min: 3 }
-  - { fg: on-region-photon-mountain, bg: region-photon-mountain, ratio: 10.58, min: 4.5 }
-  - { fg: on-region-space-peak, bg: region-space-peak, ratio: 5.55, min: 4.5 }
-  - { fg: on-region-fusion-canyon, bg: region-fusion-canyon, ratio: 9.64, min: 4.5 }
-  - { fg: region-photon-mountain, bg: ground, ratio: 10.58, min: 3 }
-  - { fg: region-space-peak, bg: ground, ratio: 3.47, min: 3 }
-  - { fg: region-fusion-canyon, bg: ground, ratio: 9.64, min: 3 }
-  - { fg: region-photon-mountain, bg: surface, ratio: 9.61, min: 3 }
-  - { fg: region-space-peak, bg: surface, ratio: 3.15, min: 3 }
-  - { fg: region-fusion-canyon, bg: surface, ratio: 8.76, min: 3 }
-
-contrast-night:  # night theme: the same pairs on the night values (a role with no night value keeps its light one)
-  - { fg: text, bg: ground, ratio: 17.85, min: 4.5 }
-  - { fg: text-dim, bg: ground, ratio: 10.92, min: 4.5 }
-  - { fg: link, bg: ground, ratio: 13.17, min: 4.5 }
-  - { fg: community, bg: ground, ratio: 7.17, min: 4.5 }
-  - { fg: text, bg: surface, ratio: 15.91, min: 4.5 }
-  - { fg: text-dim, bg: surface, ratio: 9.74, min: 4.5 }
-  - { fg: link, bg: surface, ratio: 11.75, min: 4.5 }
-  - { fg: community, bg: surface, ratio: 6.39, min: 4.5 }
-  - { fg: text, bg: surface-2, ratio: 13.86, min: 4.5 }
-  - { fg: text-dim, bg: surface-2, ratio: 8.48, min: 4.5 }
-  - { fg: link, bg: surface-2, ratio: 10.23, min: 4.5 }
-  - { fg: community, bg: surface-2, ratio: 5.57, min: 4.5 }
-  - { fg: text, bg: stone, ratio: 14.81, min: 4.5 }
-  - { fg: text-dim, bg: stone, ratio: 9.06, min: 4.5 }
-  - { fg: link, bg: stone, ratio: 10.93, min: 4.5 }
-  - { fg: community, bg: stone, ratio: 5.95, min: 4.5 }
-  - { fg: danger, bg: ground, ratio: 7.85, min: 4.5 }
-  - { fg: danger, bg: surface, ratio: 7.00, min: 4.5 }
-  - { fg: danger, bg: stone, ratio: 6.51, min: 4.5 }
-  - { fg: fire, bg: ground, ratio: 6.36, min: 3 }
-  - { fg: fire, bg: surface, ratio: 5.67, min: 3 }
-  - { fg: on-accent, bg: accent, ratio: 10.47, min: 4.5 }
-  - { fg: on-accent, bg: molten, ratio: 12.25, min: 4.5 }
-  - { fg: on-accent, bg: accent-deep, ratio: 8.03, min: 4.5 }
-  - { fg: on-bronze, bg: bronze, ratio: 8.70, min: 4.5 }
-  - { fg: on-bronze, bg: bronze-deep, ratio: 12.10, min: 4.5 }
-  - { fg: ground, bg: link, ratio: 13.17, min: 4.5 }
-  - { fg: ground, bg: community, ratio: 7.17, min: 4.5 }
-  - { fg: on-night, bg: night, ratio: 20.08, min: 4.5 }
-  - { fg: on-night-dim, bg: night, ratio: 11.40, min: 4.5 }
-  - { fg: gold-on-night, bg: night, ratio: 13.74, min: 4.5 }
-  - { fg: danger-on-night, bg: night, ratio: 8.19, min: 4.5 }
-  - { fg: on-night, bg: night-ceiling, ratio: 15.29, min: 4.5 }
-  - { fg: on-night-dim, bg: night-ceiling, ratio: 8.68, min: 4.5 }
-  - { fg: community, bg: sky-wash, ratio: 6.33, min: 4.5 }
-  - { fg: link, bg: copper-wash, ratio: 12.30, min: 4.5 }
-  - { fg: pine, bg: pine-wash, ratio: 6.65, min: 4.5 }
-  - { fg: border, bg: ground, ratio: 5.24, min: 3 }
-  - { fg: border, bg: surface, ratio: 4.67, min: 3 }
-  - { fg: border, bg: stone, ratio: 4.35, min: 3 }
-  - { fg: focus, bg: ground, ratio: 13.17, min: 3 }
-  - { fg: focus, bg: surface, ratio: 11.75, min: 3 }
-  - { fg: focus, bg: stone, ratio: 10.93, min: 3 }
-  - { fg: focus-on-night, bg: night, ratio: 13.74, min: 3 }
-  - { fg: on-region-photon-mountain, bg: region-photon-mountain, ratio: 7.03, min: 4.5 }
-  - { fg: on-region-space-peak, bg: region-space-peak, ratio: 9.47, min: 4.5 }
-  - { fg: on-region-fusion-canyon, bg: region-fusion-canyon, ratio: 5.81, min: 4.5 }
-  - { fg: region-photon-mountain, bg: ground, ratio: 7.03, min: 3 }
-  - { fg: region-space-peak, bg: ground, ratio: 9.47, min: 3 }
-  - { fg: region-fusion-canyon, bg: ground, ratio: 5.81, min: 3 }
-  - { fg: region-photon-mountain, bg: surface, ratio: 6.27, min: 3 }
-  - { fg: region-space-peak, bg: surface, ratio: 8.44, min: 3 }
-  - { fg: region-fusion-canyon, bg: surface, ratio: 5.18, min: 3 }
+  - { fg: focus-on-night, bg: night, ratio: 13.86, min: 3 }
+  - { fg: on-region-photon-mountain, bg: region-photon-mountain, ratio: 10.47, min: 4.5 }
+  - { fg: on-region-space-peak, bg: region-space-peak, ratio: 7.72, min: 4.5 }
+  - { fg: on-region-fusion-canyon, bg: region-fusion-canyon, ratio: 7.35, min: 4.5 }

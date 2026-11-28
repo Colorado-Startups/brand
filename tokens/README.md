@@ -1,12 +1,13 @@
 # tokens
 
-The design tokens: one source, two built files. Decision 51.
+The design tokens: one source, two built files. Decisions 51, 68, 69 and 80.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  S[research/color/state.yaml<br/>State primaries] --> B[brand_tokens.yaml<br/>roles, night, why, contrast]
+  S[research/color/state.yaml<br/>State primaries] --> B[brand_tokens.yaml<br/>spectrum, roles, region mode, gates]
   T[type.yaml<br/>families, v2 scale] --> K
-  B --> K[tools/build_guide_data.py]
+  B --> K[tools/build_guide_data.py<br/>contrast matrix, color-vision check]
   K --> C[dist/tokens.css]
   K --> J[dist/tokens.json]
   C --> W[website, guide]
@@ -15,21 +16,34 @@ flowchart LR
 
 | File | Holds |
 |---|---|
-| `brand_tokens.yaml` | 36 color roles, each with a `light` value, an optional `night` value and a one-line `why`; the 12 old-name aliases; space, radius, line, size and shadow; the recorded contrast ratios (`contrast`, `contrast-night`) |
+| `brand_tokens.yaml` | The Prism: 7 hues in 4 steps (mist, glow, mark, ink), plus light and navy, each with its OKLCH. 42 color roles, each a `value` and a one-line `why`; the 7 night-band names carry `deprecated`. The 12 old-name aliases. Region mode. The contrast matrix's grounds and minimums, and the map-mark separation check. Space, radius, line, size and shadow. The recorded role contrast ratios (`contrast`) |
+| `role-map.md` | Every role's and alias's old value and its new one, what is gone, and what consumers must change (decision 80) |
 | `type.yaml` | The two families with their licences, and the v2 type scale carried over unchanged. No new scale (decision 49) |
 
 | Rule | Detail |
 |---|---|
-| Names | Every role, space, radius, line and size name and value is v2's (`baseline/v2/brand_tokens.yaml`). Only color values changed, so the website's code keeps working |
-| Colors | The State palette leads (decision 29). `"@Blue"` is the State primary of that name in `research/color/state.yaml`; any other value is a tint or shade of one primary, named in its `why`. Forge glow and gold stay in the art |
-| Night | A role with no `night` value keeps its light value. The night set is the dark theme of `guide/public/guide.css` |
-| Contrast | WCAG 2.2 AA: 4.5 for text, 3 for large text and UI parts. The builder recomputes every recorded ratio and fails if one is wrong or under its `min` |
+| Names | Every role, alias, space, radius, line and size name is v2's (`baseline/v2/brand_tokens.yaml`), so the website's code keeps working. The 7 night-band names stay for one major with light values; `v6.0.0` removes them |
+| Values | A value is a spectrum step (`bluebird.ink`, `light`, `navy`), a State primary (`"@Red"`, from `research/color/state.yaml`) or `#RRGGBB`. State Red, State Yellow and State Blue stay exact. Neutral UI keeps its navy and teal tints (`surface`, `surface-2`, `rule`, `border`, `text-dim`, `stone`, `stone-edge`); `accent-deep` is the one shade |
+| Light only | No night value, no dark theme (decision 69). The builder refuses a role key other than `value`, `why` and `deprecated` |
+| The navy floor | Nothing is darker than navy `#001970` (decision 79). `bash tools/verify.sh` runs `tools/check_ink.py --block` on `tokens/` and `dist/`. Never write the CSS keyword navy: it is #000080, darker than State Blue. Write `var(--cs-navy)` |
+| Role contrast | WCAG 2.2: the builder recomputes every recorded ratio and fails if one is wrong or under its `min` (4.5 for text, 3 for large text and UI parts) |
+| Contrast matrix | Every ink, navy included, and every mark on white, each of the 7 mists, `surface`, `surface-2` and `stone`, plus navy on every glow: 172 pairs, written to `dist/tokens.json`. The build fails on an ink under 4.5, a mark under 3, navy under 4.5 on a glow or 13.6 on a mist, or a mist under OKLCH lightness 0.95 (plan section 6). Lowest today: Meadow ink on stone 4.56, Alpenglow mark on stone 3.04 |
+| Color vision | The three region map marks stay 0.110 or more apart (OKLab) in normal vision, protan, deutan, tritan (Machado 2009, full severity) and grayscale. Worst today: Fusion Canyon and Space Peak in grayscale, 0.130 |
 | Change | Edit the yaml, run `python3 tools/build_guide_data.py`, commit `dist/` in the same PR. `verify.sh` runs `--check` and blocks a stale `dist/` |
-| Left out | v2's `texture` limits: they bound art tiles the website draws itself, and art is not a token |
+| Left out | v2's `texture` limits: they bound art tiles the website draws itself, and art is not a token. The State web step `primary-darker`, darker than navy (`state_web_drop`) |
 
 | Built file | Names |
 |---|---|
-| `dist/tokens.css` | `--co-<state color>` (the seven primaries), `--c-<role>`, `--c-<old name>`, `--s-<n>`, `--r-<name>`, `--line-<name>`, `--size-<name>`, `--sh-<name>`, `--t-<name>`; a `prefers-color-scheme: dark` block and a `[data-theme="dark"]` block set the night values; `[data-theme="light"]` keeps light under a dark OS |
-| `dist/tokens.json` | The same set in the Design Tokens format (DTCG 2025.10). Each night value is under `$extensions."org.coloradostartups.brand"`, with the contrast records |
+| `dist/tokens.css` | `:root` with `color-scheme: only light`: `--co-<state color>` (7 primaries), `--co-web-<step>` (21 State web steps), `--cs-<hue>-<step>` (28), `--cs-light`, `--cs-navy`, `--c-<role>` (42), `--c-<old name>` (12), `--s-<n>`, `--r-<name>`, `--line-<name>`, `--size-<name>`, `--sh-<name>`, `--t-<name>`, and the statewide region mode. Then one `[data-region="<id>"]` block per region |
+| `dist/tokens.json` | The same set in the Design Tokens format (DTCG 2025.10): `palette`, `spectrum` (OKLCH in `$extensions`), `color` (`$deprecated` on the night band, the step in `$extensions`), `alias`, `region` (each region's value under `$extensions` `modes`). The root `$extensions` hold the role contrast records, the matrix and the separation check |
+
+Region mode in use:
+
+```html
+<section data-region="space-peak" style="background: var(--cs-region-ground)">
+  <span class="chip" style="background: var(--cs-region-fill); color: var(--cs-on-region-fill)">Space Peak</span>
+  <a style="color: var(--cs-region-ink)">Southern Colorado</a>
+</section>
+```
 
 Owner: S12.
