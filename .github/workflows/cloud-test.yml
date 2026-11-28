@@ -49,7 +49,7 @@ jobs:
     uses: Colorado-Startups/.github/.github/workflows/cloud-test.yml@3237ce8e8c0ec337123fd2d4a0d17476caf887b1 # Colorado-Startups/.github main, PR #4's squash merge (2026-11-02)
     with:
       ref: ${{ inputs.ref }}
-      script: ${{ inputs.script || 'verify' }}
+      script: ${{ inputs.script || 'tailwind-exports' }}
       shards: ${{ inputs.shards || '1' }}
       # No node-version or python: the runner's own Node, python3 and git serve every entry. The one package.json,
       # tools/render-audit's, is installed by its own entry's npm ci; there are no pip requirements.
