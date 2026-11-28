@@ -307,3 +307,27 @@ The brand's decision log. Any session appends its decisions here in its own PR (
     - Not changed: `guide/` (S8). The guide's Characters section shows the cards but not the new disclosure lines; its owner should add them.
     - Release: one minor, `v4.4.0`, ships this with decision 63 (`governance/releases/01-what-each-bump-means.md`: new tokens and data fields). Website step W0b waits for it. Website steps A6a and W5 read words that the website copies by hand, so they need no tag. B1 to B4 are brand steps.
     - Reverse: revert this decision's PR.
+65. **2026-11-27, Paul's call of 2026-11-12, applied by Claude. Everything ours is CC0 1.0, its code is CC0 1.0 OR 0BSD, and nothing is reserved.** Paul, on 2026-11-12, opening Photon Mountain and Space Peak: "as lenient as possible for everything... we're not gonna try and enforce it" (Colorado-Startups/space-peak `00_project_system/MASTER_PLAN.md`, Decision 2026-11-12; Colorado-Startups/photon-mountain `00_project_system/tasks.md`, 2026-11-12). The website already offers its name, logo, art and keepers under CC0 1.0 and enforces nothing (Colorado-Startups/coloradostartups.org `README.md`, License, read 2026-11-27). Decision 32, an orchestrator call the next day, set the opposite here. Launch-plan step 51 (Colorado-Startups/space-peak#156) brings this repo in line. Supersedes decisions 8 and 32 on licences. Decision 8's AI-made label and its ban on training stay, because they are the model makers' terms.
+
+    | Change | Where |
+    |---|---|
+    | Everything Colorado Startups made is CC0 1.0; its code is `CC0-1.0 OR 0BSD` | `LICENSE` (now the CC0 1.0 text), `LICENSES/CC0-1.0.txt`, `LICENSES/0BSD.txt`, `LICENSING.md`, `NOTICE`, `README.md`, `CONTRIBUTING.md`, `governance/owners/01-who-does-what.md`, the guide's Licences tab |
+    | Nothing is reserved or enforced: the name, logo, crests, lockups, keepers and characters | `TRADEMARKS.md` (now "Brand use"), `logo/README.md`, `dist/README.md`, the `characters` comment in `data/world.yaml`, Paul's queue item 4, and the guide's second tab, "One ask" (`tools/build_guide_data.py` reads its new heading) |
+    | Kept as each owner set it | Git Crafter's files stay Apache-2.0: the old `LICENSE` text moves to `LICENSES/Apache-2.0.txt`, and `NOTICE` keeps its credit. Also the CC BY 2.0 and 2.5 source photos, Atkinson Hyperlegible's OFL 1.1, the Covenant text's CC BY-SA 4.0, the model makers' terms on AI-made media, and other organizations' marks |
+    | Removed | `LICENSES/CC-BY-4.0.txt`: nothing here is under it now |
+
+    - Every commit's author is Paul's account, Claude or Dependabot (`git log`, read 2026-11-27), so Colorado Startups holds what it relicenses. Dependabot's one commit bumps action pins.
+    - Releases up to `v4.5.0` keep the grants they shipped with. CC0 waives no trademark or patent rights (its section 4(a)), so the promise not to enforce them lives in `TRADEMARKS.md`.
+    - The CC0 and 0BSD texts are byte copies of the ones in Colorado-Startups/photon-mountain, space-peak and .github. The CC0 text matches creativecommons.org's `legalcode.txt` (sha256 compared, 2026-11-27).
+    - Reverse: revert this decision's PR. Anything released under CC0 in between stays CC0.
+66. **2026-11-27, Paul's call of 2026-11-16, applied by Claude. Space Peak is a region only, supported by Colorado Startups and Colorado Compute, at spacepeak.co.** Paul, on 2026-11-16: "Space Peak is a region, and it's supported by Colorado Startups and Colorado Compute" (quoted in Colorado-Startups/space-peak#156). The site carries "Supported by Colorado Startups and Colorado Compute", in that order and in type only. It pins this repo's Space Peak crest, the Colorado Springs painting and its clip (Colorado-Startups/space-peak `site/src/components/Support.astro` and `brand.lock.json`, main `b58c17a`, read 2026-11-27).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | `region-space-peak` gains `site`, `supported_by` (Colorado Startups, then Colorado Compute) and `support_line`, and lists the `colorado-compute` lockup | `data/architecture.yaml` | Paul's words. The order is the one `lockups.colorado-compute.fixed_order` already sets, so no new rule or lockup is needed | Delete the three keys and the lockup id |
+    | `project-space-peak` leaves the tree. The endorsement lockup covers Photon Mountain and Fusion Canyon only, and `naming.one-name-two-hats` says Space Peak wears only the region's hat | `data/architecture.yaml`, the endorsement glossary entry in `data/voice.yaml`, `dist/brand.json` | The project node said Space Peak "borrows no Colorado Startups mark or color", but its site wears the region's crest and art. Paul calls it a region | Restore the node and the lines from this PR's parent |
+
+    - Kept: the plain label (decision 63), the towns list, the crest, the region tokens, and the 2026-11-02 reasoning in `nodes.projects.relationship`, now marked as dated.
+    - Not changed here: Colorado-Startups/space-peak's `README.md` and `01_doctrine/voice.md` still say "A Colorado Startups project, supported by Colorado AI" (main `b58c17a`). That repo owns those lines.
+    - Release: spacepeak.co reads only the crest, painting, clip, card, favicon and tokens, so it needs no new tag. The next tag that ships decisions 65 and 66 is a major, `v5.0.0`, because a node leaves `dist/brand.json` and a change that fits two rows takes the larger bump (`governance/releases/01-what-each-bump-means.md`).
+    - Reverse: revert this decision's PR.

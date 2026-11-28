@@ -15,7 +15,7 @@ flowchart TD
   Q{What do you need?}
   Q -->|Use it in another repo| R[From v3.0.0, pin a tag in<br/>brand.lock.json and run brand_pull.py]
   Q -->|Make something for an event| T[Start from a template<br/>in templates/]
-  Q -->|Reuse it| M[LICENSING.md: code Apache-2.0,<br/>writing CC BY 4.0, marks reserved]
+  Q -->|Reuse it| M[LICENSING.md: CC0 1.0, code CC0 or 0BSD,<br/>nothing reserved]
   Q -->|Something looks off| I[Open an issue]
   Q -->|Change the brand| S[Open an issue with your reason]
   S --> D[The orchestrator decides<br/>and logs it in decisions.md]

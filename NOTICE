@@ -1,9 +1,10 @@
 Colorado Startups brand
 Copyright 2026 Colorado Startups.
 
-Code is licensed under the Apache License, Version 2.0 (LICENSE). Writing and data
-are licensed under CC BY 4.0 (LICENSES/CC-BY-4.0.txt). LICENSING.md says which
-applies to which path. The name, marks and keepers are reserved (TRADEMARKS.md).
+Everything Colorado Startups made here is dedicated to the public domain under CC0 1.0
+(LICENSE); its code is also offered under 0BSD (LICENSES/0BSD.txt). Nothing is
+reserved and nothing is enforced, the name, marks and keepers included (TRADEMARKS.md).
+LICENSING.md lists the exceptions, each under its owner's own licence.
 
 The ai_tells and hedges patterns in data/words.yaml, and the workflow, quality and
 process templates in .github/ and quality/, come from Git Crafter

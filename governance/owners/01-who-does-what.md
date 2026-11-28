@@ -23,7 +23,7 @@ flowchart LR
 
 ## Rights
 
-Code is Apache-2.0, writing and data are CC BY 4.0, and the name, marks and keepers are reserved (`LICENSING.md`, decision 32). Anything that ships publicly still passes the website's franchise gate and trademark law.
+Everything Colorado Startups made here is CC0 1.0, its code is CC0 1.0 or 0BSD, and nothing is reserved, the name, marks and keepers included (`LICENSING.md`, `TRADEMARKS.md`, decision 65). Third-party material keeps its own licence. Anything that ships publicly still passes the website's franchise gate and trademark law.
 
 ## Sub-brands
 
