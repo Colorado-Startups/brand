@@ -2,7 +2,7 @@
 
 | File | Does | Exit |
 |---|---|---|
-| `verify.sh` | Runs every check below; CI runs it | 1 on any finding |
+| `verify.sh` | Runs every check below, and the Quality page's color collector test (`quality/collectors/color.test.mjs`); CI runs it | 1 on any finding |
 | `check_dashes.py` | No em dash or spaced en dash | 0 clean, 1 finding, 2 usage, 3 could not check |
 | `franchise_gate.py` | No franchise name in `data/`, `dist/`, `guide/`, `templates/`, `logo/`; `--dir site` scans the built site. Joins the vendored rule and `data/words.yaml` `never`, and self-tests every sample there (decisions 30 and 49) | same |
 | `check_ink.py` | The navy floor (decision 79): no color darker than navy `#001970`, no deep color without chroma, no pure grey; black by name or alpha, SVG black paint, Tailwind black and dark-grey classes, dark-scheme selectors. Scans `tokens/`, `dist/`, `guide/`, `templates/`, `data/`, `logo/`; `--dir DIR` for a built site or consumer repo. Warn mode by default; `--block` exits 1 on a finding. Exceptions: `check_ink_exempt.json`, kept honest by `--check-exempt`. Text only; U13 adds pixels | warn: 0; `--block`: 0 clean, 1 finding; 2 usage, 3 could not check |
@@ -15,6 +15,7 @@ flowchart LR
   V[verify.sh] --> D[check_dashes.py]
   V --> F[franchise_gate.py]
   V --> I[check_ink.py warn]
+  V --> Q[node --test color collector]
   V --> B[fibo_budget.py check]
   V --> D2[build_guide_data.py --check]
   V --> E[vendor/export_scan.py]
