@@ -14,6 +14,26 @@
       "artifacts": ["tools/render-audit/out/"],
       "timeout": 15
     },
+    "grade-clips": {
+      "$comment": "Unit U13b (decision 99): the navy point on every frame of dist/clips, encoded as the export did, settled, every frame tested as shipped. ffmpeg from apt when the runner has none. The graded files and report.json come back as the artifact. Refuses a clip its record marks as graded",
+      "pip": ["tools/requirements.txt"],
+      "before": [
+        ["bash", "-c", "command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; }; ffmpeg -version | head -1"],
+        ["python3", "-I", "tools/grade_clips.py", "--self-test"]
+      ],
+      "run": ["python3", "-I", "tools/grade_clips.py", "--out", "out/grade-clips"],
+      "artifacts": ["out/grade-clips/"],
+      "timeout": 45
+    },
+    "clip-check": {
+      "$comment": "The raster test on every frame of dist/clips as shipped (decision 99)",
+      "pip": ["tools/requirements.txt"],
+      "before": [
+        ["bash", "-c", "command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; }; ffmpeg -version | head -1"]
+      ],
+      "run": ["python3", "-I", "tools/grade_clips.py", "--check"],
+      "timeout": 10
+    },
     "tailwind-exports": {
       "$comment": "Unit U11: dist/tokens.tailwind.css compiles in Tailwind v4 and dist/tailwind.preset.js in v3. npm install of the exact pins in package.json, since no lockfile is committed; out/ keeps the lockfile this run resolved",
       "cwd": "tools/tailwind-check",

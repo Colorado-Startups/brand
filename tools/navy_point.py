@@ -196,11 +196,18 @@ def settle_jpeg(img, opts, floor):
         data = list(check_ink.pixels(work))
         for i, d in enumerate(check_ink.pixels(dec)):
             if d in bad:
-                Lw, C, H = check_ink.oklch(data[i])
-                lost = max(0.0, Lw - check_ink.oklch(d)[0])
-                data[i] = check_ink.oklch_to_rgb(Lw + lost + SETTLE_MARGIN, C, H)
+                data[i] = lift(data[i], d)
         work.putdata(data)
     return buf.getvalue(), rounds
+
+
+def lift(sent, back):
+    """The settle's one step, for one pixel: sent is what went to the encoder, back what came out under the floor.
+    sent is lifted by the lightness it lost plus SETTLE_MARGIN, its chroma and hue kept. tools/grade_clips.py uses it
+    for every frame of a clip."""
+    L, C, H = check_ink.oklch(sent)
+    lost = max(0.0, L - check_ink.oklch(back)[0])
+    return check_ink.oklch_to_rgb(L + lost + SETTLE_MARGIN, C, H)
 
 
 def grade_file(path, curve, dest=None):
