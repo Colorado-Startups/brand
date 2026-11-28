@@ -19,6 +19,7 @@
 | tokens/brand_tokens.yaml (planned) (Wave 2) | S12 Tokens v3 | The v3 token values |
 | `logo/` | S13 Logo system | Notes on the logo. The three raster tiers of decisions 48 and 50, emblem, wordmark and icon with the favicon set, ship from `dist/logo/` |
 | `README.md`, `CLAUDE.md`, `AGENTS.md`, `baseline/`, root community and licence files, `.github/` (except S10's workflows), `.claude/`, `quality/`, `tools/vendor/` | The orchestrator | Only the orchestrator edits these |
+| `plugin/`, `.claude-plugin/` | S10 Tooling and gates | The brand skill's plugin and marketplace entry, written by `tools/build_skill.py` from the data; never hand-edited (decision 87) |
 | `docs/` | The orchestrator | Plans and their progress logs; each unit's evidence file is written by the PR that does the unit |
 | `decisions.md`, `dist/` | Every session | Append your decisions and rebuild `dist/` with `tools/` in your own PR; rebase on conflict (decision 21) |
 
