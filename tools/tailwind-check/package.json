@@ -1,0 +1,18 @@
+{
+  "name": "tailwind-check",
+  "private": true,
+  "description": "Unit U11: dist/tokens.tailwind.css compiles in Tailwind v4 and dist/tailwind.preset.js in Tailwind v3",
+  "license": "CC0-1.0 OR 0BSD",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "tailwindcss3": "npm:tailwindcss@3.4.19"
+  }
+}
