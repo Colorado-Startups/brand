@@ -588,8 +588,8 @@ social:
       source: nist
       text: >-
         Boulder sets the country's clock. NIST's Boulder campus houses its primary standard atomic clock, and JILA, its joint
-        institute with CU Boulder, works on optical and X-ray lasers (NIST, "NIST in Colorado"). So when a Boulder founder says
-        the demo starts in a minute, that minute is certified. Colorado is the land of light, measured to the last digit.
+        institute with CU Boulder, works on optical and X-ray lasers (NIST, "NIST in Colorado"). So when a Boulder demo starts
+        on time, it runs on the country's own time. Colorado is the land of light, measured to the last digit.
     - id: li-sunshine
       channel: linkedin
       source: [cbs-2015, nist, optics-2024]
@@ -667,7 +667,7 @@ social:
       text: >-
         Demo night in Fort Collins, {date}, at {venue}. Founders show what they built this month, and you ask the questions
         nobody asked at their last pitch. Short demos, no slide marathons. Fusion Canyon (our Fort Collins region) is named for
-        the energy of stars. The snacks aim lower.
+        the energy of stars, and the demos bring some.
     - id: luma-colorado-springs
       channel: luma
       source: [plan-u, d68]
