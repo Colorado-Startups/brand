@@ -190,6 +190,18 @@
           ]
         },
         {
+          "doc": "docs/*.md",
+          "area": []
+        },
+        {
+          "doc": "docs/brand-update/*.md",
+          "area": []
+        },
+        {
+          "doc": "docs/brand-update/units/*.md",
+          "area": []
+        },
+        {
           "doc": "**",
           "area": [
             "{dir}/"

@@ -1,0 +1,95 @@
+# Brand update: progress
+
+The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul on 2026-11-28. Only the orchestrator writes this index, after each merge. Each unit's evidence is its own file in [`units/`](units/).
+
+## Resume here
+
+1. Read the plan, then this index, then `gh pr list --state open` in each repo the plan touches.
+2. Continue the first unit below whose "Needs" are all done and that is not blocked.
+3. Backup point: `main` at `96a1a82` (one commit past tag `v4.5.0`); `backup-dist-sha256.txt` holds every `dist/` file's sha256 at that commit.
+
+## Units
+
+| Unit | Status | PR | Next action |
+|---|---|---|---|
+| U00 Save plan, log, decisions, backup | doing | | Merge |
+| U06 Record Meshy and Rive in compute and logins | todo | | After U00 |
+| U01 Navy floor lint, warn mode | todo | | After U00 |
+| U02 Plumbing: downloads, pages copy, dash `--dir`, feature form | todo | | After U00 |
+| U03 Quality baseline: `color` tab, pins | todo | | After U01 |
+| U04 File issues, recolor black labels | todo | | After U00 |
+| U05 Project fields, views, workflows, cards | todo | | After U02, U04 |
+| U12 Guide goes light | todo | | After U01 |
+| U10 Prism tokens | todo | | After U12 |
+| U11 Exports and `quality-tokens.css` | todo | | After U10 |
+| U13 Navy-point regrade | todo | | After U01 |
+| U14 Rendered audit | todo | | After U12 |
+| U15a Strategy data | todo | | After U00 |
+| U15b Architecture and world data | todo | | After U00 |
+| U15c Voice and words data | todo | | After U00 |
+| U16 Art direction v6 | todo | | After U15b |
+| U17 Brand skill and `CLAUDE.md` block | todo | | After U15a to U15c |
+| U20 Master crest, banner, icon | todo | | After U16 |
+| U21 Region crests | todo | | After U20 and Paul's pick |
+| U22 Seals, favicons, channel kit, icon set | todo | | After U21 and Paul's pick |
+| U23 Region art | todo | | After U21 |
+| U24 3D with Meshy | todo | | After U21 and Paul's Meshy sign-in |
+| U25 Motion | todo | | After U21 |
+| U26 Templates | todo | | After U10 |
+| U27 Co-brand lockups | todo | | After U22 |
+| U28 Code theme, map style, chart theme, mono | todo | | After U10 |
+| U29 Photography | todo | | After U13 |
+| U30 Guide sections and interactive pieces | todo | | After U11, U22 |
+| U31 Asset library and kits | todo | | After U22 to U30 |
+| U32 Channel uploads | todo | | After U22 |
+| C1 space-peak (canary, live) | todo | | After `v5.0.0-alpha.1` |
+| C2 photon-mountain | todo | | After C1's first pass |
+| C3 fusion-canyon | todo | | After C1's first pass |
+| C4 coloradostartups.org | todo | | After C1's first pass |
+| C5 coloradostartups-site | todo | | After C4 |
+| C6 .github profile | todo | | After `alpha.2` |
+| C7 startup-credits | todo | | After U03 |
+| U40 Quality feature tabs | todo | | After `rc.1` |
+| U41 Claude desktop, artifact, Figma, Canva | todo | | After `v5.0.0` |
+| U42 Final scan and report | todo | | Last |
+
+## Tags
+
+| Tag | Status |
+|---|---|
+| `v5.0.0-alpha.1` | todo |
+| `v5.0.0-alpha.2` | todo |
+| `v5.0.0-beta.1` | todo |
+| `v5.0.0-rc.1` | todo |
+| `v5.0.0` | todo |
+
+## Decision numbers reserved
+
+| Number | Unit |
+|---|---|
+| 79 | U01 navy floor tests |
+| 80 | U10 tokens and role map |
+| 81 | U12 light guide |
+| 82 | U13 navy point |
+| 83 | U15a strategy |
+| 84 | U15b architecture and world |
+| 85 | U15c voice and words |
+| 86 | U16 art direction |
+| 87 | U17 brand skill |
+| 88 | U20 master crest |
+| 89 | U21 region crests |
+| 90 | U22 seals and icons |
+| 91 | U23 region art |
+| 92 | U24 3D |
+| 93 | U25 motion |
+| 94 | U26 to U28 templates, co-brand, themes |
+| 95 | U11 exports, or a spare |
+
+## Spend
+
+| Lane | Before | After | Note |
+|---|---|---|---|
+| FIBO calls this month | 136 of 1,950 (`art/fibo-calls.yaml`) | | Standing yes: 120 for this plan |
+| LTX calls | | | Standing yes: 12 |
+| Meshy credits | not subscribed | | Paul's step |
+| Rive | not subscribed | | Paul's step |
