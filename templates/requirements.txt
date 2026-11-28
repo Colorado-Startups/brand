@@ -1,0 +1,5 @@
+# templates/build.py's two libraries, pinned for the cloud test (.github/cloud-test.json, script "templates"), so the
+# runner draws the same pixels as the build that wrote dist/templates/. Both releases were at least two weeks old on
+# 2026-11-28 (PyPI upload dates): Pillow 13.0.0 on 2026-10-16, PyYAML 6.0.3 on 2025-09-25.
+pillow==13.0.0
+pyyaml==6.0.3
