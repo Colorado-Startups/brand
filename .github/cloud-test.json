@@ -1,6 +1,18 @@
 {
   "version": 1,
   "scripts": {
-    "verify": { "run": ["bash", "tools/verify.sh"], "timeout": 5 }
+    "verify": { "run": ["bash", "tools/verify.sh"], "timeout": 5 },
+    "rendered-audit": {
+      "$comment": "Unit U14: the built site's computed colors and screenshots, judged by tools/check_ink.py. Self-test first",
+      "cwd": "tools/render-audit",
+      "before": [
+        ["npm", "ci", "--no-audit", "--no-fund"],
+        ["npx", "playwright", "install", "--with-deps", "chromium"],
+        ["node", "audit.mjs", "--self-test"]
+      ],
+      "run": ["node", "audit.mjs"],
+      "artifacts": ["tools/render-audit/out/"],
+      "timeout": 15
+    }
   }
 }

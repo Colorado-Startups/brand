@@ -1,0 +1,17 @@
+{
+  "name": "render-audit",
+  "private": true,
+  "description": "The rendered audit (unit U14): computed colors and screenshots of the built site, judged by tools/check_ink.py",
+  "license": "CC0-1.0 OR 0BSD",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "audit": "node audit.mjs",
+    "self-test": "node audit.mjs --self-test"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

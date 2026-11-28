@@ -26,6 +26,9 @@ run python3 -I tools/check_ink.py
 run python3 -I tools/navy_point.py --self-test
 run python3 -I tools/check_ink.py --raster --self-test
 run python3 -I tools/check_ink.py --raster
+# The rendered audit's judge (U14), which reuses check_ink's rules. The browser half runs in the cloud only:
+# gh workflow run cloud-test.yml --ref <branch> -f script=rendered-audit
+run python3 -I tools/render-audit/judge.py --self-test
 # The Quality page's color collector (unit U03): stand-in runs, plus one real run of the lint above.
 run node --test quality/collectors/color.test.mjs
 run python3 -I tools/vendor/export_scan.py --self-test
