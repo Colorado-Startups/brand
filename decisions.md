@@ -347,3 +347,16 @@ The brand's decision log. Any session appends its decisions here in its own PR (
 78. **2026-11-28, Paul. Where the new subscriptions are recorded.** Paul asked why git-crafter-overlay exists and why his own repos are not the home. Answered (the overlay is Git Crafter's private half for this account, and holds the facts file the house compute rule reads); he chose "Compute and logins". Meshy and Rive are recorded in `Colorado-Startups/compute`, the vendor accounts in `paul-co-startups/logins`; the overlay is not touched; one issue in the compute repo proposes that the house rule read its facts from there. Reverse: record them in the overlay.
 
 Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/progress.md` lists which unit holds which.
+
+81. **2026-11-28, Claude (U12). The guide goes light only, before the tokens change.** Applies decision 69 to `guide/public/` ahead of U10, so the public guide never shows a half state.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | The Night/Day toggle, its `cs-theme` storage, the theme script and the guide's two dark blocks go | `index.html`, `guide.js`, `guide.css` | Decision 69: no dark mode | Restore the lines from this PR's parent |
+    | `color-scheme: only light` and `<meta name="color-scheme" content="only light">`; `html` sets `color` and `fill` to navy and `button` inherits it | `guide.css`, `index.html`, `404.html` | Browser defaults (ButtonText, SVG fill) are black; navy is the darkest color (decision 68) | Delete the lines |
+    | `data-theme="light"` on `<html>` | `index.html`, `404.html` | `dist/tokens.css` still holds its night block until U10, scoped to `:root:not([data-theme="light"])`. The attribute turns it off without editing `dist/`. U10 can drop it with the block | Delete the attribute |
+    | Text on art sits on a white plate at 86% with navy type, not white type on a dark text shadow | `.hero-name`, the "On art" specimen, the Community register | Plan section 6: overlays on art are a light plate | Restore the text shadows |
+    | The yellow focus ring's halo is navy at 14%, not solid navy | `.hit:focus-visible` | Plan section 6: shadows are navy at 8 to 16%. The ring still meets the shape's fill | Restore `drop-shadow(0 0 2px #001970)` |
+
+    - Measured: 0 computed black colors (text, background, border, fill, stroke, shadow, filter) on load and after every chip, 0 console errors, at 375 px and 1280 px, and with the browser in dark mode. Evidence: `docs/brand-update/units/U12.md`.
+    - Supersedes decision 15's "both themes" and decision 52's two-theme word count. Reverse: revert this decision's PR.
