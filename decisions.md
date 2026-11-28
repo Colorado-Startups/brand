@@ -347,3 +347,16 @@ The brand's decision log. Any session appends its decisions here in its own PR (
 78. **2026-11-28, Paul. Where the new subscriptions are recorded.** Paul asked why git-crafter-overlay exists and why his own repos are not the home. Answered (the overlay is Git Crafter's private half for this account, and holds the facts file the house compute rule reads); he chose "Compute and logins". Meshy and Rive are recorded in `Colorado-Startups/compute`, the vendor accounts in `paul-co-startups/logins`; the overlay is not touched; one issue in the compute repo proposes that the house rule read its facts from there. Reverse: record them in the overlay.
 
 Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/progress.md` lists which unit holds which.
+
+83. **2026-11-28, Claude (unit U15a). The light idea and the six "state of" pillars live in `data/strategy.yaml`.** New key `idea` holds Paul's core idea, the copy line "Where light breaks into color." (`kind: copy`, never a tagline; decision 46 stands), the proof line and the line on black, all from decision 77. New key `state_of` holds the six pillars from the plan's section 6, each with its emoji, its Prism hue and sourced Colorado proof; every source was opened on 2026-11-28 (`research/strategy/state-of-pillars.md`).
+
+    | Call | Why | Reverse |
+    |---|---|---|
+    | The key is `state_of`, not `pillars` | `messaging.pillars` already names the three messaging pillars | Rename the key |
+    | Open weight ships as proven, not as an aim | NSF NCAR in Boulder publishes CAMulator's weights on Hugging Face under Apache 2.0 | Set `status: aim` and drop the NCAR proof |
+    | Open source leads with WRF, NSF NCAR's weather model, in the public domain by its licence | A Colorado-made project with a licence anyone can read; CREDIT and this repo's CC0 follow | Swap the first proof |
+    | The solar figure is EIA data as The Colorado Sun reported it (0.5% in 2015, nearly 10% in 2025) | SEIA's and EIA's own pages refused the fetch (403) or held no solar sentence; the Sun names EIA in the same sentence | Replace with EIA's Electric Power Annual for 2025 once it is published |
+    | The fusion proof drops the plan's "opens mid-2026" | The status could not be confirmed on 2026-11-28; only the groundbreaking and the research focus are stated | Add the opening once a source confirms it |
+
+    - `dist/brand.json` does not change: the builder reads only the pyramid keys. Showing `idea` and `state_of` in the guide is a builder change (`tools/`), outside the S1 row.
+    - Reverse: revert this decision's PR.

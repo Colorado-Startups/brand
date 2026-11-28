@@ -21,6 +21,10 @@
 #   positioning   The one-sentence positioning statement, its parts, and the
 #                 plain descriptor and boilerplate opener.
 #   promise       What a founder gets on coming in (the live homepage line).
+#   idea          The core idea, the copy line, the proof line and the line on
+#                 black (decision 77).
+#   state_of      The six "state of" pillars: emoji, Prism hue and sourced
+#                 Colorado proof (decision 83).
 #   pyramid       Layer order, base to peak, for the guide's "Purpose to
 #                 promise" mountain.
 #   audiences     Rings with founders at the center, mapped to the eight
@@ -38,7 +42,7 @@
 meta:
   owner: "S1 Strategy"
   status: "Proposed in Wave 1. Decisions 23 to 26 in decisions.md log the choices."
-  updated: "2026-11-02"
+  updated: "2026-11-28"
   method: "Every statement was chosen from research. Purpose, mission, vision and tagline were scored with a written rubric, then by two rounds of three blind reviewer agents; see research/strategy/candidates.md."
 
 purpose:
@@ -141,6 +145,92 @@ promise:
   note: "Kept word for word from the live homepage, so the site and the strategy make one promise."
   source: { url: "https://coloradostartups.org/", read: "2026-11-02" }
 
+
+idea:
+  core: "Colorado is the land of light."
+  core_note: "Paul's line (decision 77). The idea under the palette, the art and the six pillars."
+  copy_line:
+    text: "Where light breaks into color."
+    kind: "copy"
+    rule: "A line of copy for pages and posts. Never a tagline, and never locked to the logo: the brand has no taglines (decision 46)."
+    why: "A prism breaks white light into its colors, and day breaks over the Front Range. One verb carries both (decision 77)."
+  proof_line: "Light makes color. No light, no color."
+  proof_line_basis:
+    text: "An object's color is the light it reflects. A blue object under pure red light looks black, because black is the absence of light."
+    source: { url: "https://courses.lumenlearning.com/suny-physics/chapter/26-3-color-and-color-vision/", read: "2026-11-28" }
+  on_black: "Black is where the light isn't. We leave it out."
+  on_black_rule: "Navy #001970 (State Blue) is the darkest color anywhere (decision 68)."
+  never: "\"300 days of sunshine\". Denver averages about 115 clear days a year, CBS Colorado reported in 2015."
+  never_source: { url: "https://www.cbsnews.com/colorado/news/300-days-of-sun-not-really-just-good-marketing/", read: "2026-11-28" }
+
+state_of:
+  note: "The six \"state of\" pillars. Each has an emoji, a Prism hue (its stem in the plan's palette, section 6) and real Colorado proof. A pillar with no outside proof ships as an aim and says so; today all six have outside proof. Order follows the plan's section 6."
+  pillars:
+    - id: light
+      name: "The state of light"
+      emoji: "☀️"
+      hue: aspen-gold
+      status: proven
+      proof:
+        - text: "NIST's Boulder campus is home to the NIST primary standard atomic clock."
+          source: { url: "https://www.nist.gov/states/colorado", read: "2026-11-28" }
+        - text: "JILA in Boulder researches precision optical and X-ray lasers, NIST reports."
+          source: { url: "https://www.nist.gov/states/colorado", read: "2026-11-28" }
+    - id: open-weight
+      name: "The state of open weight"
+      emoji: "⚖️"
+      hue: columbine
+      status: proven
+      proof:
+        - text: "NSF NCAR, headquartered in Boulder, publishes the weights of CAMulator, its AI emulator of the CAM6 atmosphere model, on Hugging Face under Apache 2.0."
+          source:
+            - { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-11-28" }
+            - { url: "https://huggingface.co/willychap/camulator", read: "2026-11-28" }
+            - { url: "https://ncar.ucar.edu/who-we-are", read: "2026-11-28" }
+        - text: "This brand's stills come from FIBO 2.0, an open-weight model (briaai/Fibo-2.0-dev)."
+          source: { path: "art/LICENSES.md", read: "2026-11-28" }
+    - id: open-source
+      name: "The state of open source"
+      emoji: "🔓"
+      hue: bluebird
+      status: proven
+      proof:
+        - text: "WRF, the weather model developed at NSF NCAR in Boulder, is in the public domain, its licence says."
+          source:
+            - { url: "https://github.com/wrf-model/WRF/blob/master/LICENSE.txt", read: "2026-11-28" }
+            - { url: "https://ncar.ucar.edu/who-we-are", read: "2026-11-28" }
+        - text: "NSF NCAR's CREDIT platform for AI Earth system models is open source from end to end."
+          source: { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-11-28" }
+        - text: "This brand is CC0 in a public repo."
+          source: { path: "LICENSE", read: "2026-11-28" }
+    - id: solar
+      name: "The state of renewable energy, like solar"
+      emoji: "🌞"
+      hue: meadow
+      status: proven
+      proof:
+        - text: "Solar made about 0.5% of Colorado's electricity in 2015 and nearly 10% in 2025, The Colorado Sun reported from EIA data."
+          source: { url: "https://coloradosun.com/2026/04/10/colorado-renewable-energy/", read: "2026-11-28" }
+        - text: "The national lab in Golden became the National Laboratory of the Rockies on 2025-12-01, the Department of Energy announced."
+          source: { url: "https://www.energy.gov/cmei/articles/energy-department-renames-nrel-national-lab-rockies", read: "2026-11-28" }
+    - id: geothermal
+      name: "The state of clean energy, like geothermal"
+      emoji: "♨️"
+      hue: alpenglow
+      status: proven
+      proof:
+        - text: "The Colorado Energy Office awarded $12.4 million to seven geothermal projects, Renewable Energy Magazine reported on 2026-04-21."
+          source: { url: "https://www.renewableenergymagazine.com/geothermal/polis-administration-awards-12-4-million-to-20260421", read: "2026-11-28" }
+    - id: fusion
+      name: "The state of star energy, like fusion"
+      emoji: "⭐"
+      hue: red-rocks
+      status: proven
+      proof:
+        - text: "CSU broke ground on its ATLAS laser facility on the Foothills Campus in October 2024, optics.org reported."
+          source: { url: "https://optics.org/news/15/10/37", read: "2026-11-28" }
+        - text: "Laser-driven fusion as a clean energy source is a key focus of research there, the same report says."
+          source: { url: "https://optics.org/news/15/10/37", read: "2026-11-28" }
 
 pyramid:
   order: [purpose, vision, mission, values, positioning, promise]
