@@ -346,4 +346,19 @@ The brand's decision log. Any session appends its decisions here in its own PR (
 77. **2026-11-28, Paul and Claude. The core wording.** Paul: "Can you do research on how light becomes color then pick the coolest word choice for this? Basically the idea is that light is what creates color." Research (plan section 4): Newton's Opticks, "the rays to speak properly are not coloured"; College Physics 25.5 and 26.3 on dispersion and why an object under the wrong light looks black. Claude's pick: "Where light breaks into color." as a line of copy, never a tagline on the logo (decision 46 stands); "Light makes color. No light, no color." as the proof line. Reverse: swap the line in `data/strategy.yaml`.
 78. **2026-11-28, Paul. Where the new subscriptions are recorded.** Paul asked why git-crafter-overlay exists and why his own repos are not the home. Answered (the overlay is Git Crafter's private half for this account, and holds the facts file the house compute rule reads); he chose "Compute and logins". Meshy and Rive are recorded in `Colorado-Startups/compute`, the vendor accounts in `paul-co-startups/logins`; the overlay is not touched; one issue in the compute repo proposes that the house rule read its facts from there. Reverse: record them in the overlay.
 
+79. **2026-11-28, Claude, under decision 4. The navy floor's three tests, in `tools/check_ink.py`.** Plan section 6 sets the rule; this fixes the numbers. Navy is read from `research/color/state.yaml` (Blue `#001970`: OKLCH lightness 0.277, chroma 0.150, WCAG luminance 0.0187).
+
+    | Test | Banned | Why this threshold |
+    |---|---|---|
+    | 1. The floor | OKLCH lightness under navy's minus 0.007, or WCAG luminance under navy's | 0.007 absorbs rounding; the luminance half catches `#06007E`, which clears the lightness half yet is darker than navy on white |
+    | 2. Deep colors are colors | Lightness under 0.32 with chroma under 0.08; 0.32 to 0.40 with chroma under 0.05 | Catches brown-blacks and charcoals (`#3B1F0B`, `#2C2F36`) that sit just above the floor |
+    | 3. Nothing is a pure grey | Any color but white with chroma under 0.004; under lightness 0.60, chroma under 0.03 | The lightest kept tint, `#F2F4F8`, has 0.0058; every Prism step passes |
+
+    - Also flagged: black by name or at any alpha (a color is judged opaque, so a 10% black shadow is still black), SVG `fill` or `stroke` black, Tailwind `*-black` and `gray`, `slate`, `zinc`, `neutral`, `stone` 800 to 950 (gray 800 added beside the plan's 900 and 950, since its `#1F2937` fails tests 2 and 3), and dark-scheme selectors.
+    - Matched narrowly: named colors count only inside a color property or SVG paint attribute; Markdown counts only in code; in YAML, Python, TOML and text an all-digit `#330` counts only when quoted, because there it is an issue number.
+    - Exceptions live in `tools/check_ink_exempt.json` (path, pattern, reason; line or file scope); `--check-exempt` is their contract test. Partner logos (decision 75) join the list with the unit that ships the first one.
+    - Warn mode in `tools/verify.sh`: findings print and exit 0. `--block` is there for the unit that turns blocking on. Text only; pixels are unit U13.
+    - Measured on `main` at `1fc11a7`: 70 findings in 7 shipped files, all the night values, `#000A33`, `#001049` and the dark-theme blocks that units U10 and U12 remove.
+    - Reverse: delete `tools/check_ink.py`, `tools/check_ink_exempt.json` and their three lines in `tools/verify.sh`.
+
 Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/progress.md` lists which unit holds which.
