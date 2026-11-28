@@ -496,3 +496,9 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: the skill is 302 lines and the block 34 (`build_skill.py` prints both). `claude plugin validate` passes on `plugin/` and on the marketplace with one warning, the missing version. The block was read against `claude-md-management:claude-md-improver`'s rubric; its two fixes made the test commands copy-paste ready from a consumer repo. Evidence: `docs/brand-update/units/U17.md`.
     - Any PR that changes `data/` or `dist/tokens.*` reruns `python3 tools/build_skill.py`; the drift check fails until it does.
     - Reverse: revert this decision's PR, and decision 49's cut stands again.
+98. **2026-11-28, Paul. Photos of real people and outside logos are kept as they are.** Paul saw the Mae Jemison portrait graded (decision 82's test set) in the brand update's orchestrator chat. He then said that black is banned in text, in website design and in any image we design and make. An outside third-party logo or a picture of a person is kept as it is.
+    - So a photograph of a real person is never regraded. This replaces the plan's default that black hair turns slate navy, and its navy duotones for grayscale portraits (`docs/brand-update-plan.md` section 6 and its open question on portraits). It answers decision 82's step "Paul sees one graded portrait".
+    - Decision 75's exception widens from partner logos to every outside third-party logo, shown as sent.
+    - The navy point still applies to everything we design and make: FIBO art, paintings, crests, cards, templates and clips.
+    - Nothing shipped changes. Every raster in `dist/` but the code-drawn wordmarks and slides carries the AI-made tag, so none is a photo of a real person (read 2026-11-28). The NASA test portraits in `docs/brand-update/units/U13-sheets/` never shipped.
+    - Reverse: regrade portraits with `tools/navy_point.py`.
