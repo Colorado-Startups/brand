@@ -17,10 +17,13 @@ run python3 -I tools/check_dashes.py --self-test
 run python3 -I tools/check_dashes.py
 run python3 -I tools/franchise_gate.py --self-test
 run python3 -I tools/franchise_gate.py
-# The navy floor (decision 79): warn mode, so it prints findings and exits 0 until a later unit adds --block.
+# The navy floor (decision 79): warn mode over the shipped folders, so it prints findings and exits 0. tokens/ and the
+# dist/ text files block (decision 80): any finding there fails the check.
 run python3 -I tools/check_ink.py --self-test
 run python3 -I tools/check_ink.py --check-exempt
 run python3 -I tools/check_ink.py
+run python3 -I tools/check_ink.py --dir tokens --block
+run python3 -I tools/check_ink.py --dir dist --block
 # Pixels (decision 82): the navy point and the raster test on every shipped image, as shipped. Both need Pillow;
 # without it each exits 3 and is reported as a note, not a finding. The raster scan is in warn mode too.
 run python3 -I tools/navy_point.py --self-test
@@ -34,8 +37,10 @@ run node --test quality/collectors/color.test.mjs
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check
-# dist/brand.json, tokens.css and tokens.json match their sources, and every recorded contrast ratio is true.
-# Needs PyYAML; without it this exits 3 and is reported as a note, not a finding.
+# dist/brand.json, tokens.css and tokens.json match their sources, and every token gate holds: recorded OKLCH,
+# contrast and color-vision figures true, the contrast matrix and the map marks at their minimums (decision 80).
+# Needs PyYAML; without it each exits 3 and is reported as a note, not a finding.
+run python3 -I tools/build_guide_data.py --self-test
 run python3 -I tools/build_guide_data.py --check
 # The brand skill, its CLAUDE.md block and its plugin (decision 87) match data/ and dist/. Also needs PyYAML: exit 3 is a note.
 run python3 -I tools/build_skill.py --self-test

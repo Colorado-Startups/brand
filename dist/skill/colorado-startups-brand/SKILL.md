@@ -70,7 +70,7 @@ Navy `#001970` (State Blue) is the darkest color anywhere: in code, tokens, imag
 
 ## Palette and roles
 
-Read from `dist/tokens.json` (Colorado Startups design tokens, v3, in the Design Tokens format (DTCG 2025.10)). The token file wins on every hex. Use the custom property from `dist/tokens.css`, never a pasted hex, so one change reaches every page.
+Read from `dist/tokens.json` (Colorado Startups design tokens, v5 (the Prism), in the Design Tokens format (DTCG 2025.10)). The token file wins on every hex. Use the custom property from `dist/tokens.css`, never a pasted hex, so one change reaches every page.
 
 **palette**: The State of Colorado primaries (research/color/state.yaml, decision 29).
 
@@ -85,6 +85,20 @@ Read from `dist/tokens.json` (Colorado Startups design tokens, v3, in the Design
 | right-mountain-teal | `--co-right-mountain-teal` | `#35647E` | Right Mountain Teal, PMS 7699C |
 | web | `--co-web-*` |  | primary-lighter `#D9E8F6`, primary-light `#AACDEC`, primary `#0054A2`, primary-vivid `#173BB3`, primary-dark `#001970`, secondary-lighter `#F8DEDE`, secondary-light `#FFABAB`, secondary `#B50909`, secondary-vivid `#D40202`, secondary-dark `#950707`, secondary-darker `#6F0101`, accent-cool-lighter `#E7F2F5`, accent-cool-light `#CBDDE7`, accent-cool `#85AABE`, accent-cool-dark `#356580`, accent-cool-darker `#1F465C`, accent-warm-lighter `#FDFCF0`, accent-warm-light `#FCF9D9`, accent-warm `#FFEC87`, accent-warm-dark `#FFD100`, accent-warm-darker `#DFA902` |
 
+**spectrum**: The Prism (decision 68).
+
+| Token | CSS | Hex | Use |
+|---|---|---|---|
+| light | `--cs-light` | `#FFFFFF` | Light |
+| navy | `--cs-navy` | `#001970` | Navy |
+| red-rocks | `--cs-red-rocks-*` |  | mist `#FEEFEF`, glow `#FD7276`, mark `#DE565D`, ink `#C3002F` |
+| alpenglow | `--cs-alpenglow-*` |  | mist `#FEF0E9`, glow `#FF9B5A`, mark `#D26600`, ink `#9A4901` |
+| aspen-gold | `--cs-aspen-gold-*` |  | mist `#FAF3DD`, glow `#FFD100`, mark `#9E8107`, ink `#786101` |
+| meadow | `--cs-meadow-*` |  | mist `#E8F9E7`, glow `#75E07C`, mark `#269836`, ink `#03791F` |
+| hanging-lake | `--cs-hanging-lake-*` |  | mist `#DDFAFA`, glow `#14DFE0`, mark `#059394`, ink `#067272` |
+| bluebird | `--cs-bluebird-*` |  | mist `#EBF5FE`, glow `#71BFFF`, mark `#0689D7`, ink `#0568A4` |
+| columbine | `--cs-columbine-*` |  | mist `#F4F1FF`, glow `#B296FF`, mark `#926FE3`, ink `#6D47B8` |
+
 **color**
 
 | Token | CSS | Hex | Use |
@@ -98,37 +112,47 @@ Read from `dist/tokens.json` (Colorado Startups design tokens, v3, in the Design
 | text-dim | `--c-text-dim` | `#384C8F` | Secondary text |
 | accent | `--c-accent` | `#FFD100` | Fill for buttons and highlights |
 | accent-deep | `--c-accent-deep` | `#E0B800` | Pressed accent |
-| on-accent | `--c-on-accent` | `#001970` | Text on Yellow |
-| link | `--c-link` | `#C3002F` | Links |
-| community | `--c-community` | `#35647E` | Community links and tags |
-| fire | `--c-fire` | `#C3002F` | Warm accent for decoration and large text; the forge glow itself stays in the art (decision 29) |
+| on-accent | `--c-on-accent` | `#001970` | Text on the accent |
+| link | `--c-link` | `#0568A4` | Links |
+| community | `--c-community` | `#067272` | Community links and tags |
+| fire | `--c-fire` | `#C3002F` | Warm accent for decoration and large text |
 | focus | `--c-focus` | `#001970` | Keyboard focus ring |
 | danger | `--c-danger` | `#C3002F` | Form errors |
-| brand-teal | `--c-brand-teal` | `#35647E` | Logo context only |
-| brand-purple | `--c-brand-purple` | `#6D3A5D` | Logo context only |
-| stone | `--c-stone` | `#E3E9ED` | Carved stone face for lintels and stone panels |
+| brand-teal | `--c-brand-teal` | `#067272` | Logo context only |
+| brand-purple | `--c-brand-purple` | `#6D47B8` | Logo context only |
+| stone | `--c-stone` | `#E3E9ED` | Carved stone face for lintels and stone panels, and the darkest ground in use |
 | stone-edge | `--c-stone-edge` | `#AEC1CB` | Carved edge and the ledge under stone, decoration only |
-| bronze | `--c-bronze` | `#6D3A5D` | Secondary buttons and plaques |
-| bronze-deep | `--c-bronze-deep` | `#4E2A43` | Bronze ledge and pressed bronze |
+| bronze | `--c-bronze` | `#6D47B8` | Secondary buttons and plaques with white text |
+| bronze-deep | `--c-bronze-deep` | `#001970` | Bronze ledge and pressed bronze |
 | on-bronze | `--c-on-bronze` | `#FFFFFF` | Text on bronze |
-| accent-ledge | `--c-accent-ledge` | `#B29200` | The forged ledge under Yellow, decoration only |
-| molten | `--c-molten` | `#FFE673` | Highlight in gradients |
-| brass | `--c-brass` | `#7A853B` | Gears and rivets, decoration only |
-| sky-wash | `--c-sky-wash` | `#EBF0F2` | Badge ground for community ink |
-| copper-wash | `--c-copper-wash` | `#FAEBEE` | Badge ground for link ink |
-| pine | `--c-pine` | `#245D38` | Ink for nature and green status |
-| pine-wash | `--c-pine-wash` | `#E9EFEB` | Badge ground for pine ink |
-| region-photon-mountain | `--c-region-photon-mountain` | `#4A2C84` | Photon Mountain's fluorite violet |
-| on-region-photon-mountain | `--c-on-region-photon-mountain` | `#FFFFFF` | Ink on Photon Mountain's fill |
-| region-space-peak | `--c-region-space-peak` | `#C67273` | Space Peak's granite pink |
-| region-fusion-canyon | `--c-region-fusion-canyon` | `#7A2A1E` | Fusion Canyon's Stout red |
-| on-region-fusion-canyon | `--c-on-region-fusion-canyon` | `#FFFFFF` | Ink on Fusion Canyon's fill |
+| accent-ledge | `--c-accent-ledge` | `#9E8107` | The ledge under the accent, decoration only |
+| molten | `--c-molten` | `#FAF3DD` | Highlight end of a gold gradient, which runs from glow to mist inside one hue |
+| brass | `--c-brass` | `#9E8107` | Gears and rivets, decoration only |
+| sky-wash | `--c-sky-wash` | `#DDFAFA` | Badge ground for community ink |
+| copper-wash | `--c-copper-wash` | `#EBF5FE` | Badge ground for link ink |
+| pine | `--c-pine` | `#03791F` | Ink for nature and green status |
+| pine-wash | `--c-pine-wash` | `#E8F9E7` | Badge ground for pine ink |
+| region-photon-mountain | `--c-region-photon-mountain` | `#FFD100` | Photon Mountain's fill |
+| on-region-photon-mountain | `--c-on-region-photon-mountain` | `#001970` | Navy text on Photon Mountain's fill |
+| region-space-peak | `--c-region-space-peak` | `#71BFFF` | Space Peak's fill |
+| on-region-space-peak | `--c-on-region-space-peak` | `#001970` | Navy text on Space Peak's fill |
+| region-fusion-canyon | `--c-region-fusion-canyon` | `#FF9B5A` | Fusion Canyon's fill |
+| on-region-fusion-canyon | `--c-on-region-fusion-canyon` | `#001970` | Navy text on Fusion Canyon's fill |
 
 Old names that still resolve: `deepstone` to `color.ground`, `granite` to `color.surface`, `granite-2` to `color.surface-2`, `strata` to `color.rule`, `border-strong` to `color.border`, `quartz` to `color.text`, `quartz-dim` to `color.text-dim`, `gold` to `color.accent`, `gold-deep` to `color.accent-deep`, `ember` to `color.fire`, `glacier` to `color.community`, `twilight` to `color.brand-purple`.
 
-Left out because they fail the navy floor: `palette.web.primary-darker`, `color.night`, `color.on-region-space-peak`. Left out with them, because each is named for one of them and has nothing left to sit on: `color.on-night`, `color.on-night-dim`, `color.gold-on-night`, `color.focus-on-night`, `color.danger-on-night`, `color.night-ceiling`. The tokens unit (plan unit U10) removes or flips them. Never use them.
+Deprecated, kept with light values so old code still renders; never use them in new code: `color.night`, `color.on-night`, `color.on-night-dim`, `color.gold-on-night`, `color.focus-on-night`, `color.danger-on-night`, `color.night-ceiling`. Removed in v6.0.0 (decision 69).
 
-Contrast: 53 pairs are recorded in `dist/tokens.json`, and the token builder fails any pair under its minimum. Text needs 4.5:1; large text and UI parts need 3:1 (WCAG 2.2). Hue never carries meaning alone: pair it with a word, an icon or a pattern.
+Region mode: inside an element with `data-region="<region>"` these take the region's values; elsewhere they hold the statewide ones. Text on the fill takes `--cs-on-region-fill`.
+
+| CSS | Statewide | photon-mountain | fusion-canyon | space-peak |
+|---|---|---|---|---|
+| `--cs-region-fill` | `--cs-navy` | `--cs-aspen-gold-glow` | `--cs-alpenglow-glow` | `--cs-bluebird-glow` |
+| `--cs-region-ink` | `--cs-navy` | `--cs-aspen-gold-ink` | `--cs-red-rocks-ink` | `--cs-columbine-ink` |
+| `--cs-region-ground` | `--cs-light` | `--cs-aspen-gold-mist` | `--cs-alpenglow-mist` | `--cs-columbine-mist` |
+| `--cs-on-region-fill` | `--cs-light` | `--cs-navy` | `--cs-navy` | `--cs-navy` |
+
+Contrast: 46 role pairs are recorded in `dist/tokens.json`, with a matrix of 172 spectrum pairs (every ink and mark on every light ground), and the token builder fails any pair under its minimum. Text needs 4.5:1; large text and UI parts need 3:1 (WCAG 2.2). Hue never carries meaning alone: pair it with a word, an icon or a pattern.
 
 | Word | Means |
 |---|---|
@@ -158,7 +182,6 @@ Colorado first, theme second. The regions and their towns are equals: no hub, he
 - Photon Mountain leads with real Colorado. Industries: quantum technology, energy research, lasers and quantum measurement. Places: the Flatirons, the "M" on Mount Zion, Confluence Park.
 - Fusion Canyon leads with real Colorado. Industries: laser fusion research, craft brewing, energy and aerospace controls. Places: Horsetooth Rock, Poudre Canyon and the Cache la Poudre River, Old Town Fort Collins. On hold, so on the map with no art, crest or lore: Loveland, Windsor.
 - Space Peak leads with real Colorado. Industries: military space operations, the space industry's meeting place, Olympic sport. Places: Garden of the Gods, Cheyenne Mountain Complex, the Manitou and Pike's Peak Railway.
-- Slice hexes: no token named `alpenglow`, `aspen-gold`, `bluebird`, `columbine`, `light`, `red-rocks` in `dist/tokens.json` yet. Until the tokens unit (U10) ships them, section 6 of `docs/brand-update-plan.md` holds the approved values, and the `region-*` roles above still carry the older stone colors.
 - Crest frame: The master crest's frame, the same on every crest: the gold rim, the two gold wings and the 2014 shield's outline. Crests sit on light grounds; no tone in a crest falls below navy #001970 (decisions 68, 69 and 84). The gold rim carries the boundary on any page.
 - Crest charges: The region's own creature, described in our own words (decision 60). Photon Mountain: a white and gold dragon head in profile, rays of light behind it and no disc. Fusion Canyon: an orange and gold phoenix rising, a white-gold star in its chest; it replaces the ring of fire. Space Peak: a gold and violet griffin rampant, golden eagle head, wings and talons on a mountain lion body, one star above, and no peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places). Never a sun, never a project mark, never letters. Only the master crest carries the C.
 - halflings: The public word for Fusion Canyon's small folk of the fields and woods, beside its gnomes. The trademarked word stays off public files (data/words.yaml never).

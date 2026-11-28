@@ -215,11 +215,59 @@ def palette(doc, css, floor):
 
 
 def contrast_pairs(doc):
-    """The recorded light contrast pairs in $extensions, wherever the builder put them."""
+    """The recorded role contrast pairs in $extensions: a list since the light-only tokens (decision 80), or the
+    older {"light": [...]} form."""
     for ext in (doc.get("$extensions") or {}).values():
-        if isinstance(ext, dict) and isinstance(ext.get("contrast"), dict):
-            return ext["contrast"].get("light") or []
+        c = ext.get("contrast") if isinstance(ext, dict) else None
+        if isinstance(c, list):
+            return c
+        if isinstance(c, dict):
+            return c.get("light") or []
     return []
+
+
+def matrix_pairs(doc):
+    """How many spectrum pairs the token builder's contrast matrix checks (decision 80); 0 if none."""
+    for ext in (doc.get("$extensions") or {}).values():
+        ratios = ((ext.get("matrix") or {}).get("ratios") if isinstance(ext, dict) else None) or {}
+        if ratios:
+            return sum(len(row) for row in ratios.values())
+    return 0
+
+
+def region_modes(doc):
+    """Region mode tokens (decision 80): [(name, css var, statewide target, {region: target})] for every alias token
+    whose $extensions carry modes. Their targets are token paths such as spectrum.navy."""
+    out = []
+    for group, node in doc.items():
+        if group.startswith("$") or not isinstance(node, dict):
+            continue
+        for name, tok in node.items():
+            if name.startswith("$") or not isinstance(tok, dict) or not isinstance(tok.get("$value"), str):
+                continue
+            for ext in (tok.get("$extensions") or {}).values():
+                if isinstance(ext, dict) and isinstance(ext.get("modes"), dict):
+                    out.append((name, ext.get("css", ""), tok["$value"].strip("{}"),
+                                {r: v.strip("{}") for r, v in ext["modes"].items()}))
+    return out
+
+
+def deprecated_tokens(doc):
+    """{group.name: reason} for every token with $deprecated (DTCG 2025.10)."""
+    out = {}
+    for group, node in doc.items():
+        if group.startswith("$") or not isinstance(node, dict):
+            continue
+        for name, tok in node.items():
+            if isinstance(tok, dict) and tok.get("$deprecated"):
+                out[f"{group}.{name}"] = tok["$deprecated"] if isinstance(tok["$deprecated"], str) else ""
+    return out
+
+
+def step_var(target):
+    """'spectrum.aspen-gold.glow' -> '--cs-aspen-gold-glow', the custom property tokens.css gives a spectrum step."""
+    parts = target.split(".")
+    return "--cs-" + "-".join(parts[1:]) if parts[0] == "spectrum" else target
 
 
 # ---- The skill ----
@@ -248,8 +296,11 @@ def skill_text(src):
     lockups = a["lockups"]
     joint = joint_line(a)
     groups, left_out, named_for, aliases = palette(tokens, src["css"], floor)
+    modes, gone = region_modes(tokens), deprecated_tokens(tokens)
+    aliases = [(o, t) for o, t in aliases if o not in {m[0] for m in modes}]
+    groups = [(g, d, [r for r in rows if f"{g}.{r[0]}" not in gone]) for g, d, rows in groups]
     towns = {x["id"]: x["name"] for x in w["towns"]["list"]}
-    pairs = contrast_pairs(tokens)
+    pairs, matrix = contrast_pairs(tokens), matrix_pairs(tokens)
     raster = sorted(e for e in INK.SCANNERS if e in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".webm", ".mp4"))
     L = []
     add = L.append
@@ -353,6 +404,20 @@ def skill_text(src):
     if aliases:
         add("")
         add("Old names that still resolve: " + ", ".join(f"`{o}` to `{t}`" for o, t in aliases) + ".")
+    if gone:
+        reasons = sorted({r for r in gone.values() if r})
+        add("")
+        add("Deprecated, kept with light values so old code still renders; never use them in new code: "
+            + ", ".join(f"`{n}`" for n in gone) + "." + (" " + " ".join(reasons) if reasons else ""))
+    if modes:
+        regions_in = list(modes[0][3])
+        add("")
+        add('Region mode: inside an element with `data-region="<region>"` these take the region\'s values; '
+            "elsewhere they hold the statewide ones. Text on the fill takes `--cs-on-region-fill`.")
+        add("")
+        L += table(("CSS", "Statewide", *regions_in),
+                   [(f"`{css}`", f"`{step_var(base)}`", *(f"`{step_var(per[r])}`" for r in regions_in))
+                    for _, css, base, per in modes])
     if left_out:
         add("")
         add("Left out because they fail the navy floor: " + ", ".join(f"`{n}`" for n in left_out) + "."
@@ -360,8 +425,10 @@ def skill_text(src):
                + ", ".join(f"`{n}`" for n in named_for) + "." if named_for else "")
             + " The tokens unit (plan unit U10) removes or flips them. Never use them.")
     add("")
-    add(f"Contrast: {len(pairs)} pairs are recorded in `dist/tokens.json`, and the token builder fails any pair "
-        "under its minimum. Text needs 4.5:1; large text and UI parts need 3:1 (WCAG 2.2). "
+    add(f"Contrast: {len(pairs)} role pairs are recorded in `dist/tokens.json`"
+        + (f", with a matrix of {matrix} spectrum pairs (every ink and mark on every light ground)" if matrix else "")
+        + ", and the token builder fails any pair under its minimum. Text needs 4.5:1; large text and UI parts "
+        "need 3:1 (WCAG 2.2). "
         "Hue never carries meaning alone: pair it with a word, an icon or a pattern.")
     add("")
     L += table(("Word", "Means"), glossary(brand, PRISM_TERMS))
@@ -690,6 +757,20 @@ def self_test():
     expect("palette reads aliases", aliases == [("old", "color.text")])
     expect("palette folds a hue's steps into one row from hex or components",
            rows.get("spectrum") == [("red-rocks", "--cs-red-rocks-*", "", "mist `#FEEFEF`, ink `#C3002F`")])
+    ext = "org.example"
+    light_only = {  # the shape the light-only token builder writes (decision 80)
+        "color": {"$type": "color", "night": {"$value": {"hex": "#EBF5FE"}, "$deprecated": "Removed in v6.0.0."}},
+        "region": {"$type": "color", "region-fill": {"$value": "{spectrum.navy}", "$extensions": {ext: {
+            "css": "--cs-region-fill", "modes": {"space-peak": "{spectrum.bluebird.glow}"}}}}},
+        "$extensions": {ext: {"contrast": [{"fg": "text", "bg": "ground"}], "matrix": {"ratios": {"navy": {"light": 15.29, "stone": 12.49}}}}},
+    }
+    expect("contrast reads the list form and the older light form",
+           len(contrast_pairs(light_only)) == 1 and contrast_pairs({"$extensions": {ext: {"contrast": {"light": [1, 2]}}}}) == [1, 2])
+    expect("the matrix's pairs are counted", matrix_pairs(light_only) == 2 and matrix_pairs(doc) == 0)
+    expect("region mode is read with its CSS name and each region's step",
+           region_modes(light_only) == [("region-fill", "--cs-region-fill", "spectrum.navy", {"space-peak": "spectrum.bluebird.glow"})]
+           and step_var("spectrum.bluebird.glow") == "--cs-bluebird-glow" and region_modes(doc) == [])
+    expect("deprecated tokens are read with their reason", deprecated_tokens(light_only) == {"color.night": "Removed in v6.0.0."})
 
     planned = (SKILL_DIST,)
     expect("a missing repo path is caught", repo_paths("run `tools/no_such_tool.py --dir x`", planned=planned) == ["tools/no_such_tool.py"])
