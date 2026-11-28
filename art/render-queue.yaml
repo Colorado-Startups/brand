@@ -69,7 +69,13 @@ done:
   - {id: logo-icon, what: "Tier 3. A white shield on State blue, with the favicon set", entry: logo, calls: 4, output: "dist/logo/favicon.ico, dist/logo/apple-touch-icon.png, dist/logo/icon-192.png and dist/logo/icon-512.png", decision: 50}
   - {id: logo-wordmark, what: "Tier 2. The name in Aileron (CC0) under the State red rule, composited with Pillow. No FIBO call", entry: logo, calls: 0, output: "dist/logo/wordmark-blue.png and dist/logo/wordmark-white.png", decision: 50}
 
-in_progress: []
+in_progress:
+  - id: master-crest-light
+    what: "The master crest (white and mist grounds, seeds 5, 9, 13), the banner (white, seeds 5 and 9) and a flat one-color navy icon (shield and winged, seeds 5 and 9), each a FIBO 2.0 edit of the shipped file on a light ground"
+    entry: "crest, banner --crest light, icon; then sheet --symbol crest, banner or icon"
+    calls: 12
+    note: "Sheets in docs/brand-update/units/U20-sheets/. Waits for the blind judges and Paul's picks; then logo_export writes dist/logo/ (unit U20)"
+    decision: 88
 
 deferred:
   - id: region-art

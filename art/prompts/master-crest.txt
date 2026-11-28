@@ -1,0 +1,55 @@
+master-crest.txt: the master crest, the clan banner and the flat icon on light grounds (owner S7, unit U20, decision 88).
+
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The render code holds these same words in art/render/fibo_cards.py (LIGHT_LOOK, CREST_LIGHT_*, BANNER_LIGHT*, ICON_LIGHT*), and that file wins on what a render was told (art/DIRECTION.md). Rendered on 2026-11-28; the candidates are on docs/brand-update/units/U20-sheets/. Paul picks the finals.
+
+SYMBOL
+name: the master crest of Colorado Startups, the winged clan crest Paul kept (decision 59: "Keep it")
+design, kept: the 2014 shield (baseline/v2/cs-logo-1500.png), the violet C with its sky-blue disc and small snowy peak, the snowy mountains, the gold rim, the two golden wings; the banner flies it
+fix: the navy-to-black canvas goes (plan section 7, "Symbol direction"). Light ground, navy outlines, colored shadows, no tone under navy #001970
+source images, our own files: dist/logo/emblem-1024.png (the shipped crest), dist/logo/banner-960x1200.png (the shipped banner), dist/logo/icon-512.png (the shipped flat icon)
+
+REFERENCES (named in every prompt, decision 70)
+crest: World of Warcraft's faction crests, like the Crest of the Alliance
+  why: decision 59's research. The game's Alliance crest gathers its member races' symbols, and each race flies its own crest; the master crest is the faction's, and the region crests (U21) are the races'.
+banner: World of Warcraft's Alliance war banners, as they hang in Stormwind
+  why: Paul asked for "a loud version of the Colorado Startups clan banner", like the game's faction banners (decision 59).
+flat icon: World of Warcraft's flat faction icons in its interface, like the Alliance icon
+  why: the game shows its crests as one-color flat icons at small sizes, which is the job of this tier.
+style, all three: World of Warcraft, hand-painted (STYLE["wow"]); the icon is flat vector, flat, bold, one-color
+
+LIGHT LOOK (crest and banner; Part 12's prompt words, set directly over the VGL step's paraphrase)
+lighting: bright, even daylight; soft key light from the upper left; soft colored shadows in amber, violet and sky blue, the deepest in navy (#001970), never black
+mood: bright, luminous, heroic
+
+CREST (FIBO 2.0 edit of dist/logo/emblem-1024.png; entry crest --kinds white,mist --seeds 5,9,13)
+context: World of Warcraft faction crest, like the Crest of the Alliance, for a community's logo on a light page; no text, no letters
+treatment white
+  background_setting: plain pure white (#FFFFFF)
+  edit_instruction begins: Change the plain deep navy background to plain pure white (#FFFFFF), filling the whole square with nothing else in it.
+treatment mist
+  background_setting: a plain pale sky-blue mist (#EBF5FE) with a soft halo of white light behind the crest
+  edit_instruction begins: Change the plain deep navy background to a plain pale sky-blue mist (#EBF5FE), filling the whole square, with a soft halo of white light behind the crest and nothing else in it.
+edit_instruction continues, both treatments:
+  Keep this World of Warcraft faction crest, like the Crest of the Alliance, exactly as designed: the shield's outline, the thick gleaming gold rim, the two great golden wings, the snowy mountains, the polished violet C with its sky-blue disc and the small snowy peak inside it, all at the same size and position. Make the shield's royal-blue enamel bright and glossy, lit by daylight. Repaint every outline in navy (#001970) and every shadow in a colored shade, amber in the gold and violet in the blue, never black or grey. Replace the dark glow around the crest with a faint warm gold haze that fades into the ground. The C is never red and its disc is never gold. No text, no letters, no numbers.
+
+BANNER (FIBO 2.0 edit of dist/logo/banner-960x1200.png; entry banner --crest light --seeds 5,9)
+context: World of Warcraft faction war banner, like the Alliance banners of Stormwind, for a community; no text, no letters
+background_setting: plain pure white (#FFFFFF), nothing else
+edit_instruction:
+  Change the plain dark navy background behind the banner to plain pure white (#FFFFFF), with nothing else in it. Keep this World of Warcraft faction war banner, like the Alliance banners that hang in Stormwind, exactly as designed: the royal-blue cloth, the heavy gold embroidered borders, the crimson stripe down each side, the pointed foot and its gold tassel, the gold spearhead finials, and the winged crest centred on the cloth, all at the same size and position. Repaint the dark wooden crossbar in warm polished honey-colored wood with gold caps. Make the cloth a bright, sunlit royal blue with soft folds. Repaint every outline in navy (#001970) and every shadow in a colored shade, never black or grey. No cast shadow on the white. No text, no letters, no symbols but the crest.
+why the shipped banner and not a new crest: the banner carries the same crest design, so it does not wait on Paul's crest pick
+
+FLAT ICON (FIBO 2.0 edit; entry icon --kinds shield,winged --seeds 5,9)
+style_medium: flat vector illustration; artistic_style: flat, bold, one-color; background_setting: plain pure white (#FFFFFF), nothing else
+context: A one-color navy app icon and favicon on white, like World of Warcraft's flat faction icons; it must read at 16 pixels; no text
+treatment shield (edit of dist/logo/icon-512.png)
+  Turn this flat app icon into a one-color navy mark on white, like the flat Alliance faction icon in World of Warcraft's interface. Replace the deep blue square with plain pure white (#FFFFFF) across the whole frame. Fill the shield with one solid flat navy (#001970), keeping its shape, size and position. Cut the C and the one mountain peak inside it out of the shield in pure white, keeping their shapes. Use only two flat colors, navy and white: no gradients, no texture, no outline, no shadow, no thin lines, no text.
+treatment winged (edit of dist/logo/emblem-1024.png)
+  Simplify this crest into a flat one-color icon, like the flat Alliance faction icon in World of Warcraft's interface: one solid navy (#001970) silhouette of the shield with its two spread wings, on plain pure white (#FFFFFF) across the whole frame. Draw each wing as four bold, simple feather shapes. Cut the C out of the shield in pure white, bold and thick, with one small white mountain peak inside its disc. Leave out the mountains above the C, the rim and all detail. Use only two flat colors, navy and white: no gradients, no texture, no gold, no shadow, no thin lines, no text.
+export, after Paul's pick: logo_export maps the rendered blue onto State Blue #001970 (state_blue, decision 55), then tools/navy_point.py --flat
+
+CHECKS (plan section 7, step 2)
+a contact sheet per symbol: full size, then 128, 48 and 32 px on white and on Bluebird mist, 48 and 32 also 4x; the raster test on every candidate as graded and on each sheet; no letters at full size; three blind judges, legibility first (the orchestrator)
+
+NEVER (all three)
+black or near-black anywhere; a navy or dark ground; a dark outline; a tone under navy #001970; a red C or a gold disc (the State C, research/color/state.yaml); letters; franchise art as an input image (decision 44).

@@ -38,6 +38,7 @@ The third tile, `night-stone`, retires with the night roles: there is no night a
 | `art/DIRECTION.md` | The index of these parts |
 | `art/prompts/*.vgl.json` | FIBO 2.0 VGL templates for the deferred art, with fixed and per-image fields marked |
 | `art/prompts/region-*.txt` | Each region's crest, region art and 3D statue prompts, references named (decision 86) |
+| `art/prompts/master-crest.txt` | The master crest, banner and flat icon on light grounds, references named (decision 88) |
 | `art/keepers/*.yaml` | One fixed sheet per keeper, with its disclosure |
 | `art/motion.md` | LTX-2.5 motion and video rules |
 | `art/LICENSES.md` | The license register: model, route, verdict and duties |

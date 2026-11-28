@@ -92,4 +92,4 @@ FIBO 2.0 reads color in words and hex in the VGL `aesthetics.color_scheme` and `
 | `aesthetics.mood_atmosphere` | bright, luminous, joyful, heroic | grim, dark, ominous, gothic, brooding |
 | `background_setting` | "a plain white background" for crests and statues | "a dark background", "a plain deep navy background" |
 
-The shipped prompts in `art/render/fibo_cards.py` still ask for navy skies and a navy ground. Units U20, U21 and U23 move them to these words when they render (decision 86).
+Some shipped prompts in `art/render/fibo_cards.py` still ask for navy skies and a navy ground. Unit U20 moved the master crest, banner and flat icon to these words (`LIGHT_LOOK`, `CREST_LIGHT_*`, `BANNER_LIGHT*`, `ICON_LIGHT*`; decision 88); units U21 and U23 move the region crests and region art when they render (decision 86).

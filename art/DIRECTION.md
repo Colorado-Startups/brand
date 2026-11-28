@@ -32,7 +32,7 @@
 | 7 | [The towns](direction/07-the-towns.md) | 385 |
 | 8 | [Real places; Image inputs](direction/08-real-places.md) | 131 |
 | 9 | [The keepers](direction/09-the-keepers.md) | 292 |
-| 10 | [Prompts: FIBO 2.0 in VGL; Region prompts; Motion](direction/10-prompts-fibo-2-0-in-vgl.md) | 806 |
-| 11 | [Renders and runs; 3D and animation; Texture tiles; Files; Sources](direction/11-renders-and-runs.md) | 823 |
-| 12 | [Light and color: the idea, the Prism palette, steps as values, light and shadow, grounds, the navy point, the slices per region, prompt words](direction/12-light-and-color.md) | 1,449 |
+| 10 | [Prompts: FIBO 2.0 in VGL; Region prompts; Motion](direction/10-prompts-fibo-2-0-in-vgl.md) | 836 |
+| 11 | [Renders and runs; 3D and animation; Texture tiles; Files; Sources](direction/11-renders-and-runs.md) | 841 |
+| 12 | [Light and color: the idea, the Prism palette, steps as values, light and shadow, grounds, the navy point, the slices per region, prompt words](direction/12-light-and-color.md) | 1,469 |
 | 13 | [Photography: rules, the navy point and duotones, people, sacred places, shot list per region, sources and licences](direction/13-photography.md) | 1,768 |

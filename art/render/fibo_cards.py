@@ -10,9 +10,12 @@ gradio_client==2.7.2 --with pillow python3; Modal is the same with `modal run ar
   R art/render/fibo_cards.py compose_all --cards-only brand                   wordmark only -> dist/social
 Place art since decision 43: R ... painted --cards golden --leans game --seed 43, then R ... places.
 Region crests (decision 60): R ... region_crest --seeds 7,11, then R ... crest_export --picks <region>=<seed>,... (creatures; the symbol set used seeds 5 and 9).
-Raw renders and art/render/out/runs.json (every call's Bria attribution id) land in art/render/out/.
+Light grounds (decision 88): R ... crest --kinds white,mist --seeds 5,9,13; R ... banner --crest light --seeds 5,9;
+R ... icon --kinds shield,winged --seeds 5,9. Then tools/navy_point.py on anything kept (decision 82).
+Raw renders and art/render/out/runs.json (every call's Bria attribution id and, since decision 88, its seconds) land in
+art/render/out/.
 """
-import base64, io, json, os, pathlib, sys, tempfile
+import base64, io, json, os, pathlib, sys, tempfile, time
 import modal
 
 app = modal.App("brand-fibo-cards")
@@ -201,6 +204,8 @@ def fibo_map(method, args):
     from PIL import Image
     client = Client(SPACE)  # the hf CLI's signed-in account, so its PRO quota
     def call(a):
+        t0 = time.monotonic()  # wall seconds per step (decision 88): Bria's VGL Space, then ours, which spends the quota
+        t1 = t0
         if method == "edit":  # Bria's method: its VGL step writes the edit JSON from the instruction, then edit-turbo
             photo, crop, prompt, seed, ref, keep, *rest = a
             size = rest[0] if rest else SIZE
@@ -228,13 +233,16 @@ def fibo_map(method, args):
                 for k, v in style.items():
                     edit[k] = {**edit[k], **v} if isinstance(v, dict) and isinstance(edit.get(k), dict) else v
             edit = edit if isinstance(edit, str) else json.dumps(edit, ensure_ascii=False)
+            t1 = time.monotonic()
             png, status, attribution = client.predict(handle_file(path), "[0,0,1,1]", handle_file(ref) if ref else None,
                                                       handle_file(mask) if mask else None, edit, "", seed,
                                                       *size, EDIT_STEPS, EDIT_GUIDANCE, api_name="/edit")
         else:
             prompt, seed, *rest = a
             png, status, attribution = client.predict(prompt, NEGATIVE, seed, *(rest[0] if rest else SIZE), STEPS, GUIDANCE, api_name="/render")
-        return {"png": pathlib.Path(png).read_bytes(), "attribution_status": int(status), "attribution": attribution}
+        t2 = time.monotonic()
+        return {"png": pathlib.Path(png).read_bytes(), "attribution_status": int(status), "attribution": attribution,
+                "seconds": {"vgl": round(t1 - t0, 1), "space": round(t2 - t1, 1)}}
     return map(call, args)
 
 
@@ -469,6 +477,7 @@ def character(cards: str = "claudius", seed: int = 7, look: str = "game"):
 # disc, which would read as the State "C" logo (research/color/state.yaml).
 SHIELD = "baseline/v2/cs-logo-1500.png"
 LOGO_SIZE = (1024, 1024)
+MASTER_CREST = "dist/logo/emblem-1024.png"  # the master crest (decision 59); region crests and the light treatments edit it
 EMBLEM_STYLE = {**STYLE["wow"], "context": "World of Warcraft game emblem for a community's avatar; no text, no letters"}
 EMBLEM_KEEP = ("Keep the shield's outline, the two snow-capped mountains rising behind it and the round C with the small "
                "snowy peak inside its disc. Remove the white text band and every word and letter. The C is never red and its "
@@ -534,37 +543,243 @@ BANNER = ("Turn this into a tall World of Warcraft faction war banner: the navy 
           "large and centred on the cloth. A plain dark background behind the banner. No text, no letters, no symbols but the crest.")
 
 
+# Light grounds (decision 88, unit U20). Art direction v6 sets crests, banners and icons on white or a mist, with navy
+# #001970 the darkest value, navy outlines and colored shadows (art/direction/12-light-and-color.md). The design Paul
+# kept is the shipped crest itself (decision 59's crest-w-9, dist/logo/emblem-1024.png), so the light treatments edit
+# that file and change the ground, the outlines and the shadows, never the design. CREST and BANNER above stay as the
+# record of what made decision 59's files. Every prompt names its reference (decision 70); art/prompts/master-crest.txt
+# holds the same words with the references' reasons, and this file wins on what a render was told.
+LIGHT_LOOK = {  # Part 12's prompt words, set directly over the VGL step's paraphrase
+    "lighting": {"conditions": "bright, even daylight", "direction": "soft key light from the upper left",
+                 "shadows": "soft colored shadows in amber, violet and sky blue, the deepest in navy (#001970), never black"},
+    "aesthetics": {"mood_atmosphere": "bright, luminous, heroic"},
+}
+CREST_LIGHT_STYLE = {**STYLE["wow"], **LIGHT_LOOK, "context": "World of Warcraft faction crest, like the Crest of the Alliance, "
+                     "for a community's logo on a light page; no text, no letters"}
+CREST_LIGHT_GROUND = {
+    "white": ("plain pure white (#FFFFFF)", "Change the plain deep navy background to plain pure white (#FFFFFF), filling the "
+              "whole square with nothing else in it."),
+    "mist": ("a plain pale sky-blue mist (#EBF5FE) with a soft halo of white light behind the crest",
+             "Change the plain deep navy background to a plain pale sky-blue mist (#EBF5FE), filling the whole square, with "
+             "a soft halo of white light behind the crest and nothing else in it."),
+}
+CREST_LIGHT_KEEP = ("Keep this World of Warcraft faction crest, like the Crest of the Alliance, exactly as designed: the "
+                    "shield's outline, the thick gleaming gold rim, the two great golden wings, the snowy mountains, the "
+                    "polished violet C with its sky-blue disc and the small snowy peak inside it, all at the same size and "
+                    "position. Make the shield's royal-blue enamel bright and glossy, lit by daylight. Repaint every outline "
+                    "in navy (#001970) and every shadow in a colored shade, amber in the gold and violet in the blue, never "
+                    "black or grey. Replace the dark glow around the crest with a faint warm gold haze that fades into the "
+                    "ground. The C is never red and its disc is never gold. No text, no letters, no numbers.")
+BANNER_LIGHT_STYLE = {**STYLE["wow"], **LIGHT_LOOK, "background_setting": "plain pure white (#FFFFFF), nothing else",
+                      "context": "World of Warcraft faction war banner, like the Alliance banners of Stormwind, for a "
+                      "community; no text, no letters"}
+BANNER_LIGHT = ("Change the plain dark navy background behind the banner to plain pure white (#FFFFFF), with nothing else in "
+                "it. Keep this World of Warcraft faction war banner, like the Alliance banners that hang in Stormwind, "
+                "exactly as designed: the royal-blue cloth, the heavy gold embroidered borders, the crimson stripe down each "
+                "side, the pointed foot and its gold tassel, the gold spearhead finials, and the winged crest centred on the "
+                "cloth, all at the same size and position. Repaint the dark wooden crossbar in warm polished honey-colored "
+                "wood with gold caps. Make the cloth a bright, sunlit royal blue with soft folds. Repaint every outline in "
+                "navy (#001970) and every shadow in a colored shade, never black or grey. No cast shadow on the white. No "
+                "text, no letters, no symbols but the crest.")
+SHIPPED_BANNER = "dist/logo/banner-960x1200.png"
+# The flat icon: a one-color navy mark on white for small sizes (plan section 7, step 4), replacing decision 50's white
+# shield on a State Blue square. "shield" inverts the shipped icon's own shapes; "winged" flattens the crest's silhouette.
+ICON_LIGHT_STYLE = {"style_medium": "flat vector illustration", "artistic_style": "flat, bold, one-color",
+                    "background_setting": "plain pure white (#FFFFFF), nothing else",
+                    "context": "A one-color navy app icon and favicon on white, like World of Warcraft's flat faction icons; "
+                               "it must read at 16 pixels; no text"}
+SHIPPED_ICON = "dist/logo/icon-512.png"
+ICON_LIGHT = {
+    "shield": (SHIPPED_ICON,
+               "Turn this flat app icon into a one-color navy mark on white, like the flat Alliance faction icon in World of "
+               "Warcraft's interface. Replace the deep blue square with plain pure white (#FFFFFF) across the whole frame. "
+               "Fill the shield with one solid flat navy (#001970), keeping its shape, size and position. Cut the C and the "
+               "one mountain peak inside it out of the shield in pure white, keeping their shapes. Use only two flat colors, "
+               "navy and white: no gradients, no texture, no outline, no shadow, no thin lines, no text."),
+    "winged": (MASTER_CREST,
+               "Simplify this crest into a flat one-color icon, like the flat Alliance faction icon in World of Warcraft's "
+               "interface: one solid navy (#001970) silhouette of the shield with its two spread wings, on plain pure white "
+               "(#FFFFFF) across the whole frame. Draw each wing as four bold, simple feather shapes. Cut the C out of the "
+               "shield in pure white, bold and thick, with one small white mountain peak inside its disc. Leave out the "
+               "mountains above the C, the rim and all detail. Use only two flat colors, navy and white: no gradients, no "
+               "texture, no gold, no shadow, no thin lines, no text."),
+}
+
+
 @app.local_entrypoint()
-def crest(kinds: str = "w,g", seed: int = 5):
-    """Loud crest candidates, each a FIBO edit of the 2014 shield; writes out/crest-<kind>-<seed>.png."""
+def crest(kinds: str = "white,mist", seeds: str = "5,9,13"):
+    """Crest candidates; writes out/crest-<kind>-<seed>.png. white and mist (decision 88) edit the shipped crest onto a
+    light ground; w and g (decision 59) edit the 2014 shield onto navy and are kept as the record."""
     here = pathlib.Path(__file__).parent
     out = here / "out"; out.mkdir(exist_ok=True)
-    shield = (here.parent.parent / SHIELD).read_bytes()
-    picked = kinds.split(",")
-    prompt = lambda k: json.dumps({"edit_instruction": CREST[k] + " " + EMBLEM_KEEP, "style": EMBLEM_STYLE}, ensure_ascii=False)
-    for k, res in zip(picked, fibo_map("edit", [(shield, (0, 0, 1, 1), prompt(k), seed, None, None, LOGO_SIZE) for k in picked])):
-        (out / f"crest-{k}-{seed}.png").write_bytes(res["png"])
-        log_runs(out, [{"card": f"crest-{k}", "seed": seed, "mode": "crest", "photo": SHIELD, "attribution_status": res["attribution_status"], "attribution": res["attribution"]}])
-        print("crest", k, seed, "attribution", res["attribution_status"])
+    jobs = [(k, int(s)) for k in kinds.split(",") for s in seeds.split(",")]
+    def source(k):
+        return MASTER_CREST if k in CREST_LIGHT_GROUND else SHIELD
+    def prompt(k):
+        if k in CREST_LIGHT_GROUND:
+            ground, change = CREST_LIGHT_GROUND[k]
+            return json.dumps({"edit_instruction": change + " " + CREST_LIGHT_KEEP,
+                               "style": {**CREST_LIGHT_STYLE, "background_setting": ground}}, ensure_ascii=False)
+        return json.dumps({"edit_instruction": CREST[k] + " " + EMBLEM_KEEP, "style": EMBLEM_STYLE}, ensure_ascii=False)
+    args = [((here.parent.parent / source(k)).read_bytes(), (0, 0, 1, 1), prompt(k), s, None, None, LOGO_SIZE) for k, s in jobs]
+    for (k, s), res in zip(jobs, fibo_map("edit", args)):
+        (out / f"crest-{k}-{s}.png").write_bytes(res["png"])
+        log_runs(out, [{"card": f"crest-{k}", "seed": s, "mode": "crest", "photo": source(k), "attribution_status": res["attribution_status"],
+                        "attribution": res["attribution"], "seconds": res.get("seconds")}])
+        print("crest", k, s, "attribution", res["attribution_status"], "seconds", res.get("seconds"))
 
 
 @app.local_entrypoint()
-def banner(crest: str = "crest-w-5", seeds: str = "5,9"):
-    """The picked crest on a war banner: centred on a navy portrait canvas (the edit stretches its source to the output
-    size), then a FIBO edit; writes out/banner-<seed>.png."""
+def banner(crest: str = "light", seeds: str = "5,9"):
+    """crest "light" (decision 88): the shipped banner edited onto a white ground, so it does not wait on the crest pick.
+    Any other value is decision 59's method: that crest in out/ centred on a navy portrait canvas (the edit stretches
+    its source to the output size), then a FIBO edit. Writes out/banner-<crest>-<seed>.png for light, else
+    out/banner-<seed>.png."""
     from PIL import Image
-    out = pathlib.Path(__file__).parent / "out"
-    c = Image.open(out / f"{crest}.png").convert("RGB")
-    canvas = Image.new("RGB", BANNER_SIZE, c.getpixel((8, 8)))
-    side = int(BANNER_SIZE[0] * 0.62); c = c.resize((side, side), Image.LANCZOS)
-    canvas.paste(c, ((BANNER_SIZE[0] - side) // 2, int(BANNER_SIZE[1] * 0.2)))
-    buf = io.BytesIO(); canvas.save(buf, "PNG")
-    prompt = json.dumps({"edit_instruction": BANNER, "style": BANNER_STYLE}, ensure_ascii=False)
+    here = pathlib.Path(__file__).parent
+    out = here / "out"; out.mkdir(exist_ok=True)
+    if crest == "light":
+        src, photo, name = (here.parent.parent / SHIPPED_BANNER).read_bytes(), SHIPPED_BANNER, "banner-light-{}.png"
+        prompt = json.dumps({"edit_instruction": BANNER_LIGHT, "style": BANNER_LIGHT_STYLE}, ensure_ascii=False)
+    else:
+        c = Image.open(out / f"{crest}.png").convert("RGB")
+        canvas = Image.new("RGB", BANNER_SIZE, c.getpixel((8, 8)))
+        side = int(BANNER_SIZE[0] * 0.62); c = c.resize((side, side), Image.LANCZOS)
+        canvas.paste(c, ((BANNER_SIZE[0] - side) // 2, int(BANNER_SIZE[1] * 0.2)))
+        buf = io.BytesIO(); canvas.save(buf, "PNG")
+        src, photo, name = buf.getvalue(), f"out/{crest}.png", "banner-{}.png"
+        prompt = json.dumps({"edit_instruction": BANNER, "style": BANNER_STYLE}, ensure_ascii=False)
     ss = [int(s) for s in seeds.split(",")]
-    for s, res in zip(ss, fibo_map("edit", [(buf.getvalue(), (0, 0, 1, 1), prompt, s, None, None, BANNER_SIZE) for s in ss])):
-        (out / f"banner-{s}.png").write_bytes(res["png"])
-        log_runs(out, [{"card": "banner", "seed": s, "mode": "banner", "photo": f"out/{crest}.png", "attribution_status": res["attribution_status"], "attribution": res["attribution"]}])
-        print("banner", s, "attribution", res["attribution_status"])
+    for s, res in zip(ss, fibo_map("edit", [(src, (0, 0, 1, 1), prompt, s, None, None, BANNER_SIZE) for s in ss])):
+        (out / name.format(s)).write_bytes(res["png"])
+        log_runs(out, [{"card": "banner", "seed": s, "mode": "banner" + ("-light" if crest == "light" else ""), "photo": photo,
+                        "attribution_status": res["attribution_status"], "attribution": res["attribution"], "seconds": res.get("seconds")}])
+        print("banner", s, "attribution", res["attribution_status"], "seconds", res.get("seconds"))
+
+
+@app.local_entrypoint()
+def icon(kinds: str = "shield,winged", seeds: str = "5,9"):
+    """Flat one-color navy icon candidates on white (decision 88); writes out/icon-<kind>-<seed>.png."""
+    here = pathlib.Path(__file__).parent
+    out = here / "out"; out.mkdir(exist_ok=True)
+    jobs = [(k, int(s)) for k in kinds.split(",") for s in seeds.split(",")]
+    prompt = lambda k: json.dumps({"edit_instruction": ICON_LIGHT[k][1], "style": ICON_LIGHT_STYLE}, ensure_ascii=False)
+    args = [((here.parent.parent / ICON_LIGHT[k][0]).read_bytes(), (0, 0, 1, 1), prompt(k), s, None, None, LOGO_SIZE) for k, s in jobs]
+    for (k, s), res in zip(jobs, fibo_map("edit", args)):
+        (out / f"icon-{k}-{s}.png").write_bytes(res["png"])
+        log_runs(out, [{"card": f"icon-{k}", "seed": s, "mode": "icon-light", "photo": ICON_LIGHT[k][0], "attribution_status": res["attribution_status"],
+                        "attribution": res["attribution"], "seconds": res.get("seconds")}])
+        print("icon", k, s, "attribution", res["attribution_status"], "seconds", res.get("seconds"))
+
+
+# Contact sheets (plan section 7, step 2): each candidate at full size, then at 128, 48 and 32 px on white and on a
+# mist, with 48 and 32 also blown up 4x, nearest neighbour, as decision 60's sheet did. Every candidate is graded with
+# tools/navy_point.py before it is placed (the toe, or the flat clamp for icons), and the sheet is graded again as its
+# last step. White ground, navy type in Atkinson Hyperlegible (guide/public/fonts). Pillow only, seconds, no model call.
+SHEET_MIST = ("Bluebird mist", (0xEB, 0xF5, 0xFE))
+LIGHT_REFS = ("References named in every prompt (decision 70): World of Warcraft's faction crests, like the Crest of the "
+              "Alliance; its Alliance banners of Stormwind; its flat faction icons. Style: World of Warcraft, hand-painted.")
+SHEETS = {
+    "crest": {"title": "Master crest on light grounds (U20, decision 88)", "flat": False, "shipped": MASTER_CREST,
+              "rows": {"crest-white": "entry crest, treatment white: plain white ground #FFFFFF, navy outlines, colored shadows",
+                       "crest-mist": "entry crest, treatment mist: Bluebird mist ground #EBF5FE with a white halo"},
+              "source": "edits of the shipped crest, dist/logo/emblem-1024.png (decision 59)"},
+    "banner": {"title": "Clan banner on a light ground (U20, decision 88)", "flat": False, "shipped": SHIPPED_BANNER,
+               "rows": {"banner-light": "entry banner --crest light: white ground #FFFFFF, honey-wood crossbar, navy outlines"},
+               "source": "edits of the shipped banner, dist/logo/banner-960x1200.png (decision 59)"},
+    "icon": {"title": "Flat one-color navy icon on white (U20, decision 88)", "flat": True, "shipped": SHIPPED_ICON,
+             "rows": {"icon-shield": "entry icon, treatment shield: the shipped icon's shield, navy, the C and peak cut out in white",
+                      "icon-winged": "entry icon, treatment winged: the crest's winged silhouette, navy, the C cut out in white"},
+             "source": "edits of dist/logo/icon-512.png (shield) and dist/logo/emblem-1024.png (winged)"},
+}
+
+
+def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets"):
+    """docs/.../U20-sheets/<symbol>.png from every out/<row>-<seed>.png that SHEETS[symbol] names, seeds ascending."""
+    from PIL import Image, ImageDraw, ImageFont
+    from PIL.PngImagePlugin import PngInfo
+    here = pathlib.Path(__file__).parent
+    root = here.parent.parent
+    sys.path.insert(0, str(root / "tools"))
+    import check_ink, navy_point
+    navy = check_ink.read_navy(str(root))
+    spec = SHEETS[symbol]
+    grade = navy_point.NavyPoint(navy, flat=spec["flat"]).image
+    ink, white = tuple(navy), (255, 255, 255)
+    fonts = root / "guide" / "public" / "fonts"
+    font = lambda w, s: ImageFont.truetype(str(fonts / f"AtkinsonHyperlegible-{w}.ttf"), s)
+    h1, h2, body, small = font("Bold", 40), font("Bold", 28), font("Regular", 22), font("Regular", 18)
+    rows = []
+    for stem, label in spec["rows"].items():
+        for p in sorted(here.glob(f"out/{stem}-*.png"), key=lambda p: int(p.stem.rsplit("-", 1)[1])):
+            seed = int(p.stem.rsplit("-", 1)[1])
+            rows.append((f"{p.stem}: {label}, seed {seed}", grade(Image.open(p).convert("RGB"))))
+    if not rows:
+        raise SystemExit(f"sheet: no renders in art/render/out/ for {symbol}")
+    M, gap = 40, 24
+    full_w = max(im.size[0] for _, im in rows)
+    def fit(im, n):  # the image inside an n x n box, long side n
+        k = n / max(im.size)
+        return im.resize((max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k))), Image.LANCZOS)
+    views = [(128, 1, "128 px"), (48, 1, "48 px"), (32, 1, "32 px"), (48, 4, "48 px x4"), (32, 4, "32 px x4")]
+    panel_w = sum(n * z for n, z, _ in views) + gap * (len(views) + 1)
+    block_h = 32 + 192 + 40  # the ground's label, the tallest view (48 px x4), its caption
+    W = M + full_w + 40 + panel_w + M
+    def wrap(text, f, width):
+        lines = [""]
+        for word in text.split():
+            trial = (lines[-1] + " " + word).strip()
+            if f.getlength(trial) <= width or not lines[-1]:
+                lines[-1] = trial
+            else:
+                lines.append(word)
+        return lines
+    head = [l for t in ("Each candidate at full size, then 128, 48 and 32 px on white and on " + SHEET_MIST[0] + " #EBF5FE; "
+                        "48 and 32 also 4x, nearest neighbour.",
+                        "Graded with tools/navy_point.py (" + ("flat clamp" if spec["flat"] else "toe") + ") before "
+                        "placing, and the sheet again last. AI-made: FIBO 2.0 (Bria), " + spec["source"] + ".", LIGHT_REFS)
+            for l in wrap(t, body, W - 2 * M)]
+    shipped = grade(Image.open(root / spec["shipped"]).convert("RGB"))
+    head_h = M + 52 + 34 * len(head) + 20 + 30 + 256 + 40
+    labels = [wrap(label, h2, W - 2 * M) for label, _ in rows]
+    row_h = [36 * len(ls) + 8 + max(im.size[1], 2 * block_h + 20) + 48 for ls, (_, im) in zip(labels, rows)]
+    H = head_h + sum(row_h) + M
+    sheet_im = Image.new("RGB", (W, H), white)
+    d = ImageDraw.Draw(sheet_im)
+    y = M
+    d.text((M, y), spec["title"], font=h1, fill=ink); y += 52
+    for line in head:
+        d.text((M, y), line, font=body, fill=ink); y += 34
+    y += 20
+    d.text((M, y), "Shipped today, for comparison: " + spec["shipped"] + " (dark ground, not a candidate)", font=small, fill=ink); y += 30
+    sheet_im.paste(fit(shipped, 256), (M, y)); y += 256 + 40
+    for ls, (_, im), rh in zip(labels, rows, row_h):
+        for i, l in enumerate(ls):
+            d.text((M, y + 36 * i), l, font=h2, fill=ink)
+        top = y + 36 * len(ls) + 8
+        sheet_im.paste(im, (M, top))
+        x0 = M + full_w + 40
+        for bi, (name, ground) in enumerate((("On white #FFFFFF", white), ("On " + SHEET_MIST[0] + " #EBF5FE", SHEET_MIST[1]))):
+            by = top + bi * (block_h + 20)
+            d.rectangle((x0, by, x0 + panel_w, by + block_h), fill=ground, outline=(0xCC, 0xD1, 0xE3))
+            d.text((x0 + gap, by + 6), name, font=small, fill=ink)
+            x = x0 + gap
+            for n, z, cap in views:
+                v = fit(im, n)
+                if z > 1:
+                    v = v.resize((v.size[0] * z, v.size[1] * z), Image.NEAREST)
+                box = n * z
+                sheet_im.paste(v, (x + (box - v.size[0]) // 2, by + 32 + (192 - v.size[1]) // 2))
+                d.text((x, by + 32 + 192 + 8), cap, font=small, fill=ink)
+                x += box + gap
+        y += rh
+    sheet_im = grade(sheet_im)
+    out = root / dest; out.mkdir(parents=True, exist_ok=True)
+    info = PngInfo()
+    info.add_itxt("XML:com.adobe.xmp", xmp_packet({"type": "compositeWithTrainedAlgorithmicMedia",
+                                                    "source": f"contact sheet of art/render/out/ candidates, {spec['source']} (decision 88)"}).decode())
+    sheet_im.save(out / f"{symbol}.png", "PNG", optimize=True, pnginfo=info)
+    print(f"{symbol}.png", sheet_im.size, (out / f"{symbol}.png").stat().st_size // 1024, "KB,", len(rows), "candidates")
 
 
 # Region crests (decision 60): the game's factions fly one banner and each race has its own crest, so each region's
@@ -591,7 +806,6 @@ REGION_CREST = {  # creatures, Paul's call of 2026-11-15 (decision 60); the buil
                      "flame-tipped feathers, and a glowing white-gold star set in its chest. One single clear silhouette with a "
                      "bold dark outline. Bold saturated colours, heroic warm light.",
 }
-MASTER_CREST = "dist/logo/emblem-1024.png"
 
 
 @app.local_entrypoint()
@@ -709,7 +923,8 @@ def xmp_packet(prov: dict) -> bytes:
     from xml.sax.saxutils import quoteattr
     iptc = "http://cv.iptc.org/newscodes/digitalsourcetype/"
     attrs = {"Iptc4xmpExt:DigitalSourceType": iptc + prov["type"], "Iptc4xmpExt:AISystemUsed": "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev",
-             "csart:Seed": str(prov["seed"]), "csart:Source": prov["source"], "csart:ModelLicense": "Bria FIBO 2 Free plan"}
+             **({"csart:Seed": str(prov["seed"])} if "seed" in prov else {}),  # a contact sheet has many seeds, so none
+             "csart:Source": prov["source"], "csart:ModelLicense": "Bria FIBO 2 Free plan"}
     packet = ('<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
               '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" '
               'xmlns:csart="https://coloradostartups.org/ns/art/1.0/" '
@@ -942,7 +1157,7 @@ def logo_export(emblem: str = "logo-a-9", icon: str = "logo-i2-5", banner: str =
 
 
 ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted,
-           "places": places, "logo": logo, "crest": crest, "banner": banner, "region_crest": region_crest, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
+           "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "region_crest": region_crest, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     LANE = "space"
     kw = {k.lstrip("-").replace("-", "_"): v for k, v in zip(sys.argv[2::2], sys.argv[3::2])}
