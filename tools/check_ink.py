@@ -111,6 +111,7 @@ CSS_PROP_RE = re.compile(
     r"accent-color|text-decoration(?:-color)?|text-emphasis(?:-color)?|column-rule(?:-color)?|"
     r"box-shadow|text-shadow|filter|scrollbar-color|--[\w-]+|theme-color|background_color|theme_color)"
     r"[\"']?\s*:\s*([^;}\n]*)", re.I)
+URL_RE = re.compile(r"url\([^)]*\)", re.I)  # url(img/black.png) is a file name, not a color
 SVG_ATTR_RE = re.compile(r"(?<![\w-])(fill|stroke|stop-color|flood-color|lighting-color|color)\s*=\s*([\"'])(.*?)\2", re.I)
 TAILWIND_RE = re.compile(
     r"(?<![\w-])(?:[\w-]+:)*(?:text|bg|border(?:-[trblxy])?|fill|stroke|ring|ring-offset|shadow|from|via|to|"
@@ -198,6 +199,8 @@ def func_rgb(m):
     kind = m.group(1).lower()
     v1, u1, v2, u2, v3, u3 = (m.group(i) for i in range(2, 8))
     x, y, z = float(v1), float(v2), float(v3)
+    if not all(map(math.isfinite, (x, y, z))):
+        return None
     if kind.startswith("rgb"):
         vals = [v * 2.55 if u == "%" else v for v, u in ((x, u1), (y, u2), (z, u3))]
         return tuple(round(min(max(v, 0), 255)) for v in vals)
@@ -281,7 +284,9 @@ def scan_line(text, floor, ext):
             continue  # (#330, 2026-11-02) is an issue, "#333" is a color
         yield from judge(m.group(0), hex_rgb(digits))
     for m in FUNC_RE.finditer(text):
-        yield from judge(m.group(0), func_rgb(m))
+        rgb = func_rgb(m)
+        if rgb is not None:
+            yield from judge(m.group(0), rgb)
     svg_spans = []
     for m in SVG_ATTR_RE.finditer(text):
         svg_spans.append(m.span(3))
@@ -295,7 +300,7 @@ def scan_line(text, floor, ext):
     for m in CSS_PROP_RE.finditer(text):
         if any(a <= m.start(2) < b for a, b in svg_spans):
             continue
-        for n in NAMES_RE.finditer(m.group(2)):
+        for n in NAMES_RE.finditer(URL_RE.sub("", m.group(2))):
             yield from judge(f"{m.group(1)}: {n.group(1)}", hex_rgb(NAMED[n.group(1).lower()]))
     for m in TAILWIND_RE.finditer(text):
         yield "tailwind", m.group(0), "black or dark grey class"
@@ -375,7 +380,7 @@ def scan(root, paths, floor, rows):
             continue
         got, nn = fn(os.path.join(root, rel), rel, floor)
         notes += nn
-        whole = _read(os.path.join(root, rel)) if got and rows else ""
+        whole = (_read(os.path.join(root, rel)) or "") if got and rows else ""
         for f in got:
             if exempted(f, rows, whole):
                 skipped += 1
@@ -417,21 +422,28 @@ def check_exempt(root):
     """Contract test: every exception's file exists and still contains its pattern."""
     try:
         rows = load_exempt(root)
-    except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"check_ink --check-exempt: could not read {EXEMPT}: {exc}")
-        return 1
-    broken, listed = [], git_or_walk(root)
+        return 3
+    broken, unread, listed = [], [], git_or_walk(root)
     for r in rows:
         matches = [p for p in listed if fnmatch.fnmatchcase(p, r["path"])]
         if not matches:
             broken.append(f"{r['path']}: no such file")
             continue
-        if not any(r["pattern"] in _read(os.path.join(root, p)) for p in matches):
+        texts = [_read(os.path.join(root, p)) for p in matches]
+        if any(t is not None and r["pattern"] in t for t in texts):
+            continue
+        if None in texts:
+            unread.append(r["path"])
+        else:
             broken.append(f"{r['path']}: pattern {r['pattern']!r} not found")
     for b in broken:
         print(f"check_ink --check-exempt: stale exception: {b}")
-    print(f"check_ink --check-exempt: {len(rows)} exception(s), {len(broken)} stale")
-    return 1 if broken else 0
+    for u in unread:
+        print(f"check_ink --check-exempt: NOTE: {u}: could not read, not checked")
+    print(f"check_ink --check-exempt: {len(rows)} exception(s), {len(broken)} stale, {len(unread)} not checked")
+    return 1 if broken else (3 if unread else 0)
 
 
 def git_or_walk(root):
@@ -444,11 +456,12 @@ def git_or_walk(root):
 
 
 def _read(path):
+    """File text, or None when it cannot be read."""
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
             return fh.read()
     except OSError:
-        return ""
+        return None
 
 
 # Self-test.
@@ -495,6 +508,8 @@ CLEAN_LINES = [
     '<div class="text-navy bg-gray-100">',
     "const darkMode = false; theme.dark = 0;",
     "# Lengths (#330, 2026-11-02): see #203 too",
+    "a { color: rgb(1e999, 0, 0) }",
+    ".hero { background: url(img/black.png) center; }",
 ]
 MD_SAMPLE = "Prose says #333 and color: black here.\n`#06007E` is quoted in code.\n```css\na { color: #444 }\n```\n"
 
@@ -593,10 +608,14 @@ def main(argv):
             root, paths, rows = target, walk_paths(target), load_exempt(target)
         else:
             root, paths, rows = ROOT, git_paths(ROOT), load_exempt(ROOT)
-    except (OSError, subprocess.CalledProcessError, ValueError, KeyError, json.JSONDecodeError) as exc:
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"check_ink: could not list files or exceptions: {exc}")
         return 3
-    findings, skipped, notes = scan(root, paths, floor, rows)
+    try:
+        findings, skipped, notes = scan(root, paths, floor, rows)
+    except Exception as exc:  # a crash is "could not check", never a finding (fail open)
+        print(f"check_ink: could not check: {type(exc).__name__}: {exc}")
+        return 3
     report(findings, skipped, notes, "block" if block else "warn mode, exit 0")
     return 1 if block and findings else 0
 
