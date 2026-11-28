@@ -1,0 +1,18 @@
+{
+  "name": "colorado-startups-brand",
+  "displayName": "Colorado Startups brand",
+  "description": "The Colorado Startups brand as a Claude skill: the land of light, no black, the palette with its hex values, the regions, voice, banned words, the image tools and the co-brand rules, generated from the brand repo's data.",
+  "author": {
+    "name": "Colorado Startups",
+    "url": "https://github.com/Colorado-Startups"
+  },
+  "homepage": "https://colorado-startups.github.io/brand/",
+  "repository": "https://github.com/Colorado-Startups/brand",
+  "license": "CC0-1.0",
+  "keywords": [
+    "brand",
+    "design-tokens",
+    "voice",
+    "accessibility"
+  ]
+}
