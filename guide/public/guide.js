@@ -83,20 +83,6 @@ const end = (s) => (/[.!?]$/.test(s) ? s : s + ".");
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const grade = (r) => (r >= 4.5 ? "AA" : r >= 3 ? "AA large" : "Below AA");
 
-function theme() {
-  const btn = $("#theme");
-  const dark = () => document.documentElement.dataset.theme === "dark" ||
-    (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
-  const sync = () => { btn.setAttribute("aria-pressed", String(dark())); btn.textContent = dark() ? "Day" : "Night"; };
-  btn.addEventListener("click", () => {
-    const next = dark() ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("cs-theme", next); } catch (e) { /* private mode: the choice lasts this visit */ }
-    sync();
-  });
-  sync();
-}
-
 function why(d) {
   const svg = $("#pyramid"), out = $("#why-detail");
   const colors = ["#001970", "#35647E", "#245D38", "#7A853B", "#6D3A5D", "#C3002F"];
@@ -171,22 +157,22 @@ function logoTiers(d) {
 
 function name(d) {
   const spec = $("#specimen"), detail = $("#tier-detail"), typeset = [...spec.childNodes], tiers = logoTiers(d);
-  const grounds = [{ label: "On art", bg: "url(dist/places/golden.jpg)", ink: "#fff", dark: true }, { label: "White", bg: "#fff", ink: "#001970" }, { label: "Blue", bg: "#001970", ink: "#fff", dark: true }];
+  const grounds = [{ label: "On art", bg: "url(dist/places/golden.jpg)", ink: "#001970", reverse: true }, { label: "White", bg: "#fff", ink: "#001970" }, { label: "Blue", bg: "#001970", ink: "#fff", reverse: true }];
   let ground = grounds[0], tier = null;
   const draw = () => {
     spec.style.background = ground.bg; spec.style.backgroundSize = "cover"; spec.style.color = ground.ink;
-    spec.style.textShadow = ground.label === "On art" && !tier ? "0 2px 12px rgba(0,10,40,.7)" : "none";
+    spec.classList.toggle("on-art", ground.label === "On art"); // type on art sits on a light plate (guide.css)
     spec.classList.toggle("tiered", !!tier);
     if (!tier) return spec.replaceChildren(...typeset);
-    // A tier may ship one file per ground (blue ink for light grounds, white for dark); the icon shows at three sizes.
-    const art = tier.files.filter((f) => !/\.ico$/i.test(f)), want = ground.dark ? /white|light|reverse/i : /blue|dark|colou?r/i;
+    // A tier may ship one file per ground (blue ink for light grounds, white for art and navy); the icon shows at three sizes.
+    const art = tier.files.filter((f) => !/\.ico$/i.test(f)), want = ground.reverse ? /white|light|reverse/i : /blue|dark|colou?r/i;
     const file = art.find((f) => want.test(f)) || art[0] || tier.files[0], src = href(file.includes("/") ? file : `logo/${file}`);
     spec.replaceChildren(...(tier.id === "icon" ? [64, 32, 16] : [0]).map((px) => {
       const img = el("img", { src, class: `tier-${tier.id}`, width: px || null, height: px || null,
         alt: px ? `The Colorado Startups icon at ${px} px` : `The Colorado Startups ${tier.id}` });
       // A file the site does not serve yet (pages.yml copies dist/logo/ in a later package): fall back to the type.
       img.addEventListener("error", () => { spec.replaceChildren(...typeset); spec.classList.remove("tiered");
-        spec.style.textShadow = ground.label === "On art" ? "0 2px 12px rgba(0,10,40,.7)" : "none"; detail.textContent = `${file} is not on this site yet.`; });
+        detail.textContent = `${file} is not on this site yet.`; });
       return img;
     }));
   };
@@ -370,7 +356,6 @@ function sources(d) {
   document.querySelectorAll("a.src").forEach((a) => { a.href = `${d.repo}/blob/main/${a.dataset.src}`; });
 }
 
-theme();
 fetch("dist/brand.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
   [sources, why, who, where, name, color, type, voice, words, world, characters, family, use, files].forEach((fn) => {
     try { fn(d); } catch (e) { console.error(fn.name, e); }

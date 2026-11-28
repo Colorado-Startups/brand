@@ -1,21 +1,25 @@
-/* The guide's look: the State palette and roles from dist/tokens.css (decision 51), Aileron for the name, Trebuchet MS for text. */
+/* The guide's look: the State palette and roles from dist/tokens.css (decision 51), Aileron for the name, Trebuchet MS for text.
+   Light only (decisions 69 and 81): navy #001970 is the darkest color, and nothing falls back to browser black. */
 @font-face { font-family: "Aileron"; src: url("fonts/Aileron-Regular.otf") format("opentype"); font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 :root {
-  --ground: var(--c-ground); --ink: var(--c-text); --link: var(--c-link);
+  color-scheme: only light;
+  --ground: var(--c-ground, #fff); --ink: var(--c-text, #001970); --link: var(--c-link);
   --panel: var(--c-surface); --line: var(--c-rule); --edge: var(--c-border); --muted: var(--c-text-dim); --accent: var(--co-red); --hi: var(--co-yellow); --focus: var(--co-blue);
   --name: "Aileron", "Helvetica Neue", Arial, sans-serif;
   --text: "Atkinson Hyperlegible", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --plate: rgba(255, 255, 255, .86); /* the light plate behind navy type on art */
+  --glow: rgba(0, 25, 112, .14); /* shadows are navy at 8 to 16% */
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --ground: #000a33; --ink: #f4f6ff; --link: #ffd100; --panel: #061450; --line: #26357a; --edge: #8794c4; --muted: #b8c2e8; --focus: #ffd100; } }
-:root[data-theme="dark"] { color-scheme: dark; --ground: #000a33; --ink: #f4f6ff; --link: #ffd100; --panel: #061450; --line: #26357a; --edge: #8794c4; --muted: #b8c2e8; --focus: #ffd100; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; } /* .chips and .scroll set display, which would beat the hidden attribute */
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { color: var(--ink); fill: var(--ink); background: var(--ground); } /* fill inherits into every SVG; stroke defaults to none */
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 var(--text); }
+button { color: inherit; } /* the browser's ButtonText is black */
 a { color: var(--link); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--ground); padding: .5rem; }
@@ -38,7 +42,8 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); } h3 { font-size: 1.05rem; margin: 1
 
 .hero { position: relative; margin: 1rem 0 0; border-radius: 1rem; overflow: hidden; border: 0; padding: 0; }
 .hero img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
-.hero-name { position: absolute; left: clamp(1rem, 5vw, 3.5rem); top: clamp(1rem, 6vw, 3.5rem); color: #fff; text-shadow: 0 2px 12px rgba(0, 10, 40, .7); }
+.hero-name { position: absolute; left: clamp(1rem, 5vw, 3.5rem); top: clamp(1rem, 6vw, 3.5rem); color: #001970; background: var(--plate);
+             padding: clamp(.6rem, 2vw, 1.1rem) clamp(.8rem, 2.5vw, 1.4rem); border-radius: .8rem; box-shadow: 0 4px 18px var(--glow); }
 .hero-name h1 { font-size: clamp(2rem, 6vw, 4.6rem); line-height: 1; }
 .hero-name p { margin: .4rem 0 0; font-size: clamp(.9rem, 2vw, 1.2rem); }
 
@@ -55,20 +60,19 @@ svg { width: 100%; height: auto; font-family: var(--text); }
 .chips, .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0 .8rem; }
 .chip { font: inherit; font-size: .9rem; padding: .4rem .85rem; border-radius: 99rem; border: 1px solid var(--edge); background: var(--panel); color: var(--ink); cursor: pointer; }
 .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--co-blue); color: #fff; border-color: var(--co-blue); }
-:root[data-theme="dark"] .chip[aria-pressed="true"], :root[data-theme="dark"] .chip[aria-selected="true"] { background: var(--hi); color: #001970; border-color: var(--hi); }
 select, input[type="text"], input[type="search"] { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: .5rem; padding: .45rem .6rem; }
 input[type="text"], input[type="search"] { width: 100%; max-width: 32rem; }
 .list { padding-left: 1.2rem; margin: .4rem 0; } .list li { margin: .25rem 0; }
 .never li::marker { content: "✕  "; color: var(--accent); } .ok li::marker { content: "✓  "; color: var(--co-tree-green); }
 .ask li::marker { content: "?  "; color: var(--accent); }
-:root[data-theme="dark"] .ok li::marker { color: #7fd6a0; }
 
-/* SVG shapes: a yellow ring with a dark halo shows on white ground and on every fill. Shape selectors beat each shape's own stroke attribute. */
+/* SVG shapes: a yellow ring with a soft navy glow shows on white ground and on every fill. Shape selectors beat each shape's own stroke attribute. */
 .hit { cursor: pointer; } .hit:focus-visible { outline: none; }
-.hit:focus-visible > polygon, .hit:focus-visible > circle, circle.hit:focus-visible { stroke: #ffd100; stroke-width: 4; filter: drop-shadow(0 0 2px #001970); }
+.hit:focus-visible > polygon, .hit:focus-visible > circle, circle.hit:focus-visible { stroke: #ffd100; stroke-width: 4; filter: drop-shadow(0 0 3px var(--glow)) drop-shadow(0 0 1px var(--glow)); }
 .specimen { display: flex; flex-direction: column; justify-content: center; gap: .6rem; min-height: 12rem; padding: 2rem clamp(1rem, 4vw, 3rem);
             border-radius: .8rem; font: clamp(1.8rem, 5vw, 3.4rem) var(--name); background-size: cover; background-position: center; border: 1px solid var(--line); }
 .specimen .rule { width: 4.5rem; height: .45rem; }
+.specimen.on-art:not(.tiered) > span:not(.rule) { align-self: flex-start; color: #001970; background: var(--plate); padding: .1em .35em; border-radius: .5rem; box-shadow: 0 4px 18px var(--glow); }
 .specimen.tiered { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .specimen img { display: block; max-width: 100%; height: auto; }
 .specimen .tier-emblem { width: 10rem; } .specimen .tier-wordmark { width: auto; max-height: 5rem; }
@@ -111,7 +115,8 @@ details { margin: .8rem 0; } summary { cursor: pointer; color: var(--link); }
 .kin dt { font-weight: 700; color: var(--ink); } .kin dd { margin: 0; }
 .register { border-radius: .8rem; min-height: 12rem; padding: 1.5rem; border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: flex-end; gap: .4rem; background-size: cover; background-position: center; }
 .register.core { background: #fff; color: #001970; justify-content: center; }
-.register.community { color: #fff; text-shadow: 0 2px 10px rgba(0, 10, 40, .8); }
+.register.community { color: #001970; align-items: flex-start; }
+.register.community > * { background: var(--plate); padding: .3rem .7rem; border-radius: .5rem; box-shadow: 0 4px 18px var(--glow); }
 .register strong { font: 1.8rem var(--name); font-weight: 400; } .register small { font-size: .9rem; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .9rem; margin-bottom: 1rem; }
