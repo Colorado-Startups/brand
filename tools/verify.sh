@@ -26,12 +26,17 @@ run python3 -I tools/check_ink.py
 run python3 -I tools/navy_point.py --self-test
 run python3 -I tools/check_ink.py --raster --self-test
 run python3 -I tools/check_ink.py --raster
+# The Quality page's color collector (unit U03): stand-in runs, plus one real run of the lint above.
+run node --test quality/collectors/color.test.mjs
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check
 # dist/brand.json, tokens.css and tokens.json match their sources, and every recorded contrast ratio is true.
 # Needs PyYAML; without it this exits 3 and is reported as a note, not a finding.
 run python3 -I tools/build_guide_data.py --check
+# The brand skill, its CLAUDE.md block and its plugin (decision 87) match data/ and dist/. Also needs PyYAML: exit 3 is a note.
+run python3 -I tools/build_skill.py --self-test
+run python3 -I tools/build_skill.py --check
 # The public tree, as git would publish it: names, keys, private links, image metadata.
 tree=$(mktemp -d)
 git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$tree"

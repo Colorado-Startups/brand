@@ -1,6 +1,6 @@
-# Art direction v5: Colorado, transformed with magic: Renders and runs
+# Art direction v6: the land of light: Renders and runs
 
-Part 11 of 11 of [`DIRECTION.md`](../DIRECTION.md).
+Part 11 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
 ## Renders and runs
 
@@ -18,22 +18,33 @@ Every render the brand needs is in [`art/render-queue.yaml`](../render-queue.yam
 - Each render keeps a provenance record: model, route, seed, caption, date, who approved it, and the lane's balances before and after. `art/render/out/runs.json` logs every call.
 - Every shipped image and clip carries an AI-made label in its metadata and keeps its provenance (decisions 8 and 46).
 
+## 3D and animation
+
+| Tool | What it makes | Route | Limit |
+|---|---|---|---|
+| Meshy (decision 74) | A textured GLB of each creature statue, from a FIBO 2.0 three-quarter still (`art/prompts/region-*.txt`) | Paul's Pro account, web app or API, after the training opt-out | The 1,000 included credits; never buy more (`art/LICENSES.md`) |
+| Rive (decision 64) | Crest idle and hover states, animating FIBO art only (decision 73) | Paul's Cadet seat, files kept Private | $17 a month; Paul cancels when the rigs ship |
+
 ## Texture tiles
 
-The tiles are `stone`, `parchment` and `night-stone`: 512 × 512 WebP files that repeat with no visible seam (v3, Texture tiles). The token file's `texture` block sets each tile's floor and ceiling roles. The website's `make-tiles.mjs` maps each tile's luminance between those roles. So a new palette regrades a tile without a new render. A new tile uses `tile.vgl.json`.
+The tiles are `stone` and `parchment`: 512 × 512 WebP files that repeat with no visible seam (v3, Texture tiles). The token file's `texture` block sets each tile's floor and ceiling roles. The website's `make-tiles.mjs` maps each tile's luminance between those roles. So a new palette regrades a tile without a new render, and no tile's floor goes under navy. A new tile uses `tile.vgl.json`.
+
+The third tile, `night-stone`, retires with the night roles: there is no night and no dark mode (decision 69).
 
 ## Files
 
 | Path | What it holds |
 |---|---|
-| `art/DIRECTION.md` | This file |
+| `art/DIRECTION.md` | The index of these parts |
 | `art/prompts/*.vgl.json` | FIBO 2.0 VGL templates for the deferred art, with fixed and per-image fields marked |
+| `art/prompts/region-*.txt` | Each region's crest, region art and 3D statue prompts, references named (decision 86) |
 | `art/keepers/*.yaml` | One fixed sheet per keeper, with its disclosure |
 | `art/motion.md` | LTX-2.5 motion and video rules |
 | `art/LICENSES.md` | The license register: model, route, verdict and duties |
 | `art/render-queue.yaml` | Every render the brand needs, by status |
 | `art/render/` | The render client, the Space's source and the run log |
-| `dist/places/`, `dist/social/`, `dist/logo/` | The shipped place art, cards and logo |
+| `dist/places/`, `dist/social/`, `dist/logo/`, `dist/crests/` | The shipped place art, cards, logo and crests |
+| `dist/3d/`, `dist/rive/`, `dist/photos/` | Planned: the Meshy models, the Rive files and the photo starter set (plan section 8) |
 
 ## Sources
 
@@ -53,3 +64,6 @@ Read 2026-11-02 unless noted.
 | [Manitou Springs, Colorado](https://en.wikipedia.org/wiki/Manitou_Springs,_Colorado), Wikipedia | The mineral springs and the Ute |
 | [Fort Collins, Colorado](https://en.wikipedia.org/wiki/Fort_Collins,_Colorado), Wikipedia | The Cache la Poudre, Old Town, Horsetooth Mountain |
 | [Greeley, Colorado](https://en.wikipedia.org/wiki/Greeley,_Colorado), Wikipedia | The High Plains and the two rivers' confluence |
+| [Opticks](https://www.newtonproject.ox.ac.uk/view/texts/normalized/NATP00034), the Newton Project; [College Physics 25.5](https://courses.lumenlearning.com/suny-physics/chapter/25-5-dispersion-the-rainbow-and-prisms/) and [26.3](https://courses.lumenlearning.com/suny-physics/chapter/26-3-color-and-color-vision/) (read 2026-11-28 for the plan) | Part 12: how light makes color |
+| Meshy's Terms of Service, Acceptable Use Policy, pricing, help and docs pages (read 2026-11-28; list in `art/LICENSES.md`) | 3D and animation; Meshy's duties |
+| `data/world.yaml` `regions`, `crests` and `real_places` (read 2026-11-28) | Parts 2 and 13 |

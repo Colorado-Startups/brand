@@ -1,6 +1,6 @@
-# Art direction v5: Colorado, transformed with magic: The keepers
+# Art direction v6: the land of light: The keepers
 
-Part 9 of 11 of [`DIRECTION.md`](../DIRECTION.md).
+Part 9 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
 ## The keepers
 

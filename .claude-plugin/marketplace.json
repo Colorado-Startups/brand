@@ -1,0 +1,15 @@
+{
+  "name": "colorado-startups-brand",
+  "description": "The Colorado Startups brand as a Claude skill: the land of light, no black, the palette with its hex values, the regions, voice, banned words, the image tools and the co-brand rules, generated from the brand repo's data.",
+  "owner": {
+    "name": "Colorado Startups",
+    "url": "https://github.com/Colorado-Startups"
+  },
+  "plugins": [
+    {
+      "name": "colorado-startups-brand",
+      "source": "./plugin",
+      "description": "The Colorado Startups brand as a Claude skill: the land of light, no black, the palette with its hex values, the regions, voice, banned words, the image tools and the co-brand rules, generated from the brand repo's data."
+    }
+  ]
+}

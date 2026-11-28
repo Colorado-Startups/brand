@@ -1,0 +1,33 @@
+{
+  "color.navy_floor_violations": {
+    "value": 55,
+    "detail": [
+      { "label": "dist/tokens.css", "value": 25, "unit": "findings" },
+      { "label": "dist/tokens.json", "value": 13, "unit": "findings" },
+      { "label": "tokens/brand_tokens.yaml", "value": 13, "unit": "findings" },
+      { "label": "dist/README.md", "value": 2, "unit": "findings" },
+      { "label": "tokens/README.md", "value": 2, "unit": "findings" }
+    ],
+    "source": "python3 -I tools/check_ink.py, default mode: the shipped folders as git lists them, less the exception list; 5 file(s), 0 exempt, 0 not checked",
+    "read_at": "2026-11-28T20:00:05.008Z"
+  },
+  "color.token_build_seconds": {
+    "value": 0.33,
+    "detail": [
+      { "label": "run 1", "value": 0.341, "unit": "s" },
+      { "label": "run 2", "value": 0.33, "unit": "s" },
+      { "label": "run 3", "value": 0.327, "unit": "s" }
+    ],
+    "source": "median seconds of 3 run(s) of python3 -I tools/build_guide_data.py --check, each timed from start to exit",
+    "read_at": "2026-11-28T20:00:05.040Z"
+  },
+  "color.tokens_css_bytes": {
+    "value": 5136,
+    "detail": [
+      { "label": "raw", "value": 5136, "unit": "bytes" },
+      { "label": "gzip", "value": 1553, "unit": "bytes" }
+    ],
+    "source": "size of dist/tokens.css as checked out, with its gzip size",
+    "read_at": "2026-11-28T20:00:05.052Z"
+  }
+}
