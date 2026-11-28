@@ -1,0 +1,61 @@
+[
+  {
+    "id": "color.navy_floor_violations",
+    "tab": "color",
+    "kind": "quality",
+    "group": "Navy floor",
+    "label": "Colors under the navy floor",
+    "means": "Colors in shipped files that are darker than navy, near-black or a pure grey, as tools/check_ink.py finds them.",
+    "unit": "findings",
+    "goal": 0,
+    "near": 10,
+    "direction": "lower",
+    "goal_source": "Decisions 68 and 79 (decisions.md, 2026-11-28): navy #001970 is the darkest color anywhere, so the rule's own number is zero. Near, 10, is a brand goal: a list one unit can clear",
+    "source": "python3 -I tools/check_ink.py in its default mode: the shipped folders (tokens, dist, guide, templates, data, logo) as git lists them, less tools/check_ink_exempt.json; a state read now. Detail: findings per file",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-11-28",
+    "params": {
+      "python": "python3",
+      "lint": "tools/check_ink.py",
+      "build": "tools/build_guide_data.py",
+      "tokens_css": "dist/tokens.css",
+      "runs": 3,
+      "rows": 10
+    }
+  },
+  {
+    "id": "color.token_build_seconds",
+    "tab": "color",
+    "kind": "speed",
+    "group": "Tokens",
+    "label": "Token build time",
+    "means": "Seconds tools/build_guide_data.py --check takes to build tokens.css, tokens.json and brand.json in memory.",
+    "unit": "s",
+    "goal": 1,
+    "near": 10,
+    "direction": "lower",
+    "goal_source": "Nielsen Norman Group, Response Times: The 3 Important Limits (1993-01-01, read 2026-11-28): 1 s keeps a person's flow of thought, 10 s their attention. Today's reading: in ci run 46178855693 (2026-11-28) the lint's summary and this check's last line are 0.33 s apart, three other checks between",
+    "source": "median seconds of params.runs runs of python3 -I tools/build_guide_data.py --check, each timed from start to exit, on the machine collecting; a state read now. Not measured when PyYAML is missing (exit 3)",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-11-28"
+  },
+  {
+    "id": "color.tokens_css_bytes",
+    "tab": "color",
+    "kind": "consumption",
+    "group": "Tokens",
+    "label": "tokens.css size",
+    "means": "Bytes of dist/tokens.css, the one token file the guide and every site that pulls the brand downloads.",
+    "unit": "bytes",
+    "goal": 14000,
+    "near": 28000,
+    "direction": "lower",
+    "goal_source": "web.dev, Extract critical CSS (no date shown, read 2026-11-28): keep above-the-fold content under 14 KB compressed, what the first round trip carries. The goal counts raw bytes, stricter than the compressed size; near is two round trips",
+    "source": "size in bytes of dist/tokens.css as checked out, read now, with its gzip size as a detail row. Not measured when tools/build_guide_data.py --check says the file is stale (exit 1)",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-11-28"
+  }
+]

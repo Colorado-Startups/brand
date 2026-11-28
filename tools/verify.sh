@@ -24,6 +24,8 @@ run python3 -I tools/check_ink.py --check-exempt
 run python3 -I tools/check_ink.py
 run python3 -I tools/check_ink.py --dir tokens --block
 run python3 -I tools/check_ink.py --dir dist --block
+# The Quality page's color collector (unit U03): stand-in runs, plus one real run of the lint above.
+run node --test quality/collectors/color.test.mjs
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check
