@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build dist/brand.json, dist/tokens.css and dist/tokens.json (decision 9: data is the source of truth).
+"""Build dist/brand.json, dist/tokens.css, dist/tokens.json and the exports (decision 9: data is the source of truth).
 
   python3 tools/build_guide_data.py           write the three files
   python3 tools/build_guide_data.py --check   exit 0 if all fresh, 1 if any is stale or a token rule fails,
@@ -18,8 +18,16 @@ if any ink or mark in the contrast matrix is under 4.5 or 3 on a ground (plan se
 come closer than the separation minimum in normal vision, protan, deutan, tritan or grayscale. Its color math is
 tools/check_ink.py's, so the lint and the builder measure alike.
 
+The floors are fixed here (FLOORS, SEPARATION_FLOOR, ROLE_FLOOR; issue #100): each gate takes the stricter of its
+floor and the YAML value, and the matrix must measure white, every mist, surface, surface-2 and stone. So a lowered
+minimum or a dropped ground in the YAML cannot weaken a gate.
+
 It also builds the code theme, chart theme and map style (decision 94) through tools/build_themes.py, from
 tokens/code_theme.yaml, tokens/chart_theme.yaml and data/map-style.yaml, with that file's gates.
+
+tools/build_exports.py turns the checked model into the exports (decision 95): dist/tokens.tailwind.css (Tailwind v4),
+dist/tailwind.preset.js (Tailwind v3), dist/figma/ (one DTCG file per Figma mode) and dist/quality-tokens.css (Git
+Crafter's Quality page). They are written, checked and hashed here with the rest.
 
 Needs PyYAML; the other tools are stdlib only, so whoever changes a source reruns this in the same PR, as with the
 art (decision 21).
@@ -35,7 +43,7 @@ import sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DIST = os.path.join(ROOT, "dist")
 REPO = "https://github.com/Colorado-Startups/brand"
-DOWNLOAD_TYPES = (".jpg", ".png", ".ico", ".css", ".json", ".html", ".webm", ".mp4", ".glb", ".riv", ".zip")
+DOWNLOAD_TYPES = (".jpg", ".png", ".ico", ".css", ".js", ".json", ".html", ".webm", ".mp4", ".glb", ".riv", ".zip")
 EXT = "org.coloradostartups.brand"  # reverse-domain key for $extensions in tokens.json
 HEX = re.compile(r"#[0-9A-F]{6}")
 
@@ -152,6 +160,13 @@ MACHADO = {
     "tritan": ((1.255528, -0.076749, -0.178779), (-0.078411, 0.930809, 0.147602), (0.004733, 0.691367, 0.303900)),
 }
 VISIONS = ("normal", "protan", "deutan", "tritan", "grayscale")
+# The floors (issue #100). They live here, not in the file they govern, so a lowered minimum or a dropped ground in
+# tokens/brand_tokens.yaml cannot weaken a gate. Each gate takes the stricter of its floor and the YAML value.
+FLOORS = {"ink": 4.5, "mark": 3, "navy-on-glow": 4.5, "navy-on-mist": 13.6, "mist-lightness": 0.95}  # plan section 6
+SEPARATION_FLOOR = 0.110  # the map marks' distance, the repo's own bar (data/world.yaml until decision 84)
+ROLE_FLOOR = {"text": 4.5, "ui": 3}  # WCAG 2.2: 1.4.3 text; 1.4.11 UI parts and 1.4.3 large text
+UI_ROLES = {"border", "focus", "focus-on-night", "fire"}  # never body text: UI boundaries, focus rings, large text
+PANELS = ("light", "surface", "surface-2", "stone")  # the matrix grounds besides the mists; each mist is required too
 _TOOLS = {}
 
 
@@ -169,6 +184,14 @@ def tool(name):
 def ink_tool():
     """tools/check_ink.py, the one home of the navy floor's color math (OKLCH, linear sRGB)."""
     return tool("check_ink")
+
+
+def export_helpers(doc):
+    """What tools/build_exports.py borrows from here, so the exports measure as the token gates do."""
+    import types
+    return types.SimpleNamespace(dtcg_color=dtcg_color, contrast_ratio=contrast_ratio, rgb_of=rgb_of, ink=ink_tool(),
+                                 floors=minimums(doc), separation=separation_min(doc), visions=VISIONS,
+                                 distance=lambda a, b, vision: math.dist(seen_as(a, vision), seen_as(b, vision)))
 
 
 def theme_tool():
@@ -243,8 +266,23 @@ def spectrum(doc, primaries):
     return steps
 
 
+def role_min(row):
+    """A role pair's minimum: the stricter of its YAML min and its floor (4.5 for text, 3 for UI_ROLES)."""
+    return max(row.get("min", 0), ROLE_FLOOR["ui" if row["fg"] in UI_ROLES else "text"])
+
+
+def minimums(doc):
+    """The matrix minimums in force: each the stricter of FLOORS and tokens/brand_tokens.yaml matrix.min."""
+    yaml_min = doc["matrix"].get("min") or {}
+    return {k: max(floor, yaml_min.get(k, 0)) for k, floor in FLOORS.items()}
+
+
+def separation_min(doc):
+    return max(SEPARATION_FLOOR, doc["separation_check"].get("minimum", 0))
+
+
 def check_contrast(rows, colors):
-    """Every recorded role ratio must be the computed ratio to two places, and must meet its min."""
+    """Every recorded role ratio must be the computed ratio to two places, and must meet role_min."""
     for r in rows:
         for end in ("fg", "bg"):
             if r[end] not in colors:
@@ -252,15 +290,19 @@ def check_contrast(rows, colors):
         got = contrast_ratio(colors[r["fg"]], colors[r["bg"]])
         if f"{got:.2f}" != f"{r['ratio']:.2f}":
             raise SystemExit(f"build_guide_data: contrast {r['fg']} on {r['bg']}: recorded {r['ratio']}, computed {got:.2f}")
-        if got < r["min"]:
-            raise SystemExit(f"build_guide_data: contrast {r['fg']} on {r['bg']}: {got:.2f} is under {r['min']}")
+        if got < role_min(r):
+            raise SystemExit(f"build_guide_data: contrast {r['fg']} on {r['bg']}: {got:.2f} is under {role_min(r)}")
 
 
 def contrast_matrix(doc, steps, roles):
     """Every ink (navy included) and every mark on every ground, navy on every glow, and each mist's lightness.
-    Returns {fg: {bg: ratio}}; fails on any pair under its min (plan section 6, "Four steps per hue")."""
+    Returns {fg: {bg: ratio}}; fails on any pair under its min (plan section 6, "Four steps per hue"), and when the
+    grounds leave out white, a mist, surface, surface-2 or stone."""
     mx, hues = doc["matrix"], doc["spectrum"]["hues"]
-    lo, grounds, out, under = mx["min"], {}, {}, []
+    lo, grounds, out, under = minimums(doc), {}, {}, []
+    lacking = [g for g in PANELS[:1] + tuple(f"{h}.mist" for h in hues) + PANELS[1:] if g not in mx["grounds"]]
+    if lacking:
+        raise SystemExit(f"build_guide_data: matrix.grounds lacks {', '.join(lacking)}: every ground is measured")
     for g in mx["grounds"]:
         if g not in steps and g not in roles:
             raise SystemExit(f"build_guide_data: matrix ground '{g}' is not a spectrum step or a color role")
@@ -285,7 +327,7 @@ def contrast_matrix(doc, steps, roles):
 def check_regions(doc, steps):
     """Region mode: every value a spectrum step; text on the fill, and the ink on its ground and on white, at 4.5; the
     map mark (or its keyline) at 3 on white."""
-    modes, lo = doc["region_mode"], doc["matrix"]["min"]
+    modes, lo = doc["region_mode"], minimums(doc)
     if "statewide" not in modes:
         raise SystemExit("build_guide_data: region_mode needs statewide, the :root values")
     for region, mode in modes.items():
@@ -308,7 +350,7 @@ def check_regions(doc, steps):
 
 def separation(doc, steps):
     """The map marks stay apart in every vision: each recorded distance true to three places and at the minimum."""
-    sc = doc["separation_check"]
+    sc, floor = doc["separation_check"], separation_min(doc)
     marks = {r: steps[m["map-mark"]] for r, m in doc["region_mode"].items() if "map-mark" in m}
     want = {frozenset(p) for p in itertools.combinations(marks, 2)}
     have = {frozenset(p.split("/")): p for p in sc["pairs"]}
@@ -321,10 +363,10 @@ def separation(doc, steps):
             got = math.dist(seen_as(marks[a], vision), seen_as(marks[b], vision))
             if f"{got:.3f}" != f"{rec[vision]:.3f}":
                 raise SystemExit(f"build_guide_data: separation {pair} {vision}: recorded {rec[vision]}, computed {got:.3f}")
-            if got < sc["minimum"]:
-                raise SystemExit(f"build_guide_data: separation {pair} {vision}: {got:.3f} is under {sc['minimum']}")
+            if got < floor:
+                raise SystemExit(f"build_guide_data: separation {pair} {vision}: {got:.3f} is under {floor}")
             worst = min(worst, (got, pair, vision))
-    return {"minimum": sc["minimum"], "visions": list(VISIONS), "marks": marks, "pairs": sc["pairs"],
+    return {"minimum": floor, "visions": list(VISIONS), "marks": marks, "pairs": sc["pairs"],
             "worst": {"distance": round(worst[0], 3), "pair": worst[1], "vision": worst[2]}}
 
 
@@ -498,8 +540,8 @@ def tokens_json(m):
                   else {"$value": dtcg_length(v)})
     out["type"] = typ
     out["$extensions"] = {EXT: {
-        "contrast": [{k: r[k] for k in ("fg", "bg", "ratio", "min")} for r in doc["contrast"]],
-        "matrix": {"min": doc["matrix"]["min"], "grounds": doc["matrix"]["grounds"], "ratios": m["matrix"]},
+        "contrast": [{"fg": r["fg"], "bg": r["bg"], "ratio": r["ratio"], "min": role_min(r)} for r in doc["contrast"]],
+        "matrix": {"min": minimums(doc), "grounds": doc["matrix"]["grounds"], "ratios": m["matrix"]},
         "separation": m["separation"],
     }}
     return json.dumps(out, indent=2, ensure_ascii=False) + "\n"
@@ -520,6 +562,7 @@ def outputs():
     files = {"tokens.css": tokens_css(m), "tokens.json": tokens_json(m)}
     themes, lines = theme_tool().build(m, theme_api())
     files.update(themes)
+    files.update(tool("build_exports").files(m, export_helpers(m["doc"])))  # Tailwind, Figma, the Quality page (U11)
     files["brand.json"] = dump(build({k: v.encode("utf-8") for k, v in files.items()}))
     for line in [summary(m)] + lines:
         print(line)
@@ -545,6 +588,24 @@ def self_test():
     def sep(d):
         return d["separation_check"]
 
+    def lowered(d, key, value, then):  # lower one YAML minimum, then break a pair that only the floor still catches
+        d["matrix"]["min"][key] = value
+        then(d)
+
+    def role_row(d, fg, bg, value):  # give a role a new value, its row a true ratio and a min of 1
+        d["color"][fg]["value"] = value
+        row = next(r for r in d["contrast"] if r["fg"] == fg and r["bg"] == bg)
+        row.update(min=1, ratio=round(contrast_ratio(value, "#FFFFFF"), 2))
+
+    def close_marks(d):  # Space Peak's map mark beside Fusion Canyon's, the records true, the minimum lowered
+        region(d, "space-peak")["map-mark"] = "alpenglow.mark"
+        sep(d)["minimum"] = 0.01
+        steps = spectrum(d, {c["name"]: c["hex"].upper() for c in base[2]["primary"]})
+        marks = {r: steps[m["map-mark"]] for r, m in d["region_mode"].items() if "map-mark" in m}
+        for pair, rec in sep(d)["pairs"].items():
+            a, b = pair.split("/")
+            rec.update({v: round(math.dist(seen_as(marks[a], v), seen_as(marks[b], v)), 3) for v in VISIONS})
+
     bad = [  # (what, how to break it, words the failure must contain)
         ("a night value", lambda d: d["color"]["ground"].update(night="#FFFFFF"), "no night value"),
         ("a contrast-night block", lambda d: d.update({"contrast-night": []}), "contrast-night"),
@@ -561,6 +622,24 @@ def self_test():
         ("a separation record that drifted", lambda d: sep(d)["pairs"]["fusion-canyon/space-peak"].update(grayscale=0.2), "recorded"),
         ("a missing map-mark pair", lambda d: sep(d)["pairs"].pop("photon-mountain/space-peak"), "each pair"),
         ("a State web drop with no such step", lambda d: d["state_web_drop"].update({"primary-darkest": "test"}), "state_web_drop"),
+        # Issue #100: a minimum lowered in the YAML, or a ground dropped from it, must not weaken a gate.
+        ("ink minimum lowered to 1", lambda d: lowered(d, "ink", 1, lambda e: hue(e, "alpenglow").update(ink=step("#D26600"))),
+         "alpenglow.ink on light 3.72 < 4.5"),
+        ("mark minimum lowered to 1", lambda d: lowered(d, "mark", 1, lambda e: hue(e, "columbine").update(mark=step("#B296FF"))),
+         "columbine.mark on light 2.41 < 3"),
+        ("navy-on-glow minimum lowered to 1",
+         lambda d: lowered(d, "navy-on-glow", 1, lambda e: hue(e, "red-rocks").update(glow=step("#DE565D"))), "red-rocks.glow 4.08 < 4.5"),
+        ("navy-on-mist minimum lowered to 1",
+         lambda d: lowered(d, "navy-on-mist", 1, lambda e: hue(e, "red-rocks").update(mist=step("#F8EDED"))), "red-rocks.mist 13."),
+        ("mist lightness minimum lowered to 0.5",
+         lambda d: lowered(d, "mist-lightness", 0.5, lambda e: hue(e, "red-rocks").update(mist=step("#FAD2D2"))), "< 0.95"),
+        ("a matrix minimum removed", lambda d: (d["matrix"]["min"].pop("ink"), hue(d, "alpenglow").update(ink=step("#D26600"))), "< 4.5"),
+        ("a text role's min lowered to 1", lambda d: role_row(d, "text-dim", "ground", "#8A96C0"), "text-dim on ground: 2.91 is under 4.5"),
+        ("a UI role's min lowered to 1", lambda d: role_row(d, "border", "ground", "#AEB7D6"), "border on ground: 1.99 is under 3"),
+        ("the separation minimum lowered", close_marks, "is under 0.11"),
+        ("stone dropped from the grounds", lambda d: d["matrix"]["grounds"].remove("stone"), "matrix.grounds lacks stone"),
+        ("a mist dropped from the grounds", lambda d: d["matrix"]["grounds"].remove("bluebird.mist"), "lacks bluebird.mist"),
+        ("white dropped from the grounds", lambda d: d["matrix"]["grounds"].remove("light"), "lacks light"),
     ]
     errors = []
     try:
@@ -578,10 +657,16 @@ def self_test():
                 errors.append(f"{what}: failed for another reason: {exc}")
     theme_errors, theme_bad = theme_tool().self_test(token_model(*copy.deepcopy(base)), theme_api())
     errors += [f"themes: {e}" for e in theme_errors]
+    try:  # the exports (U11): today's files pass their gates, and each altered copy fails
+        m = token_model(*copy.deepcopy(base))
+        export_errors, export_bad = tool("build_exports").self_test(m, export_helpers(m["doc"]))
+    except SystemExit as exc:
+        export_errors, export_bad = [f"clean exports failed: {exc}"], 0
+    errors += [f"exports: {e}" for e in export_errors]
     for e in errors:
         print("build_guide_data self-test:", e)
     print("build_guide_data self-test:", "pass" if not errors else f"FAIL ({len(errors)})",
-          f"(1 clean, {len(bad)} bad; themes 1 clean, {theme_bad} bad)")
+          f"(1 clean, {len(bad)} bad; themes 1 clean, {theme_bad} bad; exports 1 clean, {export_bad} bad)")
     return 1 if errors else 0
 
 
