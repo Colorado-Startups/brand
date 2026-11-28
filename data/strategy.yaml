@@ -182,10 +182,10 @@ state_of:
       hue: columbine
       status: proven
       proof:
-        - text: "NSF NCAR, headquartered in Boulder, publishes the weights of CAMulator, its AI emulator of the CAM6 atmosphere model, on Hugging Face under Apache 2.0."
+        - text: "NSF NCAR, headquartered in Boulder, links the open weights of CAMulator, an AI emulator of its CAM6 atmosphere model, from its CREDIT page."
           source:
             - { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-11-28" }
-            - { url: "https://huggingface.co/willychap/camulator", read: "2026-11-28" }
+            - { url: "https://huggingface.co/willychap/camulator", read: "2026-11-28", note: "The linked weights, Apache 2.0, on a CREDIT author's account" }
             - { url: "https://ncar.ucar.edu/who-we-are", read: "2026-11-28" }
         - text: "This brand's stills come from FIBO 2.0, an open-weight model (briaai/Fibo-2.0-dev)."
           source: { path: "art/LICENSES.md", read: "2026-11-28" }

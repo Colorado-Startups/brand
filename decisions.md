@@ -353,7 +353,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Call | Why | Reverse |
     |---|---|---|
     | The key is `state_of`, not `pillars` | `messaging.pillars` already names the three messaging pillars | Rename the key |
-    | Open weight ships as proven, not as an aim | NSF NCAR in Boulder publishes CAMulator's weights on Hugging Face under Apache 2.0 | Set `status: aim` and drop the NCAR proof |
+    | Open weight ships as proven, not as an aim | NSF NCAR in Boulder links CAMulator's open weights (Apache 2.0) from its own CREDIT page; the files sit on a CREDIT author's Hugging Face account | Set `status: aim` and drop the NCAR proof |
     | Open source leads with WRF, NSF NCAR's weather model, in the public domain by its licence | A Colorado-made project with a licence anyone can read; CREDIT and this repo's CC0 follow | Swap the first proof |
     | The solar figure is EIA data as The Colorado Sun reported it (0.5% in 2015, nearly 10% in 2025) | SEIA's and EIA's own pages refused the fetch (403) or held no solar sentence; the Sun names EIA in the same sentence | Replace with EIA's Electric Power Annual for 2025 once it is published |
     | The fusion proof drops the plan's "opens mid-2026" | The status could not be confirmed on 2026-11-28; only the groundbreaking and the research focus are stated | Add the opening once a source confirms it |
