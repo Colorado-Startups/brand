@@ -1,0 +1,54 @@
+region-space-peak.txt: the crest, the region art and the 3D statue for Space Peak (owner S7, decision 86).
+
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The render entry points in art/render/fibo_cards.py take this text when units U21, U23 and U24 run. Nothing here has rendered.
+
+REGION
+name: Space Peak (spacepeak.co, live)
+where: Southern Colorado. The mapped loop and the towns list wait for Paul's word; today's towns are Colorado Springs and Manitou Springs (decision 84)
+meaning: The peak of flight, the gateway to space (decision 67)
+symbol and logo: the griffin, modeled on golden eagles (decision 72). Spelled griffin (decision 84)
+theme: dwarves, dwarven flying machines and griffins
+slice: Bluebird and Columbine. Fill Bluebird glow #71BFFF; ink Columbine ink #6D47B8; ground Columbine mist #F4F1FF; accent Aspen Gold #FFD100 for the eagle; navy #001970 is the darkest value
+real Colorado first: the golden eagle's head, wings and talons; the mountain lion's body; the bluebird sky over the plains; Cheyenne Mountain; the Space Symposium (data/world.yaml)
+sacred: Pikes Peak is Tava, sacred to the Ute, and never decoration (art/direction/13-photography.md). No peak in the crest; no peak built on, perched on or flown across in new art
+
+REFERENCES (decision 44's pairing stands; the griffin's blend is Claude's pick, decision 86)
+people and place: World of Warcraft's Aerie Peak and its Wildhammer dwarves, blended with The Lord of the Rings' Eagles' Eyrie
+griffin: the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head and wings of The Lord of the Rings' Great Eagles, Gwaihir the Windlord, and a mountain lion's body
+  why: both are inside decision 44's pairing. The game's gryphons give the build and the painted look; the Great Eagles give a golden eagle's head, which Paul asked for; the mountain lion is Colorado's own big cat.
+flying machines: World of Warcraft's dwarven and gnomish gyrocopters, the Flying Machine
+left out: the game's spelling "gryphon" in anything that ships; any peak in the crest.
+
+CREST (FIBO 2.0 edit of the light-ground master crest from unit U20; entry region_crest)
+style:
+  style_medium: digital illustration
+  artistic_style: World of Warcraft, hand-painted
+  context: World of Warcraft race crest for one region of a community; no text, no letters
+edit_instruction:
+  Turn this crest into a World of Warcraft race crest for Space Peak, on a plain white background. Inside the thick gleaming gold rim, add a thin Columbine violet (#6D47B8) keyline, and make the shield's enamel field glossy Bluebird sky blue (#71BFFF), clear and empty like a high sky. Place one bold griffin rampant, rearing on its hind legs with its wings raised, like the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of The Lord of the Rings' Great Eagles. Give it a golden eagle's head, wings and talons in Aspen Gold (#FFD100) and warm brown-gold, and a mountain lion's tawny body and long tail, shaded in Columbine violet. Set one white-gold four-pointed star above its head. Outline the griffin in bold navy (#001970), never black. Make it one single clear silhouette that reads at 32 pixels. Keep the thick gold rim, the two great golden wings and the shield's outline, size and position exactly as they are. Remove anything else inside the rim. No peak, no mountain, no horizon, no rock under its feet, no sun, no disc, no text, no letters, no numbers.
+checks before Paul sees it (plan section 7): a contact sheet at 128, 48 and 32 px; three blind judges, legibility first; the raster test on the exported PNG; no letters at full size. Gold on pink was the weakest at 32 px in decision 60, so the field is a clear sky blue and the keyline is violet.
+
+REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry painted or a new region entry)
+source photo: a credited real photo of the bluebird sky over Colorado Springs with Cheyenne Mountain in view, from the shot list in art/direction/13-photography.md. Choose a frame without Pikes Peak in it. If Tava falls in frame, leave it exactly as photographed.
+style:
+  style_medium: digital illustration
+  artistic_style: World of Warcraft, hand-painted
+edit_instruction:
+  Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent clear morning light, blending World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie. Keep Cheyenne Mountain, the city and the plains exactly as they are and clearly recognisable. Add three great griffins with golden eagles' heads and wings and mountain lions' bodies, like the Wildhammer gryphons of World of Warcraft and the Great Eagles of The Lord of the Rings, climbing in a wide spiral into the sky, with Wildhammer dwarves riding two of them. Add four small dwarven gyrocopters of brass and copper, like World of Warcraft's Flying Machine, climbing with them and leaving thin white-gold contrails toward the top of the frame. Make the sky luminous and high: Bluebird (#71BFFF) above the horizon deepening to Columbine mist and violet (#B296FF) at the very top, the gateway to space, with one white-gold star shining in the lit sky. Shade everything with soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black. No black space, no starfield, no night. Do not change any mountain. No text, letters or signs.
+order: the real place and the sky first; the griffins second; the dwarves and machines small (decision 44's order of importance)
+
+3D STATUE (FIBO 2.0 text to image, then Meshy image to 3D with texture; unit U24)
+fibo structured_prompt:
+  short_description: A three-quarter view of a full-body statue of a griffin standing with its wings half open, on a low plinth of pink granite, on a plain white background.
+  objects: one. A griffin like the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of The Lord of the Rings' Great Eagles, painted like a World of Warcraft collectible statue: a golden eagle's head, wings and talons in gold and warm brown-gold, a mountain lion's tawny body and long tail, wings half open, head turned to look ahead. It stands on a low round drum of coarse pink granite, cut flat on top and never shaped like a peak. Whole body in frame with an even margin, nothing cropped.
+  background_setting: a plain white studio background, nothing else
+  lighting: soft, even daylight from the upper left; soft colored shadows in violet and sky blue; a faint navy-tinted contact shadow under the plinth only
+  aesthetics: centred single object; color_scheme Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF), Columbine (#6D47B8), pink granite, navy (#001970) as the darkest value; mood heroic, alert
+  photographic_characteristics: camera at eye level, three-quarter view from the front left; deep depth of field; sharp focus on the whole statue
+  style_medium: stylized hand-painted 3D game statue
+  artistic_style: World of Warcraft, hand-painted
+  text_render: none
+meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "a griffin statue with a golden eagle head and wings and a mountain lion body on a pink granite plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community.
+
+NEVER (all three)
+black or near-black anywhere; a navy or dark ground; black space; a peak in the crest; Tava as decoration; a sun disc; letters; a real person; franchise art as an input image (decision 44).

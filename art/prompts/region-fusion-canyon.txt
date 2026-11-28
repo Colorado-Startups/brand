@@ -1,0 +1,54 @@
+region-fusion-canyon.txt: the crest, the region art and the 3D statue for Fusion Canyon (owner S7, decision 86).
+
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The render entry points in art/render/fibo_cards.py take this text when units U21, U23 and U24 run. Nothing here has rendered.
+
+REGION
+name: Fusion Canyon (fusioncanyon.co)
+where: Fort Collins. Loveland and Windsor are on hold: no art, crest or lore for them (decision 84)
+meaning: The place of fusion energy, the place of stars
+symbol and logo: the phoenix (decision 72)
+theme: gnomes that build things, and gnomes and halflings in nature
+slice: Red Rocks and Alpenglow. Fill Alpenglow glow #FF9B5A; ink Red Rocks ink #C3002F; ground Alpenglow mist #FEF0E9; accent Hanging Lake #14DFE0 for plasma; navy #001970 is the darkest value
+real Colorado first: Poudre Canyon and the Cache la Poudre River, Horsetooth Rock, CSU's ATLAS laser fusion facility on the Foothills Campus, a red-tailed hawk's build (data/world.yaml; plan section 7)
+
+REFERENCES (decision 44's pairing stands; the phoenix is Claude's pick, decision 86)
+people and place: World of Warcraft's New Tinkertown and its gnomes, blended with The Lord of the Rings' Shire and its hobbits. The public word is halflings (decision 70)
+phoenix: Al'ar, the phoenix god of Tempest Keep in World of Warcraft: The Burning Crusade
+  why: Al'ar is the game's own phoenix, a great bird of living flame, so the crest stays inside decision 44's pairing and the brand's game look. Its fire is painted as star plasma here, for fusion.
+left out: any fallen or dark phoenix, and the old ring of fire (decision 84).
+
+CREST (FIBO 2.0 edit of the light-ground master crest from unit U20; entry region_crest)
+style:
+  style_medium: digital illustration
+  artistic_style: World of Warcraft, hand-painted
+  context: World of Warcraft race crest for one region of a community; no text, no letters
+edit_instruction:
+  Turn this crest into a World of Warcraft race crest for Fusion Canyon, on a plain white background. Inside the thick gleaming gold rim, add a thin Red Rocks (#C3002F) keyline, and make the shield's enamel field a glossy light Alpenglow mist (#FEF0E9). Place one bold phoenix rising with its wings spread wide, like Al'ar, the phoenix of World of Warcraft's Tempest Keep, with a red-tailed hawk's build and broad fanned tail. Paint its feathers as living star plasma in Alpenglow orange (#FF9B5A) and Aspen Gold (#FFD100) with Red Rocks (#C3002F) tips, and set one white-gold four-pointed star blazing in its chest. Outline the phoenix in bold navy (#001970) and shade it in warm rose and violet, never black. Make it one single clear silhouette that reads at 32 pixels. Keep the thick gold rim, the two great golden wings and the shield's outline, size and position exactly as they are. Remove anything else inside the rim. No ring of fire, no sun, no disc, no mountains, no text, no letters, no numbers.
+reading noted: the plan's "red rim" is this Red Rocks keyline inside the gold rim, because data/world.yaml keeps one gold rim on every crest (decision 86).
+checks before Paul sees it (plan section 7): a contact sheet at 128, 48 and 32 px; three blind judges, legibility first; the raster test on the exported PNG; no letters at full size. The old phoenix was red on red and failed at 48 px (decision 60), so the field stays light.
+
+REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry painted or a new region entry)
+source photo: a credited real photo of Poudre Canyon and the Cache la Poudre River from the shot list in art/direction/13-photography.md, not the Greyrock trail photo the Fort Collins city painting used, so the region art and the city art differ
+style:
+  style_medium: digital illustration
+  artistic_style: World of Warcraft, hand-painted
+edit_instruction:
+  Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent warm sunrise light, blending World of Warcraft's New Tinkertown with The Lord of the Rings' Shire. Keep Poudre Canyon's walls, the river and the far ridge exactly as they are and clearly recognisable. Add one great plasma phoenix rising out of the canyon toward the sky with its wings spread, like Al'ar of World of Warcraft's Tempest Keep, its feathers of living star plasma in Alpenglow orange and gold with teal plasma edges (#14DFE0), and a white-gold star blazing in its chest that lights the canyon walls. On the canyon floor, add a few gnome workshops of brass and copper, like New Tinkertown's, with water wheels on the river and softly glowing teal energy cores, and a few gnomes in goggles building a small brass fusion machine. Along the river banks, add round green doors in grassy hills and flower gardens, like the Shire's, with a few barefoot hobbits with curly hair tending them. Keep the people small in the frame. Make the sky luminous Alpenglow mist (#FEF0E9) and bluebird. Shade everything with soft colored shadows in rose, violet and sky blue, the deepest in navy (#001970), never black. No night, no dark sky. No text, letters or signs.
+order: the canyon first and largest; the phoenix second; the gnomes and hobbits small (decision 44's order of importance)
+
+3D STATUE (FIBO 2.0 text to image, then Meshy image to 3D with texture; unit U24)
+fibo structured_prompt:
+  short_description: A three-quarter view of a full-body statue of a plasma phoenix rising, on a low plinth of red sandstone, on a plain white background.
+  objects: one. A phoenix like Al'ar of World of Warcraft's Tempest Keep, painted like a World of Warcraft collectible statue: a red-tailed hawk's build, wings raised and spread, broad fanned tail, feathers of solid sculpted plasma in Alpenglow orange and gold with red tips, and a white-gold star set in its chest. Its talons grip a low round plinth of red Stout sandstone, the stone Fort Collins built with. Whole body in frame with an even margin, nothing cropped.
+  background_setting: a plain white studio background, nothing else
+  lighting: soft, even daylight from the upper left; soft colored shadows in rose and violet; a faint navy-tinted contact shadow under the plinth only
+  aesthetics: centred single object; color_scheme Alpenglow (#FF9B5A), Aspen Gold (#FFD100), Red Rocks (#C3002F), red sandstone, navy (#001970) as the darkest value; mood heroic, radiant
+  photographic_characteristics: camera at eye level, three-quarter view from the front left; deep depth of field; sharp focus on the whole statue
+  style_medium: stylized hand-painted 3D game statue
+  artistic_style: World of Warcraft, hand-painted
+  text_render: none
+  note: flames are sculpted as solid feather shapes, not loose wisps, so Meshy can build a closed mesh
+meshy: send only the picked FIBO still. Any text Meshy takes is in plain words with no franchise name, because Meshy's Acceptable Use Policy bars prompts designed to generate trademarked content (art/LICENSES.md): "an orange and gold phoenix statue with a white star in its chest on a red sandstone plinth, hand-painted game style, bright even light". Image to 3D with texture, 30 to 35 credits a try. Download the GLB the moment it succeeds; never share it to Meshy's Community.
+
+NEVER (all three)
+black or near-black anywhere; a navy or dark ground; a ring of fire; a sun disc; letters; a real person; art, a crest or lore for Loveland or Windsor; the word hobbit in any shipped file; franchise art as an input image (decision 44).
