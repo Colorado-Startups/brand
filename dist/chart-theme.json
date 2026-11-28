@@ -1,0 +1,313 @@
+{
+  "$description": "Colorado Startups chart theme (decision 94), built by tools/build_themes.py from tokens/chart_theme.yaml. Series in fixed order, never cycled; neighbors alternate mark and ink and each has a pattern, dash and marker. Light only.",
+  "name": "Colorado Light charts",
+  "series": [
+    {
+      "slot": 1,
+      "step": "aspen-gold.mark",
+      "hex": "#9E8107",
+      "pattern": "solid",
+      "dash": "solid",
+      "dash_px": [],
+      "marker": "circle",
+      "oklch": [
+        0.613,
+        0.124
+      ],
+      "on_surface": 3.75
+    },
+    {
+      "slot": 2,
+      "step": "bluebird.ink",
+      "hex": "#0568A4",
+      "pattern": "diagonal",
+      "dash": "dash",
+      "dash_px": [
+        6,
+        4
+      ],
+      "marker": "square",
+      "oklch": [
+        0.5,
+        0.124
+      ],
+      "on_surface": 5.96
+    },
+    {
+      "slot": 3,
+      "step": "red-rocks.mark",
+      "hex": "#DE565D",
+      "pattern": "dots",
+      "dash": "dot",
+      "dash_px": [
+        2,
+        3
+      ],
+      "marker": "triangle",
+      "oklch": [
+        0.633,
+        0.17
+      ],
+      "on_surface": 3.75
+    },
+    {
+      "slot": 4,
+      "step": "alpenglow.ink",
+      "hex": "#9A4901",
+      "pattern": "crosshatch",
+      "dash": "dash-dot",
+      "dash_px": [
+        8,
+        3,
+        2,
+        3
+      ],
+      "marker": "diamond",
+      "oklch": [
+        0.5,
+        0.128
+      ],
+      "on_surface": 6.31
+    },
+    {
+      "slot": 5,
+      "step": "hanging-lake.mark",
+      "hex": "#059394",
+      "pattern": "horizontal",
+      "dash": "long-dash",
+      "dash_px": [
+        12,
+        4
+      ],
+      "marker": "triangle-down",
+      "oklch": [
+        0.601,
+        0.102
+      ],
+      "on_surface": 3.74
+    },
+    {
+      "slot": 6,
+      "step": "columbine.ink",
+      "hex": "#6D47B8",
+      "pattern": "back-diagonal",
+      "dash": "dash-dot-dot",
+      "dash_px": [
+        8,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "marker": "cross",
+      "oklch": [
+        0.5,
+        0.171
+      ],
+      "on_surface": 6.47
+    },
+    {
+      "slot": 7,
+      "step": "meadow.mark",
+      "hex": "#269836",
+      "pattern": "vertical",
+      "dash": "short-dash",
+      "dash_px": [
+        4,
+        4
+      ],
+      "marker": "star",
+      "oklch": [
+        0.597,
+        0.169
+      ],
+      "on_surface": 3.73
+    }
+  ],
+  "ring_max": 6,
+  "pattern": {
+    "ink": "#FFFFFF",
+    "line_px": 1.5,
+    "gap_px": 6
+  },
+  "chrome": {
+    "surface": {
+      "value": "light",
+      "hex": "#FFFFFF"
+    },
+    "panel": {
+      "value": "surface",
+      "hex": "#F2F4F8"
+    },
+    "grid": {
+      "value": "rule",
+      "hex": "#D6DAE8"
+    },
+    "axis": {
+      "value": "border",
+      "hex": "#6675A9"
+    },
+    "tick-label": {
+      "value": "text-dim",
+      "hex": "#384C8F"
+    },
+    "label": {
+      "value": "navy",
+      "hex": "#001970"
+    },
+    "title": {
+      "value": "navy",
+      "hex": "#001970"
+    },
+    "tooltip-ground": {
+      "value": "light",
+      "hex": "#FFFFFF"
+    },
+    "tooltip-edge": {
+      "value": "rule",
+      "hex": "#D6DAE8"
+    },
+    "tooltip-text": {
+      "value": "navy",
+      "hex": "#001970"
+    },
+    "focus": {
+      "value": "navy",
+      "hex": "#001970"
+    }
+  },
+  "status": {
+    "danger": {
+      "step": "red-rocks.ink",
+      "hex": "#C3002F",
+      "icon": "alert-triangle",
+      "word": "Error"
+    },
+    "warning": {
+      "step": "alpenglow.ink",
+      "hex": "#9A4901",
+      "icon": "alert-circle",
+      "word": "Warning"
+    },
+    "success": {
+      "step": "meadow.ink",
+      "hex": "#03791F",
+      "icon": "check-circle",
+      "word": "Done"
+    },
+    "info": {
+      "step": "bluebird.ink",
+      "hex": "#0568A4",
+      "icon": "info",
+      "word": "Note"
+    }
+  },
+  "sequential": [
+    {
+      "step": "bluebird.mist",
+      "hex": "#EBF5FE"
+    },
+    {
+      "step": "bluebird.glow",
+      "hex": "#71BFFF"
+    },
+    {
+      "step": "bluebird.mark",
+      "hex": "#0689D7"
+    },
+    {
+      "step": "bluebird.ink",
+      "hex": "#0568A4"
+    }
+  ],
+  "marks": {
+    "line": 2,
+    "bar_end_radius": 4,
+    "gap": 2,
+    "marker": 8,
+    "overlap_ring": 2
+  },
+  "type": {
+    "labels": "Atkinson Hyperlegible",
+    "numbers": "Atkinson Hyperlegible Mono"
+  },
+  "checks": {
+    "minimum": 0.11,
+    "normal_minimum": 0.15,
+    "visions": [
+      "normal",
+      "protan",
+      "deutan",
+      "tritan",
+      "grayscale"
+    ],
+    "neighbors": {
+      "1/2": {
+        "normal": 0.265,
+        "protan": 0.232,
+        "deutan": 0.276,
+        "tritan": 0.187,
+        "grayscale": 0.111
+      },
+      "2/3": {
+        "normal": 0.303,
+        "protan": 0.136,
+        "deutan": 0.249,
+        "tritan": 0.327,
+        "grayscale": 0.111
+      },
+      "3/4": {
+        "normal": 0.161,
+        "protan": 0.121,
+        "deutan": 0.139,
+        "tritan": 0.15,
+        "grayscale": 0.124
+      },
+      "4/5": {
+        "normal": 0.242,
+        "protan": 0.219,
+        "deutan": 0.165,
+        "tritan": 0.278,
+        "grayscale": 0.125
+      },
+      "5/6": {
+        "normal": 0.235,
+        "protan": 0.208,
+        "deutan": 0.168,
+        "tritan": 0.162,
+        "grayscale": 0.131
+      },
+      "6/7": {
+        "normal": 0.342,
+        "protan": 0.304,
+        "deutan": 0.269,
+        "tritan": 0.156,
+        "grayscale": 0.132
+      },
+      "6/1": {
+        "normal": 0.31,
+        "protan": 0.299,
+        "deutan": 0.308,
+        "tritan": 0.156,
+        "grayscale": 0.13
+      }
+    },
+    "worst": {
+      "distance": 0.111,
+      "pair": "2/3",
+      "vision": "grayscale"
+    },
+    "worst_normal": {
+      "distance": 0.161,
+      "pair": "3/4"
+    },
+    "validator": {
+      "band": [
+        0.43,
+        0.77
+      ],
+      "chroma": 0.1
+    }
+  }
+}
