@@ -672,33 +672,24 @@ def photo_source(place: str) -> str:
 
 @app.function(image=image, volumes={"/cache": weights}, secrets=[modal.Secret.from_name("fibo-hf")], timeout=600)
 def compose(png: bytes, title: str, prov: dict) -> bytes:
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    from PIL import Image, ImageDraw, ImageFont
     font = aileron()
     img = Image.open(io.BytesIO(png)).convert("RGB").resize((1280, 640), Image.LANCZOS)
-    img = Image.alpha_composite(img.convert("RGBA"), scrim(img.size)).convert("RGB")
     big = ImageFont.truetype(font, 76)
-    shadow = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).text((76, 75), title, font=big, fill=(0, 10, 40, 200))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(6))
-    img = Image.alpha_composite(img.convert("RGBA"), shadow); d = ImageDraw.Draw(img)
+    img = Image.alpha_composite(img.convert("RGBA"), plate(img.size, ImageDraw.Draw(img).textbbox((76, 72), title, font=big)[2]))
+    d = ImageDraw.Draw(img)
     d.rectangle((76, 56, 196, 62), fill=(195, 0, 47, 255))
-    d.text((76, 72), title, font=big, fill=(255, 255, 255, 255))
-    buf = io.BytesIO(); img.convert("RGB").save(buf, "JPEG", quality=88, optimize=True, progressive=True)
-    return with_provenance(buf.getvalue(), prov)
+    d.text((76, 72), title, font=big, fill=(0, 25, 112, 255))
+    buf = io.BytesIO(); img.convert("RGB").save(buf, "JPEG", quality=92, optimize=True, progressive=True)
+    return with_provenance(buf.getvalue(), prov)  # then tools/navy_point.py, the last step (decision 82)
 
 
-def scrim(size):
-    """A soft navy fade behind the name, top left, so white type keeps 3:1 on a pale sky (after-audit, decision 55)."""
-    from PIL import Image
-    w, h = 64, 32
-    a = Image.new("L", (w, h))
-    for y in range(h):
-        for x in range(w):
-            fx = 1.0 if x / w < 0.5 else max(0.0, 1 - (x / w - 0.5) / 0.3)
-            fy = max(0.0, 1 - (y / h) / 0.55)
-            a.putpixel((x, y), int(150 * fx * fy))
-    layer = Image.new("RGBA", size, (0, 10, 40, 0))
-    layer.putalpha(a.resize(size, Image.BICUBIC))
+def plate(size, text_right):
+    """A light plate behind the name: white at 85% under navy type (plan section 6; decision 82). Replaces the navy
+    scrim and the white name. One height for every card, deep enough for a descender."""
+    from PIL import Image, ImageDraw
+    layer = Image.new("RGBA", size, (255, 255, 255, 0))
+    ImageDraw.Draw(layer).rounded_rectangle((50, 30, max(196, text_right) + 26, 178), radius=14, fill=(255, 255, 255, 217))
     return layer
 
 
