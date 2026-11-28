@@ -1,6 +1,6 @@
 # tokens
 
-The design tokens: one source, two built files. Decisions 51, 68, 69 and 80.
+The design tokens: one source, two built files, plus the code and chart themes built from them. Decisions 51, 68, 69, 80 and 94.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
@@ -12,13 +12,19 @@ flowchart LR
   K --> J[dist/tokens.json]
   C --> W[website, guide]
   J --> W
+  CT[code_theme.yaml<br/>chart_theme.yaml] --> TH[tools/build_themes.py<br/>run by the builder]
+  B --> TH
+  TH --> CO[dist/code-theme/<br/>Shiki and VS Code]
+  TH --> CH[dist/chart-theme.json]
 ```
 
 | File | Holds |
 |---|---|
 | `brand_tokens.yaml` | The Prism: 7 hues in 4 steps (mist, glow, mark, ink), plus light and navy, each with its OKLCH. 42 color roles, each a `value` and a one-line `why`; the 7 night-band names carry `deprecated`. The 12 old-name aliases. Region mode. The contrast matrix's grounds and minimums, and the map-mark separation check. Space, radius, line, size and shadow. The recorded role contrast ratios (`contrast`) |
 | `role-map.md` | Every role's and alias's old value and its new one, what is gone, and what consumers must change (decision 80) |
-| `type.yaml` | The two families with their licences, and the v2 type scale carried over unchanged. No new scale (decision 49) |
+| `type.yaml` | The families with their licences and sources: Aileron, Atkinson Hyperlegible, the Trebuchet MS fallback, and Atkinson Hyperlegible Mono for code (SIL OFL 1.1, read at its source 2026-11-28). The v2 type scale carried over unchanged. No new scale (decision 49) |
+| `code_theme.yaml` | Colorado Light, the code theme (decision 94): each syntax scope group's ink, the semantic token colors, every VS Code chrome key grouped by its value, and the grounds, pairs and areas the build gates |
+| `chart_theme.yaml` | The chart theme (decision 94): seven series in fixed order, mark and ink alternating, each with a pattern, dash and marker; the recorded neighbor distances; chrome, status, the sequential ramp, mark specs and type |
 
 | Rule | Detail |
 |---|---|
@@ -29,6 +35,8 @@ flowchart LR
 | Role contrast | WCAG 2.2: the builder recomputes every recorded ratio and fails if one is wrong or under its `min` (4.5 for text, 3 for large text and UI parts) |
 | Contrast matrix | Every ink, navy included, and every mark on white, each of the 7 mists, `surface`, `surface-2` and `stone`, plus navy on every glow: 172 pairs, written to `dist/tokens.json`. The build fails on an ink under 4.5, a mark under 3, navy under 4.5 on a glow or 13.6 on a mist, or a mist under OKLCH lightness 0.95 (plan section 6). Lowest today: Meadow ink on stone 4.56, Alpenglow mark on stone 3.04 |
 | Color vision | The three region map marks stay 0.110 or more apart (OKLab) in normal vision, protan, deutan, tritan (Machado 2009, full severity) and grayscale. Worst today: Fusion Canyon and Space Peak in grayscale, 0.130 |
+| Code theme | Every syntax color at 4.5:1 or more on every ground it sits on (white, the line highlight, the selection, find and word highlights, diff and peek grounds), alpha drawn as VS Code draws it. Every chrome text pair at 4.5, every icon, border and bright ANSI color at 3. No area wider than a control darker than OKLCH lightness 0.70. Lowest today: Meadow ink on the find match, 4.55 |
+| Chart theme | Neighboring series, and the ring pair (series 6 beside series 1), 0.110 or more apart in the five visions above, and 0.150 in normal vision (the dataviz validator's floor). Every series inside the validator's lightness band and over its chroma floor, at 3:1 on the surface and the panel. Worst today: 0.111, series 2 and 3 in grayscale |
 | Change | Edit the yaml, run `python3 tools/build_guide_data.py`, commit `dist/` in the same PR. `verify.sh` runs `--check` and blocks a stale `dist/` |
 | Left out | v2's `texture` limits: they bound art tiles the website draws itself, and art is not a token. The State web step `primary-darker`, darker than navy (`state_web_drop`) |
 
@@ -36,6 +44,9 @@ flowchart LR
 |---|---|
 | `dist/tokens.css` | `:root` with `color-scheme: only light`: `--co-<state color>` (7 primaries), `--co-web-<step>` (21 State web steps), `--cs-<hue>-<step>` (28), `--cs-light`, `--cs-navy`, `--c-<role>` (42), `--c-<old name>` (12), `--s-<n>`, `--r-<name>`, `--line-<name>`, `--size-<name>`, `--sh-<name>`, `--t-<name>`, and the statewide region mode. Then one `[data-region="<id>"]` block per region |
 | `dist/tokens.json` | The same set in the Design Tokens format (DTCG 2025.10): `palette`, `spectrum` (OKLCH in `$extensions`), `color` (`$deprecated` on the night band, the step in `$extensions`), `alias`, `region` (each region's value under `$extensions` `modes`). The root `$extensions` hold the role contrast records, the matrix and the separation check |
+| `dist/code-theme/colorado-light.vscode.json` | A VS Code color theme: `colors`, `tokenColors`, `semanticTokenColors` |
+| `dist/code-theme/colorado-light.shiki.json` | The same theme in the shape Shiki's bundled themes use (`name`, `displayName`, `type`, `colors`, `tokenColors`) |
+| `dist/chart-theme.json` | The series with hex, pattern, dash in px and marker; chrome, status and the ramp as hex; the checks |
 
 Region mode in use:
 
