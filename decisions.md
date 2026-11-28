@@ -421,3 +421,20 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - The em dash and spaced en dash were already blocked in `data/words.yaml` `style.no-em-dash` and by `tools/check_dashes.py`. The file has no separate banned-characters list, so none was added.
     - Kept: the `never` list, with its trademarked words (decision 70).
     - Not here: `dist/brand.json` carries the glossary, traits and boilerplates, not the posts or rules. Getting those into the brand skill is U17's job.
+
+87. **2026-11-28, Claude (U17), under decision 4. The brand skill comes back, generated from the data, and ships as a plugin from this repo.** Reverses decision 49's cut of "an AI skill (nothing consumes them)": the brand update's brief asks for one (plan section 11 and deliverable 30), and every Claude session in a consumer repo now consumes it.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | One generator, `tools/build_skill.py`, writes the skill, its `CLAUDE.md` block and the plugin's two manifests. `--self-test` and `--check` run in `tools/verify.sh` | `tools/` | Decision 9: data is the source. One definition with a self-test (house gates rule). It is its own file, so the tokens unit's edits to `build_guide_data.py` never collide with it | Delete the file and its two lines in `verify.sh` |
+    | Every hex comes from `dist/tokens.json`, judged by the navy floor imported from `tools/check_ink.py`. A color that fails is named without its value and left out, with the roles named for it (the `on-night` family) | `dist/skill/` | The skill must never teach a banned color, even while the v3 tokens stand. A rerun after U10 brings in the Prism with no code change: a hue's four steps fold into one row | Show every token |
+    | Franchise names appear only as a count and as the generic phrases in `data/words.yaml` `franchises` | `dist/skill/` | The skill ships in `dist/`, which the franchise gate scans (decision 70) | none |
+    | The build fails on a repo path that does not exist, more than 400 lines, a dash, a franchise name or a color `check_ink.py` flags | `tools/build_skill.py` | House writing rule: no dangling reference; the brief's size goal | Edit the rules |
+    | The plugin sits in `plugin/`, with `.claude-plugin/marketplace.json` at the root, as in Claudius. Skill, plugin and marketplace are all `colorado-startups-brand` | `plugin/`, `.claude-plugin/` | Decision 6: one home. The plugin holds a byte copy of the skill, because Claude Code loads no component outside a plugin's folder (code.claude.com/docs/en/plugins-reference, "Containment and existence", read 2026-11-28) | Delete both folders |
+    | No `version` in the manifest | `plugin/.claude-plugin/plugin.json` | With none set, a plugin in a git-hosted marketplace takes its commit as its version, so users get each rebuilt skill (code.claude.com/docs/en/plugins/loading, "Versions and updates", read 2026-11-28). `claude plugin validate` warns and passes | Add a version and bump it each release |
+    | Licence `CC0-1.0`; no icon | same | Decision 65. An icon is a new image (decision 73), and no directory listing is planned | Add `icon` with a FIBO-made PNG |
+    | The block names this repo as the source that wins, the navy floor, the test commands, the image tools, the joint line, the install line and a settings snippet | `dist/skill/CLAUDE-block.md` | House writing rule: a copy names its source and says the source wins | Edit the generator |
+
+    - Measured: the skill is 302 lines and the block 34 (`build_skill.py` prints both). `claude plugin validate` passes on `plugin/` and on the marketplace with one warning, the missing version. The block was read against `claude-md-management:claude-md-improver`'s rubric; its two fixes made the test commands copy-paste ready from a consumer repo. Evidence: `docs/brand-update/units/U17.md`.
+    - Any PR that changes `data/` or `dist/tokens.*` reruns `python3 tools/build_skill.py`; the drift check fails until it does.
+    - Reverse: revert this decision's PR, and decision 49's cut stands again.
