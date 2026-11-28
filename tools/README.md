@@ -5,7 +5,8 @@
 | `verify.sh` | Runs every check below; CI runs it | 1 on any finding |
 | `check_dashes.py` | No em dash or spaced en dash | 0 clean, 1 finding, 2 usage, 3 could not check |
 | `franchise_gate.py` | No franchise name in `data/`, `dist/`, `guide/`, `templates/`, `logo/`; `--dir site` scans the built site. Joins the vendored rule and `data/words.yaml` `never`, and self-tests every sample there (decisions 30 and 49) | same |
-| `check_ink.py` | The navy floor (decision 79): no color darker than navy `#001970`, no deep color without chroma, no pure grey; black by name or alpha, SVG black paint, Tailwind black and dark-grey classes, dark-scheme selectors. Scans `tokens/`, `dist/`, `guide/`, `templates/`, `data/`, `logo/`; `--dir DIR` for a built site or consumer repo. Warn mode by default; `--block` exits 1 on a finding. Exceptions: `check_ink_exempt.json`, kept honest by `--check-exempt`. Text only; U13 adds pixels | warn: 0; `--block`: 0 clean, 1 finding; 2 usage, 3 could not check |
+| `check_ink.py` | The navy floor (decision 79): no color darker than navy `#001970`, no deep color without chroma, no pure grey; black by name or alpha, SVG black paint, Tailwind black and dark-grey classes, dark-scheme selectors. Scans `tokens/`, `dist/`, `guide/`, `templates/`, `data/`, `logo/`; `--dir DIR` for a built site or consumer repo. Warn mode by default; `--block` exits 1 on a finding. Exceptions: `check_ink_exempt.json`, kept honest by `--check-exempt`. `--raster` reads pixels instead, on each file as shipped (decision 82): under-floor pixels 0.1% or less, no connected under-floor patch over 16 px, and with `--ground` a mean lightness of 0.70 for an image behind text. Video is a note (needs ffmpeg). Raster mode needs Pillow | warn: 0; `--block`: 0 clean, 1 finding; 2 usage, 3 could not check or no Pillow in raster mode |
+| `navy_point.py` | The navy point (decision 82), the last step before a picture is encoded: tones under OKLab lightness 0.30 lift to 0.30 and take navy's hue by depth; black becomes `#001D7D`. `FILE...` grades in place (PNG and ICO lossless, JPEG at quality 92, settled so the encode does not push pixels back under the floor; metadata copied byte for byte). `--flat` for icons drawn in State Blue and white: only under-floor pixels move, to navy itself. Needs Pillow | 0 done, 1 self-test failure, 2 usage or a file it cannot grade, 3 no Pillow |
 | `fibo_budget.py` | FIBO call guard: `reserve N` refuses past 1,950 a month (decision 35) | same |
 | `build_guide_data.py` | Builds `dist/brand.json` (the guide's data, from `data/`, `tokens/type.yaml`, `research/color/state.yaml` and `TRADEMARKS.md`), `dist/tokens.css` and `dist/tokens.json` (from `tokens/`, decision 51). `brand.json` lists every `dist/` file but itself with its sha256. Fails if a recorded contrast ratio is wrong or under its min. Needs PyYAML, so `verify.sh` runs `--check` and reports a missing PyYAML as a note | `--check`: 0 fresh, 1 stale or a token rule failed, 3 no PyYAML |
 | `vendor/` | Byte copies from the website at `b8d3a92`: `export_scan.py` (leak scan) and the franchise rule | same |
@@ -15,6 +16,8 @@ flowchart LR
   V[verify.sh] --> D[check_dashes.py]
   V --> F[franchise_gate.py]
   V --> I[check_ink.py warn]
+  V --> R[check_ink.py --raster warn]
+  V --> N[navy_point.py --self-test]
   V --> B[fibo_budget.py check]
   V --> D2[build_guide_data.py --check]
   V --> E[vendor/export_scan.py]

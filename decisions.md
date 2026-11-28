@@ -376,6 +376,24 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: 0 computed black colors (text, background, border, fill, stroke, shadow, filter) on load and after every chip, 0 console errors, at 375 px and 1280 px, and with the browser in dark mode. Evidence: `docs/brand-update/units/U12.md`.
     - Supersedes decision 15's "both themes" and decision 52's two-theme word count. Reverse: revert this decision's PR.
 
+82. **2026-11-28, Claude (U13), under decision 4. The navy point: a toe curve for pictures, a raster test, and every shipped image graded.** Plan section 6 sets the idea; this fixes the numbers. Navy is read from `research/color/state.yaml` (OKLab lightness 0.2772).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | A tone at OKLab lightness 0.30 or above never moves. A darker tone goes to 0.30, its a and b blended toward navy's (scaled by 0.30 / 0.2772) by t = 1 - L / 0.30 | `tools/navy_point.py` | Black lands on navy's hue as `#001D7D`; the skin tones `#A66A4C`, `#5C3A2A` and `#4A2E22` sit above 0.30. On an 18-level grid, 166 of 5,832 colors move (2.85%) and none ends under the floor (self-test) | Delete the file |
+    | Raster test, on the file as shipped: under-floor pixels 0.1% or less; no 8-connected under-floor patch over 16 px; `--ground` adds a mean lightness of 0.70 for an image behind text | `tools/check_ink.py --raster` | The plan's thresholds. Corner contact counts, so a diagonal line is one patch. A fully transparent pixel is not judged; any other is judged by its color, as decision 79 judges alpha | Delete the raster section |
+    | JPEG at quality 92, settled: where the encode pushes a pixel back under the floor, that pixel is lifted by what it lost plus 0.01 and the file is encoded again, up to six times | `settle_jpeg` | At quality 92 the chroma error put 0.11% to 0.26% of pixels back under the floor in 9 of 17 JPEGs. Settled, the worst is 0.018%, at the same size. Quality 95 with full chroma also passes but grows a place painting from 445 to 715 KB | Encode once |
+    | Flat files in State Blue and white (the icon set) are clamped, not toed: an under-floor pixel becomes navy itself | `navy_point.py --flat` | Their only under-floor pixels are a resize's ringing (`#000C68` and kin). The toe would lift State Blue `#001970` to `#022078` | Toe them too |
+    | The wordmarks and the two slides are not touched | `dist/logo/`, `dist/templates/` | No pixel under the floor; the toe would only move their navy | Toe them |
+    | The social cards carry a light plate: white at 85% behind the name, navy type, the red rule kept; the navy scrim and white name go | `art/render/fibo_cards.py` `compose`, `plate` | Plan section 6, overlays on art | Restore `scrim` from this PR's parent |
+    | Three cards whose raw renders are gone (Claudius, Linken, Legallas) are recovered from the shipped cards: the old scrim and shadow are rebuilt and inverted, and the old name is filled from its neighbours under the plate | Evidence file | Checked on the Boulder card, whose raw render exists: mean error 2.8 levels a channel against the raw, 23.4 for the card with its scrim | Re-render the three |
+    | City paintings keep their designs; their darks are lifted (decision 71) | `dist/places/` | No black is the hard rule | Restore the five files |
+
+    - Measured: 40 of 45 shipped images failed the raster test before (24.4% of all their pixels under the floor); all 45 pass after (0.0033%). Metadata (the XMP with the AI-made label and photo credit) is byte for byte the same in all 45. Evidence and sheets: `docs/brand-update/units/U13.md`.
+    - Seen by eye: under 0.30 only hue survives, so deep shadows read as one navy plane, and very dark hair reads royal blue. A softer knee would move tones above 0.30, skin included. Paul sees one graded portrait before any real person's photo is graded.
+    - Not here: the six clips (U25, needs ffmpeg). The exporters in `art/render/fibo_cards.py` and `templates/build.py` do not yet end with the navy point; until they do, run `tools/navy_point.py` on what they write.
+    - Reverse: revert this decision's PR.
+
 83. **2026-11-28, Claude (unit U15a). The light idea and the six "state of" pillars live in `data/strategy.yaml`.** New key `idea` holds Paul's core idea, the copy line "Where light breaks into color." (`kind: copy`, never a tagline; decision 46 stands), the proof line and the line on black, all from decision 77. New key `state_of` holds the six pillars from the plan's section 6, each with its emoji, its Prism hue and sourced Colorado proof; every source was opened on 2026-11-28 (`research/strategy/state-of-pillars.md`).
 
     | Call | Why | Reverse |

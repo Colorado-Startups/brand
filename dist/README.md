@@ -6,6 +6,7 @@
 | Rebuilt | In every PR that changes a source |
 | Guard | The drift check blocks a stale `dist/` (decision 21) |
 | Pulled by | Consumers, at a release tag (decision 10) |
+| Pictures | Graded with the navy point as the last step before encoding, and tested as shipped by `tools/check_ink.py --raster` (decision 82). Clips wait for unit U25 |
 
 ## Guide data (`brand.json`)
 
@@ -22,7 +23,7 @@ The design tokens, built by `tools/build_guide_data.py` from `tokens/` (decision
 
 ## Social cards (`social/`, 1280×640 JPEG)
 
-Every card is AI-made with FIBO 2.0 (decision 37) and shows only its name: no tagline (decision 46). The AI-made label and photo credit are in its IPTC metadata (decisions 8 and 46). Built by `art/render/fibo_cards.py` (decision 39); photo sources in `art/render/src/SOURCES.md`.
+Every card is AI-made with FIBO 2.0 (decision 37) and shows only its name: no tagline (decision 46). The name is navy on a light plate, white at 85% (decision 82). The AI-made label and photo credit are in its IPTC metadata (decisions 8 and 46). Built by `art/render/fibo_cards.py` (decision 39); photo sources in `art/render/src/SOURCES.md`.
 
 | Card | Image | Credit |
 |---|---|---|

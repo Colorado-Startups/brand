@@ -31,12 +31,25 @@ Modes:
   check_ink.py --self-test      known-bad and known-clean samples
   check_ink.py --check-exempt   the exception list's contract test
 
+Raster mode (decision 82) reads pixels instead of text, only test 1 (the
+floor), on the file as shipped, after its encoding. Needs Pillow:
+  check_ink.py --raster [--block] [--ground] [--dir DIR | PATH...]
+    under   under-floor pixels are 0.1% of an image or less
+    patch   no 8-connected patch of under-floor pixels is larger than 16 px
+    ground  with --ground, for images used behind text: the mean OKLab
+            lightness, over white where the image is transparent, is 0.70
+            or more
+  check_ink.py --raster --self-test
+A fully transparent pixel is not seen, so it is not judged; any other pixel
+is judged by its color, whatever its alpha. Every frame of an ICO or an
+animation is read. Video is listed as a note: its frames need ffmpeg. A
+raster finding has no line text, so no exception row matches it yet;
+partner logos (decision 75) bring raster exceptions with them.
+
 Exit contract: 0 clean (or warn mode), 1 finding (block mode) or broken
 exception, 2 usage error, 3 could not check (navy unreadable, file list
-failed). An unreadable file is a note, never a finding.
-
-Pixels are not read here. Unit U13 adds a raster scanner: register it in
-SCANNERS by extension; each scanner returns (findings, notes) for one file.
+failed, raster mode without Pillow). An unreadable file is a note, never a
+finding.
 """
 import fnmatch
 import json
@@ -126,6 +139,11 @@ DARK_RES = (
 # A `.dark` class in a selector: html.dark, .dark .card, body.dark, ...; a `{` must follow with no `;` or `=`.
 DOT_DARK_RE = re.compile(r"(?:^|[\s,{}>~+(]|\b[a-z][\w-]*)\.dark(?=[\s,{:.\[>~+)])[^;=]*\{")
 CSS_LIKE = {".css", ".scss", ".html", ".htm", ".svg", ".vue", ".svelte", ".astro"}
+RASTER_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".bmp", ".tif", ".tiff", ".avif"}
+VIDEO_EXTS = {".mp4", ".webm", ".mov", ".m4v", ".mkv", ".avi"}
+RASTER_SHARE = 0.001         # under-floor pixels, as a share of the image
+RASTER_PATCH = 16            # the largest 8-connected under-floor patch, in pixels
+GROUND_L = 0.70              # mean OKLab lightness of an image used behind text
 # Where `#123` is an issue reference by habit, an all-digit 3- or 4-character hex counts only when quoted.
 ISSUE_REF_EXTS = {".yaml", ".yml", ".toml", ".py", ".txt"}
 SELF = {"tools/check_ink.py", "tools/check_ink_exempt.json"}  # their samples and patterns are bad on purpose
@@ -216,6 +234,10 @@ class Floor:
         self.navy_rgb = navy_rgb
         self.L, self.C, _ = oklch(navy_rgb)
         self.Y = luminance(navy_rgb)
+
+    def under(self, rgb):
+        """Test 1 alone, the one that applies to pixels."""
+        return oklch(rgb)[0] < self.L - FLOOR_SLACK or luminance(rgb) < self.Y
 
     def failures(self, rgb):
         """Return the names of the tests this opaque color fails."""
@@ -334,15 +356,113 @@ def scan_text(path, rel, floor):
     return found, []
 
 
-SCANNERS = {ext: scan_text for ext in TEXT_EXTS}  # U13 adds raster extensions here.
+SCANNERS = {ext: scan_text for ext in TEXT_EXTS}
 
 
-def scanner_for(rel):
+# Pixels (decision 82): raster mode.
+
+def pixels(img):
+    """An image's pixels as one flat sequence (Pillow 12.1 renamed getdata to get_flattened_data)."""
+    get = getattr(img, "get_flattened_data", None)
+    return get() if get else img.getdata()
+
+
+def raster_frames(img):
+    """(label, frame) for every frame: each size of an ICO, each frame of an animation, else the image."""
+    ico = getattr(img, "ico", None)
+    if ico is not None:
+        for size in sorted(ico.sizes()):
+            yield "%dx%d" % size, ico.getimage(size)
+        return
+    count = getattr(img, "n_frames", 1)
+    for i in range(count):
+        img.seek(i)
+        yield (f"frame {i + 1}" if count > 1 else ""), img.copy()
+
+
+def largest_patch(rgba, bad):
+    """The size of the largest 8-connected group of pixels whose RGBA value is in bad."""
+    w, h = rgba.size
+    mask = bytearray(1 if px in bad else 0 for px in pixels(rgba))
+    best, start = 0, mask.find(1)
+    while start >= 0:
+        mask[start], stack, size = 0, [start], 0
+        while stack:
+            i = stack.pop()
+            size += 1
+            y, x = divmod(i, w)
+            for yy in (y - 1, y, y + 1):
+                if 0 <= yy < h:
+                    for xx in (x - 1, x, x + 1):
+                        j = yy * w + xx
+                        if 0 <= xx < w and mask[j]:
+                            mask[j] = 0
+                            stack.append(j)
+        best = max(best, size)
+        start = mask.find(1, start)
+    return best
+
+
+def measure(frame, floor):
+    """Pixels, under-floor pixels, the largest under-floor patch and the mean lightness over white, for one frame."""
+    rgba = frame.convert("RGBA")
+    w, h = rgba.size
+    bad, under, total, seen = set(), 0, 0.0, {}
+    for count, px in rgba.getcolors(w * h):
+        r, g, b, a = px
+        if a and floor.under((r, g, b)):
+            bad.add(px)
+            under += count
+        k = a / 255
+        over_white = (r, g, b) if a == 255 else tuple(round(v * k + 255 * (1 - k)) for v in (r, g, b))
+        if over_white not in seen:
+            seen[over_white] = oklch(over_white)[0]
+        total += seen[over_white] * count
+    return {"px": w * h, "under": under, "patch": largest_patch(rgba, bad) if bad else 0, "mean_l": total / (w * h)}
+
+
+def scan_raster(path, rel, floor, ground=False):
+    """Findings for one image file as shipped: under-floor share and patch, and the ground test when asked."""
+    from PIL import Image
+    try:
+        with Image.open(path) as img:
+            results = [(label, measure(frame, floor)) for label, frame in raster_frames(img)]
+    except FileNotFoundError:
+        return [], []
+    except (OSError, ValueError, SyntaxError, EOFError, Image.DecompressionBombError) as exc:
+        return [], [f"NOTE: {rel}: could not read as an image ({type(exc).__name__}), not checked"]
+    found = []
+    for label, m in results:
+        where = f" ({label})" if label else ""
+        tests = (("raster-under", m["under"] / m["px"] > RASTER_SHARE, f"{m['under'] / m['px']:.3%}{where}",
+                  f"{m['under']} of {m['px']} px under the floor; pass at 0.1%"),
+                 ("raster-patch", m["patch"] > RASTER_PATCH, f"{m['patch']} px{where}",
+                  "largest connected under-floor patch; pass at 16 px"),
+                 ("raster-ground", ground and m["mean_l"] < GROUND_L, f"mean L {m['mean_l']:.3f}{where}",
+                  "an image behind text; pass at 0.70"))
+        found += [{"path": rel, "line": 0, "rule": rule, "token": token, "detail": detail, "text": ""}
+                  for rule, failed, token, detail in tests if failed]
+    return found, []
+
+
+def scan_video(path, rel, floor):
+    if not os.path.exists(path):
+        return [], []
+    return [], [f"NOTE: {rel}: video, frames not checked here (needs ffmpeg)"]
+
+
+def raster_scanners(ground):
+    table = {ext: (lambda p, r, f: scan_raster(p, r, f, ground)) for ext in RASTER_EXTS}
+    table.update({ext: scan_video for ext in VIDEO_EXTS})
+    return table
+
+
+def scanner_for(rel, table=None):
     base = os.path.basename(rel).lower()
     ext = os.path.splitext(base)[1]
     if rel.replace(os.sep, "/") in SELF or base.endswith(".min.js") or base.endswith(".min.css"):
         return None
-    return SCANNERS.get(ext)
+    return (SCANNERS if table is None else table).get(ext)
 
 
 def load_exempt(root):
@@ -371,16 +491,16 @@ def exempted(finding, rows, file_text):
     return False
 
 
-def scan(root, paths, floor, rows):
+def scan(root, paths, floor, rows, table=None):
     """Return (findings, exempt_count, notes)."""
     findings, notes, skipped = [], [], 0
     for rel in paths:
-        fn = scanner_for(rel)
+        fn = scanner_for(rel, table)
         if fn is None:
             continue
         got, nn = fn(os.path.join(root, rel), rel, floor)
         notes += nn
-        whole = (_read(os.path.join(root, rel)) or "") if got and rows else ""
+        whole = (_read(os.path.join(root, rel)) or "") if got and rows and table is None else ""
         for f in got:
             if exempted(f, rows, whole):
                 skipped += 1
@@ -406,7 +526,8 @@ def walk_paths(root):
 def report(findings, skipped, notes, label):
     per = {}
     for f in findings:
-        print(f"{f['path']}:{f['line']}: {f['rule']}: {f['token']} ({f['detail']})")
+        where = f"{f['path']}:{f['line']}" if f["line"] else f["path"]
+        print(f"{where}: {f['rule']}: {f['token']} ({f['detail']})")
         per[f["path"]] = per.get(f["path"], 0) + 1
     for line in notes:
         print(line)
@@ -579,29 +700,131 @@ def self_test():
     return 0 if not errors else 1
 
 
+def raster_self_test():
+    """Synthetic images, written to disk and read back as shipped, each with the raster rules it must raise."""
+    from PIL import Image
+    floor, errors = Floor(hex_rgb("001970")), []
+    for rgb, under in (((0, 25, 112), False), ((0, 29, 125), False), ((6, 0, 126), True), ((0, 0, 0), True)):
+        if floor.under(rgb) != under:
+            errors.append(f"{rgb} under the floor should be {under}")
+
+    def canvas(size=(200, 200), color=(255, 255, 255), mode="RGB"):
+        return Image.new(mode, size, color)
+    cases = {}  # name: (image, ground test, rules it must raise)
+    img = canvas()
+    img.paste((0, 0, 0), (10, 10, 14, 14))
+    cases["patch16.png"] = (img, False, set())                       # 16 px, 0.04%: passes both
+    img = canvas()
+    img.paste((0, 0, 0), (10, 10, 15, 14))
+    cases["patch20.png"] = (img, False, {"raster-patch"})            # 20 px, 0.05%
+    img = canvas()
+    for i in range(50):
+        img.putpixel((4 * (i % 25) + 2, 4 * (i // 25) + 2), (0, 0, 0))
+    cases["scatter.png"] = (img, False, {"raster-under"})            # 50 lone pixels, 0.125%
+    img = canvas()
+    for i in range(17):
+        img.putpixel((20 + i, 20 + i), (0, 0, 0))
+    cases["diagonal.png"] = (img, False, {"raster-patch"})           # 17 px touching only at corners
+    cases["navy.png"] = (canvas((50, 50), (0, 25, 112)), False, set())
+    cases["violet.png"] = (canvas((50, 50), (6, 0, 126)), False, {"raster-under", "raster-patch"})
+    cases["clear.png"] = (canvas((50, 50), (0, 0, 0, 0), "RGBA"), False, set())
+    cases["shadow.png"] = (canvas((50, 50), (0, 0, 0, 128), "RGBA"), False, {"raster-under", "raster-patch"})
+    cases["white.png"] = (canvas((50, 50)), True, set())
+    cases["grey.png"] = (canvas((50, 50), (119, 119, 119)), True, {"raster-ground"})
+    img = canvas()
+    img.paste((0, 0, 0), (40, 40, 70, 70))
+    cases["block.jpg"] = (img, False, {"raster-under", "raster-patch"})
+    errors += _raster_cases(cases, floor)
+    for e in errors:
+        print("check_ink --raster self-test:", e)
+    print("check_ink --raster self-test:", "pass" if not errors else f"FAIL ({len(errors)})",
+          f"({len(cases) + 6} samples)")
+    return 0 if not errors else 1
+
+
+def _raster_cases(cases, floor):
+    from PIL import Image
+    errors = []
+    with tempfile.TemporaryDirectory() as d:
+        for name, (img, _, _) in cases.items():
+            img.save(os.path.join(d, name), quality=92) if name.endswith(".jpg") else img.save(os.path.join(d, name))
+        big = Image.new("RGB", (32, 32), (255, 255, 255))
+        big.paste((0, 0, 0), (4, 4, 12, 12))
+        big.save(os.path.join(d, "icon.ico"), sizes=[(16, 16), (32, 32)],
+                 append_images=[Image.new("RGB", (16, 16), (255, 255, 255))])
+        with open(os.path.join(d, "clip.mp4"), "wb") as fh:
+            fh.write(b"\0\0\0\x18ftypmp42")
+        with open(os.path.join(d, "broken.png"), "wb") as fh:
+            fh.write(b"not an image")
+        for ground in (False, True):
+            names = [n for n, (_, g, _) in cases.items() if g == ground]
+            if not ground:
+                names += ["icon.ico", "clip.mp4", "broken.png"]
+            found, _, notes = scan(d, names, floor, [], raster_scanners(ground))
+            for name in names:
+                got = {f["rule"] for f in found if f["path"] == name}
+                want = cases[name][2] if name in cases else (
+                    {"raster-under", "raster-patch"} if name == "icon.ico" else set())
+                if got != want:
+                    errors.append(f"{name} raised {sorted(got)}, want {sorted(want)}")
+            if not ground:
+                icon = [f["token"] for f in found if f["path"] == "icon.ico"]
+                if not icon or not all("32x32" in t for t in icon):
+                    errors.append(f"icon.ico findings should name the 32x32 frame alone: {icon}")
+                if len(notes) != 2 or not any("clip.mp4" in n for n in notes):
+                    errors.append(f"the video and the broken file should each be a note: {notes}")
+    return errors
+
+
 def main(argv):
     args = argv[1:]
     if args == ["--self-test"]:
         return self_test()
     if args == ["--check-exempt"]:
         return check_exempt(ROOT)
-    block, target = False, None
+    raster = "--raster" in args
+    args = [a for a in args if a != "--raster"]
+    usage = ("usage: check_ink.py [--dir DIR] [--block] | --self-test | --check-exempt\n"
+             "       check_ink.py --raster [--block] [--ground] [--dir DIR | PATH...] | --raster --self-test")
+    if raster:
+        try:
+            import PIL  # noqa: F401
+        except ImportError:
+            print("check_ink --raster: Pillow is missing; could not check")
+            return 3
+        if args == ["--self-test"]:
+            return raster_self_test()
+    block, ground, target, given = False, False, None, []
     while args:
         a = args.pop(0)
         if a == "--block":
             block = True
+        elif a == "--ground" and raster:
+            ground = True
         elif a == "--dir" and args:
             target = args.pop(0)
+        elif raster and not a.startswith("--"):
+            given.append(a)
         else:
-            print("usage: check_ink.py [--dir DIR] [--block] | --self-test | --check-exempt", file=sys.stderr)
+            print(usage, file=sys.stderr)
             return 2
+    if target and given:
+        print(usage, file=sys.stderr)
+        return 2
     try:
         floor = Floor(read_navy(ROOT))
     except (OSError, ValueError) as exc:
         print(f"check_ink: could not read navy: {exc}")
         return 3
     try:
-        if target:
+        if given:
+            missing = [p for p in given if not os.path.exists(p)]
+            if missing:
+                print(f"check_ink: no such file or directory: {', '.join(missing)}", file=sys.stderr)
+                return 2
+            root, rows = ".", []
+            paths = [q for p in given for q in ([os.path.join(p, r) for r in walk_paths(p)] if os.path.isdir(p) else [p])]
+        elif target:
             if not os.path.isdir(target):
                 print(f"check_ink: no such directory: {target}", file=sys.stderr)
                 return 2
@@ -612,11 +835,11 @@ def main(argv):
         print(f"check_ink: could not list files or exceptions: {exc}")
         return 3
     try:
-        findings, skipped, notes = scan(root, paths, floor, rows)
+        findings, skipped, notes = scan(root, paths, floor, rows, raster_scanners(ground) if raster else None)
     except Exception as exc:  # a crash is "could not check", never a finding (fail open)
         print(f"check_ink: could not check: {type(exc).__name__}: {exc}")
         return 3
-    report(findings, skipped, notes, "block" if block else "warn mode, exit 0")
+    report(findings, skipped, notes, ("raster, " if raster else "") + ("block" if block else "warn mode, exit 0"))
     return 1 if block and findings else 0
 
 

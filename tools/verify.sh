@@ -21,6 +21,11 @@ run python3 -I tools/franchise_gate.py
 run python3 -I tools/check_ink.py --self-test
 run python3 -I tools/check_ink.py --check-exempt
 run python3 -I tools/check_ink.py
+# Pixels (decision 82): the navy point and the raster test on every shipped image, as shipped. Both need Pillow;
+# without it each exits 3 and is reported as a note, not a finding. The raster scan is in warn mode too.
+run python3 -I tools/navy_point.py --self-test
+run python3 -I tools/check_ink.py --raster --self-test
+run python3 -I tools/check_ink.py --raster
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check
