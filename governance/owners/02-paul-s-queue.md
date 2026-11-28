@@ -11,7 +11,7 @@ Nothing waits on these; each has a default. The orchestrator lists them once, wi
 | 1 | Done 2026-11-15: Paul kept `crest-w-9`, the winged crest, as the logo ("Keep it", decision 59) | Shipped in `v3.2.0` |
 | 2 | Keys sitting: `CLAUDE_CODE_OAUTH_TOKEN` and the quality App key reach the brand repo | `claude-review` skips; the metrics that need the App key read "not measured" |
 | 3 | Upload the LinkedIn Page logo and cover and the Slack icon, or say yes for Claude to upload them in Chrome. Also the Kit template, and paste the new email signature | The files wait in `dist/templates/` |
-| 4 | File a trademark for the mark (costs money) | Not now; `TRADEMARKS.md` holds the policy |
+| 4 | File a trademark for the mark (costs money) | Not now. Nothing is reserved or enforced (`TRADEMARKS.md`, decision 65) |
 | 5 | Optional: send the community survey (`governance/survey.md`) as Paul | Skipped; survey KPIs stay "not measured yet" |
 | 6 | Optional: sign in to Canva or Figma, if the connector is not on the Colorado Startups account | The kit ships as files |
 | 7 | Confirm once a year that revenue stays under the FIBO 2 Free plan's and LTX-2.5 licence's lines (`art/LICENSES.md`) | No renders |

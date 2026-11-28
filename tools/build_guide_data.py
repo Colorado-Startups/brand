@@ -123,7 +123,7 @@ def build(blobs):
             "region": a["lockups"]["region"]["example"],
             "endorsement": a["lockups"]["endorsement"]["line"],
         },
-        "use": {"fine": bullets("TRADEMARKS.md", "Fine without asking"), "ask": bullets("TRADEMARKS.md", "Needs written approval"),
+        "use": {"fine": bullets("TRADEMARKS.md", "Fine without asking"), "ask": bullets("TRADEMARKS.md", "One ask, never enforced"),
                 "contact": "https://coloradostartups.org/contact/"},
         "templates": load("templates/kit.yaml")["templates"],
         "downloads": downloads(blobs),

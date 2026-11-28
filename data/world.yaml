@@ -631,7 +631,7 @@ place_art:
     mount: mechanical bird-legged striders
 
 # Each project repo's character, shown on its social card (decisions 39 and 40). AI-made, no copyright claimed;
-# the names and likenesses are reserved (TRADEMARKS.md). Decision 64: each may appear on the website's AI agents
+# nothing in the names and likenesses is reserved (TRADEMARKS.md, decision 65). Decision 64: each may appear on the website's AI agents
 # page (/agents/, data/voice.yaml site_words) with its card, and with its disclosure beside it, word for word.
 # Like a keeper, a character is never shown beside sponsors and never speaks for the community.
 characters:

@@ -20,4 +20,4 @@ flowchart LR
 | Use it in a repo | From `v3.0.0`: pin a release in `brand.lock.json`, pull with `tools/brand_pull.py`, commit the copies |
 | Why something is the way it is | [`decisions.md`](decisions.md) |
 | Contribute | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| Reuse it | Code: [Apache-2.0](LICENSE). Writing and data: [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Name, marks and keepers: [`TRADEMARKS.md`](TRADEMARKS.md) |
+| Reuse it | Everything ours: [CC0 1.0](LICENSE); code: CC0 1.0 or [0BSD](LICENSES/0BSD.txt). Nothing is reserved ([`TRADEMARKS.md`](TRADEMARKS.md)). Third-party exceptions: [`LICENSING.md`](LICENSING.md) |

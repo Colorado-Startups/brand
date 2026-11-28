@@ -196,11 +196,21 @@ nodes:
     plain_label: the Colorado Startups chapter for Colorado Springs and Fountain
     parent: regions
     aaker: branded-house
-    reason: The community hat of the Space Peak name. See naming.one-name-two-hats.
-    same_name_as: project-space-peak
-    lockups: [region]
+    reason: >-
+      Space Peak is a region, and its only hat is the region's (decision 66). Its own site
+      wears the region's crest and art. See naming.one-name-two-hats.
+    lockups: [region, colorado-compute]
     towns: [colorado-springs, manitou-springs]
-    source: website data/regions/space-peak.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15
+    site: https://spacepeak.co
+    # In this order, as lockups.colorado-compute.fixed_order sets: Colorado Startups first.
+    supported_by: [colorado-startups, colorado-compute]
+    support_line: Supported by Colorado Startups and Colorado Compute
+    source: >-
+      Area: website data/regions/space-peak.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187),
+      read 2026-11-15. Region and supporters: Paul on 2026-11-16, "Space Peak is a region, and
+      it's supported by Colorado Startups and Colorado Compute", quoted in
+      Colorado-Startups/space-peak#156. Site and support line: Colorado-Startups/space-peak
+      site/src/components/Support.astro and brand.lock.json (main b58c17a), read 2026-11-27
 
   - id: region-fusion-canyon
     name: Fusion Canyon
@@ -224,7 +234,8 @@ nodes:
       Each project keeps its own look and carries a one-line token endorsement. The
       relationship was decided from research and the projects' own doctrine on
       2026-11-02, because decision 21 removed the fixed rule. The full reasoning is in
-      `relationship` below.
+      `relationship` below. Space Peak was a project until 2026-11-16 and is now a region
+      only (decision 66); the reasoning below keeps its 2026-11-02 wording.
     registers: []
     lockups: [endorsement]
     relationship:
@@ -266,7 +277,7 @@ nodes:
         Mountain's own evolution rule). Then it moves to house of brands, by a new entry in
         decisions.md. Its endorsement line becomes "founded by Colorado Startups", or goes.
       siblings: >-
-        The three projects share a naming formula and the endorsement line, not a look.
+        Photon Mountain and Fusion Canyon share a naming formula and the endorsement line, not a look.
         Fusion Canyon's draft palette avoids Photon Mountain's colors on purpose, so each
         corridor reads as its own place.
       sources:
@@ -297,20 +308,6 @@ nodes:
     lockups: [endorsement]
     status: identity locked
     source: Colorado-Startups/photon-mountain, 01_doctrine/brand_identity.md (head 3f8a11a), read 2026-11-02
-
-  - id: project-space-peak
-    name: Space Peak
-    plain_label: the Colorado Springs aerospace concept
-    parent: projects
-    aaker: endorsed-brand
-    reason: >-
-      It has a voice and no mark or palette yet. Until it locks one, its name is set
-      alone in plain type with the endorsement line, and borrows no Colorado Startups
-      mark or color.
-    same_name_as: region-space-peak
-    lockups: [endorsement]
-    status: voice only
-    source: Colorado-Startups/space-peak, 01_doctrine/voice.md and README.md (head a564186), read 2026-11-02
 
   - id: project-fusion-canyon
     name: Fusion Canyon
@@ -467,7 +464,7 @@ lockups:
 
   endorsement:
     line: a Colorado Startups project
-    applies_to: [project-photon-mountain, project-space-peak, project-fusion-canyon]
+    applies_to: [project-photon-mountain, project-fusion-canyon]
     use: every external surface of a project, such as its site footer, its closing slide and its social bio
     placement: >-
       Under the project's horizontal lockup, left-aligned with its wordmark; or as the
@@ -487,9 +484,6 @@ lockups:
       project-photon-mountain: >-
         Under the Summit Sun horizontal lockup, in Inter and its Granite text color.
         Source: Colorado-Startups/photon-mountain, 01_doctrine/brand_identity.md, read 2026-11-02.
-      project-space-peak: >-
-        Under the name set alone, until Space Peak locks a mark. Its README already
-        carries the line. Source: Colorado-Startups/space-peak, README.md, read 2026-11-02.
       project-fusion-canyon: >-
         Under the name set alone, until Fusion Canyon locks a mark. The lockup file
         stays in this repo until Fusion Canyon has a repo (plan, session S17).
@@ -661,14 +655,15 @@ naming:
 
   - id: one-name-two-hats
     rule: >-
-      Photon Mountain, Space Peak and Fusion Canyon each wear two hats. As a community
-      chapter (meetups, a Slack channel, a region page on the Colorado Startups website)
-      it is a region: its crest, master type, region lockup. As a corridor place brand
-      (its own site, maps, vision decks) it is a project: its own look and the endorsement
-      line. One piece wears one hat.
+      Photon Mountain and Fusion Canyon each wear two hats. As a community chapter
+      (meetups, a Slack channel, a region page on the Colorado Startups website) it is a
+      region: its crest, master type, region lockup. As a corridor place brand (its own
+      site, maps, vision decks) it is a project: its own look and the endorsement line.
+      One piece wears one hat. Space Peak wears only the region's, on spacepeak.co too
+      (decision 66).
     example: The Golden meetup card uses the Photon Mountain crest; the Photon Mountain vision deck uses Summit Sun.
     counterexample: Summit Sun inside a region crest, or a region crest on a corridor map
-    source: nodes.projects.relationship (this file); website decision 45
+    source: nodes.projects.relationship (this file); website decision 45; decisions.md, decision 66
 
   - id: plain-labels
     rule: >-
