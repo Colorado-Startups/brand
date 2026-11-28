@@ -21,6 +21,19 @@ The design tokens, built by `tools/build_guide_data.py` from `tokens/` (decision
 | `tokens.css` | `:root` custom properties with `color-scheme: only light`: `--co-*` State primaries, `--co-web-*` the State's web steps minus the one darker than navy (21, decision 56), `--cs-*` the Prism (28 steps, light and navy), `--c-*` roles and aliases, `--s-*`, `--r-*`, `--line-*`, `--size-*`, `--sh-*`, `--t-*` and the statewide region mode; then one `[data-region]` block per region |
 | `tokens.json` | The same tokens in the Design Tokens format (DTCG 2025.10), with OKLCH, the role contrast records, the contrast matrix and the color-vision check in `$extensions` |
 
+## Code theme, chart theme and map style (decision 94)
+
+Built by `tools/build_themes.py`, which `tools/build_guide_data.py` runs, from `tokens/code_theme.yaml`, `tokens/chart_theme.yaml` and `data/map-style.yaml`. Every hex comes from the tokens, and nothing is darker than navy.
+
+| File | Use |
+|---|---|
+| `code-theme/colorado-light.vscode.json` | Colorado Light for VS Code: white ground, navy text, the seven inks for syntax, light chrome. Every syntax color clears 4.5:1 on every ground it sits on. Load it from an extension's `contributes.themes` with `"uiTheme": "vs"` |
+| `code-theme/colorado-light.shiki.json` | The same theme for Shiki, the highlighter the sites and the guide can use: `createHighlighter({ themes: [theme] })`, then `theme: "colorado-light"` |
+| `chart-theme.json` | Seven series in fixed order: mark and ink alternate, and each has its own pattern, dash and marker. Neighbors stay 0.111 or more apart in normal vision, three color-vision deficiencies and grayscale. A pie or donut stops at 6 series. Chrome, status and a one-hue ramp as hex |
+| `map-style.json` | A light basemap. Each region: its mist fill, its map mark as a line in a navy casing, and its own pattern, dash and label, so hue is never the only cue |
+
+Set code in Atkinson Hyperlegible Mono (`tokens/type.yaml` `mono`), for example `"editor.fontFamily": "'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace"`.
+
 ## Exports (decision 95)
 
 Built from the same checked tokens by `tools/build_exports.py`, through `tools/build_guide_data.py`. Each carries the Prism and the 35 live roles; the deprecated night names and old aliases stay in `tokens.css`.

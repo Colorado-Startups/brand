@@ -22,6 +22,9 @@ The floors are fixed here (FLOORS, SEPARATION_FLOOR, ROLE_FLOOR; issue #100): ea
 floor and the YAML value, and the matrix must measure white, every mist, surface, surface-2 and stone. So a lowered
 minimum or a dropped ground in the YAML cannot weaken a gate.
 
+It also builds the code theme, chart theme and map style (decision 94) through tools/build_themes.py, from
+tokens/code_theme.yaml, tokens/chart_theme.yaml and data/map-style.yaml, with that file's gates.
+
 tools/build_exports.py turns the checked model into the exports (decision 95): dist/tokens.tailwind.css (Tailwind v4),
 dist/tailwind.preset.js (Tailwind v3), dist/figma/ (one DTCG file per Figma mode) and dist/quality-tokens.css (Git
 Crafter's Quality page). They are written, checked and hashed here with the rest.
@@ -127,7 +130,7 @@ def build(blobs):
         "color": {"source": {k: (state["source"][0] if isinstance(state["source"], list) else state["source"])[k] for k in ("title", "url", "read")},
                   "primary": [{k: c[k] for k in ("name", "hex", "pms", "rgb", "cmyk")} for c in state["primary"]],
                   "never": state["never"]},
-        "type": [{"role": role, **{k: typ[role][k] for k in ("family", "use", "licence")}} for role in ("display", "body", "text") if role in typ],
+        "type": [{"role": role, **{k: typ[role][k] for k in ("family", "use", "licence")}} for role in ("display", "body", "text", "mono") if role in typ],
         "places": w["place_art"],
         "characters": w["characters"],
         "keepers": [{k: x[k] for k in ("name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
@@ -164,20 +167,18 @@ SEPARATION_FLOOR = 0.110  # the map marks' distance, the repo's own bar (data/wo
 ROLE_FLOOR = {"text": 4.5, "ui": 3}  # WCAG 2.2: 1.4.3 text; 1.4.11 UI parts and 1.4.3 large text
 UI_ROLES = {"border", "focus", "focus-on-night", "fire"}  # never body text: UI boundaries, focus rings, large text
 PANELS = ("light", "surface", "surface-2", "stone")  # the matrix grounds besides the mists; each mist is required too
-_TOOLS = []
+_TOOLS = {}
 
 
 def tool(name):
-    """A module beside this one, loaded by path, because python3 -I leaves this folder off sys.path."""
-    for mod in _TOOLS:
-        if mod.__name__ == name:
-            return mod
-    import importlib.util
-    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, "tools", name + ".py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    _TOOLS.append(mod)
-    return mod
+    """A sibling file in tools/, loaded by path once, because python3 -I leaves this folder off sys.path."""
+    if name not in _TOOLS:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, "tools", f"{name}.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        _TOOLS[name] = mod
+    return _TOOLS[name]
 
 
 def ink_tool():
@@ -191,6 +192,18 @@ def export_helpers(doc):
     return types.SimpleNamespace(dtcg_color=dtcg_color, contrast_ratio=contrast_ratio, rgb_of=rgb_of, ink=ink_tool(),
                                  floors=minimums(doc), separation=separation_min(doc), visions=VISIONS,
                                  distance=lambda a, b, vision: math.dist(seen_as(a, vision), seen_as(b, vision)))
+
+
+def theme_tool():
+    """tools/build_themes.py: the code theme, chart theme and map style (decision 94)."""
+    return tool("build_themes")
+
+
+def theme_api():
+    """What tools/build_themes.py uses from this file: the loader and the color math, so both measure alike."""
+    import types
+    return types.SimpleNamespace(ROOT=ROOT, load=load, ink_tool=ink_tool, rgb_of=rgb_of, contrast_ratio=contrast_ratio,
+                                 seen_as=seen_as, VISIONS=VISIONS)
 
 
 def luminance(hx):
@@ -547,9 +560,12 @@ def outputs():
     """Every file this tool owns, as {path under dist/: text}. The tokens are built first: brand.json hashes them."""
     m = token_model()
     files = {"tokens.css": tokens_css(m), "tokens.json": tokens_json(m)}
+    themes, lines = theme_tool().build(m, theme_api())
+    files.update(themes)
     files.update(tool("build_exports").files(m, export_helpers(m["doc"])))  # Tailwind, Figma, the Quality page (U11)
     files["brand.json"] = dump(build({k: v.encode("utf-8") for k, v in files.items()}))
-    print(summary(m))
+    for line in [summary(m)] + lines:
+        print(line)
     return files
 
 
@@ -639,16 +655,18 @@ def self_test():
         except SystemExit as exc:
             if words not in str(exc):
                 errors.append(f"{what}: failed for another reason: {exc}")
+    theme_errors, theme_bad = theme_tool().self_test(token_model(*copy.deepcopy(base)), theme_api())
+    errors += [f"themes: {e}" for e in theme_errors]
     try:  # the exports (U11): today's files pass their gates, and each altered copy fails
         m = token_model(*copy.deepcopy(base))
         export_errors, export_bad = tool("build_exports").self_test(m, export_helpers(m["doc"]))
     except SystemExit as exc:
         export_errors, export_bad = [f"clean exports failed: {exc}"], 0
-    errors += export_errors
+    errors += [f"exports: {e}" for e in export_errors]
     for e in errors:
         print("build_guide_data self-test:", e)
     print("build_guide_data self-test:", "pass" if not errors else f"FAIL ({len(errors)})",
-          f"(1 clean, {len(bad)} bad; exports 1 clean, {export_bad} bad)")
+          f"(1 clean, {len(bad)} bad; themes 1 clean, {theme_bad} bad; exports 1 clean, {export_bad} bad)")
     return 1 if errors else 0
 
 

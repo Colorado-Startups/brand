@@ -168,6 +168,7 @@ Contrast: 46 role pairs are recorded in `dist/tokens.json`, with a matrix of 172
 | display | Aileron | The name on art and social cards |
 | body | Atkinson Hyperlegible | Web body text, the State's recommended web body font (Digital Guidelines 1.8, decision 56) |
 | text | Trebuchet MS | The fallback for body text, and captions where Atkinson Hyperlegible is not loaded |
+| mono | Atkinson Hyperlegible Mono | Code in the guide, docs and slides, the Colorado Light code theme's editor font, and figures in charts and tables |
 
 ## Regions
 
