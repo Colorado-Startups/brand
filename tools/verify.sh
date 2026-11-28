@@ -21,6 +21,9 @@ run python3 -I tools/franchise_gate.py
 run python3 -I tools/check_ink.py --self-test
 run python3 -I tools/check_ink.py --check-exempt
 run python3 -I tools/check_ink.py
+# The rendered audit's judge (U14), which reuses check_ink's rules. The browser half runs in the cloud only:
+# gh workflow run cloud-test.yml --ref <branch> -f script=rendered-audit
+run python3 -I tools/render-audit/judge.py --self-test
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check

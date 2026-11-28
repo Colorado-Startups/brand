@@ -6,6 +6,7 @@
 | `check_dashes.py` | No em dash or spaced en dash | 0 clean, 1 finding, 2 usage, 3 could not check |
 | `franchise_gate.py` | No franchise name in `data/`, `dist/`, `guide/`, `templates/`, `logo/`; `--dir site` scans the built site. Joins the vendored rule and `data/words.yaml` `never`, and self-tests every sample there (decisions 30 and 49) | same |
 | `check_ink.py` | The navy floor (decision 79): no color darker than navy `#001970`, no deep color without chroma, no pure grey; black by name or alpha, SVG black paint, Tailwind black and dark-grey classes, dark-scheme selectors. Scans `tokens/`, `dist/`, `guide/`, `templates/`, `data/`, `logo/`; `--dir DIR` for a built site or consumer repo. Warn mode by default; `--block` exits 1 on a finding. Exceptions: `check_ink_exempt.json`, kept honest by `--check-exempt`. Text only; U13 adds pixels | warn: 0; `--block`: 0 clean, 1 finding; 2 usage, 3 could not check |
+| `render-audit/` | The rendered audit (U14). `audit.mjs` builds the site with `pages.yml`'s own "Assemble the site" commands, loads each page at 375 and 1280 px in Playwright (pinned in its `package.json`), and collects every visible element's computed colors with their selectors: text, background, border, outline, fill, stroke, shadows, gradients, pseudo-elements, with dark preferred too, on focus, after each click, dialog backdrops, form-control system colors, theme-color, manifest and WebGL clear colors. It saves full-page screenshots and video posters. `judge.py` judges each color with `check_ink.py`'s own functions, adds the ground, system-color and color-scheme page rules, and runs `check_ink.py --raster` on the screenshots once U13 adds it. Cloud only (decision 16): `gh workflow run cloud-test.yml --ref <branch> -f script=rendered-audit`; output in the run's artifact. `--site DIR --base PATH` audits another built site | warn: 0; `--block`: 0 clean, 1 finding; 2 usage, 3 could not check. `judge.py --self-test` runs in `verify.sh`; `audit.mjs --self-test` runs first in the cloud |
 | `fibo_budget.py` | FIBO call guard: `reserve N` refuses past 1,950 a month (decision 35) | same |
 | `build_guide_data.py` | Builds `dist/brand.json` (the guide's data, from `data/`, `tokens/type.yaml`, `research/color/state.yaml` and `TRADEMARKS.md`), `dist/tokens.css` and `dist/tokens.json` (from `tokens/`, decision 51). `brand.json` lists every `dist/` file but itself with its sha256. Fails if a recorded contrast ratio is wrong or under its min. Needs PyYAML, so `verify.sh` runs `--check` and reports a missing PyYAML as a note | `--check`: 0 fresh, 1 stale or a token rule failed, 3 no PyYAML |
 | `vendor/` | Byte copies from the website at `b8d3a92`: `export_scan.py` (leak scan) and the franchise rule | same |
@@ -15,6 +16,8 @@ flowchart LR
   V[verify.sh] --> D[check_dashes.py]
   V --> F[franchise_gate.py]
   V --> I[check_ink.py warn]
+  V --> J[render-audit/judge.py self-test]
+  C[cloud-test rendered-audit] --> A[render-audit/audit.mjs] --> J2[judge.py] --> I
   V --> B[fibo_budget.py check]
   V --> D2[build_guide_data.py --check]
   V --> E[vendor/export_scan.py]

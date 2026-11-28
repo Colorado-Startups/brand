@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rendered audit fixture: bad on purpose</title>
+<!-- Every sample here is bad on purpose. audit.mjs --self-test must catch each one (EXPECT in audit.mjs).
+     Most are the browser's own defaults: nothing below sets a text color, a fill, a backdrop or a form color. -->
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="bad.webmanifest">
+<style>
+  #shadow { width: 200px; height: 40px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); }
+  #band { width: 90%; height: 200px; background: #6675A9; }
+  #late { display: none; width: 120px; height: 40px; background: #000A33; }
+  #late.on { display: block; }
+  #darkonly { color: #001970; }
+  @media (prefers-color-scheme: dark) { #darkonly { color: #0D1117; } }
+</style>
+</head>
+<body>
+<p id="plain">Text in the browser's own color.</p>
+<svg width="60" height="60" viewBox="0 0 60 60" role="img" aria-label="A square in the browser's own fill"><path id="bare" d="M5 5h50v50H5z"/></svg>
+<p><button id="native" type="button">A native button</button>
+<button id="reveal" type="button" onclick="document.getElementById('late').classList.add('on')">Show the late box</button></p>
+<div id="late"></div>
+<hr id="rule">
+<p><input id="name" placeholder="A native placeholder"> <input id="tick" type="checkbox" aria-label="A native checkbox"></p>
+<div id="shadow"></div>
+<div id="band"></div>
+<p id="darkonly">Navy by day, near-black when dark is preferred.</p>
+<canvas id="gl" width="80" height="40"></canvas>
+<dialog id="modal">A modal dialog over the browser's own backdrop.</dialog>
+<script>
+  const gl = document.getElementById("gl").getContext("webgl", { alpha: false });
+  if (gl) { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
+</script>
+</body>
+</html>
