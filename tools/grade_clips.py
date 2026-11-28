@@ -15,8 +15,8 @@ clip what tools/navy_point.py does for a still, with navy_point's own curve and 
 
 Grade, per file: decode every frame to RGB with ffmpeg; map it through navy_point.NavyPoint; encode with the original's
 codec and the export's settings; then settle as navy_point.settle_jpeg does: decode what was encoded, lift each pixel the
-encoder pushed under the floor (navy_point.lift) and the darker pixels within SPREAD px of it to the same lightness, and
-encode again, until every frame passes or after ROUNDS encodes. Last, decode the file as written and test every frame:
+encoder pushed under the floor (navy_point.lift) and the darker pixels within SPREAD px of it to the same lightness, in
+each frame that fails, and encode again, until every frame passes or after ROUNDS encodes. Last, decode the file as written and test every frame:
 0.1% of its pixels under the floor or less, no 8-connected patch over 16 px. The curve
 and floor are held in 2^24 tables whose every entry near the line comes from navy_point's and check_ink's own Python.
 A file the record says is already graded is refused: grade from the export (art/render/ltx_clips.py export).
@@ -57,8 +57,10 @@ NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this
 # The settle for video. A codec smooths a lone lifted pixel away (actions/runs/46188706693: 6 rounds of navy_point's
 # per-pixel lift left 0.05% to 0.25% of the worst frames under the floor), so a lifted pixel also lifts the darker
 # pixels within SPREAD px to its own lightness. With that, the MP4s passed in 2 to 4 rounds and the WebMs (VP9) still
-# had 1 to 14 frames with a patch of 17 to 24 px after 6 (actions/runs/46189704214), so a clip gets ROUNDS encodes,
-# not navy_point's 6, and the settle stops at the first round in which every frame passes the raster test.
+# had 1 to 14 frames with a patch of 17 to 24 px after 6 (actions/runs/46189704214). Lifting every frame each round
+# kept moving frames that already passed (photonics.webm: 6 failing at round 5, 9 at round 10, actions/runs/46190480691),
+# so only the frames that fail are settled, as the unit's brief says, a clip gets ROUNDS encodes, not navy_point's 6, and
+# the settle stops at the first round in which every frame passes the raster test.
 SPREAD = 2
 ROUNDS = 10
 
@@ -353,9 +355,10 @@ def passes(stats, px):
 
 
 def settle(graded, info, path, tables):
-    """Encode; where the encode put a pixel under the floor, lift it and the darker pixels around it, and encode
-    again (navy_point.settle_jpeg, with the spread for video); stop when every frame passes the raster test or after
-    ROUNDS encodes."""
+    """Encode; in each frame that fails the raster test, lift every pixel the encode put under the floor and the
+    darker pixels around it, and encode again (navy_point.settle_jpeg, frame by frame, with the spread); stop when
+    every frame passes or after ROUNDS encodes. A frame that passes is left as it is."""
+    import numpy as np
     work, rounds = graded.copy(), []
     px = work.shape[1] * work.shape[2]
     for r in range(1, ROUNDS + 1):
@@ -371,7 +374,9 @@ def settle(graded, info, path, tables):
                                              or p > check_ink.RASTER_PATCH)})
         if passes(stats, px) or r == ROUNDS:
             break
-        rounds[-1]["lifted_px"], rounds[-1]["neighbours_lifted_px"] = lift_pixels(work, dec, bad, tables.lin)
+        failing = np.array([u / px > check_ink.RASTER_SHARE or p > check_ink.RASTER_PATCH for u, p in stats])
+        rounds[-1]["lifted_px"], rounds[-1]["neighbours_lifted_px"] = lift_pixels(
+            work, dec, bad & failing[:, None, None], tables.lin)
     return rounds
 
 
