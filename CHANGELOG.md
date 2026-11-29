@@ -4,6 +4,40 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.1] - 2026-11-28
+
+The land of light, first pre-release: light only, the Prism palette, a navy floor that no color, text or pixel we design goes under, and every shipped image and clip regraded. The plan is `docs/brand-update-plan.md`; Paul's calls are decisions 67 to 78 and 98. Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Drop every dark theme: no `prefers-color-scheme: dark` and no `[data-theme="dark"]` block that reads brand values; set `color-scheme: only light` (decision 69).
+- Expect new values in the seven `--c-night*` roles. They stay one major, deprecated: `night` is now a light band, `on-night` is navy and `gold-on-night` is gold ink. Tests that assert `#000A33` or a dark ground must flip (decision 80).
+- Underline links: `--c-link` moved from State Red to Bluebird ink `#0568A4` (decision 80).
+- Stop using `--co-web-primary-darker` (`#001049`): it is darker than navy and is gone (decision 80).
+- Re-pull every image and clip: the file names stay, the bytes and checksums change (decisions 82 and 99).
+- Run `tools/check_ink.py --dir <your source>` and fix what it finds: nothing you design goes under navy `#001970`. A photo of a real person and an outside logo are kept as they are (decisions 79 and 98).
+
+### Added
+- The Prism spectrum: seven hues in mist, glow, mark and ink steps as `--cs-<hue>-<step>`, plus `--cs-light` and `--cs-navy`, with a role map, region mode under `[data-region]`, a contrast matrix and a color-vision check in the build (#96, decision 80).
+- Exports: Tailwind v4 `dist/tokens.tailwind.css`, the v3 preset `dist/tailwind.preset.js`, one DTCG 2025.10 file per Figma mode in `dist/figma/`, and `dist/quality-tokens.css` for Git Crafter's Quality page (#102, decision 95).
+- The code theme "Colorado Light" for VS Code and Shiki, a chart theme, the map style and Atkinson Hyperlegible Mono (#104, decision 94).
+- `tools/check_ink.py`, the navy floor lint in text and raster modes, blocking on `tokens/` and `dist/`; the raster checks run in CI with Pillow (#56, #99, #103, decisions 79, 82 and 99).
+- The rendered audit, a cloud-test script that walks every computed color on the built guide (#95).
+- `tools/navy_point.py` and `tools/grade_clips.py`, the last step before any picture or clip we design is encoded (#99, #103, decisions 82 and 99).
+- The brand skill for Claude sessions, its `CLAUDE.md` block and its plugin (#94, decision 87).
+- The Quality page's `color` tab and its baseline, on Git Crafter v7.2.0 (#93).
+- The `feature.yml` issue form; `check_dashes.py --dir` (#54).
+
+### Changed
+- The guide is light only (#57, decision 81).
+- Every image in `dist/` and the three clips are regraded by the navy point; no file we designed has a pixel under the floor (#99, #103, decisions 82 and 99).
+- Strategy: the light idea and the six "state of" pillars (#59, decision 83). Regions as Paul wrote them, the joint line and the crest as each region's logo (#66, decision 84). Voice for the land of light and 20 example posts (#61, decision 85).
+- Art direction v6, the land of light (#97, decision 86).
+- The token gates hold fixed floors that a YAML edit cannot lower (#102, issue #100).
+
+### Removed
+- The dark theme and every night value (#96, decision 80).
+- `--co-web-primary-darker` (#96, decision 80).
+
 ## [4.5.0] - 2026-11-20
 
 Linken's repo moved from `Colorado-Startups/link` to `Colorado-Startups/linken`. Checksums for every file in `dist/` are in the GitHub release notes.
