@@ -1,0 +1,7 @@
+# The Python packages the checks in tools/ need, pinned exactly (decision 99). CI installs them
+# (.github/workflows/ci.yml, pip-requirements), and so do cloud-test's grade-clips and clip-check. Pillow and numpy
+# run the raster test, the navy point and the clip grade; PyYAML runs the token and skill builds. Without them each
+# of those checks is a note in tools/verify.sh, not a finding.
+Pillow==13.0.0
+numpy==2.5.5
+PyYAML==6.0.4

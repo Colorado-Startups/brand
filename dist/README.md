@@ -34,6 +34,18 @@ Built by `tools/build_themes.py`, which `tools/build_guide_data.py` runs, from `
 
 Set code in Atkinson Hyperlegible Mono (`tokens/type.yaml` `mono`), for example `"editor.fontFamily": "'Atkinson Hyperlegible Mono', ui-monospace, Menlo, monospace"`.
 
+## Exports (decision 95)
+
+Built from the same checked tokens by `tools/build_exports.py`, through `tools/build_guide_data.py`. Each carries the Prism and the 35 live roles; the deprecated night names and old aliases stay in `tokens.css`.
+
+| File | Use |
+|---|---|
+| `tokens.tailwind.css` | Tailwind v4: `@import "tailwindcss";` then `@import` this file. Its `@theme` drops Tailwind's default palette, so `bg-bluebird-mist`, `text-navy` and `bg-region-fill` compile and black never does |
+| `tailwind.preset.js` | Tailwind v3: `presets: [require("./tailwind.preset.js")]`. The same colors; `theme.colors` replaces the default palette |
+| `figma/base.tokens.json` | Figma: import into a new collection named "Colorado Startups" (one mode) |
+| `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak` | Figma: drop all four into a second collection, "Region", for its four modes. Each value aliases a base variable |
+| `quality-tokens.css` | Git Crafter's Quality and Process pages: a repo's `quality/config.json` names it in `tokens_css`. Navy text on white; the page's strong fill is navy |
+
 ## Brand skill (`skill/`, decision 87)
 
 The brand as a skill any Claude session loads, built by `tools/build_skill.py` from `data/`, `brand.json` and `tokens.json`. Every hex in it is read from the tokens, and a color under navy is left out by name.
@@ -113,15 +125,15 @@ Built by `templates/build.py` from committed files in seconds (no model call). T
 | `slide-title-1920x1080.png`, `slide-closing-1920x1080.png` | 1920 × 1080 | Deck backgrounds |
 | `email-signature.html` | 600 px wide | Mail client signature; replace NAME and ROLE |
 
-## Clips (`clips/`, decisions 61, 62)
+## Clips (`clips/`, decisions 61, 62, 99)
 
-Muted ambient loops for the website's region panels, LTX-2.5 image-to-video of a painting in `places/` (decision 37). Each loop's last second dissolves into its first, so it repeats with no cut. WebM (VP9) first, MP4 (H.264) second, no audio, the AI-made label in each file's `comment` tag. Use the painting as the poster, and give the loop a pause control (`art/motion.md`). Built by `art/render/ltx_clips.py`; `<clip>.json` beside each clip is its provenance record: source still, model, lane, prompt, seed, seam check and billing.
+Muted ambient loops for the website's region panels, LTX-2.5 image-to-video of a painting in `places/` (decision 37). Each loop's last second dissolves into its first, so it repeats with no cut. WebM (VP9) first, MP4 (H.264) second, no audio, the AI-made label in each file's `comment` tag. Use the painting as the poster, and give the loop a pause control (`art/motion.md`). Built by `art/render/ltx_clips.py`, then every frame graded with the navy point and tested as shipped by `tools/grade_clips.py` (decision 99), so no frame goes under navy; the files are tagged BT.601, the matrix they were graded in. `<clip>.json` beside each clip is its provenance record: source still, model, lane, prompt, seed, seam check, billing and the grade.
 
 | File | Region and theme | Size | Length |
 |---|---|---|---|
-| `photonics.webm`, `photonics.mp4` | Photon Mountain, light and lasers: Boulder's portals pulse, waterfalls fall, light motes rise | 1280 × 640; 530 KB and 626 KB | 4.04 s, 97 frames at 24 fps |
-| `fusion.webm`, `fusion.mp4` | Fusion Canyon, forge glow: Fort Collins' teal energy cores pulse, sparks drift up (camera and creatures still) | 1280 × 640; 409 KB and 581 KB | 4.04 s, 97 frames at 24 fps |
-| `space.webm`, `space.mp4` | Space Peak, stars: Colorado Springs' gryphon and gyrocopters hang in place, stars and clouds shimmer (camera still) | 1280 × 640; 251 KB and 396 KB | 4.04 s, 97 frames at 24 fps |
+| `photonics.webm`, `photonics.mp4` | Photon Mountain, light and lasers: Boulder's portals pulse, waterfalls fall, light motes rise | 1280 × 640; 530 KB and 554 KB | 4.04 s, 97 frames at 24 fps |
+| `fusion.webm`, `fusion.mp4` | Fusion Canyon, forge glow: Fort Collins' teal energy cores pulse, sparks drift up (camera and creatures still) | 1280 × 640; 400 KB and 493 KB | 4.04 s, 97 frames at 24 fps |
+| `space.webm`, `space.mp4` | Space Peak, stars: Colorado Springs' gryphon and gyrocopters hang in place, stars and clouds shimmer (camera still) | 1280 × 640; 230 KB and 327 KB | 4.04 s, 97 frames at 24 fps |
 
 Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still (decision 62).
 
