@@ -5,6 +5,7 @@
     "rendered-audit": {
       "$comment": "Unit U14: the built site's computed colors and screenshots, judged by tools/check_ink.py. Self-test first",
       "cwd": "tools/render-audit",
+      "pip": ["tools/requirements.txt"],
       "before": [
         ["npm", "ci", "--no-audit", "--no-fund"],
         ["npx", "playwright", "install", "--with-deps", "chromium"],
