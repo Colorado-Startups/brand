@@ -11,7 +11,8 @@ gradio_client==2.7.2 --with pillow python3; Modal is the same with `modal run ar
 Place art since decision 43: R ... painted --cards golden --leans game --seed 43, then R ... places.
 Region crests (decision 60): R ... region_crest --seeds 7,11, then R ... crest_export --picks <region>=<seed>,... (creatures; the symbol set used seeds 5 and 9).
 Light grounds (decision 88): R ... crest --kinds white,mist --seeds 5,9,13; R ... banner --crest light --seeds 5,9;
-R ... icon --kinds shield,winged --seeds 5,9. Then tools/navy_point.py on anything kept (decision 82).
+R ... icon --kinds shield,winged --seeds 5,9; R ... sheet --symbol crest; the picks ship with R ... logo_export_light,
+which runs tools/navy_point.py last (decision 82).
 Raw renders and art/render/out/runs.json (every call's Bria attribution id and, since decision 88, its seconds) land in
 art/render/out/.
 """
@@ -1163,8 +1164,154 @@ def logo_export(emblem: str = "logo-a-9", icon: str = "logo-i2-5", banner: str =
         print(name, img.size)
 
 
+# The light finals (decision 88): Paul picked crest A (crest-white-13) and icon B (icon-winged-9) from the finals sheet;
+# three blind judges picked banner-light-9. logo_export above made decision 59's navy-ground files and stays as their
+# record. Every file keeps today's name; the ground is keyed out of the plain white render, so a file sits on any light
+# page; the icon is exactly navy and white; tools/navy_point.py runs on every file last, then the raster test.
+LIGHT_FINALS = {"crest": "crest-white-13", "banner": "banner-light-9", "icon": "icon-winged-9"}
+TILE_SHARE = 140 / 180  # the mark's width on a white tile: the apple-touch padding of 20 px in 180 (Evil Martians, decision 50)
+ICON_MARGIN = 0.04      # each side of a transparent icon, so the mark is as big as a 16 px favicon allows
+
+
+def _exterior(passable):
+    """The pixels joined to the frame's edge through passable pixels, 4-connected (so a diagonal gap in a 1 px outline
+    does not leak), as a bool array."""
+    seen = passable.copy(); seen[1:-1, 1:-1] = False
+    while True:
+        grow = seen.copy()
+        grow[1:] |= seen[:-1]; grow[:-1] |= seen[1:]; grow[:, 1:] |= seen[:, :-1]; grow[:, :-1] |= seen[:, 1:]
+        grow &= passable
+        if (grow == seen).all():
+            return seen
+        seen = grow
+
+
+def _dilate(mask, r):
+    for _ in range(r):
+        g = mask.copy(); g[1:] |= mask[:-1]; g[:-1] |= mask[1:]; g[:, 1:] |= mask[:, :-1]; g[:, :-1] |= mask[:, 1:]; mask = g
+    return mask
+
+
+def key_white(img, limit=100, ring=2):
+    """A transparent ground from a plain white render. The ground is what the frame's edge reaches through light pixels
+    (each channel within `limit` of white), widened by `ring` px into the anti-aliased edge. There, color-to-alpha
+    against white: alpha is the largest channel's distance from white, and the color is unmixed from white, so the
+    gold haze stays a gold glow and the edge keeps its own color at partial alpha, with no white fringe on a mist.
+    Whites the outline encloses (the snow, the disc) stay opaque."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(img.convert("RGB")).astype(np.float64)
+    d = (255 - a).max(axis=2)
+    ground = _dilate(_exterior(d < limit), ring)
+    alpha = np.where(ground, d / 255, 1.0)
+    alpha[alpha < 2 / 255] = 0
+    rgb = np.where(ground[..., None], 255 - (255 - a) / np.maximum(alpha, 1e-6)[..., None], a)
+    rgb = np.clip(np.round(rgb), 0, 255)
+    rgb[alpha == 0] = 255
+    return Image.fromarray(np.dstack([rgb, np.round(alpha * 255)]).astype(np.uint8), "RGBA")
+
+
+def key_icon(img, ring=2):
+    """The flat icon in exactly navy #001970 and white, with a transparent ground. Its luminance maps onto a blend of the
+    two, as state_blue does (5th percentile to navy, 95th to white), so the anti-aliasing stays. On the ground the
+    frame's edge reaches, widened by `ring` px, the pixel is navy at alpha 1 - t; the white cut-outs inside stay white."""
+    import numpy as np
+    from PIL import Image
+    grey = np.asarray(img.convert("L")).astype(np.float64)
+    lo, hi = np.percentile(grey, 5), np.percentile(grey, 95)
+    t = np.clip((grey - lo) / max(1.0, hi - lo), 0, 1)
+    navy, white = np.array([0, 25, 112], float), np.array([255, 255, 255], float)
+    ground = _dilate(_exterior(t > 0.5), ring)
+    rgb = np.where(ground[..., None], navy, navy * (1 - t[..., None]) + white * t[..., None])
+    alpha = np.where(ground, 1 - t, 1.0)
+    rgb[alpha == 0] = 255
+    return Image.fromarray(np.dstack([np.round(rgb), np.round(alpha * 255)]).astype(np.uint8), "RGBA")
+
+
+def _two_tone(img):
+    """Every pixel's color put back on the line from navy #001970 to white, after a resize: Lanczos rings a little past
+    both ends, and unmixing a near-transparent pixel loses precision. Alpha is kept."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(img.convert("RGBA")).astype(np.float64)
+    navy, white = np.array([0, 25, 112], float), np.array([255, 255, 255], float)
+    t = np.clip(((a[..., :3] - navy) @ (white - navy)) / ((white - navy) @ (white - navy)), 0, 1)
+    a[..., :3] = navy + t[..., None] * (white - navy)
+    out = Image.fromarray(np.round(a).astype(np.uint8), "RGBA")
+    return out if img.mode == "RGBA" else out.convert("RGB")
+
+
+def _square(mark, margin):
+    """The mark cropped to what it covers and centred in a transparent square, `margin` of the side on each side."""
+    from PIL import Image
+    mark = mark.crop(mark.getchannel("A").getbbox())
+    side = round(max(mark.size) / (1 - 2 * margin))
+    sq = Image.new("RGBA", (side, side), (255, 255, 255, 0))
+    sq.paste(mark, ((side - mark.size[0]) // 2, (side - mark.size[1]) // 2))
+    return sq
+
+
+def _tile(mark, side):
+    """The mark on a plain white square tile, its width TILE_SHARE of the side: no transparency, for app icons."""
+    from PIL import Image
+    mark = mark.crop(mark.getchannel("A").getbbox())
+    k = TILE_SHARE * side / max(mark.size)
+    mark = mark.resize((round(mark.size[0] * k), round(mark.size[1] * k)), Image.LANCZOS)
+    tile = Image.new("RGBA", (side, side), (255, 255, 255, 255))
+    tile.alpha_composite(mark, ((side - mark.size[0]) // 2, (side - mark.size[1]) // 2))
+    return _two_tone(tile.convert("RGB"))
+
+
+def logo_export_light(crest: str = LIGHT_FINALS["crest"], banner: str = LIGHT_FINALS["banner"], icon: str = LIGHT_FINALS["icon"]):
+    """dist/logo/ from the light finals, keeping today's names: emblem 1024 and 512 and banner 960x1200 and 480x600,
+    transparent; icon 512 and 192 and favicon.ico (16, 32, 48), transparent; apple-touch-icon.png (180) and
+    icon-512-tile.png, icon-192-tile.png, favicon-tile.ico on a white tile. Then tools/navy_point.py on every file (the
+    toe for the crest and banner, the flat clamp for the icon set) and the raster test. The wordmarks and Claudius's
+    icon are not touched."""
+    import subprocess
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    here = pathlib.Path(__file__).parent
+    root = here.parent.parent
+    dest = root / "dist" / "logo"
+    seed_of = lambda n: int(n.rsplit("-", 1)[1])
+    before = "as it stood before decision 88 (decision 59's crest)"
+    def save(img, name, prov):
+        info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
+        img.save(dest / name, "PNG", optimize=True, pnginfo=info)
+        return name
+    written, flat = [], []
+    em = key_white(Image.open(here / "out" / f"{crest}.png"))
+    prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": seed_of(crest),
+            "source": f"edit of {MASTER_CREST} {before}, itself an edit of {SHIELD}, the 2014 shield; white ground keyed out"}
+    for s in (1024, 512):
+        written.append(save(em.resize((s, s), Image.LANCZOS), f"emblem-{s}.png", prov))
+    bn = key_white(Image.open(here / "out" / f"{banner}.png"))
+    bprov = {**prov, "seed": seed_of(banner), "source": f"edit of {SHIPPED_BANNER} {before}; white ground keyed out"}
+    for w, h in ((960, 1200), (480, 600)):
+        written.append(save(bn.resize((w, h), Image.LANCZOS), f"banner-{w}x{h}.png", bprov))
+    mark = key_icon(Image.open(here / "out" / f"{icon}.png"))
+    iprov = {**prov, "seed": seed_of(icon), "source": f"edit of {MASTER_CREST} {before}, flattened to one color; "
+             "recolored to navy #001970 and white"}
+    sq = _square(mark, ICON_MARGIN)
+    for s in (512, 192):
+        flat.append(save(_two_tone(sq.resize((s, s), Image.LANCZOS)), f"icon-{s}.png", iprov))
+        flat.append(save(_tile(mark, s), f"icon-{s}-tile.png", {**iprov, "source": iprov["source"] + "; on a white tile"}))
+    flat.append(save(_tile(mark, 180), "apple-touch-icon.png", {**iprov, "source": iprov["source"] + "; on a white tile"}))
+    for name, frames in (("favicon.ico", {s: _two_tone(sq.resize((s, s), Image.LANCZOS)) for s in (16, 32, 48)}),
+                         ("favicon-tile.ico", {s: _tile(mark, s) for s in (16, 32, 48)})):
+        frames[48].save(dest / name, "ICO", sizes=[(s, s) for s in (16, 32, 48)], append_images=[frames[16], frames[32]])
+        flat.append(name)
+    tools = root / "tools"
+    for args, files in ((["--flat"], flat), ([], written)):  # the navy point, last (decision 82)
+        subprocess.run([sys.executable, "-I", str(tools / "navy_point.py"), *args, *[str(dest / f) for f in files]], check=True)
+    for f in written + flat:
+        print(f, (dest / f).stat().st_size // 1024, "KB", Image.open(dest / f).size)
+    subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--dir", str(dest)], check=True)
+
+
 ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted,
-           "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "region_crest": region_crest, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
+           "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     LANE = "space"
     kw = {k.lstrip("-").replace("-", "_"): v for k, v in zip(sys.argv[2::2], sys.argv[3::2])}
