@@ -4,6 +4,10 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+- `art/render/linkedin-cover-master.png` and `templates/build.py`: switched `dist/templates/linkedin-cover-1128x191.png` from the white-fade strip and monochrome icon to a full-bleed `1376x768` Solarpunk Frontier Flatirons panorama paired with the full-color `dist/logo/emblem-1024.png` winged crest and safe-zone `Colorado Startups` wordmark.
+- `art/LICENSES.md`: added `art/render/linkedin-cover-master.png` to the Gemini Image Generation contributor lane.
+
 ## [5.0.0-alpha.4] - 2026-12-01
 
 Restored the architectural ink-and-wash Solarpunk Frontier cover master across LinkedIn cover, slide templates, social cards, and Boulder/Golden place art (decision 101). Checksums for every file in `dist/` are in the GitHub release notes.

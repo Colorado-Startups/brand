@@ -3,7 +3,7 @@
 
   python3 templates/build.py    writes dist/templates/ (needs Pillow; no network, no model call)
 
-Inputs are committed files only: art/render/solarpunk-cover-master.png (decision 101), dist/logo/ (decision 50, 88), dist/places/ (decisions 43 to 45, 100) and the CC0
+Inputs are committed files only: art/render/solarpunk-cover-master.png (decision 101), art/render/linkedin-cover-master.png, dist/logo/ (decision 50, 88), dist/places/ (decisions 43 to 45, 100) and the CC0
 Aileron in guide/public/fonts/. AI-made art keeps its IPTC label in the output's metadata (decisions 8 and 46), and
 every output PNG is graded with tools/navy_point.py before writing (decision 82).
 """
@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 OUT = DIST / "templates"
 COVER_ART = ROOT / "art" / "render" / "solarpunk-cover-master.png"
+LINKEDIN_ART = ROOT / "art" / "render" / "linkedin-cover-master.png"
 FONT = ROOT / "guide" / "public" / "fonts" / "Aileron-Regular.otf"
 BLUE, RED, YELLOW, WHITE = (0, 25, 112), (195, 0, 47), (255, 209, 0), (255, 255, 255)
 MIST, LINK = (235, 245, 254), (5, 104, 164)
@@ -93,15 +94,21 @@ def fade_art_right(art_rgb, canvas_size, x_start, solid_start, fade_end, y_offse
 
 
 def linkedin_cover():
-    """1128 x 191: Solarpunk Frontier Flatirons banner with safe-zone mark and Aileron wordmark (LinkedIn Page)."""
-    src = COVER_ART
-    art = Image.open(src).convert("RGB").resize((640, 357), Image.LANCZOS)
-    # Keep Flatirons peaks, photonic sky arcs, and glass halls in frame while leaving 0..560 clean white for avatar + lockup.
-    strip = art.crop((60, 26, 640, 217))
-    img = fade_art_right(strip, (1128, 191), x_start=548, solid_start=600, fade_end=720)
-    icon = resize_rgba(Image.open(DIST / "logo" / "icon-512.png").convert("RGBA"), (74, 74))
-    img.alpha_composite(icon, (220, (191 - 74) // 2))
-    name(img, 308, 55, 42, ink=BLUE, shadow=False)
+    """1128 x 191: full-bleed Solarpunk Frontier Flatirons banner with full-color crest and Aileron wordmark (LinkedIn Page)."""
+    src = LINKEDIN_ART
+    art = Image.open(src).convert("RGBA")
+    strip_h = round(art.width * 191 / 1128)
+    top = 198
+    img = art.crop((0, top, art.width, top + strip_h)).resize((1128, 191), Image.LANCZOS)
+    crest_src = Image.open(DIST / "logo" / "emblem-1024.png").convert("RGBA")
+    bbox = crest_src.getchannel("A").point(lambda p: 255 if p > 12 else 0).getbbox()
+    crest_trim = crest_src.crop(bbox) if bbox else crest_src
+    crest_h = 98
+    crest_w = round(crest_trim.width * crest_h / crest_trim.height)
+    crest = resize_rgba(crest_trim, (crest_w, crest_h))
+    crest_x = 164
+    img.alpha_composite(crest, (crest_x, (191 - crest_h) // 2))
+    name(img, crest_x + crest_w + 16, 58, 40, ink=BLUE, shadow=False)
     save_png(img, "linkedin-cover-1128x191.png", xmp_of(src))
 
 
