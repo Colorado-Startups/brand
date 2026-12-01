@@ -32,7 +32,7 @@ The ratios and sizes are v3's settings for the Bria node (recorded in v3), kept 
 
 ## Region prompts
 
-Three text files hold each region's crest, region painting and 3D statue (decision 86). Each names its references outright, every time (decision 70), and blends them with real Colorado. They have not rendered: units U21, U23 and U24 move them into the entry points of `art/render/fibo_cards.py`.
+Three text files hold each region's crest, region painting and 3D statue (decision 86). Each names its references outright, every time (decision 70), and blends them with real Colorado. They have not rendered: units U21, U23 and U24 move them into the entry points of `art/render/fibo_cards.py`. A fourth file, [`master-crest.txt`](../prompts/master-crest.txt), holds the master crest, banner and flat icon on light grounds, which rendered in unit U20 (decision 88); the code holds the same words and wins.
 
 | File | Crest | Region art | 3D statue |
 |---|---|---|---|
