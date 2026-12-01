@@ -59,7 +59,7 @@ Install in a session: `/plugin marketplace add Colorado-Startups/brand`, then `/
 
 ## Social cards (`social/`, 1280×640 JPEG)
 
-Every card is AI-made with FIBO 2.0 (decision 37) and shows only its name: no tagline (decision 46). The name is navy on a light plate, white at 85% (decision 82). The AI-made label and photo credit are in its IPTC metadata (decisions 8 and 46). Built by `art/render/fibo_cards.py` (decision 39); photo sources in `art/render/src/SOURCES.md`.
+Every card is AI-made with open weights (FIBO 2.0 for maintainers, Apache-2.0 `Qwen/Qwen-Image-Edit` for external contributors; decisions 37 and 100) and shows only its name: no tagline (decision 46). The name is navy on a light plate, white at 85% (decision 82). The AI-made label and photo credit are in its IPTC metadata (decisions 8 and 46). Built by `art/render/fibo_cards.py` (decisions 39 and 100); photo sources in `art/render/src/SOURCES.md`.
 
 | Card | Image | Credit |
 |---|---|---|
@@ -139,7 +139,7 @@ Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still 
 
 ## Places (`places/`, 1440×720 JPEG)
 
-Each real Colorado landmark in welcoming daylight; Boulder and Golden lead the Solarpunk Frontier shift with Colorado first, technology second, and real-world strategy clarity on top (decisions 43 to 46, 100). AI-made with FIBO 2.0, with no text on the image; the AI-made label and photo credit are in its IPTC metadata (decision 46). Built by `art/render/fibo_cards.py` (`solarpunk` / `painted`, then `places`).
+Each real Colorado landmark in welcoming daylight; Boulder and Golden lead the Solarpunk Frontier shift with Colorado first, technology second, and real-world strategy clarity on top (decisions 43 to 46, 100). Boulder and Golden (`1440×720`) are AI-made with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100), and the remaining stills with FIBO 2.0, with no text on the image; the AI-made label and photo credit are in each file's IPTC metadata (decision 46). Built by `art/render/fibo_cards.py` (`solarpunk` / `painted`, then `solarpunk_export` / `places`).
 
 | File | Place | Credit |
 |---|---|---|

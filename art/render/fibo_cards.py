@@ -872,105 +872,92 @@ def claudius_icon(seeds: str = "7,13,21"):
 
 # Solarpunk Frontier place art (decision 100): Colorado landmarks first, sunlit modern sandstone/timber/solar-glass
 # innovation campuses second, real-world strategy-game clarity and photonic energy arcs on top.
+# Runs on Apache-2.0 open weights (Qwen/Qwen-Image-Edit) so external contributors/contractors need no org Bria key.
+SOLARPUNK_SPACE = "Qwen/Qwen-Image-Edit"
 SOLARPUNK_PLACES = {
     "boulder": (
         "flatirons-2007-pd.jpg",
         (0.07, 0.22, 1.0, 0.84),
-        "Repaint this whole photograph into a bright, welcoming, sunlit Solarpunk Frontier architectural illustration: "
-        "Boulder's five tilted red-brown Flatirons sandstone wedges leaning against the pine-forested Green Mountain ridge stay "
-        "clearly recognizable in the center-right in their exact outline. Remove the stadium floodlight tower at the left edge. "
-        "In the sunlit foothills and meadow at the base of the Flatirons, build a welcoming modern Colorado startup and research campus "
-        "of warm red sandstone terraces, honey timber pavilions, curved solar glass arches, green landscaped plazas, and subtle "
-        "luminous amber-gold and sky-blue photonic energy arcs linking the pavilions. Small founders and engineers walk the garden paths. "
-        "Bright open clear Colorado morning sky fading into soft white and pale sky-blue mist (#EBF5FE) across the left third. "
-        "Crisp modern illustration, warm golden daylight, colored navy (#001970) and warm amber shadows, no black or dark grey, "
-        "no medieval castles, no elves, no dragons, no text, no letters, no signage.",
+        "Transform this photograph into a bright, welcoming Solarpunk Frontier architectural concept illustration. "
+        "Keep Boulder's tilted red-brown Flatirons sandstone slabs leaning against the forested ponderosa-pine Green Mountain ridge clearly recognizable across the center-right. "
+        "Remove the small stadium light tower in the trees. "
+        "In the sunlit foothills meadow below the Flatirons, build a welcoming modern Colorado innovation campus of warm red sandstone terraces, honey-timber and curved solar-panel glass arch pavilions, green lawns, and small founders and engineers walking sandstone garden paths, with thin delicate golden-amber light arcs connecting the rooftops. "
+        "Keep a clear pale sky-blue Colorado morning sky with soft white morning mist drifting across the left third, never yellow-washed. "
+        "Clean architectural digital painting, crisp natural pine greens, warm terracotta sandstone, bright blue-white daylight, deep navy shadows, no black, no castles, no elves, no dragons, no text, no letters.",
     ),
     "golden": (
         "table-mountains-golden-ccby.jpg",
         (0.10, 0.05, 0.90, 0.79),
-        "Repaint this whole photograph into a bright, welcoming, sunlit Solarpunk Frontier architectural illustration: "
-        "North and South Table Mountains above Golden, Colorado stay clearly recognizable with their flat basalt-capped mesas. "
-        "Replace the golf course and houses in the foreground with Colorado wild prairie grass, red sandstone paths, and a clean "
-        "mountain stream, plus a welcoming modern Colorado clean-energy and robotics innovation campus terraced cleanly into the "
-        "sunlit lower slope of South Table Mountain: warm red sandstone terraces, honey timber halls, curved solar glass domes, "
-        "gardens, and subtle glowing amber-gold and teal light conduits. Small builders and researchers walk the paths. "
-        "Bright open clear Colorado morning sky fading into soft white and pale sky-blue mist (#EBF5FE) at the top left. "
-        "Crisp modern illustration, warm golden daylight, colored navy (#001970) and warm amber shadows, no black or dark grey, "
-        "no dwarves, no statues, no hammers, no monsters, no medieval ruins, no text, no letters, no signage.",
+        "Transform this photograph into a bright, welcoming Solarpunk Frontier architectural concept illustration. "
+        "Keep North and South Table Mountains above Golden, Colorado clearly recognizable with their flat dark basalt-capped mesas across the skyline. "
+        "Replace the golf course and houses with Colorado prairie grass, wildflowers, sandstone walkways, a clear mountain creek, and a welcoming modern Colorado clean-energy and robotics campus terraced cleanly into the lower slope of South Table Mountain: warm red sandstone walls, honey-timber and curved solar-panel glass dome pavilions, small founders and engineers on the paths, and thin delicate gold and sky-blue energy lines along the terraces. "
+        "Keep a clear pale sky-blue Colorado morning sky with soft white morning mist across the left valley, never yellow-washed. "
+        "Clean architectural digital painting, crisp greens and warm sandstone, bright natural morning light, deep navy shadows, no black, no dwarves, no statues, no monsters, no medieval ruins, no text, no letters.",
     ),
 }
-SOLARPUNK_STYLE = {
-    "style_medium": "digital illustration",
-    "artistic_style": "Solarpunk architectural concept illustration, clean modern painterly, sunlit",
-    "text_render": [],
-}
 
 
-@app.local_entrypoint()
 def solarpunk(cards: str = "boulder,golden", seeds: str = "11,23,37"):
-    """Solarpunk Frontier place candidates from SOLARPUNK_PLACES; writes out/<card>-solarpunk-<seed>.png and logs Bria attribution."""
+    """Render Solarpunk Frontier candidates on Apache-2.0 Qwen/Qwen-Image-Edit; writes out/<card>-qwen-<seed>.png."""
+    import httpx
+    from gradio_client import Client, handle_file
+    from PIL import Image
     here = pathlib.Path(__file__).parent
     out = here / "out"; out.mkdir(exist_ok=True)
-    jobs = [(c, int(s)) for c in cards.split(",") for s in seeds.split(",")]
-    args = [
-        (
-            (here / "src" / SOLARPUNK_PLACES[c][0]).read_bytes(),
-            SOLARPUNK_PLACES[c][1],
-            json.dumps({
-                "edit_instruction": SOLARPUNK_PLACES[c][2],
-                "style": {
-                    **SOLARPUNK_STYLE,
-                    "context": f"Colorado Startups brand place illustration for {c}, Colorado; sunlit technology frontier; no text, no logos",
-                    "aesthetics": {
-                        "mood_atmosphere": "welcoming, hopeful, bright, clear, sunlit",
-                        "color_scheme": "warm golden daylight, Colorado red sandstone, pine green, white and pale sky-blue mist (#EBF5FE), navy (#001970) shadow floor",
-                    },
-                },
-            }, ensure_ascii=False),
-            s, None, None,
-        )
-        for c, s in jobs
-    ]
-    for (c, s), res in zip(jobs, fibo_map("edit", args)):
-        (out / f"{c}-solarpunk-{s}.png").write_bytes(res["png"])
-        log_runs(out, [{"card": f"{c}-solarpunk", "seed": s, "mode": "solarpunk-edit",
-                        "photo": SOLARPUNK_PLACES[c][0], "attribution_status": res["attribution_status"],
-                        "attribution": res["attribution"], "seconds": res.get("seconds")}])
-        print("solarpunk", c, s, "attribution", res["attribution_status"], res["attribution"])
-
-
-def solarpunk_attribute(cards: str = "boulder,golden", seeds: str = "11,23,37"):
-    """Register existing out/<card>-solarpunk-<seed>.png files with Bria's attribution API using BRIA_API_KEY."""
-    import requests
-    key = os.environ.get("BRIA_API_KEY", "").strip()
-    if not key:
-        raise SystemExit("solarpunk_attribute: BRIA_API_KEY is unset; cannot obtain Bria attribution UUID")
-    here = pathlib.Path(__file__).parent
-    out = here / "out"
+    client = Client(SOLARPUNK_SPACE, verbose=False)
     for c in cards.split(","):
+        photo, crop, prompt = SOLARPUNK_PLACES[c]
+        src_img = Image.open(here / "src" / photo).convert("RGB")
+        w, h = src_img.size
+        cropped = src_img.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h))).resize((1440, 720), Image.LANCZOS)
+        src_path = out / f"src-{c}.png"; cropped.save(src_path, "PNG")
         for s in [int(x) for x in seeds.split(",")]:
-            p = out / f"{c}-solarpunk-{s}.png"
-            png = p.read_bytes()
-            r = requests.post(
-                "https://engine.prod.bria-api.com/v2/image/attribution/by_image",
-                headers={"api_token": key, "Content-Type": "application/json"},
-                json={"image": base64.b64encode(png).decode(), "model": "image_fibo:2", "agent": "colorado-startups-brand", "sync": True},
-                timeout=120,
-            )
-            att = r.json().get("request_id") if r.ok else r.text[:200]
-            log_runs(out, [{"card": f"{c}-solarpunk", "seed": s, "mode": "solarpunk-edit",
-                            "photo": SOLARPUNK_PLACES[c][0], "attribution_status": r.status_code, "attribution": att}])
-            print("solarpunk_attribute", c, s, r.status_code, att)
+            result, _ = client.predict(handle_file(str(src_path)), prompt, s, False, 4.0, 28, False, api_name="/infer")
+            item = result[0] if isinstance(result, list) else result
+            img_ref = item.get("image") if isinstance(item, dict) and "image" in item else item
+            ref = img_ref.get("path") or img_ref.get("url") if isinstance(img_ref, dict) else img_ref
+            raw = httpx.get(ref, headers=client.headers, timeout=60).content if str(ref).startswith("http") else pathlib.Path(ref).read_bytes()
+            Image.open(io.BytesIO(raw)).convert("RGB").save(out / f"{c}-qwen-{s}.png", "PNG")
+            log_runs(out, [{"card": f"{c}-qwen", "seed": s, "mode": "solarpunk-qwen", "photo": photo,
+                            "model": SOLARPUNK_SPACE, "license": "Apache-2.0", "space": SOLARPUNK_SPACE}])
+            print("solarpunk", c, s, SOLARPUNK_SPACE)
+
+
+def solarpunk_export(cards: str = "boulder,golden"):
+    """Export picked Qwen/Qwen-Image-Edit winners to dist/places/ and dist/social/, then run navy_point and check_ink."""
+    import subprocess
+    from PIL import Image
+    here = pathlib.Path(__file__).parent
+    root = here.parent.parent
+    out, dest = here / "out", root / "dist" / "places"
+    dest.mkdir(parents=True, exist_ok=True)
+    exported = []
+    for c in cards.split(","):
+        stem = PLACE_ART[c]
+        seed = int(stem.rsplit("-", 1)[1])
+        img = Image.open(out / f"{stem}.png").convert("RGB").resize((1440, 720), Image.LANCZOS)
+        buf = io.BytesIO(); img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
+        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": seed, "source": photo_source(c),
+                "model": "Qwen-Image-Edit (Apache-2.0)", "license": "Apache-2.0"}
+        (dest / f"{c}.jpg").write_bytes(with_provenance(buf.getvalue(), prov))
+        exported.append(str(dest / f"{c}.jpg"))
+    card_map = {"boulder": "coloradostartups.org", "golden": "brand"}
+    picked_cards = [card_map[c] for c in cards.split(",") if c in card_map]
+    if picked_cards:
+        compose_all(",".join(picked_cards))
+        exported.extend(str(root / "dist" / "social" / f"{k}.jpg") for k in picked_cards)
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "navy_point.py"), *exported], check=True)
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "check_ink.py"), "--raster", "--block", *exported], check=True)
+
 
 # The name alone, composited after (decision 37: no text inside the art; decision 46: no tagline, no on-image chip).
 # Aileron ships with FIBO 2.0's own files. The AI-made label and the photo credit travel in the IPTC packet
 # (with_provenance); full credits with links: dist/README.md.
 CARD_TITLE = {"coloradostartups.org": "Colorado Startups", "brand": "Colorado Startups", "claudius": "Claudius",
               "link": "Linken", "legallas": "Legallas"}
-CARD_ART = {"coloradostartups.org": "boulder-solarpunk-23", "brand": "golden-solarpunk-23", "claudius": "claudius-game-7",
+CARD_ART = {"coloradostartups.org": "boulder-qwen-23", "brand": "golden-qwen-37", "claudius": "claudius-game-7",
             "link": "link-game-13", "legallas": "legallas-game-13"}  # <source>-<kind>-<seed> in art/render/out/; decisions 50, 57, 100
-PLACE_ART = {"boulder": "boulder-solarpunk-23", "golden": "golden-solarpunk-23", "denver": "denver-wow-51",
+PLACE_ART = {"boulder": "boulder-qwen-23", "golden": "golden-qwen-37", "denver": "denver-wow-51",
              "springs": "springs-wow-51", "fortcollins": "fortcollins-wow-51"}  # <place>-<lean>-<seed> in art/render/out/
 PHOTO_CREDIT = {  # rides in csart:Source; CC BY 2.0 and 2.5 4(b) allow credit "in any reasonable manner"
     "boulder": "public-domain photo by Jimbo Herndan",
@@ -1023,9 +1010,10 @@ def aileron() -> str:
 def xmp_packet(prov: dict) -> bytes:
     from xml.sax.saxutils import quoteattr
     iptc = "http://cv.iptc.org/newscodes/digitalsourcetype/"
-    attrs = {"Iptc4xmpExt:DigitalSourceType": iptc + prov["type"], "Iptc4xmpExt:AISystemUsed": "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev",
+    attrs = {"Iptc4xmpExt:DigitalSourceType": iptc + prov["type"],
+             "Iptc4xmpExt:AISystemUsed": prov.get("model", "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"),
              **({"csart:Seed": str(prov["seed"])} if "seed" in prov else {}),  # a contact sheet has many seeds, so none
-             "csart:Source": prov["source"], "csart:ModelLicense": "Bria FIBO 2 Free plan"}
+             "csart:Source": prov["source"], "csart:ModelLicense": prov.get("license", "Bria FIBO 2 Free plan")}
     packet = ('<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
               '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" '
               'xmlns:csart="https://coloradostartups.org/ns/art/1.0/" '
@@ -1050,6 +1038,9 @@ def compose_all(cards_only: str = ""):
         raise SystemExit("compose_all: missing source render(s): " + ", ".join(missing))
     def prov(c):
         source, kind, seed = CARD_ART[c].rsplit("-", 2)
+        if kind == "qwen" and source in EDITS:  # contributor/contractor Apache-2.0 photo edit
+            return {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seed), "source": photo_source(source),
+                    "model": "Qwen-Image-Edit (Apache-2.0)", "license": "Apache-2.0"}
         if kind in ("edit", "game", "film", "wow", "wowsky", "solarpunk") and source in EDITS:  # every place image starts from a real photo
             return {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seed), "source": photo_source(source)}
         return {"type": "trainedAlgorithmicMedia", "seed": int(seed), "source": "text to image"}
@@ -1403,7 +1394,7 @@ def logo_export_light(crest: str = LIGHT_FINALS["crest"], banner: str = LIGHT_FI
     subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--dir", str(dest)], check=True)
 
 
-ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_attribute": solarpunk_attribute,
+ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_export": solarpunk_export,
            "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     LANE = "space"

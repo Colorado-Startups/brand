@@ -12,7 +12,7 @@ Colorado is the land of light, and light makes color (decision 77). Every image 
 | 2 | Colorado technology and founders: sandstone, timber, and solar-glass campuses with builders on paths | Decision 100 |
 | 3 | Real-world strategy mechanics: subtle photonic/energy arcs, territory clarity, and each region's crest as its mark | Decisions 72 and 100 |
 
-Stills are FIBO 2.0, video is LTX-V 2.5, 3D is Meshy and animation is Rive (decision 73). Every card shows only its name, composited after the render in Aileron. There is no tagline and no text chip on the image (decision 46).
+Maintainer stills are FIBO 2.0, video is LTX-V 2.5, 3D is Meshy and animation is Rive (decision 73); external contributor/contractor stills use Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100). Every card shows only its name, composited after the render in Aileron. There is no tagline and no text chip on the image (decision 46).
 
 ## What changed from v5
 

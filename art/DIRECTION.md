@@ -11,7 +11,7 @@
 | ☀️ The land of light | Light makes color: no light, no color. Every image is Colorado in light, and black never appears | Decision 77; [Part 12](direction/12-light-and-color.md) |
 | ⬜ Light grounds | Crests, seals, icons and statues sit on white or a mist. No navy ground, no dark mode, no reversed variant | Decisions 69 and 84 |
 | 🔷 The navy floor | Navy `#001970` is the darkest value in any image. The navy point (unit U13) is the last export step, so no shipped pixel goes under it | Decisions 68 and 79; [Part 12](direction/12-light-and-color.md#the-navy-point) |
-| 🎨 Four tools only | Stills from FIBO 2.0, video from LTX-V 2.5 (LTX-2.5), 3D from Meshy, animation only from Rive. Nothing else draws an image | Decision 73; `art/LICENSES.md` |
+| 🎨 Five approved lanes | Maintainers: FIBO 2.0 (stills), LTX-V 2.5 (video), Meshy (3D), Rive (animation only); external contributors/contractors: Apache-2.0 `Qwen/Qwen-Image-Edit` stills | Decisions 73 and 100; `art/LICENSES.md` |
 | 🏔️ Colorado first, tech & strategy on top | Every scene starts from a real photo of a recognizable Colorado landmark in daylight, adds sunlit Solarpunk Frontier sandstone/timber/glass innovation architecture, and layers real-world strategy mechanics (Warcraft III, StarCraft II, Civilization VI) on top while scaling back pure medieval fantasy | Decisions 43 and 100; plan section 7 |
 | 🐉 The crest is the logo | Each region's creature crest is its site's logo: the white dragon, the phoenix, the griffin | Decision 72; [Part 2](direction/02-the-five-places.md#the-three-regions) |
 | 🤝 Partner logos as sent | A partner's own logo is shown as sent, even when black, on a white plate. It is the one exception to the navy floor | Decision 75 |

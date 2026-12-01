@@ -95,7 +95,7 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Lane | Before | After | Note |
 |---|---|---|---|
-| FIBO calls (`2026-12`) | 0 of 1,950 (`art/fibo-calls.yaml`) | 6 of 1,950 after decision 100 batch | `briaai/Fibo-2.0-editing` on HF PRO (`Soul-Craft`), `$0` billed |
+| FIBO calls (`2026-12`) | 0 of 1,950 (`art/fibo-calls.yaml`) | 0 of 1,950 (Boulder & Golden rendered via Apache-2.0 contributor lane) | `Qwen/Qwen-Image-Edit` on HF PRO (`Soul-Craft`), `$0` billed |
 | FIBO calls (`2026-11`) | 136 of 1,950 (`art/fibo-calls.yaml`) | 148 after U20 (12 calls) | Standing yes: 120 for this plan; 12 used |
 | Hugging Face billing, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, recharge off, period $0.28 | ZeroGPU 2.9 of 40 min, credit $1.72, period $0.28 | $0 billed |
 | LTX calls | | | Standing yes: 12 |

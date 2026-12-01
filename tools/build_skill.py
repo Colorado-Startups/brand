@@ -518,11 +518,12 @@ def skill_text(src):
 
     add("## Images: four tools")
     add("")
-    add("Every image comes from FIBO 2.0, LTX-V 2.5, Meshy or Rive, so the style stays one style (decision 73).")
+    add("Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy and animation from Rive "
+        "(decision 73); external contributors may edit stills with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100).")
     add("")
     L += table(("Kind", "Tool", "In this repo"), [
-        ("Stills, crests, icons, paintings", "FIBO 2.0", "`art/render/fibo_cards.py`; run `python3 tools/fibo_budget.py "
-                                                         "reserve N` before each batch"),
+        ("Stills, crests, icons, paintings", "FIBO 2.0 (maintainers) or `Qwen/Qwen-Image-Edit` (contributors)",
+         "`art/render/fibo_cards.py`; run `python3 tools/fibo_budget.py reserve N` before FIBO batches"),
         ("Video loops", "LTX-V 2.5", "`art/render/ltx_clips.py`; `art/motion.md` for the motion rules"),
         ("3D models", "Meshy", "Image to 3D from a FIBO statue (decision 74)"),
         ("Animation", "Rive", "Animation only; crest states once the seat is live"),
@@ -612,7 +613,7 @@ def block_text(src):
                         "`python3 -I <brand checkout>/tools/check_ink.py --dir . --block`"),
         ("Words", "No em dashes or spaced en dashes. Humor lands the point and never mocks the brand or a member. "
                   "No franchise name in a shipped file: `python3 -I <brand checkout>/tools/franchise_gate.py --dir .`"),
-        ("Images", "FIBO 2.0 stills, LTX-V 2.5 video, Meshy 3D, Rive animation; nothing else draws an image"),
+        ("Images", "FIBO 2.0 or Apache-2.0 Qwen-Image-Edit stills, LTX-V 2.5 video, Meshy 3D, Rive animation"),
         ("Partners", f'A partner\'s logo as sent, the one place black may appear. Region sites carry "{joint}"'),
         ("The skill", f"Every rule with its hex values is the `{NAME}` skill. Install it with `/plugin marketplace "
                       f"add {REPO}`, then `/plugin install {NAME}@{NAME}`; on Claude Code 2.1.275 or later, "

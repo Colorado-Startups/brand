@@ -142,10 +142,10 @@
 {"card": "icon-shield", "seed": 9, "mode": "icon-light", "photo": "dist/logo/icon-512.png", "attribution_status": 200, "attribution": "c8ef526cecad4307b4c8151538c07ab8", "seconds": {"vgl": 3.7, "space": 5.3}},
 {"card": "icon-winged", "seed": 5, "mode": "icon-light", "photo": "dist/logo/emblem-1024.png", "attribution_status": 200, "attribution": "c14f0bbee566497d9c0e858e83bf461e", "seconds": {"vgl": 4.2, "space": 5.5}},
 {"card": "icon-winged", "seed": 9, "mode": "icon-light", "photo": "dist/logo/emblem-1024.png", "attribution_status": 200, "attribution": "c539a672cff5476fb9763a3f12493c02", "seconds": {"vgl": 4.4, "space": 5.5}},
-{"card": "boulder-solarpunk", "seed": 11, "mode": "solarpunk-edit", "photo": "flatirons-2007-pd.jpg", "space": "briaai/Fibo-2.0-editing"},
-{"card": "boulder-solarpunk", "seed": 23, "mode": "solarpunk-edit", "photo": "flatirons-2007-pd.jpg", "space": "briaai/Fibo-2.0-editing"},
-{"card": "boulder-solarpunk", "seed": 37, "mode": "solarpunk-edit", "photo": "flatirons-2007-pd.jpg", "space": "briaai/Fibo-2.0-editing"},
-{"card": "golden-solarpunk", "seed": 11, "mode": "solarpunk-edit", "photo": "table-mountains-golden-ccby.jpg", "space": "briaai/Fibo-2.0-editing"},
-{"card": "golden-solarpunk", "seed": 23, "mode": "solarpunk-edit", "photo": "table-mountains-golden-ccby.jpg", "space": "briaai/Fibo-2.0-editing"},
-{"card": "golden-solarpunk", "seed": 37, "mode": "solarpunk-edit", "photo": "table-mountains-golden-ccby.jpg", "space": "briaai/Fibo-2.0-editing"}
+{"card": "boulder-qwen", "seed": 11, "mode": "solarpunk-qwen", "photo": "flatirons-2007-pd.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
+{"card": "boulder-qwen", "seed": 23, "mode": "solarpunk-qwen", "photo": "flatirons-2007-pd.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
+{"card": "boulder-qwen", "seed": 37, "mode": "solarpunk-qwen", "photo": "flatirons-2007-pd.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
+{"card": "golden-qwen", "seed": 11, "mode": "solarpunk-qwen", "photo": "table-mountains-golden-ccby.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
+{"card": "golden-qwen", "seed": 23, "mode": "solarpunk-qwen", "photo": "table-mountains-golden-ccby.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
+{"card": "golden-qwen", "seed": 37, "mode": "solarpunk-qwen", "photo": "table-mountains-golden-ccby.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"}
 ]
