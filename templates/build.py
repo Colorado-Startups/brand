@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""templates/build.py: the four application templates, composited from shipped files in seconds (decisions 49, 51).
+"""templates/build.py: the four application templates, composited from shipped files in seconds (decisions 49, 51, 96, 100).
 
   python3 templates/build.py    writes dist/templates/ (needs Pillow; no network, no model call)
 
-Inputs are committed files only: dist/logo/ (decision 50), dist/places/ (decisions 43 to 45) and the CC0 Aileron in
-guide/public/fonts/. AI-made art keeps its IPTC label in the output's metadata (decisions 8 and 46).
+Inputs are committed files only: dist/logo/ (decision 50, 88), dist/places/ (decisions 43 to 45, 100) and the CC0
+Aileron in guide/public/fonts/. AI-made art keeps its IPTC label in the output's metadata (decisions 8 and 46), and
+every output PNG is graded with tools/navy_point.py before writing (decision 82).
 """
 import pathlib
 import re
+import sys
+
+sys.dont_write_bytecode = True
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -15,8 +19,15 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 OUT = DIST / "templates"
 FONT = ROOT / "guide" / "public" / "fonts" / "Aileron-Regular.otf"
-BLUE, RED, WHITE = (0, 25, 112), (195, 0, 47), (255, 255, 255)
+BLUE, RED, YELLOW, WHITE = (0, 25, 112), (195, 0, 47), (255, 209, 0), (255, 255, 255)
+MIST, LINK = (235, 245, 254), (5, 104, 164)
 GUIDE = "https://colorado-startups.github.io/brand/"
+
+sys.path.insert(0, str(ROOT / "tools"))
+import check_ink  # noqa: E402
+import navy_point  # noqa: E402
+
+NAVY_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)))
 
 
 def xmp_of(path):
@@ -28,14 +39,20 @@ def xmp_of(path):
 
 def save_png(img, name, xmp=None):
     from PIL.PngImagePlugin import PngInfo
+    graded = NAVY_CURVE.image(img.convert("RGB"))
     info = PngInfo()
     if xmp:
         info.add_itxt("XML:com.adobe.xmp", xmp.decode())
-    img.convert("RGB").save(OUT / name, "PNG", optimize=True, pnginfo=info)
-    print(name, img.size, (OUT / name).stat().st_size // 1024, "KB")
+    graded.save(OUT / name, "PNG", optimize=True, pnginfo=info)
+    print(name, graded.size, (OUT / name).stat().st_size // 1024, "KB")
 
 
-def name(img, x, y, size, ink=WHITE, shadow=True):
+def resize_rgba(img, size):
+    """Resize an RGBA layer with premultiplied alpha so transparent edges never fringe dark or white."""
+    return img.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
+
+
+def name(img, x, y, size, ink=BLUE, shadow=False):
     """The wordmark in the cards' proportions: a red rule 1.58 x the font size wide, then the name."""
     font = ImageFont.truetype(str(FONT), size)
     rule_h, gap = max(2, round(size * 0.08)), round(size * 0.27)
@@ -51,45 +68,76 @@ def name(img, x, y, size, ink=WHITE, shadow=True):
 def square():
     """512 square: the emblem at 78% on white, safe for circle crops (Slack, LinkedIn, GitHub)."""
     src = DIST / "logo" / "emblem-1024.png"
-    em = Image.open(src).convert("RGBA")
-    s = round(512 * 0.78)
-    resized = em.convert("RGBa").resize((s, s), Image.LANCZOS).convert("RGBA")
+    em = resize_rgba(Image.open(src).convert("RGBA"), (round(512 * 0.78),) * 2)
     ground = Image.new("RGBA", (512, 512), WHITE + (255,))
-    ground.alpha_composite(resized, ((512 - s) // 2, (512 - s) // 2))
+    ground.alpha_composite(em, ((512 - em.width) // 2, (512 - em.height) // 2))
     save_png(ground, "square-512.png", xmp_of(src))
 
 
+def fade_art_right(art_rgb, canvas_size, x_start, solid_start, fade_end, y_offset=0):
+    """Composite a right-side art strip onto white, keeping 0..solid_start pure white and fading smoothly to fade_end."""
+    canvas = Image.new("RGBA", canvas_size, WHITE + (255,))
+    art_rgba = art_rgb.convert("RGBA")
+    strip_w, strip_h = art_rgba.size
+    mask = Image.new("L", (strip_w, 1), 255)
+    hold = max(0, solid_start - x_start)
+    span = max(1, fade_end - max(x_start, solid_start))
+    px = mask.load()
+    for i in range(strip_w):
+        t = max(0.0, min(1.0, (i - hold) / span))
+        px[i, 0] = round((t * t * (3 - 2 * t)) * 255)
+    art_rgba.putalpha(mask.resize((strip_w, strip_h), Image.NEAREST))
+    canvas.alpha_composite(art_rgba, (x_start, y_offset))
+    return canvas
+
+
 def linkedin_cover():
-    """1128 x 191: the Boulder painting's middle band with the name at left (LinkedIn Page cover)."""
+    """1128 x 191: Solarpunk Frontier Flatirons banner with safe-zone mark and Aileron wordmark (LinkedIn Page)."""
     src = DIST / "places" / "boulder.jpg"
-    art = Image.open(src).convert("RGB")
-    w = 1128; h = round(art.height * w / art.width)
-    art = art.resize((w, h), Image.LANCZOS)
-    top = round(h * 0.42) - 95
-    img = art.crop((0, top, w, top + 191)).convert("RGBA")
-    name(img, 300, 48, 54)
+    art_w, art_h = 840, 420
+    art = Image.open(src).convert("RGB").resize((art_w, art_h), Image.LANCZOS)
+    # Keep x=0..200 clear for LinkedIn avatar overlap and 0..610 pure white behind the lockup.
+    top = round(art_h * 0.42)
+    strip = art.crop((art_w - 640, top, art_w, top + 191))
+    img = fade_art_right(strip, (1128, 191), x_start=488, solid_start=580, fade_end=790)
+    icon = resize_rgba(Image.open(DIST / "logo" / "icon-512.png").convert("RGBA"), (68, 68))
+    img.alpha_composite(icon, (206, (191 - 68) // 2))
+    name(img, 290, 56, 42, ink=BLUE, shadow=False)
     save_png(img, "linkedin-cover-1128x191.png", xmp_of(src))
 
 
 def slides():
-    """1920 x 1080 backgrounds for a deck in the plain register: State blue, the name, room for a title."""
+    """1920 x 1080 light-only backgrounds for a deck: white ground, Solarpunk Frontier right fade, mark and wordmark."""
+    src = DIST / "places" / "boulder.jpg"
+    art = Image.open(src).convert("RGB").resize((2160, 1080), Image.LANCZOS)
+    # Keep x=0..920 pure white behind slide titles and the closing lockup; reveal Flatirons + solar campus at right.
+    strip = art.crop((1020, 0, 2160, 1080))
+    font = ImageFont.truetype(str(FONT), 40)
+    icon_src = Image.open(DIST / "logo" / "icon-512.png").convert("RGBA")
     for kind in ("title", "closing"):
-        img = Image.new("RGBA", (1920, 1080), BLUE + (255,))
+        img = fade_art_right(strip, (1920, 1080), x_start=780, solid_start=910, fade_end=1280)
+        d = ImageDraw.Draw(img)
+        # Top Prism accent bar (Red Rocks ink, Aspen Gold glow, State Blue).
+        d.rectangle((0, 0, 220, 10), fill=RED + (255,))
+        d.rectangle((220, 0, 380, 10), fill=YELLOW + (255,))
+        d.rectangle((380, 0, 1920, 10), fill=BLUE + (255,))
         if kind == "title":
-            name(img, 120, 900, 56, shadow=False)
+            img.alpha_composite(resize_rgba(icon_src, (88, 88)), (112, 884))
+            name(img, 220, 890, 52, ink=BLUE, shadow=False)
         else:
-            name(img, 120, 440, 120, shadow=False)
-            ImageDraw.Draw(img).text((120, 700), "coloradostartups.org", font=ImageFont.truetype(str(FONT), 48), fill=WHITE + (255,))
-        save_png(img, f"slide-{kind}-1920x1080.png")
+            img.alpha_composite(resize_rgba(icon_src, (108, 108)), (112, 420))
+            name(img, 240, 416, 86, ink=BLUE, shadow=False)
+            ImageDraw.Draw(img).text((240, 578), "coloradostartups.org", font=font, fill=LINK + (255,))
+        save_png(img, f"slide-{kind}-1920x1080.png", xmp_of(src))
 
 
 def email_signature():
     """An HTML email signature in the plain register; the wordmark loads from the guide's site."""
     html = f"""<!-- Colorado Startups email signature. Replace NAME and ROLE; paste into the mail client's signature box. -->
-<table cellpadding="0" cellspacing="0" style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:14px;line-height:1.4;color:#001970;max-width:600px">
+<table cellpadding="0" cellspacing="0" style="font-family:'Atkinson Hyperlegible','Trebuchet MS',Arial,sans-serif;font-size:14px;line-height:1.4;color:#001970;max-width:600px">
   <tr><td style="padding:0 0 6px"><strong>NAME</strong><br>ROLE, Colorado Startups</td></tr>
   <tr><td style="padding:6px 0"><img src="{GUIDE}dist/logo/wordmark-blue.png" alt="Colorado Startups" width="200" style="display:block;border:0"></td></tr>
-  <tr><td style="padding:4px 0 0"><a href="https://coloradostartups.org" style="color:#c3002f">coloradostartups.org</a></td></tr>
+  <tr><td style="padding:4px 0 0"><a href="https://coloradostartups.org" style="color:#0568a4">coloradostartups.org</a></td></tr>
 </table>
 """
     (OUT / "email-signature.html").write_text(html, encoding="utf-8")

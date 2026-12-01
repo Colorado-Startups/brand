@@ -35,11 +35,11 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | U23 Region art | todo | | After U21 |
 | U24 3D with Meshy | todo | | After U21 and Paul's Meshy sign-in |
 | U25 Motion | todo | | After U21 |
-| U26 Templates | doing | | `square-512.png` and `linkedin-cover-1128x191.png` updated to light-only ink in release PR |
+| U26 Templates | done | This PR | LinkedIn cover (`linkedin-cover-1128x191.png`), light slides (`slide-title-1920x1080.png`, `slide-closing-1920x1080.png`), `square-512.png`, `email-signature.html` (decisions 96 and 100) |
 | U27 Co-brand lockups | todo | | After U22 |
 | U28 Code theme, map style, chart theme, mono | done | [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | Chart gate floor: brand#105 |
 | U29 Photography | todo | | After U13 |
-| U30 Guide sections and interactive pieces | todo | | After U11, U22 |
+| U30 Guide sections and interactive pieces | doing | This PR | Hero, light-only logo tiers open by default, light-only contrast matrix, Solarpunk Frontier copy |
 | U31 Asset library and kits | todo | | After U22 to U30 |
 | U32 Channel uploads | todo | | After U22 |
 | C1 space-peak (canary, live) | todo | | After `v5.0.0-alpha.1` |
@@ -58,7 +58,8 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | Tag | Status |
 |---|---|
 | `v5.0.0-alpha.1` | landed on `main` (`8aaefce`) |
-| `v5.0.0-alpha.2` | this PR, then the tag: the master crest finals (U20) and white-ground square avatar (U26) |
+| `v5.0.0-alpha.2` | landed on `main` (`984718f`) |
+| `v5.0.0-alpha.3` | this PR, then the tag: Solarpunk Frontier Boulder & Golden stills, LinkedIn banner, light slides, and guide updates (decision 100) |
 | `v5.0.0-beta.1` | todo |
 | `v5.0.0-rc.1` | todo |
 | `v5.0.0` | todo |
@@ -67,6 +68,7 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Number | Unit |
 |---|---|
+| 100 | Decision 100: Solarpunk Frontier place art, light-only LinkedIn cover and slides, guide updates |
 | 79 | U01 navy floor tests |
 | 80 | U10 tokens and role map |
 | 81 | U12 light guide |
@@ -93,7 +95,8 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Lane | Before | After | Note |
 |---|---|---|---|
-| FIBO calls this month | 136 of 1,950 (`art/fibo-calls.yaml`) | 148 after U20 (12 calls) | Standing yes: 120 for this plan; 12 used |
+| FIBO calls (`2026-12`) | 0 of 1,950 (`art/fibo-calls.yaml`) | 0 of 1,950 (Boulder & Golden rendered via Apache-2.0 contributor lane) | `Qwen/Qwen-Image-Edit` on HF PRO (`Soul-Craft`), `$0` billed |
+| FIBO calls (`2026-11`) | 136 of 1,950 (`art/fibo-calls.yaml`) | 148 after U20 (12 calls) | Standing yes: 120 for this plan; 12 used |
 | Hugging Face billing, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, recharge off, period $0.28 | ZeroGPU 2.9 of 40 min, credit $1.72, period $0.28 | $0 billed |
 | LTX calls | | | Standing yes: 12 |
 | Meshy credits | not subscribed | | Paul's step |

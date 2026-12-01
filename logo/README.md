@@ -11,9 +11,9 @@
 
 | Tier | Files | Use |
 |---|---|---|
-| 1 Emblem | `emblem-512.png`, `emblem-1024.png`: the 2014 shield as a loud winged crest in royal-blue enamel and gold, no text | Avatars (GitHub org, LinkedIn, Slack) and the website's cards, at 32 px and up |
-| 1 Banner | `banner-960x1200.png`, `banner-480x600.png`: the crest on a royal-blue war banner | Event roll-ups, covers and the guide, at 240 px tall and up |
-| 2 Wordmark | `wordmark-blue.png`, `wordmark-white.png`: Aileron under the State red rule, transparent | Decks, sponsor, State and press pieces, at any width |
-| 3 Icon | `favicon.ico` (16, 32, 48), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`: a white shield on State blue | Favicon, app icons and tiny avatars |
+| 1 Wordmark | `wordmark-blue.png`: Aileron under the State red rule, transparent | Primary lockup for decks, banners, sponsors, State and press pieces on light grounds |
+| 2 Icon | `icon-512.png`, `icon-192.png`, `icon-512-tile.png`, `icon-192-tile.png`, `favicon.ico`, `favicon-tile.ico`, `apple-touch-icon.png`: flat navy winged shield mark on transparent or white tile | Banners, light slides, favicons, app icons and tiny avatars |
+| 3 Emblem | `emblem-512.png`, `emblem-1024.png`: the winged crest on transparent ground (for light pages and white square tiles) | Avatars (GitHub org, LinkedIn, Slack) and community cards, at 32 px and up |
+| 4 Banner (legacy) | `banner-960x1200.png`, `banner-480x600.png`: legacy ceremonial vertical banner on transparent ground | Kept for compatibility; use Solarpunk Frontier templates for covers and banners |
 
 One file cannot serve every size, so each tier fits one range. The icon drops the text. Source: `dist/README.md`.

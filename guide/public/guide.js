@@ -137,15 +137,14 @@ function where(d) {
   out.textContent = "Pick a dot.";
 }
 
-// The logo's three tiers (decisions 48 and 50). A `logo` key in dist/brand.json wins when a later package adds it.
-// Until then the tiers come from decision 50's files in dist/logo/ (dist/README.md, Logo), each listed only when
-// `downloads` shows the file exists. With neither, the section shows the wordmark set in type, as on the cards.
-const TIERS = ["emblem", "banner", "wordmark", "icon"];
+// The logo's tiers (decisions 48, 50, 88, 100). A `logo` key in dist/brand.json wins when present.
+// Until then the tiers come from dist/logo/, listed only when `downloads` confirms the file exists.
+const TIERS = ["wordmark", "icon", "emblem", "banner"];
 const SHIPPED = {
-  emblem: { files: ["logo/emblem-512.png"], use: "Avatars (GitHub org, LinkedIn, Slack) and the website's cards" },
-  wordmark: { files: ["logo/wordmark-blue.png", "logo/wordmark-white.png"], use: "Decks, sponsor, State and press pieces, any width" },
-  icon: { files: ["logo/icon-512.png"], use: "Favicon, app icons and tiny avatars" },
-  banner: { files: ["logo/banner-480x600.png"], use: "Event roll-ups, covers and the guide; it flies the crest (decision 59)" },
+  wordmark: { files: ["logo/wordmark-blue.png"], use: "Primary lockup for decks, banners, sponsors, State and press pieces on light grounds" },
+  icon: { files: ["logo/icon-512.png"], use: "Flat navy winged mark for banners, slides, favicons, app icons and tiny avatars" },
+  emblem: { files: ["logo/emblem-512.png"], use: "Winged crest on white or light mist for avatars (GitHub org, LinkedIn, Slack) and community cards" },
+  banner: { files: ["logo/banner-480x600.png"], use: "Legacy ceremonial vertical banner (kept for compatibility; use Solarpunk Frontier templates for covers and banners)" },
 };
 function logoTiers(d) {
   const keyed = rowsOf(d.logo, ["tiers"]).map((t) => ({ id: String(t.id || t.tier || "").toLowerCase(), use: t.use, size: sizeOf(t), files: filesOf(t) }));
@@ -157,47 +156,44 @@ function logoTiers(d) {
 
 function name(d) {
   const spec = $("#specimen"), detail = $("#tier-detail"), typeset = [...spec.childNodes], tiers = logoTiers(d);
-  const grounds = [{ label: "On art", bg: "url(dist/places/golden.jpg)", ink: "#001970", reverse: true }, { label: "White", bg: "#fff", ink: "#001970" }, { label: "Blue", bg: "#001970", ink: "#fff", reverse: true }];
+  const grounds = [{ label: "White", bg: "#FFFFFF", ink: "#001970" }, { label: "Mist", bg: "#EBF5FE", ink: "#001970" }, { label: "On art", bg: "url(dist/places/boulder.jpg)", ink: "#001970" }];
   let ground = grounds[0], tier = null;
   const draw = () => {
     spec.style.background = ground.bg; spec.style.backgroundSize = "cover"; spec.style.color = ground.ink;
-    spec.classList.toggle("on-art", ground.label === "On art"); // type on art sits on a light plate (guide.css)
+    spec.classList.toggle("on-art", ground.label === "On art"); // type and tiered marks on art sit on a light plate or mist wash
     spec.classList.toggle("tiered", !!tier);
     if (!tier) return spec.replaceChildren(...typeset);
-    // A tier may ship one file per ground (blue ink for light grounds, white for art and navy); the icon shows at three sizes.
-    const art = tier.files.filter((f) => !/\.ico$/i.test(f)), want = ground.reverse ? /white|light|reverse/i : /blue|dark|colou?r/i;
-    const file = art.find((f) => want.test(f)) || art[0] || tier.files[0], src = href(file.includes("/") ? file : `logo/${file}`);
+    const art = tier.files.filter((f) => !/\.ico$/i.test(f));
+    const file = art.find((f) => /blue|colou?r/i.test(f)) || art[0] || tier.files[0], src = href(file.includes("/") ? file : `logo/${file}`);
     spec.replaceChildren(...(tier.id === "icon" ? [64, 32, 16] : [0]).map((px) => {
       const img = el("img", { src, class: `tier-${tier.id}`, width: px || null, height: px || null,
         alt: px ? `The Colorado Startups icon at ${px} px` : `The Colorado Startups ${tier.id}` });
-      // A file the site does not serve yet (pages.yml copies dist/logo/ in a later package): fall back to the type.
+      // A file the site does not serve yet: fall back to the type.
       img.addEventListener("error", () => { spec.replaceChildren(...typeset); spec.classList.remove("tiered");
         detail.textContent = `${file} is not on this site yet.`; });
       return img;
     }));
   };
   if (tiers.length) {
-    $("#name-cap").textContent = "Pick a tier, then a ground. No tagline.";
+    $("#name-cap").textContent = "Flat navy mark and Aileron wordmark on light grounds for banners and docs; winged crest for avatars. No tagline.";
     $("#name-tiers").hidden = false;
-    // No tier is picked on load: the type wordmark shows first, and a file loads only when asked for, so a site
-    // that does not serve dist/logo/ yet logs nothing on load.
     chips($("#name-tiers"), tiers, (t) => t.name, (t) => { tier = t; detail.textContent = [t.use, t.size].filter(Boolean).map((s) => end(cap1(String(s)))).join(" "); draw(); },
-      "aria-pressed", false);
+      "aria-pressed", true);
   } else detail.textContent = "Emblem and icon: in the works.";
   chips($("#name-grounds"), grounds, (g) => g.label, (g) => { ground = g; draw(); });
   $("#name-rules").replaceChildren(...d.words.style.filter((r) => /Colorado Startups|Startupers|"Colorado"/.test(r)).map((r) => el("li", { text: r })));
 }
 
 function color(d) {
-  const pal = d.color.primary, white = { name: "White", hex: "#FFFFFF" }, box = $("#swatches"), spec = $("#swatch-detail");
+  const pal = d.color.primary, white = { name: "White", hex: "#FFFFFF" }, mist = { name: "Bluebird mist", hex: "#EBF5FE" }, box = $("#swatches"), spec = $("#swatch-detail");
   // The swatch shows name and hex; a pick copies the hex and shows the print values below.
   box.replaceChildren(...pal.map((c) => el("button", { class: "swatch", type: "button", "aria-pressed": "false",
     "aria-label": `Copy ${c.name} ${c.hex}, PMS ${c.pms}, RGB ${c.rgb.join(" ")}, CMYK ${c.cmyk.join(" ")}`,
     on: { click: (e) => { press(box, e.currentTarget); copy(c.hex, `${c.name} ${c.hex}`);
       spec.textContent = `${c.name} ${c.hex} · PMS ${c.pms} · RGB ${c.rgb.join(" ")} · CMYK ${c.cmyk.join(" ")}`; } } },
     el("i", { style: `background:${c.hex}` }), el("span", {}, el("b", { text: c.name }), el("br"), c.hex))));
-  const grounds = [white, pal.find((c) => c.name === "Blue"), pal.find((c) => c.name === "Yellow")];
-  const inks = [...pal, white], prev = $("#contrast-preview");
+  const grounds = [white, mist, pal.find((c) => c.name === "Yellow")];
+  const inks = [...pal], prev = $("#contrast-preview");
   const table = $("#contrast");
   table.replaceChildren(el("tr", {}, el("th", { text: "" }), grounds.map((g) => el("th", { scope: "col", text: g.name }))),
     ...inks.map((ink) => el("tr", {}, el("th", { scope: "row", text: ink.name }), grounds.map((g) => {

@@ -4,6 +4,21 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.3] - 2026-12-01
+
+Solarpunk Frontier place art for Boulder and Golden, updated LinkedIn cover and light-only slides, updated brand guide, and Colorado-first plus real-world strategy hierarchy. Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Re-pull `dist/places/boulder.jpg`, `dist/places/golden.jpg`, and `dist/brand.json` at `v5.0.0-alpha.3` (decision 100).
+- Update LinkedIn Page cover with the rebuilt `dist/templates/linkedin-cover-1128x191.png` (flat navy mark + Aileron wordmark over Solarpunk Frontier Flatirons).
+
+### Changed
+- `dist/places/boulder.jpg` and `dist/places/golden.jpg`: rendered in welcoming morning light with Solarpunk Frontier sandstone, timber, and solar-glass campuses via Apache-2.0 `Qwen/Qwen-Image-Edit` (contributor lane), graded with `tools/navy_point.py` (decision 100).
+- `art/LICENSES.md`, `tools/build_skill.py`, and `art/render/fibo_cards.py`: documented the Apache-2.0 `Qwen/Qwen-Image-Edit` contributor still lane alongside FIBO 2.0 and added `ModelLicense` / `AISystemUsed` XMP support.
+- `dist/social/coloradostartups.org.jpg` and `dist/social/brand.jpg`: rebuilt from the new Boulder and Golden stills on light plates.
+- `templates/build.py` and `dist/templates/`: updated LinkedIn cover (`linkedin-cover-1128x191.png`) and light-only deck slides (`slide-title-1920x1080.png`, `slide-closing-1920x1080.png`) with top Colorado Prism accent bar and flat navy winged mark.
+- `guide/public/`, `data/world.yaml`, `logo/README.md`, and `art/`: aligned brand guide logo tiers, light-only grounds and contrast table, and art direction hierarchy.
+
 ## [5.0.0-alpha.2] - 2026-12-01
 
 Light-ground master crest, banner, icons, white tiles and square social avatar. Checksums for every file in `dist/` are in the GitHub release notes.
