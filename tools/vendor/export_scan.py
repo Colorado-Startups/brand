@@ -1,4 +1,4 @@
-# Vendored from Colorado-Startups/coloradostartups.org 04_tools/export_scan.py at b8d3a92d991f0a0011611021784963281492d8db (decision 33). Edit there, then recopy.
+# Vendored from Colorado-Startups/website 04_tools/export_scan.py at b8d3a92d991f0a0011611021784963281492d8db (decision 33). Edit there, then recopy.
 #!/usr/bin/env python3
 """export_scan.py: scan an exported public tree for what must never go public.
 
