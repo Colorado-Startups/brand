@@ -900,6 +900,68 @@ SOLARPUNK_PLACES = {
         "no dwarves, no statues, no hammers, no monsters, no medieval ruins, no text, no letters, no signage.",
     ),
 }
+SOLARPUNK_STYLE = {
+    "style_medium": "digital illustration",
+    "artistic_style": "Solarpunk architectural concept illustration, clean modern painterly, sunlit",
+    "text_render": [],
+}
+
+
+@app.local_entrypoint()
+def solarpunk(cards: str = "boulder,golden", seeds: str = "11,23,37"):
+    """Solarpunk Frontier place candidates from SOLARPUNK_PLACES; writes out/<card>-solarpunk-<seed>.png and logs Bria attribution."""
+    here = pathlib.Path(__file__).parent
+    out = here / "out"; out.mkdir(exist_ok=True)
+    jobs = [(c, int(s)) for c in cards.split(",") for s in seeds.split(",")]
+    args = [
+        (
+            (here / "src" / SOLARPUNK_PLACES[c][0]).read_bytes(),
+            SOLARPUNK_PLACES[c][1],
+            json.dumps({
+                "edit_instruction": SOLARPUNK_PLACES[c][2],
+                "style": {
+                    **SOLARPUNK_STYLE,
+                    "context": f"Colorado Startups brand place illustration for {c}, Colorado; sunlit technology frontier; no text, no logos",
+                    "aesthetics": {
+                        "mood_atmosphere": "welcoming, hopeful, bright, clear, sunlit",
+                        "color_scheme": "warm golden daylight, Colorado red sandstone, pine green, white and pale sky-blue mist (#EBF5FE), navy (#001970) shadow floor",
+                    },
+                },
+            }, ensure_ascii=False),
+            s, None, None,
+        )
+        for c, s in jobs
+    ]
+    for (c, s), res in zip(jobs, fibo_map("edit", args)):
+        (out / f"{c}-solarpunk-{s}.png").write_bytes(res["png"])
+        log_runs(out, [{"card": f"{c}-solarpunk", "seed": s, "mode": "solarpunk-edit",
+                        "photo": SOLARPUNK_PLACES[c][0], "attribution_status": res["attribution_status"],
+                        "attribution": res["attribution"], "seconds": res.get("seconds")}])
+        print("solarpunk", c, s, "attribution", res["attribution_status"], res["attribution"])
+
+
+def solarpunk_attribute(cards: str = "boulder,golden", seeds: str = "11,23,37"):
+    """Register existing out/<card>-solarpunk-<seed>.png files with Bria's attribution API using BRIA_API_KEY."""
+    import requests
+    key = os.environ.get("BRIA_API_KEY", "").strip()
+    if not key:
+        raise SystemExit("solarpunk_attribute: BRIA_API_KEY is unset; cannot obtain Bria attribution UUID")
+    here = pathlib.Path(__file__).parent
+    out = here / "out"
+    for c in cards.split(","):
+        for s in [int(x) for x in seeds.split(",")]:
+            p = out / f"{c}-solarpunk-{s}.png"
+            png = p.read_bytes()
+            r = requests.post(
+                "https://engine.prod.bria-api.com/v2/image/attribution/by_image",
+                headers={"api_token": key, "Content-Type": "application/json"},
+                json={"image": base64.b64encode(png).decode(), "model": "image_fibo:2", "agent": "colorado-startups-brand", "sync": True},
+                timeout=120,
+            )
+            att = r.json().get("request_id") if r.ok else r.text[:200]
+            log_runs(out, [{"card": f"{c}-solarpunk", "seed": s, "mode": "solarpunk-edit",
+                            "photo": SOLARPUNK_PLACES[c][0], "attribution_status": r.status_code, "attribution": att}])
+            print("solarpunk_attribute", c, s, r.status_code, att)
 
 # The name alone, composited after (decision 37: no text inside the art; decision 46: no tagline, no on-image chip).
 # Aileron ships with FIBO 2.0's own files. The AI-made label and the photo credit travel in the IPTC packet
@@ -1341,7 +1403,7 @@ def logo_export_light(crest: str = LIGHT_FINALS["crest"], banner: str = LIGHT_FI
     subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--dir", str(dest)], check=True)
 
 
-ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted,
+ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_attribute": solarpunk_attribute,
            "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     LANE = "space"
