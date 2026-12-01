@@ -74,6 +74,7 @@ input[type="text"], input[type="search"] { width: 100%; max-width: 32rem; }
 .specimen .rule { width: 4.5rem; height: .45rem; }
 .specimen.on-art:not(.tiered) > span:not(.rule) { align-self: flex-start; color: #001970; background: var(--plate); padding: .1em .35em; border-radius: .5rem; box-shadow: 0 4px 18px var(--glow); }
 .specimen.tiered { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.specimen.tiered.on-art { box-shadow: inset 24rem 0 8rem -4rem var(--plate); }
 .specimen img { display: block; max-width: 100%; height: auto; }
 .specimen .tier-emblem { width: 10rem; } .specimen .tier-wordmark { width: auto; max-height: 5rem; }
 

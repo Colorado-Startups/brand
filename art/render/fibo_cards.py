@@ -870,14 +870,45 @@ def claudius_icon(seeds: str = "7,13,21"):
         log_runs(out, [{"card": "claudius-icon", "seed": s, "mode": "claudius-icon", "photo": "out/claudius-game-7.png", "attribution_status": res["attribution_status"], "attribution": res["attribution"]}])
         print("claudius-icon", s, "attribution", res["attribution_status"])
 
+# Solarpunk Frontier place art (decision 100): Colorado landmarks first, sunlit modern sandstone/timber/solar-glass
+# innovation campuses second, real-world strategy-game clarity and photonic energy arcs on top.
+SOLARPUNK_PLACES = {
+    "boulder": (
+        "flatirons-2007-pd.jpg",
+        (0.07, 0.22, 1.0, 0.84),
+        "Repaint this whole photograph into a bright, welcoming, sunlit Solarpunk Frontier architectural illustration: "
+        "Boulder's five tilted red-brown Flatirons sandstone wedges leaning against the pine-forested Green Mountain ridge stay "
+        "clearly recognizable in the center-right in their exact outline. Remove the stadium floodlight tower at the left edge. "
+        "In the sunlit foothills and meadow at the base of the Flatirons, build a welcoming modern Colorado startup and research campus "
+        "of warm red sandstone terraces, honey timber pavilions, curved solar glass arches, green landscaped plazas, and subtle "
+        "luminous amber-gold and sky-blue photonic energy arcs linking the pavilions. Small founders and engineers walk the garden paths. "
+        "Bright open clear Colorado morning sky fading into soft white and pale sky-blue mist (#EBF5FE) across the left third. "
+        "Crisp modern illustration, warm golden daylight, colored navy (#001970) and warm amber shadows, no black or dark grey, "
+        "no medieval castles, no elves, no dragons, no text, no letters, no signage.",
+    ),
+    "golden": (
+        "table-mountains-golden-ccby.jpg",
+        (0.10, 0.05, 0.90, 0.79),
+        "Repaint this whole photograph into a bright, welcoming, sunlit Solarpunk Frontier architectural illustration: "
+        "North and South Table Mountains above Golden, Colorado stay clearly recognizable with their flat basalt-capped mesas. "
+        "Replace the golf course and houses in the foreground with Colorado wild prairie grass, red sandstone paths, and a clean "
+        "mountain stream, plus a welcoming modern Colorado clean-energy and robotics innovation campus terraced cleanly into the "
+        "sunlit lower slope of South Table Mountain: warm red sandstone terraces, honey timber halls, curved solar glass domes, "
+        "gardens, and subtle glowing amber-gold and teal light conduits. Small builders and researchers walk the paths. "
+        "Bright open clear Colorado morning sky fading into soft white and pale sky-blue mist (#EBF5FE) at the top left. "
+        "Crisp modern illustration, warm golden daylight, colored navy (#001970) and warm amber shadows, no black or dark grey, "
+        "no dwarves, no statues, no hammers, no monsters, no medieval ruins, no text, no letters, no signage.",
+    ),
+}
+
 # The name alone, composited after (decision 37: no text inside the art; decision 46: no tagline, no on-image chip).
 # Aileron ships with FIBO 2.0's own files. The AI-made label and the photo credit travel in the IPTC packet
 # (with_provenance); full credits with links: dist/README.md.
 CARD_TITLE = {"coloradostartups.org": "Colorado Startups", "brand": "Colorado Startups", "claudius": "Claudius",
               "link": "Linken", "legallas": "Legallas"}
-CARD_ART = {"coloradostartups.org": "boulder-wowsky-52", "brand": "golden-wow-51", "claudius": "claudius-game-7",
-            "link": "link-game-13", "legallas": "legallas-game-13"}  # <source>-<kind>-<seed> in art/render/out/; decisions 50, 57
-PLACE_ART = {"boulder": "boulder-wow-51", "golden": "golden-wow-51", "denver": "denver-wow-51",
+CARD_ART = {"coloradostartups.org": "boulder-solarpunk-23", "brand": "golden-solarpunk-23", "claudius": "claudius-game-7",
+            "link": "link-game-13", "legallas": "legallas-game-13"}  # <source>-<kind>-<seed> in art/render/out/; decisions 50, 57, 100
+PLACE_ART = {"boulder": "boulder-solarpunk-23", "golden": "golden-solarpunk-23", "denver": "denver-wow-51",
              "springs": "springs-wow-51", "fortcollins": "fortcollins-wow-51"}  # <place>-<lean>-<seed> in art/render/out/
 PHOTO_CREDIT = {  # rides in csart:Source; CC BY 2.0 and 2.5 4(b) allow credit "in any reasonable manner"
     "boulder": "public-domain photo by Jimbo Herndan",
@@ -957,7 +988,7 @@ def compose_all(cards_only: str = ""):
         raise SystemExit("compose_all: missing source render(s): " + ", ".join(missing))
     def prov(c):
         source, kind, seed = CARD_ART[c].rsplit("-", 2)
-        if kind in ("edit", "game", "film", "wow", "wowsky") and source in EDITS:  # every place image starts from a real photo
+        if kind in ("edit", "game", "film", "wow", "wowsky", "solarpunk") and source in EDITS:  # every place image starts from a real photo
             return {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seed), "source": photo_source(source)}
         return {"type": "trainedAlgorithmicMedia", "seed": int(seed), "source": "text to image"}
     for c, jpg in zip(names, (compose.starmap if LANE == "modal" else lambda xs: [compose.local(*x) for x in xs])([(src[c].read_bytes(), CARD_TITLE[c], prov(c)) for c in names])):

@@ -37,7 +37,11 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-11-28: regions as Paul wrote them, slices, real industries and places, crests on light grounds (decision 84)"
+  updated: "2026-12-01: Solarpunk Frontier place art for Boulder and Golden: Colorado landmarks first, technology second, real-time strategy and turn-based strategy mechanics on top (decision 100)"
+  hierarchy_note: >-
+    Brand visuals follow three layers: Colorado landmarks in daylight first, Colorado
+    technology and innovation second, and real-time strategy and turn-based empire-builder
+    mechanics layered on top.
   decided_by: Claude, under decision 4 (Claude makes every design call and logs it)
   sources_note: >-
     "Read 2026-11-02" means the session opened the page or file that day. "Via the
@@ -668,19 +672,19 @@ place_art:
   - file: places/boulder.jpg
     town: Boulder
     region: Photon Mountain
-    caption: The Flatirons as an elven city of waterfalls, moon portals and a great tree, with dragons
-    credit: Public-domain photo by Jimbo Herndan
-    people: tall moon elves with long swept-back ears, and wise high elves
-    creature: green dragons
-    mount: hippogryphs with golden-eagle heads
+    caption: The Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs
+    credit: Public-domain photo by Jimbo Herndan, edited
+    people: Colorado founders, engineers and builders
+    creature: light-winged crest motif
+    mount: clean-energy gliders and electric shuttles
   - file: places/golden.jpg
     town: Golden
     region: Photon Mountain
-    caption: Table Mountain as a dwarven kingdom's forge gate, with steam carts and a boulder wyrm
+    caption: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass
     credit: Photo by James St. John, CC BY 2.0, edited
-    people: braided mountain dwarves of an old forge kingdom, with a few gnome tinkers
-    creature: stone wyrms of boulders veined with gold
-    mount: dwarven steam-tank drills
+    people: hardware founders, researchers and makers
+    creature: survey drones
+    mount: electric rail and mountain shuttles
   - file: places/denver.jpg
     town: Denver
     region: Photon Mountain
