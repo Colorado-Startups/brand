@@ -1,5 +1,5 @@
 {
-  "comment": "The brand repo's Process page config and maps file, from coloradostartups.org at b8d3a92 (Git Crafter v7.0.0 templates/process). Ten library maps, Guard from the Claudius pack, and the brand's own Color map (unit U03), whose steps read the color tab (quality/targets/color.json). Decide is left out: every step is local-only. Keys: Git Crafter actions/pages/action.yml; maps: pages/maps/README.md.",
+  "comment": "The brand repo's Process page config and maps file, from website at b8d3a92 (Bastion v7.0.0 templates/process). Ten library maps, Guard from the Tekton pack, and the brand's own Color map (unit U03), whose steps read the color tab (quality/targets/color.json). Decide is left out: every step is local-only. Keys: Bastion actions/pages/action.yml; maps: pages/maps/README.md.",
   "repos": [
     "brand"
   ],
