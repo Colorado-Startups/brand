@@ -29,13 +29,13 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | U15c Voice and words data | done | [#61](https://github.com/Colorado-Startups/brand/pull/61) `6ddc05a` | None |
 | U16 Art direction v6 | done | [#97](https://github.com/Colorado-Startups/brand/pull/97) `d62cf44` | None |
 | U17 Brand skill and `CLAUDE.md` block | done | [#94](https://github.com/Colorado-Startups/brand/pull/94) `cb21f2d` | None |
-| U20 Master crest, banner, icon | doing | [#106](https://github.com/Colorado-Startups/brand/pull/106) | Paul picked crest `crest-white-13` and icon `icon-winged-9`; the finals export into `dist/logo/` is running |
+| U20 Master crest, banner, icon | done | [#106](https://github.com/Colorado-Startups/brand/pull/106) `ca4d577` | None |
 | U21 Region crests | todo | | After U20 and Paul's pick |
 | U22 Seals, favicons, channel kit, icon set | todo | | After U21 and Paul's pick |
 | U23 Region art | todo | | After U21 |
 | U24 3D with Meshy | todo | | After U21 and Paul's Meshy sign-in |
 | U25 Motion | todo | | After U21 |
-| U26 Templates | doing | | Worker running |
+| U26 Templates | doing | | `square-512.png` and `linkedin-cover-1128x191.png` updated to light-only ink in release PR |
 | U27 Co-brand lockups | todo | | After U22 |
 | U28 Code theme, map style, chart theme, mono | done | [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | Chart gate floor: brand#105 |
 | U29 Photography | todo | | After U13 |
@@ -57,8 +57,8 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Tag | Status |
 |---|---|
-| `v5.0.0-alpha.1` | this PR, then the tag. It also carries `alpha.2`'s planned data, art direction and skill, which landed first |
-| `v5.0.0-alpha.2` | todo: the master crest finals (U20) and the templates (U26) |
+| `v5.0.0-alpha.1` | landed on `main` (`8aaefce`) |
+| `v5.0.0-alpha.2` | this PR, then the tag: the master crest finals (U20) and white-ground square avatar (U26) |
 | `v5.0.0-beta.1` | todo |
 | `v5.0.0-rc.1` | todo |
 | `v5.0.0` | todo |

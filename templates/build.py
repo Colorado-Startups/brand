@@ -41,7 +41,7 @@ def name(img, x, y, size, ink=WHITE, shadow=True):
     rule_h, gap = max(2, round(size * 0.08)), round(size * 0.27)
     if shadow:
         s = Image.new("RGBA", img.size, (0, 0, 0, 0))
-        ImageDraw.Draw(s).text((x, y + rule_h + gap + 3), "Colorado Startups", font=font, fill=(0, 10, 40, 200))
+        ImageDraw.Draw(s).text((x, y + rule_h + gap + 3), "Colorado Startups", font=font, fill=BLUE + (200,))
         img.alpha_composite(s.filter(ImageFilter.GaussianBlur(max(2, size // 12))))
     d = ImageDraw.Draw(img)
     d.rectangle((x, y, x + round(size * 1.58), y + rule_h), fill=RED + (255,))
@@ -49,12 +49,13 @@ def name(img, x, y, size, ink=WHITE, shadow=True):
 
 
 def square():
-    """512 square: the emblem at 78% on its own navy, safe for circle crops (Slack, LinkedIn, GitHub)."""
+    """512 square: the emblem at 78% on white, safe for circle crops (Slack, LinkedIn, GitHub)."""
     src = DIST / "logo" / "emblem-1024.png"
-    em = Image.open(src).convert("RGB")
-    ground = Image.new("RGB", (512, 512), em.getpixel((8, 8)))
+    em = Image.open(src).convert("RGBA")
     s = round(512 * 0.78)
-    ground.paste(em.resize((s, s), Image.LANCZOS), ((512 - s) // 2, (512 - s) // 2))
+    resized = em.convert("RGBa").resize((s, s), Image.LANCZOS).convert("RGBA")
+    ground = Image.new("RGBA", (512, 512), WHITE + (255,))
+    ground.alpha_composite(resized, ((512 - s) // 2, (512 - s) // 2))
     save_png(ground, "square-512.png", xmp_of(src))
 
 

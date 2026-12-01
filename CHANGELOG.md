@@ -4,6 +4,22 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.2] - 2026-12-01
+
+Light-ground master crest, banner, icons, white tiles and square social avatar. Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Re-pull `dist/logo/` files: `emblem-512.png`, `emblem-1024.png`, `banner-480x600.png`, `banner-960x1200.png`, `icon-192.png`, `icon-512.png` and `favicon.ico` now ship on transparent grounds (#106, decision 88).
+- Use white-tile `apple-touch-icon.png` and optional `-tile` icon files (`icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico`) where platforms fill transparency with black (#106, decision 88).
+- Use the rebuilt `dist/templates/square-512.png` (crest on white) for Slack, LinkedIn and GitHub org avatars (decision 96).
+
+### Added
+- White-tile icon variants in `dist/logo/`: `icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico` (#106, decision 88).
+
+### Changed
+- Master crest, banner, favicon and app icon (`dist/logo/`) moved from dark navy grounds to transparent and white-tile grounds from Paul's picked finals (#106, decision 88).
+- `templates/build.py` and `dist/templates/square-512.png`: composite the transparent emblem onto white instead of reading a dark background pixel (decision 96).
+
 ## [5.0.0-alpha.1] - 2026-11-28
 
 The land of light, first pre-release: light only, the Prism palette, a navy floor that no color, text or pixel we design goes under, and every shipped image and clip regraded. The plan is `docs/brand-update-plan.md`; Paul's calls are decisions 67 to 78 and 98. Checksums for every file in `dist/` are in the GitHub release notes.
