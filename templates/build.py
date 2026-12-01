@@ -3,7 +3,7 @@
 
   python3 templates/build.py    writes dist/templates/ (needs Pillow; no network, no model call)
 
-Inputs are committed files only: dist/logo/ (decision 50, 88), dist/places/ (decisions 43 to 45, 100) and the CC0
+Inputs are committed files only: art/render/solarpunk-cover-master.png (decision 101), dist/logo/ (decision 50, 88), dist/places/ (decisions 43 to 45, 100) and the CC0
 Aileron in guide/public/fonts/. AI-made art keeps its IPTC label in the output's metadata (decisions 8 and 46), and
 every output PNG is graded with tools/navy_point.py before writing (decision 82).
 """
@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 OUT = DIST / "templates"
+COVER_ART = ROOT / "art" / "render" / "solarpunk-cover-master.png"
 FONT = ROOT / "guide" / "public" / "fonts" / "Aileron-Regular.otf"
 BLUE, RED, YELLOW, WHITE = (0, 25, 112), (195, 0, 47), (255, 209, 0), (255, 255, 255)
 MIST, LINK = (235, 245, 254), (5, 104, 164)
@@ -93,29 +94,27 @@ def fade_art_right(art_rgb, canvas_size, x_start, solid_start, fade_end, y_offse
 
 def linkedin_cover():
     """1128 x 191: Solarpunk Frontier Flatirons banner with safe-zone mark and Aileron wordmark (LinkedIn Page)."""
-    src = DIST / "places" / "boulder.jpg"
-    art_w, art_h = 840, 420
-    art = Image.open(src).convert("RGB").resize((art_w, art_h), Image.LANCZOS)
-    # Keep x=0..200 clear for LinkedIn avatar overlap and 0..610 pure white behind the lockup.
-    top = round(art_h * 0.42)
-    strip = art.crop((art_w - 640, top, art_w, top + 191))
-    img = fade_art_right(strip, (1128, 191), x_start=488, solid_start=580, fade_end=790)
-    icon = resize_rgba(Image.open(DIST / "logo" / "icon-512.png").convert("RGBA"), (68, 68))
-    img.alpha_composite(icon, (206, (191 - 68) // 2))
-    name(img, 290, 56, 42, ink=BLUE, shadow=False)
+    src = COVER_ART
+    art = Image.open(src).convert("RGB").resize((640, 357), Image.LANCZOS)
+    # Keep Flatirons peaks, photonic sky arcs, and glass halls in frame while leaving 0..560 clean white for avatar + lockup.
+    strip = art.crop((60, 26, 640, 217))
+    img = fade_art_right(strip, (1128, 191), x_start=548, solid_start=600, fade_end=720)
+    icon = resize_rgba(Image.open(DIST / "logo" / "icon-512.png").convert("RGBA"), (74, 74))
+    img.alpha_composite(icon, (220, (191 - 74) // 2))
+    name(img, 308, 55, 42, ink=BLUE, shadow=False)
     save_png(img, "linkedin-cover-1128x191.png", xmp_of(src))
 
 
 def slides():
     """1920 x 1080 light-only backgrounds for a deck: white ground, Solarpunk Frontier right fade, mark and wordmark."""
-    src = DIST / "places" / "boulder.jpg"
-    art = Image.open(src).convert("RGB").resize((2160, 1080), Image.LANCZOS)
-    # Keep x=0..920 pure white behind slide titles and the closing lockup; reveal Flatirons + solar campus at right.
-    strip = art.crop((1020, 0, 2160, 1080))
+    src = COVER_ART
+    raw = Image.open(src).convert("RGB")
+    left = (raw.width - 1365) // 2
+    art = raw.crop((left, 0, left + 1365, raw.height)).resize((1920, 1080), Image.LANCZOS)
     font = ImageFont.truetype(str(FONT), 40)
     icon_src = Image.open(DIST / "logo" / "icon-512.png").convert("RGBA")
     for kind in ("title", "closing"):
-        img = fade_art_right(strip, (1920, 1080), x_start=780, solid_start=910, fade_end=1280)
+        img = fade_art_right(art, (1920, 1080), x_start=0, solid_start=760, fade_end=1080)
         d = ImageDraw.Draw(img)
         # Top Prism accent bar (Red Rocks ink, Aspen Gold glow, State Blue).
         d.rectangle((0, 0, 220, 10), fill=RED + (255,))

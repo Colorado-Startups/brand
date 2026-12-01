@@ -4,6 +4,20 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.4] - 2026-12-01
+
+Restored the architectural ink-and-wash Solarpunk Frontier cover master across LinkedIn cover, slide templates, social cards, and Boulder/Golden place art (decision 101). Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Re-pull `dist/places/boulder.jpg`, `dist/places/golden.jpg`, and `dist/brand.json` at `v5.0.0-alpha.4` (decision 101).
+- Update LinkedIn Page cover with the rebuilt `dist/templates/linkedin-cover-1128x191.png` (showing full Flatirons peaks and glass halls beside the safe-zone lockup).
+
+### Changed
+- `art/render/solarpunk-cover-master.png` and `templates/build.py`: committed the graded Solarpunk Frontier cover master (`1376x768`) and rebuilt `linkedin-cover-1128x191.png`, `slide-title-1920x1080.png`, and `slide-closing-1920x1080.png` so the peaks, photonic arcs, and curved halls stay framed cleanly.
+- `dist/places/boulder.jpg` and `dist/places/golden.jpg`: replaced the `alpha.3` renders with full-bleed architectural ink-and-wash Flatirons and Table Mountains scenes generated via `Gemini Image Generation (Google)` and graded with `tools/navy_point.py` (decision 101).
+- `dist/social/coloradostartups.org.jpg` and `dist/social/brand.jpg`: rebuilt from `solarpunk-cover-master.png` (open mist wordmark) and `golden.jpg` (light plate).
+- `art/LICENSES.md`, `tools/build_skill.py`, `art/DIRECTION.md`, and `dist/README.md`: documented the contributor `Gemini Image Generation (Google)` lane (decision 101).
+
 ## [5.0.0-alpha.3] - 2026-12-01
 
 Solarpunk Frontier place art for Boulder and Golden, updated LinkedIn cover and light-only slides, updated brand guide, and Colorado-first plus real-world strategy hierarchy. Checksums for every file in `dist/` are in the GitHub release notes.
