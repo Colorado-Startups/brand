@@ -59,12 +59,12 @@ Install in a session: `/plugin marketplace add Colorado-Startups/brand`, then `/
 
 ## Social cards (`social/`, 1280×640 JPEG)
 
-Every card is AI-made with open weights (FIBO 2.0 for maintainers, Apache-2.0 `Qwen/Qwen-Image-Edit` for external contributors; decisions 37 and 100) and shows only its name: no tagline (decision 46). The name is navy on a light plate, white at 85% (decision 82). The AI-made label and photo credit are in its IPTC metadata (decisions 8 and 46). Built by `art/render/fibo_cards.py` (decisions 39 and 100); photo sources in `art/render/src/SOURCES.md`.
+Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apache-2.0 `Qwen/Qwen-Image-Edit` for external contributors; decisions 37, 100, and 101) and shows only its name: no tagline (decision 46). Names sit on white open mist or the light 85% plate in navy (decision 82). The AI-made label and photo credit are in each card's IPTC metadata (decisions 8 and 46). Photo sources in `art/render/src/SOURCES.md`.
 
 | Card | Image | Credit |
 |---|---|---|
-| `coloradostartups.org.jpg` | Boulder: the Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs; open mist behind the name (decisions 57 and 100) | Photo by Jimbo Herndan, [public domain](https://commons.wikimedia.org/wiki/File:Flatirons_2007.jpg), edited |
-| `brand.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass (decision 100) | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
+| `coloradostartups.org.jpg` | Boulder: the Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs; open white mist behind the name (decisions 57, 100, and 101) | AI-made (`Gemini Image Generation (Google)`), no photo |
+| `brand.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass (decisions 100 and 101) | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 | `claudius.jpg` | Claudius, a gnome engineer and loyal companion, in the game style (decision 50) | AI-made, no photo |
 | `link.jpg` | Linken, a gnome hero, in the game style | AI-made, no photo |
 | `legallas.jpg` | Legallas, an elf ranger, in the game style | AI-made, no photo |
@@ -114,9 +114,9 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 The keepers are AI agents: every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
-## Templates (`templates/`, decision 54)
+## Templates (`templates/`, decisions 54, 100, and 101)
 
-Built by `templates/build.py` from committed files in seconds (no model call). The guide's Files section lists them from `templates/kit.yaml`.
+Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `dist/logo/`, `dist/places/`) in seconds (no model call). The guide's Files section lists them from `templates/kit.yaml`.
 
 | File | Size | Where it goes |
 |---|---|---|
@@ -139,7 +139,7 @@ Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still 
 
 ## Places (`places/`, 1440×720 JPEG)
 
-Each real Colorado landmark in welcoming daylight; Boulder and Golden lead the Solarpunk Frontier shift with Colorado first, technology second, and real-world strategy clarity on top (decisions 43 to 46, 100). Boulder and Golden (`1440×720`) are AI-made with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100), and the remaining stills with FIBO 2.0, with no text on the image; the AI-made label and photo credit are in each file's IPTC metadata (decision 46). Built by `art/render/fibo_cards.py` (`solarpunk` / `painted`, then `solarpunk_export` / `places`).
+Each real Colorado landmark in welcoming daylight; Boulder and Golden lead the Solarpunk Frontier shift with Colorado first, technology second, and real-world strategy clarity on top (decisions 43 to 46, 100, and 101). Boulder and Golden (`1440×720`) are rendered in the architectural ink-and-wash Solarpunk Frontier style via `Gemini Image Generation (Google)` under contributor tooling (decision 101), and the remaining stills use FIBO 2.0, with no text on the image; the AI-made label and photo credit are in each file's IPTC metadata (decision 46).
 
 | File | Place | Credit |
 |---|---|---|

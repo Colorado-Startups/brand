@@ -59,7 +59,8 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 |---|---|
 | `v5.0.0-alpha.1` | landed on `main` (`8aaefce`) |
 | `v5.0.0-alpha.2` | landed on `main` (`984718f`) |
-| `v5.0.0-alpha.3` | this PR, then the tag: Solarpunk Frontier Boulder & Golden stills, LinkedIn banner, light slides, and guide updates (decision 100) |
+| `v5.0.0-alpha.3` | landed on `main` (`3bb9717`) | Solarpunk Frontier Boulder & Golden stills, LinkedIn banner, light slides, and guide updates (decision 100) |
+| `v5.0.0-alpha.4` | this PR, then the tag | Restores the architectural Solarpunk Frontier cover master on LinkedIn, slides, social cards, and Boulder/Golden place art (decision 101) |
 | `v5.0.0-beta.1` | todo |
 | `v5.0.0-rc.1` | todo |
 | `v5.0.0` | todo |
@@ -68,6 +69,7 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Number | Unit |
 |---|---|
+| 101 | Decision 101: Restore architectural Solarpunk Frontier cover master, templates, and place art |
 | 100 | Decision 100: Solarpunk Frontier place art, light-only LinkedIn cover and slides, guide updates |
 | 79 | U01 navy floor tests |
 | 80 | U10 tokens and role map |
