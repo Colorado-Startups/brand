@@ -143,7 +143,7 @@ const TIERS = ["wordmark", "icon", "emblem", "banner"];
 const SHIPPED = {
   wordmark: { files: ["logo/wordmark-blue.png"], use: "Primary lockup for decks, banners, sponsors, State and press pieces on light grounds" },
   icon: { files: ["logo/icon-512.png"], use: "Flat navy winged mark for banners, slides, favicons, app icons and tiny avatars" },
-  emblem: { files: ["logo/emblem-512.png"], use: "Winged crest on white or light mist for avatars (GitHub org, LinkedIn, Slack) and community cards" },
+  emblem: { files: ["logo/emblem-512.png"], use: "Transparent winged crest (white RGB behind zero alpha) for website cards and light overlays; use opaque white-ground templates/square-512.png for LinkedIn, GitHub and Slack avatars" },
   banner: { files: ["logo/banner-480x600.png"], use: "Legacy ceremonial vertical banner (kept for compatibility; use Solarpunk Frontier templates for covers and banners)" },
 };
 function logoTiers(d) {

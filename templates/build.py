@@ -68,11 +68,18 @@ def name(img, x, y, size, ink=BLUE, shadow=False):
 
 
 def square():
-    """512 square: the emblem at 78% on white, safe for circle crops (Slack, LinkedIn, GitHub)."""
+    """512 square: 124% wing-bleed crest optically raised on white (Option B, safe for Slack, LinkedIn, GitHub)."""
     src = DIST / "logo" / "emblem-1024.png"
-    em = resize_rgba(Image.open(src).convert("RGBA"), (round(512 * 0.78),) * 2)
+    raw = Image.open(src).convert("RGBA")
+    bbox = raw.getchannel("A").point(lambda p: 255 if p > 24 else 0).getbbox()
+    trim = raw.crop(bbox) if bbox else raw
+    w = round(512 * 1.24)
+    h = round(w * trim.height / trim.width)
+    em = resize_rgba(trim, (w, h))
+    layer = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    layer.paste(em, ((512 - w) // 2, (512 - h) // 2 - round(512 * 0.015)))
     ground = Image.new("RGBA", (512, 512), WHITE + (255,))
-    ground.alpha_composite(em, ((512 - em.width) // 2, (512 - em.height) // 2))
+    ground.alpha_composite(layer)
     save_png(ground, "square-512.png", xmp_of(src))
 
 
