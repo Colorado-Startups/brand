@@ -100,8 +100,9 @@ deferred:
     rules: "art/DIRECTION.md: one hero structure, the place's own people, the landmark recognisable, no letters. Source photos and v1 paintings are ours to upload (Bria's terms)"
     decision: 64
   - id: clips
-    what: "LTX-2.5 ambient loops from approved stills (art/motion.md). Photon Mountain ships (decision 61); Fusion Canyon and Space Peak wait for the Cinemagraph LoRA on an own ZeroGPU Space"
-    decision: 37
+    what: "LTX-2.5 ambient loops from approved stills (art/motion.md). Regraded photonics, fusion and space loops shipped (decisions 61, 62, 99); new LTX-V 2.5 loops wait on approved region paintings (decision 73)"
+    status: "Shipped regraded v5 clips; next region loops queued behind region art"
+    decision: 73
 
 dropped:
   # Items of the v4 queue (the Hall's scenes). Replaced by place art (decisions 43 to 45); the rows

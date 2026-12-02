@@ -4,9 +4,19 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.6] - 2026-12-01
+
+Option B (`124%` wing-bleed) white-ground avatar, Brand Guide avatar pointer fix, and maintenance fixes across release configuration, chart gate hardening, and the render queue (`#68`, `#69`, `#105`).
+
+### Consumers must
+- Re-pull `dist/templates/square-512.png` and `dist/brand.json` at `v5.0.0-alpha.6` for the Option B `124%` wing-bleed social avatar (`#FFFFFF`, `~65%` inked fill).
+
 ### Changed
 - `templates/build.py` `square()` and `dist/templates/square-512.png`: switched from double-padded `78%` framing (`26.9%` inked area) to Option B `124%` horizontal wing-bleed on `#FFFFFF` optically raised `1.5%` (`65%` inked fill, bold central shield at `32px` and `48px` LinkedIn circle crops).
 - `guide/public/guide.js`: updated the `emblem` tier note to direct social avatars to opaque white-ground `templates/square-512.png`.
+- `.github/release.yml` (`#68`): dropped stale reference to `.github/labels.json`.
+- `art/render-queue.yaml` (`#69`): updated the `clips` row to reflect shipped regraded loops and queued LTX-V 2.5 region loops (decision 73).
+- `tools/build_themes.py` (`#105`): gated `chart_theme.yaml` `minimum` against `SEPARATION_FLOOR` (`0.110`) and `separation_check.minimum` with a lowering self-test case.
 
 ## [5.0.0-alpha.5] - 2026-12-01
 
