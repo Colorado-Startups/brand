@@ -4,6 +4,10 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+- `templates/build.py` `square()` and `dist/templates/square-512.png`: switched from double-padded `78%` framing (`26.9%` inked area) to Option B `124%` horizontal wing-bleed on `#FFFFFF` optically raised `1.5%` (`65%` inked fill, bold central shield at `32px` and `48px` LinkedIn circle crops).
+- `guide/public/guide.js`: updated the `emblem` tier note to direct social avatars to opaque white-ground `templates/square-512.png`.
+
 ## [5.0.0-alpha.5] - 2026-12-01
 
 Full-bleed Solarpunk Frontier LinkedIn cover with full-color crest, white-RGB transparency safety across transparent `dist/logo/` PNGs, and social avatar guidance mandating opaque white-ground `square-512.png`.
