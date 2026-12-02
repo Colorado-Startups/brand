@@ -79,7 +79,7 @@ Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banne
 
 | File | Tier | Use |
 |---|---|---|
-| `emblem-512.png`, `emblem-1024.png` | Emblem: the 2014 shield as a loud winged crest in royal-blue enamel and gold, navy outlines, a transparent ground, no text | Avatars (GitHub org, LinkedIn, Slack), the website's cards |
+| `emblem-512.png`, `emblem-1024.png` | Emblem: the 2014 shield as a loud winged crest in royal-blue enamel and gold, navy outlines, a transparent ground with white RGB behind zero alpha, no text | Website cards and light overlays; platform avatars (LinkedIn Page/Group, GitHub org, Slack) use opaque `dist/templates/square-512.png` |
 | `banner-960x1200.png`, `banner-480x600.png` | Banner: the crest on a royal-blue war banner, as a game faction flies its crest, on a transparent ground | Event roll-ups, covers and the guide |
 | `wordmark-blue.png` (primary; `wordmark-white.png` kept for compatibility) | Wordmark: Aileron under the State red rule, transparent | Decks, banners, sponsor, State and press pieces on light grounds, any width |
 | `favicon.ico` (16, 32, 48), `icon-192.png`, `icon-512.png` | Icon: the winged shield in navy `#001970` with a white C, on a transparent ground | Favicon, the web manifest, tiny avatars |
@@ -120,7 +120,7 @@ Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-
 
 | File | Size | Where it goes |
 |---|---|---|
-| `square-512.png` | 512 × 512 | Slack workspace icon, LinkedIn Page logo, GitHub org avatar |
+| `square-512.png` | 512 × 512 | Slack workspace icon, LinkedIn Page logo, LinkedIn Group logo, GitHub org avatar (opaque `#FFFFFF` ground so uploaders never turn transparency black) |
 | `linkedin-cover-1128x191.png` | 1128 × 191 | LinkedIn Page cover (Solarpunk Frontier Flatirons, safe-zone mark and wordmark) |
 | `slide-title-1920x1080.png`, `slide-closing-1920x1080.png` | 1920 × 1080 | Light-only deck backgrounds with Solarpunk Frontier art |
 | `email-signature.html` | 600 px wide | Mail client signature; replace NAME and ROLE |

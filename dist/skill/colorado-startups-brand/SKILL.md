@@ -57,6 +57,7 @@ Navy `#001970` (State Blue) is the darkest color anywhere: in code, tokens, imag
 | Diagrams | Mermaid blocks carry a brand init: navy lines and text, mist and glow fills |
 | QR codes, print, merch | Navy modules on white. Navy prints as PMS 2748 C, never black ink alone |
 | Emoji | No black glyphs in brand copy |
+| Social and site avatars | Use opaque light-ground `dist/templates/square-512.png` for LinkedIn, GitHub and Slack; transparent `dist/logo/` PNGs keep white RGB behind zero alpha so no converter flattens to black |
 | The one exception | A partner's own logo, shown as sent on a white plate (decision 75) |
 
 | Test it | How |
