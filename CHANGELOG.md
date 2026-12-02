@@ -4,7 +4,17 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.5] - 2026-12-01
+
+Full-bleed Solarpunk Frontier LinkedIn cover with full-color crest, white-RGB transparency safety across transparent `dist/logo/` PNGs, and social avatar guidance mandating opaque white-ground `square-512.png`.
+
+### Consumers must
+- Re-pull `dist/logo/`, `dist/templates/linkedin-cover-1128x191.png`, and `dist/brand.json` at `v5.0.0-alpha.5`.
+- Use `dist/templates/square-512.png` (opaque `#FFFFFF`) for social and chat avatars instead of transparent `emblem-512.png`.
+
 ### Changed
+- `dist/logo/` (`emblem-512.png`, `emblem-1024.png`, `banner-480x600.png`, `banner-960x1200.png`, `icon-192.png`, `icon-512.png`, `wordmark-blue.png`): replaced hidden `(0, 0, 0)` RGB behind `alpha == 0` pixels with `(255, 255, 255)` while keeping PNG transparency and `XML:com.adobe.xmp` metadata intact, preventing alpha-stripping uploaders from rendering black backgrounds.
+- `logo/README.md`, `dist/README.md`, and `tools/build_skill.py`: documented opaque `dist/templates/square-512.png` for all LinkedIn Page/Group, GitHub, and Slack avatars and transparent `emblem-*.png` for light web overlays.
 - `art/render/linkedin-cover-master.png` and `templates/build.py`: switched `dist/templates/linkedin-cover-1128x191.png` from the white-fade strip and monochrome icon to a full-bleed `1376x768` Solarpunk Frontier Flatirons panorama paired with the full-color `dist/logo/emblem-1024.png` winged crest and safe-zone `Colorado Startups` wordmark.
 - `art/LICENSES.md`: added `art/render/linkedin-cover-master.png` to the Gemini Image Generation contributor lane.
 
