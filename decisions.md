@@ -1098,3 +1098,29 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Spend: 0 FIBO calls. Rive Cadet's flat seat; `--publish=local` spends no agent credits.
     - Not here: the LTX crest loops, which shipped in #204 (decision 93).
     - Reverse: revert this decision's PR.
+
+120. **2026-12-07, Paul and Claude (the Comfy lane session), under decision 4. Comfy Cloud is render lane 2: open-weight FIBO 2.0 and LTX-2.5 workflows on the Standard plan's credits, stopped at 210.** Paul, 2026-12-07, in chat: "Yes, lane 2" (asked "Make Comfy Cloud lane 2, capped at its monthly plan credits?"). The standing yes, stop and guard live in the account overlay (`Colorado-Startups/bastion-overlay` PR #36).
+
+    ```mermaid
+    flowchart LR
+      A("1. Own ZeroGPU Spaces") --> B("2. Comfy Cloud, open weights") --> C("3. Modal credit") --> D("4. Bria hosted, to $6.00")
+    ```
+
+    | Gate | Source, read 2026-12-07 | Result |
+    |---|---|---|
+    | Bria's FIBO 2 Free licence, self-hosted on Comfy Cloud | Bria's attribution guide: "Attribution is a condition of the self-hosted license". It covers Bria weights run "on a third-party platform". Online Terms v1.4 §1.6.4 bars getting around the attribution agent; §1.6.7 bars hosting the products for others | Passes. Comfy Cloud runs the published weights for us alone, as our Space and Modal do, and every output goes to the attribution API. Inferred, not read: Comfy's own right to host the weights is Comfy's matter |
+    | Comfy's terms and privacy | Terms §2: "Customer retains all right, title, and interest" in Input and Output. No AI training: Comfy "will not use Input or Output to train" models; it may keep metadata such as workflow structure, with no opt-out offered. Uploads stay as long as the service needs them; deletion is by request to Comfy support. Acceptable use bars inputs we lack rights to | Passes. We upload only our own art and credited photos, as for Bria (decisions 38 and 44) |
+    | Credit rollover | Pricing FAQ: "Plan credits reset at the end of each billing cycle" | None: 4,200 credits a cycle, gone at renewal. Top-ups would persist, and we never buy one |
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Lane 2 runs FIBO 2.0 (`fibo2_dev_bf16`, `fibo2_edit_turbo_bf16`) and LTX-2.5 distilled (bf16) on Comfy's core nodes only. `check()` refuses any other node or weight file before the guard runs | `art/render/comfy_lane.py` | The orchestrator's brief priced a Bria Image Edit node at 12.07 credits, about $0.057, and it resells Bria's paid API. Partner nodes also send inputs to third parties. bf16 keeps the published model version the licence names | Widen `NODES` or `MODELS` |
+    | Each run: `~/.local/bin/usage-guard check comfy-cloud` must exit 1, then the balance is read, the graph runs, and the balance is read again, even on failure. Both are printed and logged in `out/runs.json` | `comfy_lane.run()` | The stop is 5% of 4,200. The guard fails closed: paused, unknown and no answer all stop the lane | Raise the stop in the overlay |
+    | Comfy FIBO images are attributed through a new CPU endpoint, `/attribute`, on our Space | `art/render/space/app.py` | The Bria key's run list in `keys.toml` is empty and keys.sh refuses interpreters, so it cannot attribute on the Mac. The Space already holds the key, and a CPU call spends no quota | Attribute on Modal |
+    | `--lane comfy` on `fibo_cards.py` entries and on `ltx_clips.py render`. Masked edits and the Cinemagraph step stay on the Spaces | `art/render/fibo_cards.py`, `art/render/ltx_clips.py` | Comfy's FIBO encoder takes no mask. The Cinemagraph LoRA exists on Comfy for LTX-2.3 only | Drop the flag |
+    | The clip graph is Comfy's open template `video_ltx2_5_i2v`, pinned in API form with its prompt enhancer and resolution selector removed and its negative blank | `art/render/comfy/ltx2_5_i2v.json` | Our prompt goes in verbatim, as on the Space with its enhancer off. The guider runs at cfg 1, which ignores a negative; the template's named "video game", the brand's own look | Refetch the template |
+
+    - Measured: `comfy_lane.py --self-test` passes 5 of 5 graphs. `comfy run --print-prompt` accepts all three built graphs without submitting them. The Comfy MCP's `estimate_credits` finds no paid API node in the FIBO graph or the LTX template. The guard's own self-test passes 12 of 12, and it answered go live at 4,188 credits.
+    - Spend: 0 credits and 0 FIBO calls in this change. `tools/fibo_budget.py` is unchanged: every FIBO call on any lane is reserved in `art/fibo-calls.yaml` first.
+    - Next: one parity still on Comfy with a shipped Space still's entry and seed, after the overlay PR merges. It replaces no shipped art.
+    - Reverse: revert this decision's PR and set `compute.comfy.standing_yes` back to none.

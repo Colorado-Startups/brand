@@ -8,14 +8,14 @@ Every maintainer image comes from FIBO 2.0 (stills), LTX-V 2.5 (video), Meshy (3
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   S("New still") --> F{"FIBO 2.0"}
-  F -->|"FIBO 2 Free plan, own ZeroGPU Space, Modal fallback"| W("✓ ≤ 1,950 calls/mo, guarded by tools/fibo_budget.py")
+  F -->|"FIBO 2 Free plan: own ZeroGPU Space, Comfy Cloud, then Modal"| W("✓ ≤ 1,950 calls/mo, guarded by tools/fibo_budget.py")
   F -->|"Open weights alone"| N1("✗ CC BY-NC 4.0")
   S -->|"External contributor / contractor lane"| Q{"Qwen-Image-Edit"}
   Q -->|"Apache-2.0 on HF ZeroGPU (Soul-Craft PRO)"| W2("✓ $0, commercial ok, IPTC XMP kept")
   S -->|"Contributor Solarpunk Frontier stills & master"| G{"Gemini Image Generation"}
   G -->|"Google Terms of Service ($0 included quota)"| W3("✓ Commercial ok, IPTC XMP + navy_point kept")
   V("New clip") --> L{"LTX-2.5"}
-  L -->|"Modal credit or own ZeroGPU Space"| Y2("✓ with duties")
+  L -->|"Own ZeroGPU Spaces, Comfy Cloud, then Modal"| Y2("✓ with duties")
   L -->|"This Mac"| N3("✗ never")
   D("New 3D model") --> M{"Meshy"}
   M -->|"Pro, one month, included credits"| Y4("✓ private licence, with duties")
@@ -29,7 +29,7 @@ flowchart LR
 
 | Model | Licence | Verdict | Duties |
 |---|---|---|---|
-| **FIBO 2.0** (Bria), `briaai/Fibo-2.0-dev`, `-edit-turbo` | Bria FIBO 2 Free plan: self-hosted, buyers under $2M revenue, 2,000 calls a month free, IP warranty on outputs. Card required; $0.04 per call above 2,000, never blocked (platform.bria.ai pricing, read 2026-11-13) | **✓ up to 1,950 calls a month** (decision 35; spend exception in the account overlay). Run `python3 tools/fibo_budget.py reserve N` before each batch. The open weights without the plan are CC BY-NC 4.0: ✗ | Keep Bria's attribution, watermark and metadata. Never train on outputs. Mark every picture AI-made by an industry standard (Bria's terms); we use IPTC `DigitalSourceType`. Feed in only images we hold the rights to: our own art and public-domain, CC0 or CC BY photos, never franchise art (decisions 38 and 44) |
+| **FIBO 2.0** (Bria), `briaai/Fibo-2.0-dev`, `-edit-turbo`; on Comfy Cloud the same weights as `fibo2_dev_bf16` and `fibo2_edit_turbo_bf16` (decision 120) | Bria FIBO 2 Free plan: self-hosted, buyers under $2M revenue, 2,000 calls a month free, IP warranty on outputs. Card required; $0.04 per call above 2,000, never blocked (platform.bria.ai pricing, read 2026-11-13) | **✓ up to 1,950 calls a month** (decision 35; spend exception in the account overlay). Run `python3 tools/fibo_budget.py reserve N` before each batch. The open weights without the plan are CC BY-NC 4.0: ✗ | Keep Bria's attribution, watermark and metadata. Every lane sends every output to Bria's attribution API, the licence's condition and its count: the Space and Modal in their own code, Comfy Cloud through the Space's CPU `/attribute` (decision 120). Never train on outputs. Mark every picture AI-made by an industry standard (Bria's terms); we use IPTC `DigitalSourceType`. Feed in only images we hold the rights to: our own art and public-domain, CC0 or CC BY photos, never franchise art (decisions 38 and 44) |
 | **Qwen-Image-Edit** (`Qwen/Qwen-Image-Edit`), contributor still lane (decision 100) | Apache License 2.0 (`Qwen/Qwen-Image-Edit` model card, read 2026-12-01): full commercial use permitted with zero attribution fee or revenue cap | **✓ external contributor / contractor still lane** ($0 on HF ZeroGPU PRO; no org Bria key required) | Mark every output AI-made in IPTC `DigitalSourceType` with `AISystemUsed` and `csart:ModelLicense="Apache-2.0"`, grade through `tools/navy_point.py`, strip EXIF, and credit source photos (`art/render/src/SOURCES.md`) |
 | **Gemini Image Generation (Google)** (`decision 101`) | Google Terms of Service (included quota, read 2026-12-01): commercial use permitted, $0 per-token/overage spend | **✓ contributor Solarpunk Frontier lane** ($0 included plan under `Soul-Craft`; no org Bria key required) | Mark every output AI-made in IPTC `DigitalSourceType` with `AISystemUsed="Gemini Image Generation (Google)"` and `csart:ModelLicense="Google Terms of Service"`, grade through `tools/navy_point.py`, strip EXIF, and credit source photos |
 | **LTX-2.5** (Lightricks), image-to-video and first-last-frame | LTX-2.x Community License (2026-08-11): commercial use free under $10M revenue, counted across companies under common control (§1.3, §1.6, §2.1) | **✓** The company is under the line (owner, 2026-11-02; confirmed yearly) | Label clips machine-generated (Att. A item 5). Keep watermarks and provenance (§6, item 19). Never train on outputs (item 18). No commercial fine-tune without a paid licence (§2.2(c)). Follow `art/motion.md` |
@@ -75,23 +75,35 @@ Outputs come "as-is" and "may not qualify for intellectual property protection" 
 
 ## Lanes ($0 only)
 
+Each still or clip takes the first lane that can run it (decision 120).
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
+flowchart LR
+  A("1. Own ZeroGPU Spaces<br/>PRO's daily minutes") -->|"quota spent or Space down"| B("2. Comfy Cloud<br/>plan credits, open weights only")
+  B -->|"guard says paused: under 210 credits"| C("3. Modal<br/>included credit")
+  C -->|"credit spent"| D("4. Bria's hosted API<br/>stop at $6.00")
+  B -.->|"partner-API node"| X("✗ never on this lane")
+```
+
 | Lane | Status | Guard |
 |---|---|---|
 | Own ZeroGPU Space `paul-co-startups/brand-fibo` (HF PRO) | ✓ primary maintainer FIBO lane (decision 41): text to image on Fibo-2.0-dev, edits by Bria's method (its VGL step, then Fibo-2.0-edit-turbo). Source `art/render/space/`; client `python3 art/render/fibo_cards.py <entry>` | PRO's 40 daily minutes (`xlarge` spends them at 2x), then the included $2.00 credit until it reads $0, then stop; recharge stays off (huggingface.co/settings/billing, read 2026-11-13). The VGL step uses Bria's third-party demo Space and receives each source photo. Read minutes and credit before and after a batch |
+| Comfy Cloud, Standard plan, open-weight workflows only | ✓ lane 2 (decision 120): `R art/render/fibo_cards.py <entry> ... --lane comfy` for text to image and edits without a mask, and `R art/render/ltx_clips.py render <clip> --seed N --lane comfy`, through `art/render/comfy_lane.py`. FIBO 2.0 dev and edit-turbo and LTX-2.5 distilled, all bf16, on Comfy's core nodes. Partner-API nodes, such as Bria Image Edit and the LTX partner model, never run here: they resell paid APIs. Each FIBO image is attributed on our Space and counted in `art/fibo-calls.yaml` | `~/.local/bin/usage-guard check comfy-cloud` must answer go (exit 1) before each run; it pauses at 210 credits, 5% of the 4,200 a cycle. Plan credits reset each cycle and do not roll over (comfy.org/cloud/pricing, read 2026-12-07). The lane reads the balance before and after each run and logs both. Never a top-up or upgrade |
 | Public Space `Qwen/Qwen-Image-Edit` (HF PRO `Soul-Craft`, Apache-2.0) | ✓ contributor / contractor still lane (decision 100): photo edits without org Bria key; `art/render/fibo_cards.py solarpunk` | HF PRO ZeroGPU quota ($0, no per-token spend); record seed, source photo credit, and `Apache-2.0` XMP metadata |
 | Gemini Image Generation (Google, `Soul-Craft` included quota) | ✓ contributor Solarpunk Frontier lane (decision 101): architectural master (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`), Boulder & Golden stills | $0 included quota; grade with `tools/navy_point.py`, strip EXIF, record `Gemini Image Generation (Google)` XMP + source photo credit |
 | Public Space `Lightricks/LTX-2.5` (LTX-2.5 distilled, image to video) | ✓ the clip lane (decision 61): `R art/render/ltx_clips.py render <clip> --seed N`. Encodes and frame checks run on the own CPU Space `paul-co-startups/brand-clips` (`art/render/clip-space/`, free tier) | PRO's daily ZeroGPU quota, about 0.8 minutes a call; read minutes and credit before and after each call |
 | Own ZeroGPU Space `paul-co-startups/brand-ltx` (`art/render/ltx-space/`, private; LTX-2.5 distilled plus `Lightricks/LTX-2.5-22b-LoRA-Cinemagraph`) | ✓ the still-camera clip lane (decision 62): `R art/render/ltx_clips.py cinemagraph <clip> --seed N`. Both repos are gated; Paul accepted both licences on 2026-11-15. `xlarge`, so 2x quota | PRO's ZeroGPU quota, about 0.7 minutes a call; read minutes and credit before and after each call; stop past 35 of 40 minutes |
 | LTX Studio and the LTX Developer Console | ✗ Studio's Free and Lite plans carry a personal-use licence and Free is watermarked; the Console has only paid credits (read 2026-11-15) | none |
-| Modal, included monthly credit | ✓ fallback lane: `modal run art/render/fibo_cards.py::<entry>` | spend limit = credit |
+| Modal, included monthly credit | ✓ lane 3: `modal run art/render/fibo_cards.py::<entry>` | spend limit = credit |
 | Public demo Spaces | ✓ HF PRO is active on `paul-co-startups` (`hf_whoami`, read 2026-11-13). The org `colorado-startups` is on HF's free plan, which hosts no ZeroGPU Space | PRO's daily ZeroGPU quota |
 | HF Jobs | included credit only | balance read before and after |
-| Bria's hosted API and website | Up to $6.00 of the $7.00 free credit (decision 42): $0.032 per FIBO generation or edit (bria.ai/pricing); Bria bills the card automatically at $0 (platform.bria.ai, read 2026-11-14), so `tools/fibo_budget.py reserve-bria N` refuses past $6.00. Not wired yet | `art/bria-credit.yaml`; read Bria's Credits page before and after |
+| Bria's hosted API and website | Lane 4. Up to $6.00 of the $7.00 free credit (decision 42): $0.032 per FIBO generation or edit (bria.ai/pricing); Bria bills the card automatically at $0 (platform.bria.ai, read 2026-11-14), so `tools/fibo_budget.py reserve-bria N` refuses past $6.00. Not wired yet | `art/bria-credit.yaml`; read Bria's Credits page before and after |
 | Meshy Pro, Paul's account, web app or API (decision 74) | ✓ after Paul subscribes (his step) and the training opt-out is sent (above) | The 1,000 included credits; the plan needs about 420 (decision 74). Read the credit balance before and after each batch; never buy credits; Paul cancels |
 | Rive Cadet, one seat (decision 64) | ✓ for animation only, once Paul subscribes | $17 a month; Paul cancels when the rigs ship |
 | This Mac | ✗ no video, no GPU | `rules/compute.md` |
 
-Each render batch runs after one yes in chat with its estimate, or under the finish plan's standing yes of at most 60 FIBO calls (decision 48).
+Each render batch runs after one yes in chat with its estimate, or under the finish plan's standing yes of at most 60 FIBO calls (decision 48). Lane 2's standing yes (decision 120) covers Comfy credits only, so a FIBO batch there still needs that yes.
 
 ## Not used
 

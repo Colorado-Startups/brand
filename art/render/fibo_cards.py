@@ -1,7 +1,8 @@
 """art/render/fibo_cards.py: the brand's FIBO 2.0 art (decisions 31, 35, 37, 39, 41).
 
-Lanes: the ZeroGPU Space paul-co-startups/brand-fibo (art/render/space/, on HF PRO's daily quota) first; Modal's
-included credit, an L40S, as the fallback. Weights: briaai/Fibo-2.0-dev, gated. Every image is sent to Bria's
+Lanes: the ZeroGPU Space paul-co-startups/brand-fibo (art/render/space/, on HF PRO's daily quota) first; Comfy Cloud's
+plan credits second, with `--lane comfy` after the entry's flags (art/render/comfy_lane.py, decision 120: guarded, the
+balance read before and after, no mask); Modal's included credit, an L40S, as the fallback. Weights: briaai/Fibo-2.0-dev, gated. Every image is sent to Bria's
 attribution API, which keeps commercial use covered under the FIBO 2 Free plan and counts one call. Reserve the calls
 first: python3 tools/fibo_budget.py reserve N. Space (R is uv run --no-project --with modal==1.6.3 --with
 gradio_client==2.7.2 --with pillow python3; Modal is the same with `modal run art/render/fibo_cards.py::<entry>`):
@@ -29,7 +30,7 @@ import modal
 app = modal.App("brand-fibo-cards")
 SPACE, SIZE, STEPS, GUIDANCE = "paul-co-startups/brand-fibo", (1440, 720), 50, 5.0
 VGL, EDIT_STEPS, EDIT_GUIDANCE = "briaai/Fibo-2.0-editing", 4, 1.0  # Bria's editing method (decision 41)
-LANE = "modal"  # "space" when run with python3, below
+LANE = "modal"  # "space" when run with python3, below, or "comfy" with --lane comfy
 weights = modal.Volume.from_name("fibo-weights", create_if_missing=True)
 image = (modal.Image.debian_slim(python_version="3.12")
          .pip_install("diffusers>=0.42.0", "torch", "torchvision", "transformers", "accelerate", "requests", "pillow"))
@@ -207,6 +208,11 @@ def fibo_map(method, args):
     """Fibo.<method> over args: Modal under `modal run`, else the ZeroGPU Space, which returns the same dict."""
     if LANE == "modal":  # Modal's Fibo.edit takes no reference
         return getattr(Fibo(), method).starmap([a[:4] for a in args] if method == "edit" else args)
+    if LANE == "comfy":  # lane 2: Comfy's FIBO 2.0 nodes take no mask, so a masked edit stays on the Space
+        import comfy_lane
+        args = list(args)
+        if method == "edit" and any(a[5] for a in args):
+            raise SystemExit("comfy lane: this entry keeps a masked landmark; run it on the Space lane")
     import httpx
     from gradio_client import Client, handle_file
     from PIL import Image
@@ -242,14 +248,25 @@ def fibo_map(method, args):
                     edit[k] = {**edit[k], **v} if isinstance(v, dict) and isinstance(edit.get(k), dict) else v
             edit = edit if isinstance(edit, str) else json.dumps(edit, ensure_ascii=False)
             t1 = time.monotonic()
-            png, status, attribution = client.predict(handle_file(path), "[0,0,1,1]", handle_file(ref) if ref else None,
-                                                      handle_file(mask) if mask else None, edit, "", seed,
-                                                      *size, EDIT_STEPS, EDIT_GUIDANCE, api_name="/edit")
+            if LANE == "comfy":
+                png, status, attribution, info = comfy_lane.fibo(client, edit, "", seed, size, EDIT_STEPS, EDIT_GUIDANCE,
+                                                                 [path] + ([ref] if ref else []))
+            else:
+                png, status, attribution = client.predict(handle_file(path), "[0,0,1,1]", handle_file(ref) if ref else None,
+                                                          handle_file(mask) if mask else None, edit, "", seed,
+                                                          *size, EDIT_STEPS, EDIT_GUIDANCE, api_name="/edit")
         else:
             prompt, seed, *rest = a  # rest: the size, then a negative in place of NEGATIVE (the icon sheets)
-            png, status, attribution = client.predict(prompt, rest[1] if len(rest) > 1 else NEGATIVE, seed,
-                                                      *(rest[0] if rest else SIZE), STEPS, GUIDANCE, api_name="/render")
+            negative, size = rest[1] if len(rest) > 1 else NEGATIVE, rest[0] if rest else SIZE
+            if LANE == "comfy":
+                png, status, attribution, info = comfy_lane.fibo(client, prompt, negative, seed, size, STEPS, GUIDANCE)
+            else:
+                png, status, attribution = client.predict(prompt, negative, seed, *size, STEPS, GUIDANCE, api_name="/render")
         t2 = time.monotonic()
+        if LANE == "comfy":  # the lane's own row: prompt id and the balance before and after
+            log_runs(pathlib.Path(__file__).parent / "out", [{**info, "method": method, "seed": seed, "attribution": attribution}])
+            return {"png": png, "attribution_status": status, "attribution": attribution,
+                    "seconds": {"vgl": round(t1 - t0, 1), "comfy": info["seconds"]}}
         return {"png": pathlib.Path(png).read_bytes(), "attribution_status": int(status), "attribution": attribution,
                 "seconds": {"vgl": round(t1 - t0, 1), "space": round(t2 - t1, 1)}}
     return map(call, args)
@@ -1954,6 +1971,8 @@ ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_
            "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "finalists_board": finalists_board, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export,
            "seal": seal, "icon_sheet": icon_sheet, "symbols_export": symbols_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
-    LANE = "space"
     kw = {k.lstrip("-").replace("-", "_"): v for k, v in zip(sys.argv[2::2], sys.argv[3::2])}
+    LANE = kw.pop("lane", "space")
+    if LANE not in ("space", "comfy"):
+        raise SystemExit("--lane is space or comfy")
     ENTRIES[sys.argv[1]](**{k: int(v) if k == "seed" or k.endswith("_seed") else v for k, v in kw.items()})
