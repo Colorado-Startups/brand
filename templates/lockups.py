@@ -466,7 +466,7 @@ def fill_cmd(args):
             logos.append(rest.pop(0))
         elif a == "--out" and rest:
             out = rest.pop(0)
-        elif a == "--x" and rest and rest[0].isdigit():
+        elif a == "--x" and rest and rest[0].isdigit() and int(rest[0]) >= 1:
             x = int(rest.pop(0))
         else:
             return usage()
@@ -477,9 +477,13 @@ def fill_cmd(args):
     brand = build.Brand()
     rule = Rule(brand.arch)
     lay = layout(rule, kind, x, slots=len(logos))
-    img, notes = draw(brand, rule, lay, logos=logos)
-    with open(out, "wb") as fh:
-        fh.write(build.png_bytes(img, build.xmp_merge([str(CREST), str(WORDMARK)]), None))
+    try:
+        img, notes = draw(brand, rule, lay, logos=logos)
+        with open(out, "wb") as fh:
+            fh.write(build.png_bytes(img, build.xmp_merge([str(CREST), str(WORDMARK)]), None))
+    except OSError as e:  # a missing or unreadable file, not an image (PIL.UnidentifiedImageError), or no such folder
+        print(f"fill: {e}", file=sys.stderr)
+        return 2
     print(f"{out}: {kind} at x = {x} px, {img.size[0]} x {img.size[1]}")
     for n in notes:
         print(" ", n)
@@ -532,10 +536,15 @@ def self_test():
             b = s["box"]
             if KINDS[kind][0] == "sponsor" and (b[2] - b[0]) * (b[3] - b[1]) >= cs:
                 errors.append(f"{kind}: a slot as large as the Colorado Startups lockup")
-        # The clear space: exactly half of x from the content to every edge.
+        # The clear space: exactly half of x from the content to every edge, in the layout and as drawn. Drawn, the
+        # pixels over alpha 24 (the crest's glow left out, as when x is measured) sit within 2 px of half of x.
         c, (W, H), m = lay["content"], lay["size"], lay["clear_space"]
         if m != round(rule.clear * X_PX) or (c[0], c[1], W - c[2], H - c[3]) != (m, m, m, m):
             errors.append(f"{kind}: clear space {c} in {W} x {H}, want {m}")
+        seen = draw(brand, rule, lay)[0].getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox()
+        sides = (seen[0], seen[1], W - seen[2], H - seen[3]) if seen else None
+        if not sides or any(abs(v - m) > 2 for v in sides):
+            errors.append(f"{kind}: drawn clear space {sides} px, want {m} on every side")
     # The divider never goes under 1 px, even with x at 16 px.
     tiny = layout(rule, "co-host", 16)
     div = [p["box"] for p in tiny["parts"] if p["part"] == "divider"][0]
@@ -563,6 +572,22 @@ def self_test():
     # A group row takes two or more; one to one is refused.
     if fill_cmd(["sponsor-community", "--logo", tmp, "--out", os.path.join(os.path.dirname(tmp), "o.png")]) != 2:
         errors.append("community: one logo was not refused")
+    # Usage errors exit 2: an unknown command or kind, x of 0, a missing logo, an image that is not one.
+    import contextlib
+    import io
+    bad = os.path.join(os.path.dirname(tmp), "not-an-image.png")
+    with open(bad, "w") as fh:
+        fh.write("text")
+    out = os.path.join(os.path.dirname(tmp), "o.png")
+    cases = {"unknown command": ["lockups.py", "bogus"], "unknown kind": ["lockups.py", "fill", "nope"],
+             "x of 0": ["lockups.py", "fill", "co-host", "--logo", tmp, "--x", "0", "--out", out],
+             "missing logo": ["lockups.py", "fill", "co-host", "--logo", tmp + ".gone", "--out", out],
+             "not an image": ["lockups.py", "fill", "co-host", "--logo", bad, "--out", out]}
+    for name, argv in cases.items():
+        with contextlib.redirect_stderr(io.StringIO()):
+            rc = main(argv)
+        if rc != 2:
+            errors.append(f"usage: {name} exited {rc}, want 2")
     # The example builds at its size with no pixel under the floor.
     ex, _ = example(brand, rule)
     if ex.size != (1920, 1080) or any(build.under(brand, p) for _, p in ex.getcolors(1920 * 1080)):
@@ -576,7 +601,7 @@ def self_test():
 
 
 def usage():
-    print(__doc__.split("\n\n")[0].split("\n", 1)[1], file=sys.stderr)
+    print(__doc__.split("\n\n")[1], file=sys.stderr)
     return 2
 
 
