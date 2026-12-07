@@ -3,6 +3,7 @@
 **Precedence.** `decisions.md` wins (decision 29). Data: [`state.yaml`](state.yaml). Sources: the State's live brand pages, read 2026-11-15 (decision 56): The Elements (the seven primaries, unchanged from the 2024 guide), the Digital Guidelines 1.8 Color System and Typography pages (2025-04-01), and Inclusive Branding.
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   S[State primaries<br/>7 colors] --> U[UI: text, links, buttons, data]
   S --> X[Never: the C logo, the Seal, implied endorsement]

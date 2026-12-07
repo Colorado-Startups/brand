@@ -20,9 +20,10 @@ A photo that FIBO has edited is a painting from then on, and never passes as a p
 | True to the place | The place as it is, recognisable to a Coloradan | Composited fantasy, swapped skies, invented buildings |
 | Light | Sunrise, day, golden hour, dusk with a lit sky | Night shots, heavy vignettes, crushed shadows, moody dark grades |
 | Honest color | A clean, bright grade that keeps the place's real colors | Oversaturation that misstates the place |
-| The navy point | Applied as the last step before encoding (unit U13) | Shipping a file with tones under navy |
+| The navy point | Applied as the last step before encoding (unit U13), by `tools/photo_grade.py` | Shipping a file with tones under navy; a photo of a real person is the one exception (decision 98) |
 | Behind text | Mean lightness 0.70 or more, else text beside it or on a light plate | White text on a dark photo |
 | Credit | In the file's IPTC fields and in its sources list | A photo with no recorded source |
+| Download | Read the source page, then ask the owner to approve that file | Downloading a photo before the owner says yes |
 
 ## The navy point and navy duotones
 
@@ -31,13 +32,14 @@ A photo that FIBO has edited is a painting from then on, and never passes as a p
 | Toe curve | Tones at OKLCH lightness 0.30 or above never change. A darker tone lifts to 0.30, a hair above navy, and takes on navy's hue the closer it was to black | Plan section 6 |
 | Margin | The lift leaves 7 levels a channel, so a JPEG or video frame still clears the floor after encoding | Plan section 6 |
 | Tested as shipped | Under-floor pixels 0.1% or less of the image, and no connected under-floor patch over 16 px, measured on the encoded file | Plan section 6 |
-| Skin | Skin tones such as pixel values A66A4C, 5C3A2A and 4A2E22 do not change (computed for the plan on 5,832 sampled colors). Only the floor test applies to pixels | Plan section 6 |
-| Black hair | Turns a deep slate navy: pixel value 1C1410 becomes 252C45. Paul sees one graded portrait before any other portrait is touched | Plan sections 6 and 14 |
+| Skin | Skin tones such as pixel values A66A4C, 5C3A2A and 4A2E22 sit above the toe and do not change (computed for the plan on 5,832 sampled colors) | Plan section 6 |
+| Black hair | In a graded photo, pixel value 1C1410 becomes the deep slate navy 252C45 | Plan section 6 |
+| A photo of a real person | Not graded and not re-encoded: kept exactly as taken, so the skin and hair rows never apply to one | Decision 98 |
 | Duotone | A grayscale photo maps white highlights to navy `#001970` shadows, or a region's mist to navy. There is no black-and-white photo | Plan section 6 |
 
 | Duotone | Highlight | Shadow | Use |
 |---|---|---|---|
-| Statewide | White `#FFFFFF` | Navy `#001970` | Archive photos, portraits in a grid |
+| Statewide | White `#FFFFFF` | Navy `#001970` | Archive photos of places and wildlife; never a photo of a person (decision 98) |
 | Photon Mountain | Gold mist `#FAF3DD` | Navy `#001970` | Region pages and posts |
 | Fusion Canyon | Alpenglow mist `#FEF0E9` | Navy `#001970` | Region pages and posts |
 | Space Peak | Columbine mist `#F4F1FF` | Navy `#001970` | Region pages and posts |
@@ -68,56 +70,76 @@ Pikes Peak is Tava, Tavá Kaa-vi to the Ute: the first peak the dawn reaches (`d
 
 ## Shot list per region
 
-Real places from `data/world.yaml` (each sourced there, read 2026-11-28). Unit U29 builds the starter set in `dist/photos/`.
+Real places from `data/world.yaml` (each sourced there, read 2026-11-28). Each shot has an id. The starter set in `dist/photos/` fills some of them: `art/photos/starter-set.json` names the candidate for each id, and `dist/photos/credits.json` lists what has shipped.
 
 ### 🐉 Photon Mountain: Boulder, Golden and Denver
 
-| Shot | Town | Light |
-|---|---|---|
-| The Flatirons from Chautauqua Park's meadow | Boulder | First light on the slabs |
-| Boulder Creek and its footbridges | Boulder | Midday |
-| NIST's and JILA's buildings on the Boulder campus, from public ground | Boulder | Clear day |
-| The "M" on Mount Zion, and Clear Creek through town | Golden | Day; the M lit at dusk |
-| North and South Table Mountain | Golden | Late afternoon |
-| The National Laboratory of the Rockies campus, from public ground | Golden | Clear day |
-| Confluence Park, where Cherry Creek meets the South Platte | Denver | Golden hour |
-| The skyline with the Front Range behind it, from the plains | Denver | Clear morning |
+| Id | Shot | Town | Light | Industry it shows |
+|---|---|---|---|---|
+| PM-01 | The Flatirons from Chautauqua Park's meadow | Boulder | First light on the slabs | None; the place |
+| PM-02 | Boulder Creek and its footbridges | Boulder | Midday | None; the place |
+| PM-03 | NIST's and JILA's buildings on the Boulder campus, from public ground | Boulder | Clear day | Lasers, quantum measurement |
+| PM-04 | The "M" on Mount Zion, and Clear Creek through town | Golden | Day; the M lit at dusk | Mines school, energy |
+| PM-05 | North and South Table Mountain | Golden | Late afternoon | None; the place |
+| PM-06 | The National Laboratory of the Rockies campus, from public ground | Golden | Clear day | Energy research |
+| PM-07 | Confluence Park, where Cherry Creek meets the South Platte | Denver | Golden hour | None; the place |
+| PM-08 | The skyline with the Front Range behind it, from the plains | Denver | Clear morning | Quantum, aerospace |
 
 Arvada is a corridor town: it appears where the corridor does, never as a headline city (plan section 7).
 
 ### 🐦‍🔥 Fusion Canyon: Fort Collins
 
-| Shot | Town | Light |
-|---|---|---|
-| Horsetooth Rock on the western skyline | Fort Collins | Sunrise from the city |
-| The Cache la Poudre River in Poudre Canyon | Fort Collins | Day |
-| Old Town Square | Fort Collins | Golden hour |
-| CSU's Foothills Campus and the ATLAS laser facility, from public ground | Fort Collins | Clear day |
-| Brewery exteriors; interiors only with the brewery's permission | Fort Collins | Day |
+| Id | Shot | Town | Light | Industry it shows |
+|---|---|---|---|---|
+| FC-01 | Horsetooth Rock on the western skyline | Fort Collins | Sunrise from the city | None; the place |
+| FC-02 | Horsetooth Reservoir's shore | Fort Collins | Morning | None; the place |
+| FC-03 | The Cache la Poudre River in Poudre Canyon | Fort Collins | Day | None; the place |
+| FC-04 | Old Town Square | Fort Collins | Golden hour | Main street trade |
+| FC-05 | CSU's Foothills Campus and the ATLAS laser facility, from public ground | Fort Collins | Clear day | Laser fusion research |
+| FC-06 | Brewery exteriors, such as New Belgium and Odell; interiors only with the brewery's permission | Fort Collins | Day | Craft brewing |
+| FC-07 | The Horsetooth Mountain Open Space ridge | Fort Collins | Morning | None; the place |
+| FC-08 | The Oval at Colorado State University, from public ground | Fort Collins | Day | Research |
 
 Loveland and Windsor are on hold: a real photo of either appears only where a page is about that town itself, with no theme (decision 84).
 
 ### 🦅 Space Peak: Southern Colorado
 
-| Shot | Town | Light |
-|---|---|---|
-| Cheyenne Mountain from the city | Colorado Springs | Morning |
-| The Manitou and Pike's Peak Railway's train in Manitou Springs | Manitou Springs | Day |
-| The Space Symposium, with the Space Foundation's permission and each subject's release | Colorado Springs | Indoor, bright |
-| The USOPC training center, from public ground | Colorado Springs | Day |
-| The bluebird sky over the plains east of the city | Colorado Springs | Clear noon |
-| Golden eagles in flight, and mountain lions: public-domain wildlife photos | Statewide | Day |
+| Id | Shot | Town | Light | Industry it shows |
+|---|---|---|---|---|
+| SP-01 | Cheyenne Mountain from the city | Colorado Springs | Morning | Space defense |
+| SP-02 | The Manitou and Pike's Peak Railway's train in Manitou Springs | Manitou Springs | Day | Rail, tourism |
+| SP-03 | The Space Symposium, with the Space Foundation's permission and each subject's release | Colorado Springs | Indoor, bright | The space industry |
+| SP-04 | The USOPC training center, from public ground | Colorado Springs | Day | Olympic sport |
+| SP-05 | The bluebird sky over the plains east of the city | Colorado Springs | Clear noon | None; the place |
+| SP-06 | The Air Force Academy's Cadet Chapel, from a public-affairs or public-domain image | Colorado Springs | Day | Aerospace education |
+| SP-07 | Peterson Space Force Base, from a Space Force public-affairs image | Colorado Springs | Day | Military space operations |
+| SP-08 | The Space Foundation's Discovery Center exterior, from public ground | Colorado Springs | Day | The space industry |
 
-The towns list and the mapped loop wait for Paul's word (decision 84), so the shot list stays in Colorado Springs and Manitou Springs. Military sites, such as Peterson Space Force Base and the Cheyenne Mountain Complex, appear only through the public-domain images their own public affairs offices publish. We never photograph them.
+The towns list and the mapped loop wait for Paul's word (decision 84), so the shot list stays in Colorado Springs and Manitou Springs. Military sites, such as Peterson Space Force Base and the Cheyenne Mountain Complex, appear only through the public-domain images their own public affairs offices publish. We never photograph them. Great Sand Dunes sits under Statewide for the same reason.
 
 ### Statewide
 
-| Shot | Light |
+| Id | Shot | Light |
+|---|---|---|
+| SW-01 | Aspens in autumn gold | Golden hour |
+| SW-02 | Columbines in a high meadow | Day |
+| SW-03 | A bluebird sky over fresh snow | Clear noon |
+| SW-04 | Rocky Mountain bighorn sheep, the curl of the dragon's horns | Day |
+| SW-05 | Golden eagles in flight, the griffin's model: public-domain wildlife photos | Day |
+| SW-06 | Great Sand Dunes and the Sangre de Cristo Mountains | Alpenglow |
+
+## Starter set and pipeline
+
+| Step | Rule |
 |---|---|
-| Aspens in autumn gold | Golden hour |
-| Columbines in a high meadow | Day |
-| A bluebird sky over fresh snow | Clear noon |
-| Rocky Mountain bighorn sheep, the curl of the dragon's horns | Day |
+| List | `art/photos/starter-set.json`: public-domain or CC0 photos with no identifiable people, each with its source page, file URL, licence evidence, size and credit |
+| Download | None before the owner approves that file. A page is read, never the file |
+| Ingest | `python3 -I tools/photo_grade.py ingest ID FILE` writes `dist/photos/ID.jpg` and its row in `dist/photos/credits.json` |
+| No people | The navy point, long edge 2400 px at most, JPEG quality 92, EXIF and GPS dropped |
+| People | Never graded and never re-encoded (decision 98): the scan data is copied byte for byte, only the metadata changes. It must be an upright JPEG, with a release on file and a raster exception in `tools/check_ink_exempt.json` |
+| Satellite and map views | Labelled in the shot's note as satellite images, never as photos of a place at ground level |
+| Rebuild | `python3 -I tools/build_guide_data.py`, because `dist/brand.json` lists every shipped file with its hash |
+| Check | `tools/photo_grade.py --check` runs in `tools/verify.sh` |
 
 ## Sources and licences
 
@@ -133,7 +155,11 @@ The towns list and the mapped loop wait for Paul's word (decision 84), so the sh
 
 | Credit field | Holds |
 |---|---|
-| IPTC Creator, Credit Line, Copyright Notice | The photographer or agency, and the licence |
-| IPTC Web Statement of Rights | The licence's URL |
+| IPTC Creator, Credit Line | The photographer, and the agency or collection |
+| IPTC Copyright Notice | The licence by name, then its URL |
 | IPTC Source | The page the photo came from |
-| Sources list | One row per photo: file, what, source link, licence. Render inputs stay in `art/render/src/SOURCES.md`; shipped photos get their own list in `dist/photos/` (unit U29) |
+| XMP `Iptc4xmpExt:DigitalSourceType` | `digitalCapture`: a camera made it, no model did. The only label a photo carries; never an AI field |
+| XMP `csart:Source` | The credit line, the licence and the source page in one line |
+| Sources list | `dist/photos/credits.json`, one row per shipped photo: file, place, creator, licence, source, whether it was graded, its sha256. Render inputs stay in `art/render/src/SOURCES.md` |
+
+The credit rides in IPTC and these two XMP fields because the public-tree scan (`tools/vendor/export_scan.py`) passes only the art-provenance XMP. No EXIF and no GPS ship.

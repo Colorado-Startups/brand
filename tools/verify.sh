@@ -31,6 +31,10 @@ run python3 -I tools/navy_point.py --self-test
 run python3 -I tools/check_ink.py --raster --self-test
 run python3 -I tools/check_ink.py --raster
 run python3 -I tools/check_ink.py --raster --dir dist --block
+# Photos of real Colorado (decision 104): the credit tool's self-test, then the candidate list, dist/photos and its
+# credits file against the rules. Needs Pillow; without it each exits 3, a note.
+run python3 -I tools/photo_grade.py --self-test
+run python3 -I tools/photo_grade.py --check
 # The clips (decision 99): the clip grade's tables against navy_point and check_ink, then the raster test on every
 # frame of dist/clips/. Needs numpy and Pillow; the frames also need ffmpeg, used only where CI is set, so on the Mac
 # and on runners without ffmpeg the check exits 3, a note. cloud-test's clip-check runs it with ffmpeg.
@@ -39,8 +43,9 @@ run python3 -I tools/grade_clips.py --check
 # The rendered audit's judge (U14), which reuses check_ink's rules. The browser half runs in the cloud only:
 # gh workflow run cloud-test.yml --ref <branch> -f script=rendered-audit
 run python3 -I tools/render-audit/judge.py --self-test
-# The Quality page's color collector (unit U03): stand-in runs, plus one real run of the lint above.
-run node --test quality/collectors/color.test.mjs
+# Every Quality collector's test (quality/collectors/*.test.mjs). The color collector (unit U03): stand-in runs, plus
+# one real run of the lint above. Bash expands the glob; a new collector's test is picked up with no edit here.
+run node --test quality/collectors/*.test.mjs
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check
@@ -52,6 +57,11 @@ run python3 -I tools/build_guide_data.py --check
 # The brand skill, its CLAUDE.md block and its plugin (decision 87) match data/ and dist/. Also needs PyYAML: exit 3 is a note.
 run python3 -I tools/build_skill.py --self-test
 run python3 -I tools/build_skill.py --check
+# The templates (decision 102). The QR encoder's self-test needs nothing; build.py's needs Pillow and PyYAML, and
+# without them exits 3, a note. The rebuild-and-diff of dist/templates/ runs in the cloud:
+# gh workflow run cloud-test.yml --ref <branch> -f script=templates
+run python3 -I templates/qr.py --self-test
+run python3 -I templates/build.py --self-test
 # The public tree, as git would publish it: names, keys, private links, image metadata.
 tree=$(mktemp -d)
 git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$tree"

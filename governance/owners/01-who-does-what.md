@@ -13,6 +13,7 @@ Part 1 of 2 of [`owners.md`](../owners.md).
 | Reviewers | Reviewer agents the orchestrator starts | A review of each head commit: it runs the checks itself, lists the commands it ran, and reports blocking findings | Merges, or edits the branch it reviews |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   P[Paul<br/>vision and community] -->|direction| O[Orchestrator<br/>reviews, merges, releases]
   O -->|brief| W[Worker<br/>builds its folder,<br/>logs its decisions,<br/>rebuilds dist/]
