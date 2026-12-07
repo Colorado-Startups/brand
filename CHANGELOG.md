@@ -79,6 +79,8 @@ Light-ground master crest, banner, icons, white tiles and square social avatar. 
 
 ## [5.0.0-alpha.1] - 2026-11-28
 
+Never tagged: the rendered audit at `8aaefce` failed gate A1 with 70 findings, so these changes first shipped in `5.0.0-alpha.2`. The entry stays as the record of what the land of light changed.
+
 The land of light, first pre-release: light only, the Prism palette, a navy floor that no color, text or pixel we design goes under, and every shipped image and clip regraded. The plan is `docs/brand-update-plan.md`; Paul's calls are decisions 67 to 78 and 98. Checksums for every file in `dist/` are in the GitHub release notes.
 
 ### Consumers must
