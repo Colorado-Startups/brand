@@ -71,6 +71,12 @@
   --color-on-region-space-peak: #001970;
   --color-region-fusion-canyon: #FF9B5A;
   --color-on-region-fusion-canyon: #001970;
+  --color-region-outdoor-mesa: #75E07C;
+  --color-on-region-outdoor-mesa: #001970;
+  --color-region-aerospace-ridge: #FD7276;
+  --color-on-region-aerospace-ridge: #001970;
+  --color-region-bioscience-basin: #14DFE0;
+  --color-on-region-bioscience-basin: #001970;
   /* Region mode: statewide here, each region below */
   --color-region-fill: #001970;
   --color-region-ink: #001970;
@@ -85,7 +91,7 @@
 }
 [data-region="fusion-canyon"] {
   --color-region-fill: #FF9B5A;
-  --color-region-ink: #C3002F;
+  --color-region-ink: #9A4901;
   --color-region-ground: #FEF0E9;
   --color-on-region-fill: #001970;
 }
@@ -93,5 +99,23 @@
   --color-region-fill: #71BFFF;
   --color-region-ink: #6D47B8;
   --color-region-ground: #F4F1FF;
+  --color-on-region-fill: #001970;
+}
+[data-region="outdoor-mesa"] {
+  --color-region-fill: #75E07C;
+  --color-region-ink: #03791F;
+  --color-region-ground: #E8F9E7;
+  --color-on-region-fill: #001970;
+}
+[data-region="aerospace-ridge"] {
+  --color-region-fill: #FD7276;
+  --color-region-ink: #C3002F;
+  --color-region-ground: #FEEFEF;
+  --color-on-region-fill: #001970;
+}
+[data-region="bioscience-basin"] {
+  --color-region-fill: #14DFE0;
+  --color-region-ink: #067272;
+  --color-region-ground: #DDFAFA;
   --color-on-region-fill: #001970;
 }
