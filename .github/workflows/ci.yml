@@ -23,7 +23,7 @@ jobs:
     with:
       paths: |
         **
-      python-version: "3.15"
+      python-version: "3.15.2"
       pip-requirements: tools/requirements.txt
       short: bash tools/verify.sh
       standard: bash tools/verify.sh

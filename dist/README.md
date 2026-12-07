@@ -6,7 +6,7 @@
 | Rebuilt | In every PR that changes a source |
 | Guard | The drift check blocks a stale `dist/` (decision 21) |
 | Pulled by | Consumers, at a release tag (decision 10) |
-| Pictures | Graded with the navy point as the last step before encoding, and tested as shipped by `tools/check_ink.py --raster` (decision 82). Clips wait for unit U25 |
+| Pictures | Graded with the navy point as the last step before encoding, and tested as shipped by `tools/check_ink.py --raster` (decision 82). Clips get the same grade in `tools/grade_clips.py`, tagged BT.709 and tested as BT.709 and BT.601 (decisions 99 and 93) |
 
 ## Guide data (`brand.json`)
 
@@ -148,17 +148,29 @@ Built by `templates/lockups.py` from `logo/emblem-1024.png` and `logo/wordmark-b
 
 Fill a slot with the owner's file: `python3 templates/lockups.py fill sponsor-presenting --logo partner.png --out event.png`. The logo goes in as sent, scaled to fit its box. A file that ships a partner's logo needs that owner's permission and a third-party-logo row in `tools/check_ink_exempt.json` (decisions 75 and 98).
 
-## Clips (`clips/`, decisions 61, 62, 99)
+## Clips (`clips/`, decisions 61, 62, 93, 99)
 
-Muted ambient loops for the website's region panels, LTX-2.5 image-to-video of a painting in `places/` (decision 37). Each loop's last second dissolves into its first, so it repeats with no cut. WebM (VP9) first, MP4 (H.264) second, no audio, the AI-made label in each file's `comment` tag. Use the painting as the poster, and give the loop a pause control (`art/motion.md`). Built by `art/render/ltx_clips.py`, then every frame graded with the navy point and tested as shipped by `tools/grade_clips.py` (decision 99), so no frame goes under navy; the files are tagged BT.601, the matrix they were graded in. `<clip>.json` beside each clip is its provenance record: source still, model, lane, prompt, seed, seam check, billing and the grade.
+Muted ambient loops, LTX-2.5 image-to-video (decision 37): three of region paintings in `places/`, and seven of the crests. Each loop's last second dissolves into its first, so it repeats with no cut. WebM (VP9) first, MP4 (H.264) second, no audio, the AI-made label in each file's `comment` tag. Give a loop a pause control (`art/motion.md`). Built by `art/render/ltx_clips.py`, then every frame graded with the navy point and tested as shipped by `tools/grade_clips.py` (decisions 99 and 93). Every file is tagged BT.709, limited range, and every frame passes the raster test decoded as BT.709 and as BT.601, so no frame goes under navy in any player. `<clip>.json` beside each clip is its provenance record: source still, model, lane, prompt, seed, seam check, billing and the grade.
 
 | File | Region and theme | Size | Length |
 |---|---|---|---|
-| `photonics.webm`, `photonics.mp4` | Photon Mountain, light and lasers: Boulder's portals pulse, waterfalls fall, light motes rise | 1280 × 640; 530 KB and 554 KB | 4.04 s, 97 frames at 24 fps |
-| `fusion.webm`, `fusion.mp4` | Fusion Canyon, forge glow: Fort Collins' teal energy cores pulse, sparks drift up (camera and creatures still) | 1280 × 640; 400 KB and 493 KB | 4.04 s, 97 frames at 24 fps |
-| `space.webm`, `space.mp4` | Space Peak, stars: Colorado Springs' gryphon and gyrocopters hang in place, stars and clouds shimmer (camera still) | 1280 × 640; 230 KB and 327 KB | 4.04 s, 97 frames at 24 fps |
+| `photonics.webm`, `photonics.mp4` | Photon Mountain, light and lasers: Boulder's portals pulse, waterfalls fall, light motes rise | 1280 × 640; 505 KB and 499 KB | 4.04 s, 97 frames at 24 fps |
+| `fusion.webm`, `fusion.mp4` | Fusion Canyon, forge glow: Fort Collins' teal energy cores pulse, sparks drift up (camera and creatures still) | 1280 × 640; 379 KB and 434 KB | 4.04 s, 97 frames at 24 fps |
+| `space.webm`, `space.mp4` | Space Peak, stars: Colorado Springs' gryphon and gyrocopters hang in place, stars and clouds shimmer (camera still) | 1280 × 640; 221 KB and 294 KB | 4.04 s, 97 frames at 24 fps |
 
 Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still (decision 62).
+
+The crest loops (decision 93) are square, on a white ground, with the shield and the camera still. Use the crest's PNG as the poster. Each is 768 × 768, 4.04 s, 97 frames at 24 fps.
+
+| File | Crest and motion | WebM, MP4 |
+|---|---|---|
+| `crest-master.webm`, `.mp4` | Colorado Startups (`logo/emblem-1024.png`): a gleam slides along the gold rim, the snow glints | 104 KB, 93 KB |
+| `crest-photon-mountain.webm`, `.mp4` | Photon Mountain, the white dragon: the rays behind it brighten, the wings sweep | 110 KB, 124 KB |
+| `crest-fusion-canyon.webm`, `.mp4` | Fusion Canyon, the phoenix: its flame feathers flicker, the star in its chest glows | 55 KB, 67 KB |
+| `crest-space-peak.webm`, `.mp4` | Space Peak, the griffin: the star above it twinkles, a gleam slides along the rim | 65 KB, 81 KB |
+| `crest-outdoor-mesa.webm`, `.mp4` | Outdoor Mesa, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB |
+| `crest-aerospace-ridge.webm`, `.mp4` | Aerospace Ridge, the pegasus: its mane and tail stir, a gleam slides along the rim | 70 KB, 80 KB |
+| `crest-bioscience-basin.webm`, `.mp4` | Bioscience Basin, the unicorn: its mane and tail stir, the horn glints | 57 KB, 66 KB |
 
 ## Photos (`photos/`, decisions 104 and 108)
 

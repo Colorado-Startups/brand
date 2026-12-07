@@ -4,10 +4,14 @@
 The clips in dist/clips/ were made from the place paintings before U13 graded them (decisions 61, 62, 82). This does for a
 clip what tools/navy_point.py does for a still, with navy_point's own curve and settle and check_ink.py's own floor:
 
-  grade_clips.py --out DIR [NAME...]   grade dist/clips/NAME.mp4 and .webm (default: every clip) into DIR, with
-                                       DIR/report.json: before and after figures for every frame, the settle rounds,
-                                       ffprobe of each file, the seam and the luma steps
-  grade_clips.py --check [FILE...]     the raster test on every frame of each clip as shipped (default: dist/clips/)
+  grade_clips.py --out DIR [NAME...]   grade dist/clips/NAME.mp4 and .webm (default: every clip that needs it) into
+                                       DIR, with DIR/report.json: before and after figures for every frame, the settle
+                                       rounds, ffprobe of each file, the seam and the luma steps. A clip its record
+                                       marks as graded in BT.601 is converted instead (decision 93): its frames are
+                                       already graded, so they are encoded and settled again with no second curve. A
+                                       clip graded in BT.709 is skipped
+  grade_clips.py --check [FILE...]     the raster test on every frame of each clip as shipped (default: dist/clips/),
+                                       decoded as BT.709 and as BT.601; a file not tagged BT.709 fails
   grade_clips.py --records REPORT      write a report's hashes, sizes and seam into dist/clips/*.json, once the graded
                                        files are copied there; no ffmpeg needed
   grade_clips.py --self-test           the curve, floor and patch tables against navy_point and check_ink; with ffmpeg,
@@ -19,7 +23,10 @@ encoder pushed under the floor (navy_point.lift) and the darker pixels within SP
 each frame that fails, and encode again, until every frame passes or after ROUNDS encodes. Last, decode the file as written and test every frame:
 0.1% of its pixels under the floor or less, no 8-connected patch over 16 px. The curve
 and floor are held in 2^24 tables whose every entry near the line comes from navy_point's and check_ink's own Python.
-A file the record says is already graded is refused: grade from the export (art/render/ltx_clips.py export).
+Every encode is converted and tagged BT.709, limited range (decision 93, issue #107): the matrix, primaries and transfer
+an HD player assumes when a file carries no tag. Every frame is tested twice, decoded as BT.709 (the tag) and as BT.601
+(what ffmpeg assumes for an untagged file), so a player that ignores the tag either way shows what was tested. A frame
+that fails under either is settled, each pixel lifted from the darker of its two decodes.
 
 Needs numpy and Pillow (tools/requirements.txt) and ffmpeg with ffprobe: a hosted runner (cloud-test grade-clips and
 clip-check), never the Mac (rules/compute.md).
@@ -51,6 +58,10 @@ ENCODERS = {
 }
 COLOR = (("color_space", "-colorspace"), ("color_range", "-color_range"), ("color_primaries", "-color_primaries"),
          ("color_transfer", "-color_trc"))
+# What every encode writes (decision 93): BT.709 matrix, primaries and transfer, limited range. ffprobe reads it back as
+# these four values. TESTED is the two matrices each frame must pass: the tag, and BT.601 for a player that ignores it.
+SHIP_COLOR = {"color_space": "bt709", "color_range": "tv", "color_primaries": "bt709", "color_transfer": "bt709"}
+TESTED = ("bt709", "bt601")
 MATRIX = {"bt709": "bt709", "smpte170m": "smpte170m", "bt470bg": "bt470", "fcc": "fcc", "smpte240m": "smpte240m",
           "bt2020nc": "bt2020", "bt2020c": "bt2020"}  # ffprobe's color_space to swscale's matrix; untagged is bt601
 NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this close to a line gets the exact answer
@@ -61,9 +72,18 @@ NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this
 # kept moving frames that already passed (photonics.webm: 6 failing at round 5, 9 at round 10, actions/runs/46190480691),
 # so only the frames that fail are settled, as the unit's brief says. That left photonics.webm with 1 failing frame at
 # round 10 (actions/runs/46191398103; failing frames by round 8, 4, 7, 3, 3, 1), so a clip gets ROUNDS encodes, not
-# navy_point's 6, and the settle stops at the first round in which every frame passes the raster test.
+# navy_point's 6, and the settle stops at the first round in which every frame passes the raster test. Testing under
+# BT.601 too (decision 93) takes more: with 16, crest-master.webm ended with 3 frames failing under BT.601 (49, 43, 47
+# ... 4, 1, 3 by round) and photonics.webm with 1 under each (actions/runs/47925116538). The settle only lifts, so the
+# count falls over the rounds; ROUNDS is 32, and a clip that passes sooner stops sooner.
 SPREAD = 2
-ROUNDS = 16
+ROUNDS = 32
+# Headroom (decision 93). A BT.709 file decoded as BT.601 shows navy 0.009 darker in OKLab L, more than the floor's
+# 0.007 slack, so a pixel graded to the floor fails the second matrix before the codec moves it at all. With only the
+# settle, photonics.webm still had 11 failing frames after 16 rounds and space.webm 3 (actions/runs/47922939467). So
+# before the first encode every pixel darker than the floor's L + HEADROOM is raised to it, its a and b kept: the
+# darkest shades of the toe (L under navy_point.TOE, 0.30) go flat at 0.2972, and the codec and the matrix get room.
+HEADROOM = 0.02
 
 
 def need_numpy():
@@ -260,17 +280,23 @@ def decode(path, info, mat=None):
     return np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
 
 
-def encode(frames, info, dest):
-    """The export's encode (art/render/clip-space/app.py) from RGB frames, through the original's matrix and range,
-    with its color tags and its title, comment and description; no audio."""
+def encode(frames, info, dest, color=None):
+    """The export's encode (art/render/clip-space/app.py) from RGB frames, converted and tagged BT.709, limited range
+    (SHIP_COLOR), with the original's title, comment and description; no audio. The self-test passes another `color`
+    to make a BT.601 file like those decision 99 shipped."""
     n, h, w, _ = frames.shape
-    m, rng = matrix(info)
-    color = [x for key, flag in COLOR if info["color"].get(key, "unknown") not in ("unknown", "reserved")
-             for x in (flag, info["color"][key])]
+    color = color or SHIP_COLOR
+    m, rng = matrix({"color": color})
+    # setparams stamps all four on every frame. The encoder writes the frame's own values, and scale sets only the
+    # matrix and range, so the -color_* flags alone left primaries and transfer "unknown" (actions/runs/47922023808).
+    stamp = ":".join(f"{p}={color[key]}" for key, p in (("color_space", "colorspace"), ("color_primaries",
+                     "color_primaries"), ("color_transfer", "color_trc"), ("color_range", "range")))
+    flags = [x for key, flag in COLOR if color.get(key, "unknown") not in ("unknown", "reserved")
+             for x in (flag, color[key])]
     tags = ["-map_metadata", "-1"] + [x for k, v in info["tags"].items() for x in ("-metadata", f"{k}={v}")]
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-framerate",
-           info["fps"], "-i", "-", "-vf", f"scale=out_color_matrix={m}:out_range={rng},format=yuv420p", "-an",
-           "-r", info["fps"], "-pix_fmt", "yuv420p", *ENCODERS[info["codec"]], *color, *tags, dest]
+           info["fps"], "-i", "-", "-vf", f"scale=out_color_matrix={m}:out_range={rng},format=yuv420p,setparams={stamp}",
+           "-an", "-r", info["fps"], "-pix_fmt", "yuv420p", *ENCODERS[info["codec"]], *flags, *tags, dest]
     r = subprocess.run(cmd, input=frames.tobytes(), capture_output=True)
     if r.returncode:
         raise RuntimeError(f"ffmpeg exited {r.returncode}: {r.stderr.decode(errors='replace')[:1500]}")
@@ -355,34 +381,71 @@ def passes(stats, px):
     return all(u / px <= check_ink.RASTER_SHARE and p <= check_ink.RASTER_PATCH for u, p in stats)
 
 
-def settle(graded, info, path, tables):
-    """Encode; in each frame that fails the raster test, lift every pixel the encode put under the floor and the
-    darker pixels around it, and encode again (navy_point.settle_jpeg, frame by frame, with the spread); stop when
-    every frame passes or after ROUNDS encodes. A frame that passes is left as it is."""
+def failing_mask(stats, px):
     import numpy as np
+    return np.array([u / px > check_ink.RASTER_SHARE or p > check_ink.RASTER_PATCH for u, p in stats])
+
+
+def darker(decs, bads, lin):
+    """One decode and one mask from several: a pixel under the floor in any decode is bad, and takes the decode in
+    which it is darkest (OKLab L), so the lift covers the worst a player shows."""
+    import numpy as np
+    dec, bad = decs[0].copy(), bads[0].copy()
+    for d, b in zip(decs[1:], bads[1:]):
+        idx = np.nonzero(b | bad)
+        take = oklab(pack(d[idx]), lin)[0] < oklab(pack(dec[idx]), lin)[0]
+        sel = tuple(i[take] for i in idx)
+        dec[sel] = d[sel]
+        bad |= b
+    return dec, bad
+
+
+def headroom(frames, tables):
+    """Every pixel darker than the floor's L + HEADROOM raised to it, its OKLab a and b kept, in place. Returns the
+    pixels raised and the darkest L left (the round back to 8 bits can land a hair under the target)."""
+    import numpy as np
+    target, raised, darkest = tables.floor_fn.L + HEADROOM, 0, 1.0
+    for f in frames:
+        L, a, b, _ = oklab(pack(f), tables.lin)
+        need = L < target
+        if need.any():
+            f[need] = oklab_to_rgb(np.full(int(need.sum()), target), a[need], b[need])
+            raised += int(need.sum())
+            darkest = min(darkest, float(oklab(pack(f[need]), tables.lin)[0].min()))
+    return raised, round(darkest, 4)
+
+
+def settle(graded, info, path, tables):
+    """Encode (BT.709); decode as BT.709 and as BT.601; in each frame that fails the raster test under either, lift
+    every pixel an encode put under the floor and the darker pixels around it, and encode again (navy_point.settle_jpeg,
+    frame by frame, with the spread); stop when every frame passes under both or after ROUNDS encodes. A frame that
+    passes under both is left as it is."""
     work, rounds = graded.copy(), []
     px = work.shape[1] * work.shape[2]
+    shipped = dict(info, color=SHIP_COLOR)
     for r in range(1, ROUNDS + 1):
         encode(work, info, path)
-        dec = decode(path, info)
-        if dec.shape != work.shape:
-            raise ValueError(f"encoded {work.shape[0]} frames, decoded {dec.shape[0]}")
-        stats, bad = frame_stats(dec, tables)
-        under = int(bad.sum())
-        rounds.append({"round": r, "bytes": os.path.getsize(path), "under_px": under,
-                       "frames_with_under": int(bad.any(axis=(1, 2)).sum()),
-                       "frames_failing": sum(1 for u, p in stats if u / px > check_ink.RASTER_SHARE
-                                             or p > check_ink.RASTER_PATCH)})
-        if passes(stats, px) or r == ROUNDS:
+        decs = [decode(path, shipped, m) for m in TESTED]
+        if decs[0].shape != work.shape:
+            raise ValueError(f"encoded {work.shape[0]} frames, decoded {decs[0].shape[0]}")
+        each = [frame_stats(d, tables) for d in decs]
+        stats, bad = each[0]
+        fails = [failing_mask(st, px) for st, _ in each]
+        rounds.append({"round": r, "bytes": os.path.getsize(path), "under_px": int(bad.sum()),
+                       "frames_with_under": int(bad.any(axis=(1, 2)).sum()), "frames_failing": int(fails[0].sum()),
+                       "under_px_bt601": int(each[1][1].sum()), "frames_failing_bt601": int(fails[1].sum())})
+        if all(passes(st, px) for st, _ in each) or r == ROUNDS:
             break
-        failing = np.array([u / px > check_ink.RASTER_SHARE or p > check_ink.RASTER_PATCH for u, p in stats])
+        failing = fails[0] | fails[1]
+        dec, bad = darker(decs, [m for _, m in each], tables.lin)
         rounds[-1]["lifted_px"], rounds[-1]["neighbours_lifted_px"] = lift_pixels(
             work, dec, bad & failing[:, None, None], tables.lin)
     return rounds
 
 
-def grade_file(src, dest, tables, tmp):
-    """Grade one clip file into dest; return its report entry and the problems that fail it."""
+def grade_file(src, dest, tables, tmp, curve=True):
+    """Grade one clip file into dest; return its report entry and the problems that fail it. With curve False the
+    frames are graded already (decision 99's BT.601 files): they are converted to BT.709 and settled, never curved twice."""
     floor = tables.floor_fn
     info = probe(src)
     problems = []
@@ -395,8 +458,9 @@ def grade_file(src, dest, tables, tmp):
     stats, _ = frame_stats(frames, tables)
     before = summary(stats, px)
     before["check_ink"] = cross_check(frames[before["worst_under_frame"]], floor, stats[before["worst_under_frame"]])
-    graded = grade(frames, tables)
+    graded = grade(frames, tables) if curve else frames.copy()
     moved = [int((f != g).any(axis=-1).sum()) for f, g in zip(frames, graded)]
+    raised, darkest = headroom(graded, tables)
     work = os.path.join(tmp, "settle" + os.path.splitext(src)[1])
     rounds = settle(graded, info, work, tables)
     shutil.copyfile(work, dest)
@@ -409,6 +473,8 @@ def grade_file(src, dest, tables, tmp):
     m, _ = matrix(out)
     alt = "bt709" if m != "bt709" else "bt601"
     alt_stats, _ = frame_stats(decode(dest, out, alt), tables)
+    if out["color"] != SHIP_COLOR:
+        problems.append(f"tagged {out['color']}, not BT.709 limited range")
     for key in ("codec", "profile", "width", "height", "pix_fmt", "fps", "frames", "seconds", "tags", "streams"):
         if out[key] != info[key]:
             problems.append(f"{key}: {info[key]} became {out[key]}")
@@ -418,12 +484,17 @@ def grade_file(src, dest, tables, tmp):
         problems.append(f"{out['bytes']} bytes, over the 1 MB goal")
     if after["failing_frames"]:
         problems.append(f"{after['failing_frames']} frame(s) fail the raster test, first {after['first_failing']}")
+    alt_summary = summary(alt_stats, px)
+    if alt_summary["failing_frames"]:
+        problems.append(f"{alt_summary['failing_frames']} frame(s) fail the raster test decoded as {alt}, first "
+                        f"{alt_summary['first_failing']}")
     if not all(c["agrees"] for c in [before["check_ink"]] + after["check_ink"]):
         problems.append("check_ink.measure disagrees with the fast path")
-    alt_summary = summary(alt_stats, px)
     del alt_summary["per_frame"]
-    entry = {"source": info, "before": before, "toe_moved": {"mean_px": round(statistics.mean(moved)), "max_px": max(moved),
+    entry = {"mode": "grade" if curve else "convert", "source": info, "before": before, "toe_moved": {"mean_px": round(statistics.mean(moved)), "max_px": max(moved),
                                                              "share": f"{sum(moved) / (px * len(moved)):.2%}"},
+             "headroom": {"target_L": round(tables.floor_fn.L + HEADROOM, 4), "raised_px": raised,
+                          "share": f"{raised / (px * len(moved)):.2%}", "darkest_L": darkest},
              "rounds": rounds, "after": after, "alt_matrix": dict(alt_summary, matrix=alt), "output": out,
              "luma": {"before": luma(src), "after": luma(dest)}, "problems": problems}
     if info["codec"] == "h264":
@@ -433,7 +504,7 @@ def grade_file(src, dest, tables, tmp):
 
 def grade_all(out_dir, names, tables):
     os.makedirs(out_dir, exist_ok=True)
-    report = {"tool": "tools/grade_clips.py", "decision": 99, "commit": os.environ.get("GITHUB_SHA"),
+    report = {"tool": "tools/grade_clips.py", "decisions": [99, 93], "commit": os.environ.get("GITHUB_SHA"),
               "run": (f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}/actions/runs/"
                       f"{os.environ['GITHUB_RUN_ID']}") if os.environ.get("GITHUB_RUN_ID") else None,
               "versions": versions(), "clips": {}}
@@ -441,15 +512,21 @@ def grade_all(out_dir, names, tables):
     for name in names:
         with open(os.path.join(CLIPS, f"{name}.json"), encoding="utf-8") as fh:
             record = json.load(fh)
-        if "grade" in record:
-            print(f"grade_clips: {name}: the record says it is graded already; grade from the export instead")
-            return 2
+        mode = "convert" if "grade" in record else "grade"
+        if record.get("grade", {}).get("matrix") == SHIP_COLOR["color_space"]:
+            print(f"grade_clips: {name}: graded in BT.709 already; skipped. A new grade starts from the export")
+            continue
         still = os.path.join(ROOT, record["still"])
         from PIL import Image
         with Image.open(still) as img:
+            img = img.convert("RGBA")
+            if record.get("ground"):  # a crest loop's still is the crest on its ground (decision 93)
+                ground = Image.new("RGBA", img.size, check_ink.hex_rgb(record["ground"].lstrip("#")) + (255,))
+                ground.alpha_composite(img)
+                img = ground
             m = check_ink.measure(img.convert("RGB"), tables.floor_fn)
-        clip = {"still": {"path": record["still"], "sha256": sha(still), "under_px": m["under"], "patch_px": m["patch"]},
-                "files": {}}
+        clip = {"mode": mode, "still": {"path": record["still"], "sha256": sha(still), "under_px": m["under"],
+                                        "patch_px": m["patch"], "ground": record.get("ground")}, "files": {}}
         for ext in ("mp4", "webm"):
             fname = f"{name}.{ext}"
             src = os.path.join(CLIPS, fname)
@@ -457,10 +534,10 @@ def grade_all(out_dir, names, tables):
                 print(f"grade_clips: {fname} is not the file its record lists; grade from the export instead")
                 return 2
             with tempfile.TemporaryDirectory() as tmp:
-                entry = grade_file(src, os.path.join(out_dir, fname), tables, tmp)
+                entry = grade_file(src, os.path.join(out_dir, fname), tables, tmp, curve=mode == "grade")
             clip["files"][fname] = entry
             b, a = entry["before"], entry["after"]
-            print(f"grade_clips: {fname}: {a['frames']} frames; worst frame {b['worst_under']} under the floor "
+            print(f"grade_clips: {fname} ({mode}): {a['frames']} frames; worst frame {b['worst_under']} under the floor "
                   f"(patch {b['worst_patch_px']} px) before, {a['worst_under']} (patch {a['worst_patch_px']} px) after; "
                   f"{len(entry['rounds'])} round(s); {entry['source']['bytes']} to {entry['output']['bytes']} bytes"
                   + ("; " + "; ".join(entry["problems"]) if entry["problems"] else ""), flush=True)
@@ -485,15 +562,21 @@ def versions():
 # Check, records, self-test.
 
 def check(paths, tables):
+    """Every frame of each file, decoded as BT.709 and as BT.601 (TESTED); a file not tagged SHIP_COLOR fails."""
     bad = 0
     for path in paths:
         info = probe(path)
-        stats, _ = frame_stats(decode(path, info), tables)
-        s = summary(stats, info["width"] * info["height"])
-        bad += bool(s["failing_frames"])
-        print(f"grade_clips --check: {os.path.relpath(path, ROOT)}: {s['frames']} frames, worst {s['worst_under']} under "
-              f"the floor (frame {s['worst_under_frame']}), largest patch {s['worst_patch_px']} px: "
-              + ("pass" if not s["failing_frames"] else f"FAIL in {s['failing_frames']} frame(s)"))
+        rel, failed = os.path.relpath(path, ROOT), info["color"] != SHIP_COLOR
+        if failed:
+            print(f"grade_clips --check: {rel}: tagged {info['color']}, not BT.709 limited range: FAIL")
+        for mat in TESTED:
+            stats, _ = frame_stats(decode(path, info, mat), tables)
+            s = summary(stats, info["width"] * info["height"])
+            failed |= bool(s["failing_frames"])
+            print(f"grade_clips --check: {rel} as {mat}: {s['frames']} frames, worst {s['worst_under']} under the floor "
+                  f"(frame {s['worst_under_frame']}), largest patch {s['worst_patch_px']} px: "
+                  + ("pass" if not s["failing_frames"] else f"FAIL in {s['failing_frames']} frame(s)"))
+        bad += failed
     print(f"grade_clips --check: {len(paths)} clip file(s), {bad} failing")
     return 1 if bad else 0
 
@@ -501,6 +584,9 @@ def check(paths, tables):
 def write_records(report_path):
     with open(report_path, encoding="utf-8") as fh:
         report = json.load(fh)
+    if not report.get("pass"):
+        print("grade_clips --records: the report did not pass; no record written")
+        return 2
     for name, clip in report["clips"].items():
         path = os.path.join(CLIPS, f"{name}.json")
         with open(path, encoding="utf-8") as fh:
@@ -511,15 +597,25 @@ def write_records(report_path):
                 print(f"grade_clips --records: dist/clips/{fname} is not the report's file; copy the artifact first")
                 return 2
             rec["files"][fname].update({"bytes": o["bytes"], "seconds": o["seconds"], "size": f"{o['width']}x{o['height']}",
-                                        "streams": o["streams"], "comment": o["tags"].get("comment"), "sha256": o["sha256"]})
+                                        "streams": o["streams"], "comment": o["tags"].get("comment"), "color": o["color"],
+                                        "sha256": o["sha256"]})
             if "seam" in r:
                 rec["seam"] = r["seam"]["after"]
         rec["still_sha256"] = sha(os.path.join(ROOT, rec["still"]))
-        grade_note = {"how": "the navy point (decision 82) on every frame, settled, then every frame tested as shipped "
-                             "(decision 99); the seam is measured again on the graded MP4", "tool": "tools/grade_clips.py",
+        how = ("the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested "
+               "as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4")
+        if clip.get("mode") == "convert":
+            how = (f"graded in BT.601 by {rec['grade']['run']} (decision 99), then converted to BT.709 with no second "
+                   "curve, given the headroom and settled again, every frame tested under BT.709 and BT.601 (decision "
+                   "93); the seam is measured again on the converted MP4")
+        grade_note = {"how": how, "tool": "tools/grade_clips.py", "matrix": SHIP_COLOR["color_space"],
+                      "tested_as": list(TESTED),
                       "run": report["run"], "from_sha256": {f: r["source"]["sha256"] for f, r in clip["files"].items()},
+                      "headroom": {f: r["headroom"] for f, r in clip["files"].items()},
                       "settle_rounds": {f: len(r["rounds"]) for f, r in clip["files"].items()},
-                      "worst_frame": {f: {"under": r["after"]["worst_under"], "patch_px": r["after"]["worst_patch_px"]}
+                      "worst_frame": {f: {"under": r["after"]["worst_under"], "patch_px": r["after"]["worst_patch_px"],
+                                          "under_bt601": r["alt_matrix"]["worst_under"],
+                                          "patch_px_bt601": r["alt_matrix"]["worst_patch_px"]}
                                       for f, r in clip["files"].items()}}
         rec = {**{k: v for k, v in rec.items() if k not in ("grade", "files")}, "grade": grade_note, "files": rec["files"]}
         with open(path, "w", encoding="utf-8") as fh:
@@ -570,6 +666,8 @@ def self_test():
     if [tuple(p) for p in work[bad].tolist()] != want or (work[~bad] != before[~bad]).any():
         errors.append("lift_pixels without the spread differs from navy_point.lift")
     errors += _spread_tests(tables)
+    errors += _darker_tests(tables)
+    errors += _headroom_tests(tables)
     for rgb in colors[:3000]:
         L, a, b, _ = (float(v[0]) for v in oklab(np.array([_pack1(rgb)]), tables.lin))
         back = tuple(oklab_to_rgb(np.array([L]), np.array([a]), np.array([b]))[0].tolist())
@@ -616,10 +714,37 @@ def _spread_tests(tables):
     return errors[:5]
 
 
+def _darker_tests(tables):
+    """Two decodes of a 2 x 2 frame: a pixel bad in either takes the darker decode; a pixel bad in neither keeps the first."""
+    import numpy as np
+    errors = []
+    dark, light = np.zeros((1, 2, 2, 3), np.uint8), np.full((1, 2, 2, 3), 40, np.uint8)
+    dark[...] = (0, 10, 60)
+    bad_a, bad_b = np.zeros((1, 2, 2), bool), np.zeros((1, 2, 2), bool)
+    bad_a[0, 0, 0], bad_b[0, 1, 1] = True, True
+    dec, bad = darker([light, dark], [bad_a, bad_b], tables.lin)
+    if not (bad_a | bad_b).tolist() == bad.tolist() or tuple(dec[0, 0, 0]) != (0, 10, 60) or tuple(dec[0, 0, 1]) != (40, 40, 40):
+        errors.append("darker: the union of bad pixels should take the darker decode, others stay the first")
+    return errors
+
+
+def _headroom_tests(tables):
+    """A navy pixel at the floor is raised to within 0.003 of the floor's L + HEADROOM; a lighter pixel is left."""
+    import numpy as np
+    f = np.array([[[[0, 25, 112], [120, 140, 200]]]], np.uint8)
+    raised, darkest = headroom(f, tables)
+    L = oklab(pack(f[0, 0]), tables.lin)[0]
+    if raised != 1 or tuple(f[0, 0, 1]) != (120, 140, 200) or abs(L[0] - (tables.floor_fn.L + HEADROOM)) > 0.003:
+        return [f"headroom: raised {raised}, L {L.tolist()}, should be 1 pixel at {tables.floor_fn.L + HEADROOM:.4f}"]
+    return []
+
+
 def _clip_tests(tables):
     """A 12-frame synthetic clip in each codec, harsher than a painting: a black block moving across a bright gradient
-    beside fine yellow stripes. It must keep its frames, size and tags through the encode; every frame fails before;
-    the settle must leave fewer pixels under the floor than its first encode; and check_ink.measure must agree."""
+    beside fine yellow stripes. It must keep its frames, size and tags through the encode, and come out tagged BT.709
+    (decision 93); every frame fails before; the settle must leave fewer pixels under the floor than its first encode;
+    and check_ink.measure must agree. Then the conversion: a BT.601 file like decision 99's, already graded, must come
+    out tagged BT.709 with no pixel curved a second time."""
     import numpy as np
     errors = []
     h, w, n = 128, 256, 12
@@ -641,6 +766,8 @@ def _clip_tests(tables):
             first = decode(src, got)
             if (len(first), got["width"], got["height"], got["tags"].get("comment")) != (n, w, h, "AI-made: self-test"):
                 errors.append(f"{codec}: round trip gave {len(first)} frames, {got['width']}x{got['height']}, {got['tags']}")
+            if got["color"] != SHIP_COLOR:
+                errors.append(f"{codec}: the encode is tagged {got['color']}, not {SHIP_COLOR}")
             entry = grade_file(src, os.path.join(tmp, "out" + ext), tables, tmp)
             rounds, after = entry["rounds"], entry["after"]
             total = sum(u for u, _ in after["per_frame"])
@@ -654,6 +781,17 @@ def _clip_tests(tables):
                 errors.append(f"{codec}: check_ink.measure disagrees with the fast path")
             if [p for p in entry["problems"] if "raster test" not in p]:
                 errors.append(f"{codec}: {entry['problems']}")
+            if entry["output"]["color"] != SHIP_COLOR or "bt601" not in str(entry["alt_matrix"].get("matrix")):
+                errors.append(f"{codec}: graded file tagged {entry['output']['color']}, alternate {entry['alt_matrix']}")
+            old = os.path.join(tmp, "bt601" + ext)
+            encode(grade(frames, tables), info, old, color={"color_space": "bt470bg", "color_range": "tv",
+                                                              "color_primaries": "bt470bg", "color_transfer": "smpte170m"})
+            if probe(old)["color"]["color_space"] != "bt470bg":
+                errors.append(f"{codec}: the BT.601 sample is tagged {probe(old)['color']}")
+            conv = grade_file(old, os.path.join(tmp, "conv" + ext), tables, tmp, curve=False)
+            if conv["mode"] != "convert" or conv["toe_moved"]["max_px"] or conv["output"]["color"] != SHIP_COLOR:
+                errors.append(f"{codec}: conversion gave mode {conv['mode']}, {conv['toe_moved']} moved by a curve, "
+                              f"tagged {conv['output']['color']}")
     return errors
 
 
@@ -682,6 +820,9 @@ def main(argv):
     if args[0] == "--check":
         paths = args[1:] or sorted(os.path.join(CLIPS, f) for f in os.listdir(CLIPS)
                                    if os.path.splitext(f)[1] in check_ink.VIDEO_EXTS)
+        if not paths:
+            print("grade_clips --check: no clip files to check")
+            return 1
         if not have_ffmpeg():
             print(f"grade_clips --check: no ffmpeg here (it runs where CI is set); could not check {len(paths)} clip file(s)")
             return 3

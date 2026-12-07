@@ -40,8 +40,9 @@ run python3 -I tools/photo_grade.py --check
 run python3 -I tools/check_glb.py --self-test
 run python3 -I tools/check_glb.py
 # The clips (decision 99): the clip grade's tables against navy_point and check_ink, then the raster test on every
-# frame of dist/clips/. Needs numpy and Pillow; the frames also need ffmpeg, used only where CI is set, so on the Mac
-# and on runners without ffmpeg the check exits 3, a note. cloud-test's clip-check runs it with ffmpeg.
+# frame of dist/clips/, decoded as BT.709 and as BT.601 (decision 93). Needs numpy and Pillow; the frames also need
+# ffmpeg, used only where CI is set, so on the Mac and on runners without ffmpeg the check exits 3, a note. With ffmpeg
+# it runs in .github/workflows/clip-check.yml on every pull request that changes a clip, and on a cloud-test dispatch.
 run python3 -I tools/grade_clips.py --self-test
 run python3 -I tools/grade_clips.py --check
 # The rendered audit's judge (U14), which reuses check_ink's rules. The browser half runs in the cloud only:

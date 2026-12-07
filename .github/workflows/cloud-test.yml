@@ -54,4 +54,4 @@ jobs:
       # No node-version: the runner's own Node serves every entry, and the one package.json, tools/render-audit's,
       # is installed by its own entry's npm ci. python is set because grade-clips and clip-check install
       # tools/requirements.txt (decision 99); the shared workflow needs it whenever an entry has pip requirements.
-      python: "3.15"
+      python: "3.15.2"
