@@ -49,7 +49,7 @@ jobs:
     uses: Colorado-Startups/.github/.github/workflows/cloud-test.yml@3237ce8e8c0ec337123fd2d4a0d17476caf887b1 # Colorado-Startups/.github main, PR #4's squash merge (2026-11-02)
     with:
       ref: ${{ inputs.ref }}
-      script: ${{ inputs.script || 'verify' }}
+      script: ${{ inputs.script || 'templates' }}
       shards: ${{ inputs.shards || '1' }}
       # No node-version: the runner's own Node serves every entry, and the one package.json, tools/render-audit's,
       # is installed by its own entry's npm ci. python is set because grade-clips and clip-check install
