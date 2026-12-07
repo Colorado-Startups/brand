@@ -635,6 +635,32 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - `templates/build.py` `square()` composites the transparent `dist/logo/emblem-1024.png` (decision 88) centered at 78% onto plain `#FFFFFF` with premultiplied RGBA resizing, replacing the old opaque dark ground read from pixel `(8, 8)`.
     - `name()` drop shadow moves from near-black `(0, 10, 40, 200)` to navy floor `BLUE + (200,)`; `tools/navy_point.py` grades `dist/templates/square-512.png` and `dist/templates/linkedin-cover-1128x191.png` so `tools/check_ink.py --raster --dir dist/templates --block` exits 0 with 0 findings.
     - Reverse: revert the commit and restore previous `dist/templates/`.
+97. **2026-12-07, Claude (unit U27), under decision 4. Partner and sponsor lockups, and the partner-logo rule in data.** Builds on decisions 75 and 98 (an outside logo is shown as sent) and the S2 lockup spec in `data/architecture.yaml`. Plan section 4 ("Partner and sponsor co-branding") and section 12, row U27. Evidence: `docs/brand-update/units/U27.md`. Issue brand#86.
+
+    ![The rule in one picture: clear space, measures, order and every logo box](dist/lockups/partner-lockup-rule-1920x1080.png)
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | x is the crest's drawn height, read where alpha is over 24, so its faint gold glow is left out. Every lockup size is a number in x | `templates/lockups.py` `marks()`; `data/architecture.yaml` `lockups.primary.sizes` | The glow is a halo, not the crest. Measured with it, the visible crest falls short of x | Measure the whole file |
+    | The Colorado Startups lockup: crest x, wordmark ½x, ¼x between, ½x clear space on every side of any lockup | `lockups.primary.sizes` | The divider's gap is already ½x (S2), so one number spaces the whole piece | Edit `primary.sizes` |
+    | The S2 divider in numbers: stroke x ÷ 32 and never under 1 px, x long, ½x each side, the rule role | `lockups.sponsor.divider` | S2 wrote it in words; the builder reads numbers | Edit `divider` |
+    | Each logo box gets a width, three times its height: presenting ¾x by 2¼x, supporting 0.6x by 1.8x, community ½x by 1½x. Co-host is x by 4½x | `sponsor.tiers`, `co-host.sizes` | A height cap alone lets a wide wordmark outweigh the lockup. A co-host box about as wide as the Colorado Startups lockup keeps the two equal | Edit the tiers |
+    | A partner's logo sits on a white plate, x ÷ 16 round its box, corners x ÷ 32 | `lockups.partner-logo.plate` | Plan section 6 puts an outside logo on white. A plate of x ÷ 8 ran into the label (cloud run 47922914978) | Edit `plate` |
+    | The label: Atkinson Hyperlegible at 0.16x in the text-dim role, 0.08x above the plate, measured from the font's ascent and descent | `sponsor.label_type` | Core type; the gap holds for any label wording | Edit `label_type` |
+    | The partner slot ships empty: a surface tint, a dashed border role outline and the words "Sponsor logo" or "Partner logo". No partner's logo ships | `templates/lockups.py` `draw()` | Trademark law: a logo needs its owner's permission. So no third-party-logo row is needed in `tools/check_ink_exempt.json` | None |
+    | `fill` puts the owner's file in a slot as sent. It trims fully clear margins only, fits and centers the logo, and flags a logo scaled up past its file. A group row takes two logos or more | `lockups.py fill` | Decisions 75 and 98: scaled, never recolored, regraded or cropped. Community sponsors are never one to one (S2) | None |
+    | One file per lockup: presenting side by side and stacked, supporting, community as a group row of four, co-host. Each at x = 200 px, its clear space as a clear margin. Plus one 1920 × 1080 picture of the rule for the guide | `dist/lockups/` | Paul, 2026-12-07: one version per asset. A margin in the file keeps the clear space when it is placed edge to edge | Edit `KINDS` |
+    | Composited with Pillow from the shipped crest and wordmark. No model call | `lockups.py` | The plan names no render for U27 | None |
+    | The build runs on a hosted runner, as script `lockups`; `verify.sh` runs `--self-test` and `--check`, and `--check` passes a file when at most 0.1% of pixels move more than 8 levels | `.github/cloud-test.json` (PR #193), `tools/verify.sh` | The Mac has no Pillow; `build.same_png`'s tolerance, as for the templates (decision 102) | Delete the entry |
+
+    | Measured | Result |
+    |---|---|
+    | `lockups.py --self-test` on a hosted runner ([run 47924038889](https://github.com/Colorado-Startups/brand/actions/runs/47924038889)) | PASS: fit, order, label clear of the plate, exact clear space, divider at least 1 px at x = 16, the floor, a black logo kept black |
+    | The build, same run | 6 PNGs (146 to 168 KB) and `slots.json` |
+    | `build_guide_data.py --check` | `dist/brand.json` gains 7 download rows and nothing else |
+
+    - Not here: the guide's page for the lockups (U30 owns `guide/`). The raster gate and `--check` run in the PR's CI.
+    - Reverse: revert this decision's PR.
 98. **2026-11-28, Paul. Photos of real people and outside logos are kept as they are.** Paul saw the Mae Jemison portrait graded (decision 82's test set) in the brand update's orchestrator chat. He then said that black is banned in text, in website design and in any image we design and make. An outside third-party logo or a picture of a person is kept as it is.
     - So a photograph of a real person is never regraded. This replaces the plan's default that black hair turns slate navy, and its navy duotones for grayscale portraits (`docs/brand-update-plan.md` section 6 and its open question on portraits). It answers decision 82's step "Paul sees one graded portrait".
     - Decision 75's exception widens from partner logos to every outside third-party logo, shown as sent.
@@ -849,6 +875,67 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | `places-v2` dropped from the render queue | `art/render-queue.yaml` | The Solarpunk pass replaces it | Restore the row |
 
     - Measured: 7 FIBO calls of the 9 allowed (2 a city and 1 rejected style-reference test), each with attribution 200; raster test 0 findings on all three shipped files; ZeroGPU minutes are in the evidence file.
+    - Reverse: revert this decision's PR.
+
+111. **2026-12-07, Paul. No A/B testing: Claude picks one version of each asset and ships it.** Paul, in the orchestrator chat, after the region painting sheet: "Stop doing A/B testing just pick the one and go. You're wasting credits by A/B testing. Get everything up then we will cahnge from there." Recorded by Claude (orchestrator).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | One render per asset. A retry only when a hard check fails: raster gate, sacred rule, franchise gate, unreadable at 32 px | Every worker brief; the render tools | Paul's words above | Paul asks for options again |
+    | Claude picks every final and ships it; no pick sheets for Paul. This ends the "Paul picks every final" line of decision 105 | `docs/brand-update-plan.md` | Same | Same |
+    | Paul changes an asset once it is live | The guide | "Get everything up then we will cahnge from there." | |
+    | Paul still answers money, downloads and sign-ins | House rules | `~/.claude/rules/delegation.md` | |
+    | U26b added: templates for the three new regions and a rebuild for Alpenglow ink | Plan, progress, board 5 | The asset matrix's Templates column (decision 105) | Fold back into U26 |
+    | Numbers reserved: 112 U26b, 113 fix sweep, 114 CI gates, 115 U30, 116 U31 | `docs/brand-update/progress.md` | Workers run in parallel | |
+
+    - Measured: units 29 done, 8 doing, 9 to do of 46, read from the plan's unit table on 2026-12-07.
+
+112. **2026-12-07, Claude (unit U26b), under decision 4, applying decisions 91, 105, 106, 107 and 109. The templates in all six regions, each with its crest and its painting, rebuilt for Alpenglow.** Extends decision 102. Fixes brand#185 and the templates line of brand#186.
+
+    ![Each region's social landscape, event poster and member badge](docs/brand-update/units/U26b-sheet.png)
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Outdoor Mesa, Aerospace Ridge and Bioscience Basin get the full region set: 11 templates each, plus a title and closing slide. 39 new files; 103 in `dist/templates/` | `build.py` `REGIONS`, `kit.yaml` `crest_slot`, `templates` | Decision 105: six regions, each with its templates | Drop the three from `REGIONS` and `kit.yaml` |
+    | Every region piece shows its own painting from `dist/regions/` (decision 91), cropped so its creature stays in view. Statewide keeps Golden (decision 101) | `kit.yaml` `art` | One rule for six regions. The city paintings (Denver, Fort Collins) belong to the cities now (decision 110) | Point `art` back at `places/` |
+    | Space Peak shows its painting too. It is Cheyenne Mountain; Tava never appears | same | Decision 102 showed its crest only because the old painting repainted Pikes Peak | Set its `file` to null |
+    | A region with no site yet (the three new ones) points to coloradostartups.org, with no joint line and no QR code | `Region`, `Brand.sites` | Decision 76 puts the joint line on region sites; decision 109 gives these none yet | A site in `data/architecture.yaml` and a rebuild adds both |
+    | The swag sheet's stickers: two columns, seven crests, each in an 8 px clear margin | `swag_sheet()` | One column held four. The die-cut edge stopped square at the wing tips | Restore one column |
+    | The diff runs every test and reports each: XMP, density, then pixels. A self-test case holds it | `same_png()` | brand#185: it returned at "XMP differs", so run 47894452457 never compared the 40 files' pixels | Revert the hunk |
+
+    | Measured | Result |
+    |---|---|
+    | Why the diff stopped | The crests (#169, #184) and the region inks (#181) changed the inputs; `same_png()` returned on the first test that failed. With the fix, the old files show 2,601 to 489,596 px moved each |
+    | Fusion Canyon's slot ink in `slots.json` | `#9A4901` in 10 entries; `#C3002F` now marks Aerospace Ridge only (its Red Rocks ink) |
+    | `templates/build.py --self-test`; `--check` on the Mac (Pillow 13.0.0 under `uv run --with-requirements tools/requirements.txt`) | PASS; 103 files, 0 differ |
+    | `check_ink.py --raster --block` on `dist/templates/` and the sheet | 0 findings |
+
+    - Built on the Mac in 22 s: the cloud-test allowlist is read from main, and its `templates` entry diffs but returns no files. The cloud `templates` diff proves the committed files.
+
+114. **2026-12-07, Claude (S10, Tooling and gates), under decision 4. The rendered audit builds and walks the Quality and Process pages and reads every iframe; blocking waits for the Process page.** Issues #130, #98, #170 and #172; reserved by decision 111.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Build `quality/dist/` before the audit with the Git Crafter pages action's own steps in mode all, at the commit and with the inputs `pages.yml` names, read from `pages.yml` | `tools/render-audit/audit.mjs` `buildQuality` | The audit walked 4 of the 6 pages `pages.yml` publishes (#130) | Restore the empty folder and its note |
+    | The step is read wherever `uses:` and `with:` sit in it, quoted values unquoted. `pages` is checked as the action checks it: a block scalar or an unknown page stops the run at exit 3 | `audit.mjs` `gitCrafterStep` | Review of #200: a value the reader misread built the wrong pages with no error | Read `uses:` as the first key only |
+    | A page that did not load, or a walk pass that failed in the page or a frame, makes the run exit 3, "could not check". It was a note, so `--block` could pass a page it never read | `audit.mjs` `verdict` | Review of #200 | Make it a note again |
+    | In `audit.mjs`, not in the `before` list of `.github/cloud-test.json` | Same | The shared workflow reads that list from `main` on every dispatch, so a branch can test only code | Move the steps to the entry |
+    | No token: the metrics that read GitHub's API read "could not check", and the collect's gate exit (3) is a note | Same | The shared cloud-test workflow passes no token to the run step. Both pages build and draw every panel either way | Pass `GH_TOKEN` to the run |
+    | A frames pass: each iframe, nested ones too, walked light and dark, focused, its dialogs and canvases read. No clicks inside a frame | `audit.mjs` `frames`; `fixtures/bad.html` | #98. A click there could navigate the frame | Delete the pass and its sample |
+    | What the audit cannot reach, listed with what covers it instead: closed shadow roots, `:hover`, `::selection`, `::first-line`, scrollbars, clicks in frames | `tools/README.md` | #98 | Delete the table |
+    | The Quality page's tap flash is navy at 14%, and an SVG `<use>` fills with `currentColor` | `tools/build_exports.py`; `dist/quality-tokens.css` | They were its 24 findings: browser defaults, set as decision 103 set the guide's | Delete the two lines |
+    | `--block` stays off | `.github/cloud-test.json` unchanged | `quality/process.html` holds every remaining finding. Git Crafter's `pages/build.mjs` inlines its own `tokens.css` and never reads `tokens_css`, at the pin `feedd40` and on its `main` at `0719662`. #196 carries the fix and the switch | Add `--block` once #196 closes |
+    | One whole QR matrix pinned as a sha256 | `templates/qr.py --self-test` | #170. macOS CoreImage drew the same 29 by 29 modules and read the text back: version 3, level M, mask 2. Each of the other 7 masks gives another hash | Delete the vector |
+    | The plan exemption covers one file | `tools/check_ink_exempt.json` | #172: `docs/brand-update/plan-r4.md` alone holds the heading | Restore the glob |
+    | The Voice dial fallback from #98 moves to #197 | Issue #197 | #98 closes with this decision | |
+
+    | Rendered audit | Run | Pages | Findings | Raster files over |
+    |---|---|---|---|---|
+    | Before, `main` | [47877067322](https://github.com/Colorado-Startups/brand/actions/runs/47877067322) | 4; quality pages skipped | 0 | 0 |
+    | Quality pages built | [47921470174](https://github.com/Colorado-Startups/brand/actions/runs/47921470174) | 6 | 718: process 694, quality 24 | 6, all process |
+    | After | [47922527307](https://github.com/Colorado-Startups/brand/actions/runs/47922527307) | 6 | 694, all process | 6, all process |
+
+    - Measured: self-test 19 bad samples caught, the iframe one included, and 1 clean page; `check_ink.py --check-exempt` 7 rows, 0 stale; `qr.py --self-test` PASS.
     - Reverse: revert this decision's PR.
 
 116. **2026-12-07, Claude (unit U31), under decision 4. Three kits on every release, built from `dist/` by one tool.** Carries out plan-r4 deliverables 23 and 27 (#89).
