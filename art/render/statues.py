@@ -12,6 +12,10 @@ gradio_client==2.7.2 --with pillow python3:
   R art/render/statues.py render --symbols all --seed 9     one call a symbol -> art/render/out/statue-<symbol>-<seed>.png
   R art/render/statues.py grade                             navy point on each still -> art/render/out/statue-<symbol>-meshy.png
   R art/render/statues.py posters                           the graded stills, 512 px -> dist/3d/<symbol>-poster.jpg
+Then, by hand in Meshy's web app, each graded still: High Detail, Meshy 7.5 Flagship, Standard, texture on, Image
+Enhancement off, License Private (30 credits); Remesh, Fixed 30K, Triangle (free); download as glb into its own new folder.
+  uv run --no-project --with pillow python3 -I art/render/statues.py ship --symbol S --glb PATH
+                                                            maps to 1024 px, navy point -> dist/3d/<symbol>.glb, checked
 """
 import json, pathlib, subprocess, sys
 
@@ -160,7 +164,8 @@ def posters(picks: str = ""):
 
 
 TEX_MAX = 1024  # a goal: 1024 px maps keep a model a few MB for a web page; Meshy's 2K and 4K maps are for close-ups
-MESHY = "Meshy image to 3D, web app, Pro plan"
+MESHY = ("Meshy image to 3D (web app, Pro plan): Meshy 7.5 Flagship, High Detail, Standard resolution; Meshy 7 texture, "
+         "2K; Remesh to 30,000 triangles")
 
 
 def ship(symbol: str, glb: str, tex: str = str(TEX_MAX)):
