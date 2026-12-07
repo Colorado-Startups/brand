@@ -41,7 +41,7 @@
      "creator": "Jamesmartin111", "credit_line": "Photo: Jamesmartin111, own work, Wikimedia Commons",
      "licence": "cc0", "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
      "licence_evidence": "Commons template CC0 1.0; own work taken 2020-02-23",
-     "width": 3679, "height": 2812, "bytes": 2718570, "bytes_from": "api", "people": false, "sacred": false,
+     "width": 3679, "height": 2812, "bytes": 2718570, "bytes_from": "head", "people": false, "sacred": false,
      "people_check": "a trail in snow, so look for a hiker when approving"},
     {"id": "cheyenne-mountain", "region": "space-peak", "shot": "SP-01", "place": "Cheyenne Mountain, Colorado Springs",
      "source_page": "https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg",
