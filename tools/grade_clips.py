@@ -72,9 +72,12 @@ NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this
 # kept moving frames that already passed (photonics.webm: 6 failing at round 5, 9 at round 10, actions/runs/46190480691),
 # so only the frames that fail are settled, as the unit's brief says. That left photonics.webm with 1 failing frame at
 # round 10 (actions/runs/46191398103; failing frames by round 8, 4, 7, 3, 3, 1), so a clip gets ROUNDS encodes, not
-# navy_point's 6, and the settle stops at the first round in which every frame passes the raster test.
+# navy_point's 6, and the settle stops at the first round in which every frame passes the raster test. Testing under
+# BT.601 too (decision 93) takes more: with 16, crest-master.webm ended with 3 frames failing under BT.601 (49, 43, 47
+# ... 4, 1, 3 by round) and photonics.webm with 1 under each (actions/runs/47925116538). The settle only lifts, so the
+# count falls over the rounds; ROUNDS is 32, and a clip that passes sooner stops sooner.
 SPREAD = 2
-ROUNDS = 16
+ROUNDS = 32
 # Headroom (decision 93). A BT.709 file decoded as BT.601 shows navy 0.009 darker in OKLab L, more than the floor's
 # 0.007 slack, so a pixel graded to the floor fails the second matrix before the codec moves it at all. With only the
 # settle, photonics.webm still had 11 failing frames after 16 rounds and space.webm 3 (actions/runs/47922939467). So
