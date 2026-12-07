@@ -737,31 +737,34 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Reverse: revert this decision's PR.
 
-107. **2026-12-07, Claude (unit U21b), under decision 4, applying decisions 70, 88, 89, 105 and 106. The three new region crests on light grounds; two finalists per region for Paul's pick.** Evidence: `docs/brand-update/units/U21b.md`; sheets in `docs/brand-update/units/U21b-sheets/`.
+107. **2026-12-07, Claude (unit U21b), under decision 4, applying decisions 70, 88, 89, 105 and 106. The three new region crests on light grounds, one per region, picked and shipped.** Evidence: `docs/brand-update/units/U21b.md`; sheets in `docs/brand-update/units/U21b-sheets/`.
+
+    - Paul's rule, in the orchestrator chat on 2026-12-07, relayed to this unit by the orchestrator: "Stop doing A/B testing just pick the one and go. You're wasting credits by A/B testing. Get everything up then we will cahnge from there."
 
     | Call | Where | Why | Reverse |
     |---|---|---|---|
     | Decision 89's method: each crest is a FIBO 2.0 edit of crest A, the field the region's glow, the charge its creature, the keyline its ink | `REGION_CREST_LIGHT`, `REGION_REFS` for `outdoor-mesa`, `aerospace-ridge`, `bioscience-basin` | One family with the three shipped crests | Drop the entries |
     | Sky Brachiosaur on Meadow glow `#75E07C`, keyline `#03791F`; Pegasus on Red Rocks glow `#FD7276`, keyline `#C3002F`; Dawn unicorn on Hanging Lake glow `#14DFE0`, keyline `#067272` | same | Decisions 105 and 106. The brachiosaur ties to Riggs Hill by Grand Junction, where the first Brachiosaurus was found in 1900 (`data/world.yaml` places) | Edit the texts |
     | Retries. Outdoor Mesa: one animal wholly inside the rim, thick navy outline, no grass. Aerospace Ridge: a smooth coral field with the contrail inside the rim; then coral by name, a margin inside the rim, no contrail. Bioscience Basin: the bright aqua glow, never a dark teal | `REGION_CREST_LIGHT2`, `REGION_CREST_LIGHT3`, `--ground light2`, `--ground light3` | Round 1: two of three brachiosaurs broke the rim, one with a second head and one on grass; the pegasus fields came back brick red (`#B33629` to `#E46B50`) and every contrail left the shield; the unicorn fields came back deep teal (`#046576` to `#098C91`) | Drop the retries |
-    | Finalists: legibility at 32 px first, then the field nearest the glow, then the charge inside the rim | `REGION_FINALISTS` | Decision 89's rule | Paul picks others from the region sheets |
-    | `sheet` and `finalists_board` read the unit and decision per region; `finalists-new` is the full sheet for the three | `REGION_UNIT`, `SHEETS`, `BOARD_REFS` | One code path for U21 and U21b | Delete the entries |
+    | One crest per region, Claude's pick, the 32 px read deciding | `REGION_FINALS`; `crest_export --picks outdoor-mesa=light-9,aerospace-ridge=light3-5,bioscience-basin=light-9` | Paul's rule above | Paul's word; `crest_export --picks <region>=<render>` ships another candidate |
+    | The region sheets show the shipped file and every candidate. No A/B pick board | `SHEETS`, `BOARD_REFS` | Paul's rule above | Restore from this decision's PR history |
 
-    | Region | A, recommended | B |
+    | Region | Shipped | Why it won at 32 px |
     |---|---|---|
-    | Outdoor Mesa | `light2-9`: the whole brachiosaur inside the rim, thick navy outline, one cloud; field `#7AB584`, navy on field 6.38:1 | `light-9`: the long neck rises over the rim into the sky; field `#67A96B` |
-    | Aerospace Ridge | `light3-5`: a large white pegasus leaping right on a coral field `#D45841`, all inside the rim; white on field 3.98:1 | `light2-5`: a deep red field `#AB1608` with a rainbow contrail inside the rim; white on field 7.37:1 |
-    | Bioscience Basin | `light2-5`: a rampant white unicorn on bright aqua `#6EEBE7`, the field nearest the glow; navy on field 10.70:1 | `light-9`: deep teal `#046576`, the strongest contrast; white on field 6.71:1 |
+    | Outdoor Mesa | `light-9`: the long neck rises past the rim into the sky; field `#67A96B`, navy on field 5.43:1 | The tall neck is the silhouette that reads as a brachiosaur; the whole-body retries blur into the green |
+    | Aerospace Ridge | `light3-5`: a white pegasus leaping right on coral `#D45841`, all inside the rim; white on field 3.98:1 | Clean white on coral; every contrail render muddles the horse |
+    | Bioscience Basin | `light-9`: a rearing white unicorn on deep teal `#046576`; white on field 6.71:1 | The strongest contrast. On the bright aqua retries the unicorn fades. The field sits nearer Hanging Lake ink `#067272` than its glow |
 
-    - Calls: 21, each attributed by Bria at 200: 9 in round 1, 9 in the `light2` retry, 3 in `light3`. Decision 105 allows 15 for the three crests, so this is 6 over. The brief's "Retries: at most 15 FIBO calls in total" was read as a cap on retries alone. Billed $0.
+    - Calls: 21, each attributed by Bria at 200: 9 in round 1, 9 in the `light2` retry, 3 in `light3`. Decision 105 allows 15 for the three crests, so this is 6 over. The brief's "Retries: at most 15 FIBO calls in total" was read as a cap on retries alone. Billed $0. Two of the three shipped crests are round 1 renders.
     - Ledger: `art/fibo-calls.yaml` 2026-12 from 15 to 36 of 1,950. The standing yes for FIBO (plan section 3): 48 of 162 used (U20 12, U21 15, U21b 21). Of decision 105's 42, 21 remain for U23's 18 and U34's 9.
     - Time, measured per call: 334.4 s, of which 122.7 s was Bria's VGL step and 211.7 s our Space. Batches ran 11:45:00 to 11:48:14, 11:49:36 to 11:51:47 and 11:53:14 to 11:54:02 MT.
     - Billing (huggingface.co/settings/billing, read in Chrome): 11:43 MT, ZeroGPU 5.6 of 40 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00. After round 1, 8.8 minutes. At 11:59 MT, after the retries, 11.4 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00. Other sessions share the account, so the 5.8 minutes is an upper bound for this unit.
     - Bria usage: the platform.bria.ai console was signed out in Chrome, so it was not read. The ledger and the 21 attribution responses stand in.
     - No Ute subject: no thunderbird, no Tava and no Ute story in the 7 new prompts or their 3 reference lines (decision 106).
-    - Raster test (decision 82): the raw renders are 1.45% to 6.60% under the floor, in the navy outlines. After the navy point all 21 candidates and the five sheets have 0 pixels under it.
-    - Not here: nothing goes to `dist/crests/` until Paul picks. Then `crest_export --picks <region>=<render>,...` writes the six files by decision 89's method, and `dist/brand.json` is rebuilt.
-    - Reverse: revert this decision's PR.
+    - Raster test (decision 82): the raw renders are 1.45% to 6.60% under the floor, in the navy outlines. After the navy point all 21 candidates and the three sheets have 0 pixels under it.
+    - Exported with `crest_export`: `dist/crests/<region>-1024.png` and `-512.png`, the white ground keyed out like decision 88's emblem (`key_white`, 50.2% to 61.1% transparent), the AI-made label in the XMP, then the navy point's toe on every file (12,798 to 73,213 px moved a file). Raster test, blocking: 0 px under the floor. `dist/brand.json` rebuilt.
+    - `data/world.yaml` crests (S2's file) still says the shipped crests sit on navy and that these three are to come: a `REQUEST:` to U33.
+    - Reverse: revert this decision's PR. `dist/crests/` loses the three new crests.
 
 109. **2026-12-07, Claude (unit U33), under decision 4. The three new regions in the data and the tokens.** Applies decisions 105 and 106 (#179).
 

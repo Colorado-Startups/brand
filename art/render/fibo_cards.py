@@ -16,8 +16,8 @@ which runs tools/navy_point.py last (decision 82).
 Region crests on light grounds (decision 89): R ... region_crest --seeds 5,9,13 (the light master crest, crest A, edited;
 `--ground navy` is decision 60's record), then R ... sheet --symbol <region> --dest docs/brand-update/units/U21-sheets. Paul's finals ship with R ... crest_export.
 The new regions (decision 107): R ... region_crest --regions outdoor-mesa,aerospace-ridge,bioscience-basin --ground light
-(retries light2, light3), then sheet --symbol <region> and --symbol finalists-new, and finalists_board --regions <the three>,
-all --dest docs/brand-update/units/U21b-sheets. Paul's picks ship with R ... crest_export --picks <region>=<render>,...
+(retries light2, light3); Claude's picks (REGION_FINALS) ship with R ... crest_export --picks <region>=<render>,..., then
+R ... sheet --symbol <region> --dest docs/brand-update/units/U21b-sheets.
 Raw renders and art/render/out/runs.json (every call's Bria attribution id and, since decision 88, its seconds) land in
 art/render/out/.
 """
@@ -1014,14 +1014,19 @@ REGION_REFS = {
 REGION_NAMES = {"photon-mountain": "Photon Mountain", "fusion-canyon": "Fusion Canyon", "space-peak": "Space Peak",
                 "outdoor-mesa": "Outdoor Mesa", "aerospace-ridge": "Aerospace Ridge", "bioscience-basin": "Bioscience Basin"}
 REGION_UNIT = {r: ("U21b", 107) if r in NEW_REGIONS else ("U21", 89) for r in REGION_NAMES}
-REGION_FINALISTS = {  # Claude's legibility-first picks (decisions 89, 107); Paul picked A, A, A for U21 (REGION_FINALS, below)
+REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul picked A, A, A (REGION_FINALS)
     "photon-mountain": ("crest-photon-mountain-light2-9", "crest-photon-mountain-light2-13"),
     "fusion-canyon": ("crest-fusion-canyon-light2-5", "crest-fusion-canyon-light-9"),
     "space-peak": ("crest-space-peak-light-13", "crest-space-peak-light-9"),
-    # U21b (decision 107): A is legible and inside the rim on the glow hue; B is the real alternative
-    "outdoor-mesa": ("crest-outdoor-mesa-light2-9", "crest-outdoor-mesa-light-9"),
-    "aerospace-ridge": ("crest-aerospace-ridge-light3-5", "crest-aerospace-ridge-light2-5"),
-    "bioscience-basin": ("crest-bioscience-basin-light2-5", "crest-bioscience-basin-light-9"),
+}
+REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 89)
+    "photon-mountain": "crest-photon-mountain-light2-9",
+    "fusion-canyon": "crest-fusion-canyon-light2-5",
+    "space-peak": "crest-space-peak-light-13",
+    # Claude's pick under Paul's rule of 2026-12-07, "just pick the one and go"; the 32 px read decides (decision 107)
+    "outdoor-mesa": "crest-outdoor-mesa-light-9",
+    "aerospace-ridge": "crest-aerospace-ridge-light3-5",
+    "bioscience-basin": "crest-bioscience-basin-light-9",
 }
 REGION_ROWS = {
     "light": "round 1, prompt light",
@@ -1037,22 +1042,20 @@ for _r, _name in REGION_NAMES.items():
     _unit, _dec = REGION_UNIT[_r]
     SHEETS[_r] = {
         "title": f"{_name} region crest on a light ground ({_unit}, decision {_dec})", "flat": False, "decision": _dec,
-        **({"shipped": MASTER_CREST, "shipped_note": " (crest A, the master crest every candidate edits)"} if _r in NEW_REGIONS
-           else {"shipped": f"dist/crests/{_r}-1024.png", "shipped_note": " (Paul's pick, finalist A, keyed)"}),
+        "shipped": f"dist/crests/{_r}-1024.png",
+        "shipped_note": " (Claude's pick, the 32 px read deciding, keyed)" if _r in NEW_REGIONS else " (Paul's pick, finalist A, keyed)",
         "rows": {f"crest-{_r}-light": REGION_ROWS["light"],
                  **{f"crest-{_r}-{g}": REGION_ROWS[g][_r] for g in ("light2", "light3") if _r in REGION_ROWS[g]}},
-        "finalists": dict(zip(REGION_FINALISTS.get(_r, ()), ("finalist A", "finalist B"))),
+        "finalists": {REGION_FINALS[_r]: "shipped"} if _r in NEW_REGIONS else dict(zip(REGION_FINALISTS[_r], ("finalist A", "finalist B"))),
         "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
         "refs": f"References named in the prompt (decision 70): {REGION_REFS[_r]}; {_FRAME_REFS}"}
-for _key, _regions in (("finalists", [r for r in REGION_NAMES if r not in NEW_REGIONS]), ("finalists-new", list(NEW_REGIONS))):
-    _unit, _dec = REGION_UNIT[_regions[0]]
-    SHEETS[_key] = {
-        "title": f"Region crest finalists, A and B per region, for Paul's pick ({_unit}, decision {_dec})", "flat": False,
-        "decision": _dec, "exact": True, "shipped": MASTER_CREST, "shipped_note": " (crest A, the master crest every candidate edits)",
-        "rows": {stem: f"{REGION_NAMES[r]} {ab}" for r in _regions for stem, ab in zip(REGION_FINALISTS.get(r, ()), "AB")},
-        "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
-        "refs": "References named in the prompts (decision 70): " + "; ".join(f"{REGION_NAMES[r]}, {REGION_REFS[r]}" for r in _regions)
-                + "; " + _FRAME_REFS}
+SHEETS["finalists"] = {
+    "title": "Region crest finalists, A and B per region, for Paul's pick (U21, decision 89)", "flat": False, "decision": 89,
+    "exact": True, "shipped": MASTER_CREST, "shipped_note": " (crest A, the master crest every candidate edits)",
+    "rows": {stem: f"{REGION_NAMES[r]} {ab}" for r in REGION_FINALISTS for stem, ab in zip(REGION_FINALISTS[r], "AB")},
+    "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
+    "refs": "References named in the prompts (decision 70): " + "; ".join(f"{REGION_NAMES[r]}, {REGION_REFS[r]}" for r in REGION_FINALISTS)
+            + "; " + _FRAME_REFS}
 
 
 @app.local_entrypoint()
@@ -1081,13 +1084,11 @@ def region_crest(regions: str = "photon-mountain,space-peak,fusion-canyon", seed
 BOARD_REFS = {  # the pick screen's one line of references (decision 70), per unit
     "U21": "References (decision 70): the Light Fury and Dragonflight's dragons; Al'ar of World of Warcraft; "
            "its Wildhammer gryphons with The Lord of the Rings' Great Eagles. Full sheets: finalists.jpg",
-    "U21b": "References (decision 70): Jurassic Park's Brachiosaurus and Un'Goro's dinosaurs; Pegasus of Disney's "
-            "Hercules; the Last Unicorn. World of Warcraft's style. Full sheets: finalists-new.jpg",
 }
 
 
 def finalists_board(dest: str = "docs/brand-update/units/U21-sheets", regions: str = "photon-mountain,fusion-canyon,space-peak"):
-    """<dest>/pick.png: one screen for Paul's pick (decision 89; decision 107 for the new regions). A row per region,
+    """<dest>/pick.png: one screen for Paul's pick (decision 89). A row per region,
     finalists A and B, each at 360 px with 48 and 32 px on white and on Bluebird mist; graded with the navy point, the
     board graded last."""
     from PIL import Image, ImageDraw, ImageFont
@@ -1135,16 +1136,9 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets", regions: s
     print("pick.png", board.size, (out / "pick.png").stat().st_size // 1024, "KB")
 
 
-REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 89)
-    "photon-mountain": "crest-photon-mountain-light2-9",
-    "fusion-canyon": "crest-fusion-canyon-light2-5",
-    "space-peak": "crest-space-peak-light-13",
-}
-
-
 def crest_export(picks: str = ""):
     """dist/crests/<region>-1024.png and -512.png. picks is <region>=<render>,..., e.g. photon-mountain=light2-9 for
-    out/crest-photon-mountain-light2-9.png; empty means Paul's finals, REGION_FINALS (decision 89). Each is keyed
+    out/crest-photon-mountain-light2-9.png; empty means every final in REGION_FINALS (decisions 89, 107). Each is keyed
     transparent like decision 88's emblem (key_white), the AI-made label rides in an XMP iTXt chunk, then
     tools/navy_point.py (the toe) runs on every file last and the raster test blocks (decision 82)."""
     import subprocess
