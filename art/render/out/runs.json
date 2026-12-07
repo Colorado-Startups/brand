@@ -147,5 +147,17 @@
 {"card": "boulder-qwen", "seed": 37, "mode": "solarpunk-qwen", "photo": "flatirons-2007-pd.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
 {"card": "golden-qwen", "seed": 11, "mode": "solarpunk-qwen", "photo": "table-mountains-golden-ccby.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
 {"card": "golden-qwen", "seed": 23, "mode": "solarpunk-qwen", "photo": "table-mountains-golden-ccby.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
-{"card": "golden-qwen", "seed": 37, "mode": "solarpunk-qwen", "photo": "table-mountains-golden-ccby.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"}
+{"card": "golden-qwen", "seed": 37, "mode": "solarpunk-qwen", "photo": "table-mountains-golden-ccby.jpg", "model": "Qwen/Qwen-Image-Edit", "license": "Apache-2.0", "space": "Qwen/Qwen-Image-Edit"},
+{"card": "region-photon-mountain", "seed": 7, "mode": "region-art", "photo": "flatirons-boulder-ccby.jpg", "attribution_status": 200, "attribution": "950d69dde27044a5873d8c0d1fa029c9", "seconds": {"vgl": 6.8, "space": 6.3}},
+{"card": "region-photon-mountain", "seed": 11, "mode": "region-art", "photo": "flatirons-boulder-ccby.jpg", "attribution_status": 200, "attribution": "1cfd41b421724ac6b6bf6816c3b5f044", "seconds": {"vgl": 6.3, "space": 6.1}},
+{"card": "region-fusion-canyon", "seed": 7, "mode": "region-art", "photo": "poudre-canyon-nrcs-pd.jpg", "attribution_status": 200, "attribution": "5cdc8f0914804ec18116c33a3585dec9", "seconds": {"vgl": 7.2, "space": 11.5}},
+{"card": "region-fusion-canyon", "seed": 11, "mode": "region-art", "photo": "poudre-canyon-nrcs-pd.jpg", "attribution_status": 200, "attribution": "63513b85d34a486eb688d493649518a9", "seconds": {"vgl": 6.4, "space": 6.5}},
+{"card": "region-space-peak", "seed": 7, "mode": "region-art", "photo": "cheyenne-mountain-pd.jpg", "attribution_status": 200, "attribution": "fe121fcd41e8477fb13671cff013ff19", "seconds": {"vgl": 6.3, "space": 7.7}},
+{"card": "region-space-peak", "seed": 11, "mode": "region-art", "photo": "cheyenne-mountain-pd.jpg", "attribution_status": 200, "attribution": "e94620a1b08f43a5a9e1403e9528aba5", "seconds": {"vgl": 6.4, "space": 6.0}},
+{"card": "region-outdoor-mesa", "seed": 7, "mode": "region-art", "photo": "colorado-national-monument-nps-pd.jpg", "attribution_status": 200, "attribution": "3bcabba04677469b84fabba5bfc007e9", "seconds": {"vgl": 6.8, "space": 6.0}},
+{"card": "region-outdoor-mesa", "seed": 11, "mode": "region-art", "photo": "colorado-national-monument-nps-pd.jpg", "attribution_status": 200, "attribution": "2b7fcdcac2c94e548ea9751ee0e3b8ff", "seconds": {"vgl": 5.3, "space": 6.1}},
+{"card": "region-aerospace-ridge", "seed": 7, "mode": "region-art", "photo": "roxborough-fins-ccby.jpg", "attribution_status": 200, "attribution": "b6e1a956e24b42e5a4500811d56ba141", "seconds": {"vgl": 7.7, "space": 6.2}},
+{"card": "region-aerospace-ridge", "seed": 11, "mode": "region-art", "photo": "roxborough-fins-ccby.jpg", "attribution_status": 200, "attribution": "cb6a549daca34863847e6cdebc00571f", "seconds": {"vgl": 7.3, "space": 6.1}},
+{"card": "region-bioscience-basin", "seed": 7, "mode": "region-art", "photo": "plains-bison-usfws-pd.jpg", "attribution_status": 200, "attribution": "854484cd9d0340cab9d81c43f94a937a", "seconds": {"vgl": 7.7, "space": 6.1}},
+{"card": "region-bioscience-basin", "seed": 11, "mode": "region-art", "photo": "plains-bison-usfws-pd.jpg", "attribution_status": 200, "attribution": "9cbc8ff8a4e14f70ac89857fc9eb10aa", "seconds": {"vgl": 6.6, "space": 6.1}}
 ]

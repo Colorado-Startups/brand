@@ -18,7 +18,7 @@
 #   rates       the limits every batch uses, each with its source
 #   totals      the in-progress sums, computed here from the items
 #   done        shipped renders, with their files
-#   in_progress renders running now (none)
+#   in_progress renders made and waiting on a pick, not shipped
 #   deferred    renders kept for later (decisions 44 and 48)
 #   dropped     items of the v4 queue that decisions 37 to 45 replaced, kept as a record
 #   items carry: id; what, in plain words; entry, the fibo_cards.py entry or the tool;
@@ -73,13 +73,11 @@ done:
   - {id: banner-light, what: "The banner on a white ground, a FIBO 2.0 edit of the shipped banner; seeds 5 and 9", entry: banner --crest light, calls: 2, output: "dist/logo/banner-960x1200.png and dist/logo/banner-480x600.png (banner-light-9, transparent ground)", decision: 88}
   - {id: icon-light, what: "A flat one-color navy icon on white; shield and winged treatments at seeds 5 and 9", entry: icon, calls: 4, output: "dist/logo/favicon.ico, icon-192.png and icon-512.png (transparent); apple-touch-icon.png, icon-192-tile.png, icon-512-tile.png and favicon-tile.ico (white tile); all from icon-winged-9 in navy #001970 and white", decision: 88}
 
-in_progress: []
+in_progress:
+  # Region art (decision 91): six regions, seeds 7 and 11, FIBO 2.0 edits of credited photos; waits on Paul's A or B.
+  - {id: region-art, what: "One hero painting per region, six in all: the white dragon and angels over the Flatirons; the phoenix over Poudre Canyon; griffins and dwarves' flying machines over Cheyenne Mountain; brachiosaurs and gentle giants in the Colorado National Monument; pegasi and Valkyries on Roxborough's fins; the dawn unicorn and elf healers on the plains", entry: "art/render/region_art.py paint, then sheet", calls: 12, status: "Finalists on docs/brand-update/units/U23-sheets/pick.jpg; the picks ship to dist/regions/", decision: 91}
 
 deferred:
-  - id: region-art
-    what: "Region art for Photon Mountain, Space Peak and Fusion Canyon, one hero painting each: the white dragon and angels; the phoenix over Poudre Canyon; griffins and flying machines in the bluebird sky"
-    note: "Kept out of the city images (decision 71). Prompts, references named: art/prompts/region-*.txt (decision 86). Renders in unit U23, after the region crests"
-    decision: 86
   - id: place-heroes
     what: "Each place's giant hero creature, kept out of the place art for now"
     decision: 44

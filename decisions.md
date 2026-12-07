@@ -528,6 +528,30 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - The icon at small sizes: at 32 px the winged shield and the C read, and the peak inside the C turns to a navy smudge. At 16 px the C is a pale ring about 4 px across and the peak is gone; on the white tile at 16 px the C is a grey smudge. Not redrawn (decision 73).
     - Reverse: restore `dist/logo/` from this PR's parent, or revert this decision's PR. The raw renders of decision 59 are gone, so `logo_export` cannot rebuild its files.
 
+91. **2026-12-07, Claude (U23), under decision 4, applying decisions 43, 44, 70, 86 and 106. One hero painting per region, six in all, rendered as FIBO 2.0 edits of credited real photos; finalists A and B wait for Paul's pick.** Plan section 12, row U23. Evidence: `docs/brand-update/units/U23.md`; sheet `docs/brand-update/units/U23-sheets/pick.jpg`.
+
+    - Paul's yes to the source photos, in the orchestrator chat on 2026-12-07, relayed by the orchestrator: "Yes, download 6 (Recommended)". Six files from Wikimedia Commons, each checked against the Commons API (licence, author, aspect) and viewed at full size: no identifiable person; one event logo, cropped away before the copy was stored. Credits: `art/render/src/SOURCES.md`.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | One credited real photo per region, repainted whole (decision 43): Flatirons (CC BY 3.0), Poudre Canyon (public domain), Cheyenne Mountain (public domain), Colorado National Monument (public domain), Roxborough's fins (CC BY 2.0), a bison herd under the Front Range (public domain) | `REGIONS` in `art/render/region_art.py` | Colorado first, theme second (`data/world.yaml` regions). No Pikes Peak (the Tava rule), no sacred place, no Ute story | Render text to image |
+    | Copies at 1920 px, not the 2400 px Paul's yes named | `art/render/src/` | Commons now serves thumbnails only at its standard widths and returns 400 for 2400. 1920 is the nearest under it, smaller than asked, above the 1440 px render | Fetch 3840 after a new yes |
+    | Each crop is cut at exactly 2:1, the render's shape | `crop` per region | `fibo_map` resizes the crop to 1440 x 720, so any other shape stretches | None needed |
+    | A separate module that imports `fibo_cards.py` | `art/render/region_art.py` | U21 and U34 edit `fibo_cards.py` in open PRs; a new file cannot conflict | Move the entries into `fibo_cards.py` |
+    | Every prompt: the place first and largest, the creature second, the people small and at work on the region's craft; Part 12's light and shadow words and the region's decision 106 hue set directly over the VGL paraphrase; "No text, letters, numbers or signs" | `instruction`, `style` | The brief's order, and decision 88's finding that style fields set directly hold | Edit the words |
+    | References named in the prompts (art/ only): World of Warcraft zones, Al'ar, the Wildhammer gryphons, the Light Fury, the Kyrian, the Shire, Jurassic Park's Brachiosaurus, the BFG, Thor: Ragnarok's Valkyries, The Last Unicorn | `REGIONS` | Decisions 44 and 70; `tools/franchise_gate.py` passes, and no shipped file names them | Name others |
+    | The new module writes `out/region-<region>-<seed>.png` one call at a time and stops on any attribution but 200 | `paint` | Other sessions render today; one call at a time leaves the quota check between calls | None needed |
+    | A pick sheet: per region, A (recommended) and B at 960 x 480, each graded with the navy point, the sheet graded last, JPEG at quality 92 with the AI-made label | `sheet` | Under 4 MB, so `export_scan.py` reads it | Use `fibo_cards.sheet` |
+    | The REGION ART prompts in `art/prompts/region-*.txt` point to the module, which wins | the three files | One home per fact | Copy the words back |
+
+    - Recommended A picks: Photon Mountain 7, Fusion Canyon 7, Space Peak 7, Outdoor Mesa 11, Aerospace Ridge 7, Bioscience Basin 7. Paul picks every final; the orchestrator asks.
+    - Calls: 12 reserved, 12 rendered, no retries; Bria attribution 200 on all 12. Ledger: `art/fibo-calls.yaml` 2026-12 at 12 on this branch (U21's 15 land with #169).
+    - Time, measured per call: 161.5 s of wall time in all (11.4 to 18.7 s a call): 80.8 s in Bria's VGL step, 80.7 s in our Space.
+    - Billing, read at huggingface.co/settings/billing: before, ZeroGPU 7.4 of 40 minutes, credit $2.00, recharge off, period $0.00; after, ZeroGPU 10.8 of 40, credit $2.00, recharge off, period $0.00. Other sessions shared the quota in that window. Bria's own usage page was not readable: platform.bria.ai is not signed in.
+    - Raster test (decision 82): the raw renders are 2.2% to 8.5% under the floor, in deep shadow. After the navy point all 12 candidates and the sheet have 0 findings.
+    - Seen on the sheet: Photon Mountain keeps the great third Flatiron and the ridge but turns the first two slabs into separate spires. Fusion Canyon's walls become taller and sheerer than the real slopes; seed 7 turns the brick building into the brass workshop. Space Peak 7 keeps the summit masts and the ski runs but has no violet zenith and no star; seed 11 has both and adds a large bluebird nobody asked for. Outdoor Mesa adds a snowy Grand Mesa on the right; its brachiosaurs stand on the rim, not head-high in the clouds; its giants read as ogres (7) or carry tails (11). Bioscience Basin loses the photo's light streak and gains a spiral glyph above the horn in both seeds. No letters in any render.
+    - Reverse: revert this decision's PR. No shipped file changes until Paul picks; the finals then go to `dist/regions/`.
+
 94. **2026-11-28, Claude (unit U28), under decision 4. The code theme, the chart theme, the map style and the mono typeface.** Plan: `docs/brand-update-plan.md` section 6 and section 8, rows 9, 16, 17 and 24. Evidence: `docs/brand-update/units/U28.md`. Refs brand#41.
 
     | Call | Where | Why | Reverse |

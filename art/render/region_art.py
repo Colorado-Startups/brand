@@ -1,0 +1,245 @@
+"""art/render/region_art.py: one hero painting per region (unit U23, decision 91).
+
+Each painting is a FIBO 2.0 edit of a credited real photo by Bria's method (fibo_cards.fibo_map on the ZeroGPU Space),
+one unmasked repaint (decision 43). The region's real geography comes first and largest, its creature second, its people
+small and at work on the region's craft (data/world.yaml regions: Colorado first, theme second). Daytime on a light
+ground, navy #001970 the darkest value (art/direction/12-light-and-color.md), each region in its hue (decision 106).
+This file holds the words each render was told and wins over the REGION ART sections of art/prompts/region-*.txt.
+It lives in art/, so it names its references outright (decisions 44 and 70); nothing that ships carries them.
+
+Reserve the calls first: python3 tools/fibo_budget.py reserve N. R is fibo_cards.py's alias (uv run --no-project --with
+modal==1.6.3 --with gradio_client==2.7.2 --with pillow python3):
+  R art/render/region_art.py paint --regions photon-mountain,fusion-canyon --seeds 7,11   out/region-<region>-<seed>.png
+  R art/render/region_art.py sheet --picks photon-mountain=7:11,...   docs/brand-update/units/U23-sheets/pick.jpg (A:B)
+"""
+import io, json, pathlib, sys
+
+HERE = pathlib.Path(__file__).parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+import fibo_cards as fc  # noqa: E402  fibo_map, log_runs, STYLE, xmp_packet, with_provenance
+
+# Part 12's words (art/direction/12-light-and-color.md, "Prompt words"), set over the VGL step's paraphrase.
+SHADOWS = "soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black"
+CLOSE = ("Shade everything with " + SHADOWS + ". Keep the people small in the frame. No night, no stars on a dark sky, "
+         "no dark sky. No text, letters, numbers or signs.")
+OPEN = "Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent {rest}"
+
+# One entry per region, in data/world.yaml's order. photo: art/render/src/; crop: fractions (x0, y0, x1, y1) cut at 2:1,
+# the render's shape (1440 x 720), so nothing is stretched. credit: the line the sheet and the finals carry.
+REGIONS = {
+    "photon-mountain": {
+        "name": "Photon Mountain", "creature": "white dragon", "people": "angels", "craft": "light",
+        "photo": "flatirons-boulder-ccby.jpg", "crop": (0.0, 0.10, 1.0, 0.66),
+        "credit": "Flatirons above Boulder: Arjun Gopalakrishna, CC BY 3.0, via Wikimedia Commons; cropped and repainted",
+        "light": "bright morning light",
+        "color_scheme": ("white and Aspen Gold (#FFD100), gold mist (#FAF3DD), gold ink (#786101) in the shade, accents "
+                         "of Alpenglow (#FF9B5A) and Columbine (#B296FF), red-orange sandstone, a bluebird sky, navy "
+                         "(#001970) as the darkest value"),
+        "context": "World of Warcraft game environment concept art: the Flatirons above Boulder as Photon Mountain, where light is made",
+        "instruction": (
+            "morning light, in the look of World of Warcraft: Dragonflight and the Bastion of World of Warcraft: "
+            "Shadowlands. Keep the tilted Flatirons slabs, their red-orange Fountain Formation sandstone and the forested "
+            "mountain behind them exactly as they are, largest in the frame and clearly recognisable. Add one great white "
+            "dragon of light gliding over the slabs with its wings spread, like the Light Fury of How to Train Your Dragon: "
+            "The Hidden World, its scales glowing white and gold, trailing a soft ribbon of light that breaks into the seven "
+            "colors of the spectrum. Add five small angels at work making light, like the Kyrian of World of Warcraft: "
+            "Shadowlands and the archangels of Diablo, in white and gold armour with wings of streaming white-gold light: "
+            "two on the ridge turning a great crystal prism in a gold frame that splits the sunlight into a fan of the seven "
+            "colors, two polishing tall gold mirrors that send beams of light across the meadow, one flying beside the dragon "
+            "with a lantern of white-gold light. Make the sky luminous: white near the sun, gold mist (#FAF3DD) and bluebird "
+            "(#71BFFF) above. Keep the meadow of grass and pink wildflowers in front as it is.")},
+    "fusion-canyon": {
+        "name": "Fusion Canyon", "creature": "phoenix", "people": "gnomes and halflings", "craft": "fire and energy",
+        "photo": "poudre-canyon-nrcs-pd.jpg", "crop": (0.0, 0.0, 1.0, 0.7547),
+        "credit": "Cache la Poudre River canyon: USDA NRCS, public domain; repainted",
+        "light": "warm sunrise light",
+        "color_scheme": ("Alpenglow orange (#FF9B5A), Alpenglow mark (#D26600) and ink (#9A4901) in the shade, Alpenglow "
+                         "mist (#FEF0E9) in the air, teal plasma (#14DFE0) as the one accent, a clear bright river, navy "
+                         "(#001970) as the darkest value"),
+        "context": "World of Warcraft game environment concept art: Poudre Canyon as Fusion Canyon, where stars are forged",
+        "instruction": (
+            "warm sunrise light, blending World of Warcraft's New Tinkertown with The Lord of the Rings' Shire. Keep the "
+            "canyon walls, the river and the far ridges exactly as they are, largest in the frame and clearly recognisable. "
+            "Make the river run clear and bright, catching the light. Add one great plasma phoenix rising out of the canyon "
+            "with its wings spread, like Al'ar of World of Warcraft's Tempest Keep, its feathers of living star plasma in "
+            "Alpenglow orange and gold with teal plasma edges (#14DFE0), and a white-gold star blazing in its chest that "
+            "lights the canyon walls. On the canyon floor, add small gnomes in goggles at work, like New Tinkertown's: "
+            "building a brass fusion forge that holds a tiny white-gold star, and turning copper water wheels on the river "
+            "that light softly glowing teal energy cores. Along the banks, add round green doors in grassy hills with "
+            "flower gardens, like the Shire's, and small curly-haired halflings at work stoking warm hearth ovens and "
+            "carrying baskets of glowing coals. Make the sky luminous Alpenglow mist (#FEF0E9) and bluebird. Turn the "
+            "small brick building into a gnome workshop of brass and copper.")},
+    "space-peak": {
+        "name": "Space Peak", "creature": "griffins", "people": "dwarves", "craft": "flight and stars",
+        "photo": "cheyenne-mountain-pd.jpg", "crop": (0.0, 0.0, 1.0, 0.7518),
+        "credit": "Cheyenne Mountain, Colorado Springs: Fish Cop, public domain, via Wikimedia Commons; repainted",
+        "light": "clear bright morning light",
+        "color_scheme": ("Bluebird (#71BFFF) and Columbine (#B296FF), Columbine ink (#6D47B8) in the shade, Columbine mist "
+                         "(#F4F1FF) high in the sky, Aspen Gold (#FFD100) for the griffins' feathers, navy (#001970) as "
+                         "the darkest value"),
+        "context": "World of Warcraft game environment concept art: the bluebird sky over Southern Colorado as Space Peak, the gateway to space",
+        "instruction": (
+            "clear morning light, blending World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie. Keep "
+            "Cheyenne Mountain, its forested ridges and the neighbourhoods and parkland at its foot exactly as they are "
+            "and clearly recognisable. Do not change any mountain. Add three great griffins with "
+            "golden eagles' heads and wings and mountain lions' bodies, like the Wildhammer gryphons of World of Warcraft "
+            "and the Great Eagles of The Lord of the Rings, climbing in a wide spiral into the sky. Add small dwarves at "
+            "work on flight, like the Wildhammer and Ironforge dwarves of World of Warcraft: two riding the griffins, three "
+            "flying small brass and copper gyrocopters, like World of Warcraft's Flying Machine, that leave thin white-gold "
+            "contrails toward the top of the frame, and two on a stone launch platform among the trees in front aiming a great "
+            "brass telescope at the sky. Make the sky luminous and high: Bluebird (#71BFFF) above the horizon deepening to "
+            "Columbine mist and violet (#B296FF) at the very top, the gateway to space, with one white-gold star shining "
+            "in the lit sky. No black space, no starfield.")},
+    "outdoor-mesa": {
+        "name": "Outdoor Mesa", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
+        "photo": "colorado-national-monument-nps-pd.jpg", "crop": (0.0, 0.03, 1.0, 0.78),
+        "credit": "Colorado National Monument: Victoria Stauffenberg, NPS, public domain; repainted",
+        "light": "bright morning light",
+        "color_scheme": ("Meadow green (#75E07C), Meadow mark (#269836) and ink (#03791F) in the pines and junipers, "
+                         "Meadow mist (#E8F9E7) in the air, warm red canyon rock, a bluebird sky, navy (#001970) as the "
+                         "darkest value"),
+        "context": "World of Warcraft game environment concept art: the canyons of the Colorado National Monument below Grand Mesa as Outdoor Mesa, the open land",
+        "instruction": (
+            "morning light, in the look of World of Warcraft's Un'Goro Crater and Thousand Needles. Keep the red rock "
+            "canyon, its cliffs, spires and ledges exactly as they are, largest in the frame and clearly recognisable. Keep "
+            "the green Grand Valley and the far cliffs beyond. On the far right horizon, add the long flat-topped Grand Mesa, its rim dusted with snow and its slopes dark green "
+            "with forest. Add two great gentle brachiosaurs walking along the far canyon rim, so tall that their heads "
+            "rise among soft white clouds, like the Brachiosaurus of Jurassic Park, their hides in sage and Meadow green "
+            "with pale cream bellies. Add three small gentle giants at work on a trail, like Roald Dahl's Big Friendly "
+            "Giant and the kindly giants of World of Warcraft's Storm Peaks: one setting huge flat stones as steps down "
+            "the canyon, one laying a timber footbridge across a gap, one planting a young pinyon pine beside the path. "
+            "Make the canyon floor green with juniper, sage and spring grass. Make the sky luminous: Meadow mist (#E8F9E7) "
+            "near the horizon and bluebird (#71BFFF) above.")},
+    "aerospace-ridge": {
+        "name": "Aerospace Ridge", "creature": "pegasi", "people": "Valkyries", "craft": "wings and launch",
+        "photo": "roxborough-fins-ccby.jpg", "crop": (0.0, 0.08, 1.0, 0.8701),
+        "credit": "Roxborough State Park: Thomas Shahan, CC BY 2.0, via Wikimedia Commons; cropped and repainted",
+        "light": "bright morning light",
+        "color_scheme": ("Red Rocks red (#FD7276), Red Rocks mark (#DE565D) and State Red ink (#C3002F) in the shade, Red "
+                         "Rocks mist (#FEEFEF) in the air, white and gold wings, a bluebird sky, navy (#001970) as the "
+                         "darkest value"),
+        "context": "World of Warcraft game environment concept art: the red fins of the Dakota Hogback and Roxborough as Aerospace Ridge, where wings launch",
+        "instruction": (
+            "morning light, in the look of World of Warcraft: Legion's Stormheim and the Halls of Valor. Keep the tall "
+            "red sandstone fins, the pale lichen-covered rock spire in front, the green valley and the far blue ridges exactly as they are, largest in the frame and "
+            "clearly recognisable. Add three great white pegasi with wide white-gold wings, like the winged horses of "
+            "Disney's Hercules and Thor: Ragnarok, launching from the tops of the fins into the sky. Add small Valkyries "
+            "at work on wings and launch, like the golden valkyrs of World of Warcraft: Legion's Halls of Valor and the "
+            "Valkyries of Thor: Ragnarok, in bright silver and gold armour with feathered white wings: two riding the "
+            "pegasi, two on a fin top fitting a feathered flight harness on a young pegasus, one standing on a ledge "
+            "holding up a gold horn to signal the launch. Make the sky luminous: Red Rocks mist (#FEEFEF) near the horizon "
+            "and bluebird (#71BFFF) above, with long white-gold flight trails curving up from the fins.")},
+    "bioscience-basin": {
+        "name": "Bioscience Basin", "creature": "dawn unicorn", "people": "elf healers", "craft": "healing and growth",
+        "photo": "plains-bison-usfws-pd.jpg", "crop": (0.0547, 0.0, 0.9453, 1.0),
+        "credit": "Bison on the plains below the Front Range: Stephanie Raine, USFWS, public domain; repainted",
+        "light": "soft dawn light",
+        "color_scheme": ("Hanging Lake teal (#14DFE0), Hanging Lake mark (#059394) and ink (#067272) in the shade, Hanging "
+                         "Lake mist (#DDFAFA) in the air, golden prairie grass, rose and gold dawn light, a bluebird sky, "
+                         "navy (#001970) as the darkest value"),
+        "context": "World of Warcraft game environment concept art: the plains at dawn east of Denver as Bioscience Basin, where life is healed and grown",
+        "instruction": (
+            "dawn light, the sun just risen and the whole sky already lit, in the look of World of Warcraft's Moonglade and "
+            "Eversong Woods. Keep the wide open prairie, the bison herd grazing on it, the town beyond and the far blue Front "
+            "Range with its snowy peaks exactly as they are, largest in the frame and clearly recognisable. Add one great white unicorn of "
+            "dawn walking through the grass with its head raised, like the unicorn of The Last Unicorn, its coat lit rose "
+            "and gold by the sunrise, a spiral horn of pale teal light (#14DFE0), and new wildflowers blooming where its "
+            "hooves fall. Add a small garden of curved glass greenhouses glowing softly teal from within, like the "
+            "glasswork of World of Warcraft's Suramar, and small elf healers at work in it, like the high elves of World "
+            "of Warcraft and the elves of Rivendell, in white and teal robes: tending rows of glowing healing herbs, "
+            "pouring bright water from glass flasks into the beds, carrying seedlings out to plant on the prairie. Make "
+            "the sky luminous: rose and gold at the horizon, Hanging Lake mist (#DDFAFA) above it, bluebird (#71BFFF) high "
+            "above. Remove the pale vertical streak of light in the sky.")},
+}
+
+
+def instruction(r):
+    spec = REGIONS[r]
+    return OPEN.format(rest=spec["instruction"]) + " " + CLOSE
+
+
+def style(r):
+    spec = REGIONS[r]
+    return {**fc.STYLE["wow"], "context": spec["context"], "text_render": [],
+            "lighting": {"conditions": spec["light"], "shadows": SHADOWS},
+            "aesthetics": {"color_scheme": spec["color_scheme"], "mood_atmosphere": "bright, luminous, joyful, heroic"}}
+
+
+def paint(regions: str = ",".join(REGIONS), seeds: str = "7,11"):
+    """One unmasked edit per region and seed, one call at a time; writes out/region-<region>-<seed>.png."""
+    out = HERE / "out"; out.mkdir(exist_ok=True)
+    jobs = [(r, int(s)) for r in regions.split(",") for s in seeds.split(",")]
+    for r, s in jobs:  # one at a time, so a failure or the quota floor stops the batch where it is
+        spec = REGIONS[r]
+        args = [((HERE / "src" / spec["photo"]).read_bytes(), spec["crop"],
+                 json.dumps({"edit_instruction": instruction(r), "style": style(r)}, ensure_ascii=False), s, None, None)]
+        res = next(iter(fc.fibo_map("edit", args)))
+        (out / f"region-{r}-{s}.png").write_bytes(res["png"])
+        fc.log_runs(out, [{"card": f"region-{r}", "seed": s, "mode": "region-art", "photo": spec["photo"],
+                           "attribution_status": res["attribution_status"], "attribution": res["attribution"],
+                           "seconds": res["seconds"]}])
+        print(r, s, "attribution", res["attribution_status"], res["seconds"], flush=True)
+        if res["attribution_status"] != 200:
+            raise SystemExit(f"paint: attribution {res['attribution_status']} for {r} seed {s}; stopping")
+
+
+def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
+    """pick.jpg: one row per region, A (recommended) then B, each graded by the navy point; --picks <region>=<A>:<B>,..."""
+    from PIL import Image, ImageDraw, ImageFont
+    sys.path.insert(0, str(ROOT / "tools"))
+    import check_ink, navy_point
+    navy = check_ink.read_navy(str(ROOT))
+    point = navy_point.NavyPoint(navy, flat=False)
+    ink, white, line = tuple(navy), (255, 255, 255), (0xCC, 0xD1, 0xE3)
+    fonts = ROOT / "guide" / "public" / "fonts"
+    font = lambda w, s: ImageFont.truetype(str(fonts / f"AtkinsonHyperlegible-{w}.ttf"), s)
+    h1, h2, body, small = font("Bold", 44), font("Bold", 30), font("Regular", 24), font("Regular", 20)
+    rows = []
+    for item in picks.split(","):
+        r, ab = item.split("="); a, b = ab.split(":")
+        rows.append((r, [(tag, s, point.image(Image.open(HERE / "out" / f"region-{r}-{s}.png").convert("RGB")))
+                         for tag, s in (("A", a), ("B", b))]))
+    M, gap, iw, ih = 48, 32, 960, 480
+    W = M + 2 * iw + gap + M
+    head = ["One hero painting per region (unit U23, decision 91). A is the recommendation; B is the other seed.",
+            "Each is a FIBO 2.0 edit (Bria) of a credited real photo, graded with tools/navy_point.py; AI-made."]
+    row_h = 44 + ih + 36 + 34 + 40
+    H = M + 60 + 36 * len(head) + 24 + row_h * len(rows) + M
+    im = Image.new("RGB", (W, H), white)
+    d = ImageDraw.Draw(im)
+    y = M
+    d.text((M, y), "Region art: pick A or B per region", font=h1, fill=ink); y += 60
+    for t in head:
+        d.text((M, y), t, font=body, fill=ink); y += 36
+    y += 24
+    for r, cands in rows:
+        spec = REGIONS[r]
+        d.text((M, y), f"{spec['name']}: {spec['creature']}, {spec['people']} at work on {spec['craft']}", font=h2, fill=ink)
+        top = y + 44
+        for i, (tag, s, pic) in enumerate(cands):
+            x = M + i * (iw + gap)
+            im.paste(pic.resize((iw, ih), Image.LANCZOS), (x, top))
+            d.rectangle((x, top, x + iw - 1, top + ih - 1), outline=line)
+            d.text((x, top + ih + 8), f"{tag}{' (recommended)' if tag == 'A' else ''}: region-{r}-{s}", font=small, fill=ink)
+        d.text((M, top + ih + 44), spec["credit"], font=small, fill=ink)
+        y += row_h
+    im = point.image(im)
+    out = ROOT / dest; out.mkdir(parents=True, exist_ok=True)
+    prov = {"type": "compositeWithTrainedAlgorithmicMedia",
+            "source": "pick sheet of art/render/out/region-* candidates, FIBO 2.0 edits of credited photos (decision 91): "
+                      + "; ".join(REGIONS[r]["credit"] for r, _ in rows)}
+    buf = io.BytesIO(); im.save(buf, "JPEG", quality=92, subsampling=0, optimize=True, progressive=True)
+    data = navy_point.grade_bytes(fc.with_provenance(buf.getvalue(), prov), point)[0]
+    if len(data) > fc.SHEET_MAX:
+        raise SystemExit(f"sheet: {len(data) // 1024} KB is over export_scan's 4 MB")
+    (out / "pick.jpg").write_bytes(data)
+    print("pick.jpg", im.size, len(data) // 1024, "KB,", len(rows), "regions")
+
+
+ENTRIES = {"paint": paint, "sheet": sheet}
+
+if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # the Space lane, as fibo_cards.py's own
+    fc.LANE = "space"
+    kw = {k.lstrip("-").replace("-", "_"): v for k, v in zip(sys.argv[2::2], sys.argv[3::2])}
+    ENTRIES[sys.argv[1]](**kw)
