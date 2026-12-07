@@ -34,6 +34,7 @@
 <p id="darkonly">Navy by day, near-black when dark is preferred.</p>
 <canvas id="gl" width="80" height="40"></canvas>
 <dialog id="modal">A modal dialog over the browser's own backdrop.</dialog>
+<iframe id="frame" title="A framed page" srcdoc="<!doctype html><p id='inframe'>Text in a frame, in the browser's own color.</p>"></iframe>
 <script>
   const gl = document.getElementById("gl").getContext("webgl", { alpha: false });
   if (gl) { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); }

@@ -88,7 +88,7 @@ meta:
       read: "2026-11-28"
       what: CBS Colorado (2015). The state climatologist says Colorado tends to brag about its sunshine and mislead folks; Denver averages about 115 clear days a year.
     - id: plan-u
-      what: The brand update plan, docs/brand-update-plan.md (approved 2026-11-28); section 6 on sunshine claims, section 13 row 17 on the griffin spelling.
+      what: The brand update plan, docs/brand-update/plan-r4.md (approved 2026-11-28); section 6 on sunshine claims, section 13 row 17 on the griffin spelling.
 
 franchises:
   source: claude-md

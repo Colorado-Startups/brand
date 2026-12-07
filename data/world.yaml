@@ -19,7 +19,8 @@
 #   colorado_cues  fresh and overused Colorado cues
 #   materials    what the world's magic is made of (from baseline/v2/lore.md)
 #   regions      the six regions: meaning, symbol, theme, spectrum slice, real industries
-#                and real places, each sourced, and the first three regions' stones
+#                and real places, each sourced, and the stones of Photon Mountain, Fusion Canyon
+#                and Space Peak
 #   towns        every town in the six regions, with sourced facts
 #   crests       how each region and town crest is built from the master crest (decisions 60, 72, 84)
 #   keepers      name, kind, title, role and disclosure, copied from baseline/v2/dwarves.yaml
@@ -393,7 +394,7 @@ regions:
         sources:
           - https://en.wikipedia.org/wiki/Pikes_Peak_granite (read 2026-11-02)
 
-    # The three regions of decision 105, named "Industry" + "Type of Geography" with no repeated word. No site yet.
+    # The regions decision 105 added, named "Industry" + "Type of Geography" with no repeated word. No site yet.
     # Their towns are corridor towns, like Arvada: on the map and in the towns list, with no town band (decision 106).
     - id: outdoor-mesa
       name: Outdoor Mesa
@@ -743,15 +744,15 @@ towns:
 
 crests:
   status: >-
-    Each region's creature crest is its site's logo (decision 72): the white dragon for
-    photonmountain.co, the phoenix for fusioncanyon.co and the griffin for spacepeak.co.
-    The crests that ship today in dist/crests/ as <region>-1024.png and -512.png
-    (decision 60) are the earlier designs on a deep navy ground; they are regraded for
-    alpha.1 and re-rendered on light grounds with the new charges for beta.1 (plan
-    sections 7 and 13). Each is a FIBO 2.0 edit of the master crest (dist/logo/emblem-1024.png,
-    decision 59). Town crests wait; a town adds a row, not a new design. Outdoor Mesa,
-    Aerospace Ridge and Bioscience Basin have no site yet; their crests are unit U21b's
-    (decisions 105 and 106).
+    Each region's creature crest is its logo, and its site's logo where it has a site
+    (decision 72): the white dragon for photonmountain.co, the phoenix for
+    fusioncanyon.co and the griffin for spacepeak.co. All six crests ship in dist/crests/
+    as <region>-1024.png and -512.png, on light grounds, each a FIBO 2.0 edit of the
+    light master crest, crest A (dist/logo/emblem-1024.png; decision 89). Photon
+    Mountain, Fusion Canyon and Space Peak are Paul's picks from #169 (decisions 89 and
+    105). Outdoor Mesa's sky brachiosaur, Aerospace Ridge's pegasus and Bioscience
+    Basin's dawn unicorn shipped in #184 (decision 107); none of those regions has a
+    site yet. Town crests wait; a town adds a row, not a new design.
   retired_site_marks:
     - mark: the Summit Sun
       region: photon-mountain

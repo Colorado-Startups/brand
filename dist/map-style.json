@@ -320,7 +320,7 @@
       },
       {
         "finding": "The three region colors miss the validator's lightness band and chroma floor",
-        "fix": "Every region line but the gold glow sits inside the band and over the floor, the three regions added by decision 109 included; the gold glow clears the floor and sits above the band, exempt above",
+        "fix": "Every region line but the gold glow sits inside the band and over the floor, the regions added by decision 109 included; the gold glow clears the floor and sits above the band, exempt above",
         "status": "open for the gold glow's band only"
       }
     ],

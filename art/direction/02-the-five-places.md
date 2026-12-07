@@ -1,8 +1,8 @@
-# Art direction v6: the land of light: The three regions and the five places
+# Art direction v6: the land of light: The six regions and the five places
 
 Part 2 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
-## The three regions
+## The six regions
 
 Each region is real Colorado first, with its theme on top (plan section 7). Its creature crest is its site's logo (decision 72). The prompts for each crest, region painting and 3D statue live in `art/prompts/`, and they name their references outright (decisions 70 and 86).
 
@@ -17,6 +17,18 @@ Each region is real Colorado first, with its theme on top (plan section 7). Its 
 | References (art/ only) | The Light Fury of How to Train Your Dragon: The Hidden World with World of Warcraft: Dragonflight's dragons; the Kyrian of World of Warcraft: Shadowlands with Diablo's archangels | World of Warcraft's New Tinkertown with The Lord of the Rings' Shire (decision 44); Al'ar, World of Warcraft's phoenix | World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie (decision 44); the Wildhammer gryphons with the Great Eagles' heads |
 | Prompts | [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | [`region-fusion-canyon.txt`](../prompts/region-fusion-canyon.txt) | [`region-space-peak.txt`](../prompts/region-space-peak.txt) |
 | Held | Arvada is a corridor town, never a headline city | Loveland and Windsor: no art, crest or lore while on hold (decision 84) | No peak in the crest: Pikes Peak is Tava, sacred to the Ute |
+
+Decision 105 added Outdoor Mesa, Aerospace Ridge and Bioscience Basin, each with corridor towns and no site yet. Their sourced industries and places are in `data/world.yaml` `regions`.
+
+| | 🦕 Outdoor Mesa | 🪽 Aerospace Ridge | 🦄 Bioscience Basin |
+|---|---|---|---|
+| Where | Grand Junction, Fruita, Palisade | Centennial, Littleton, Lone Tree | Aurora |
+| Meaning | The open land of the Grand Valley, under Grand Mesa | The ridge where Colorado builds rockets and spacecraft | The basin where Colorado's medicine and life science grow |
+| Symbol and logo | Sky brachiosaur | Pegasus | Dawn unicorn |
+| Theme | Gentle giants | Valkyries | Elf healers |
+| Slice | Meadow | Red Rocks | Hanging Lake |
+| Crest | Shipped, decision 107 | Shipped, decision 107 | Shipped, decision 107 |
+| Held | No Grand Mesa thunderbird and no Ute story (decision 106) | None | None |
 
 | Crest rule | Detail | Source |
 |---|---|---|

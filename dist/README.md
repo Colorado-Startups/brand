@@ -43,7 +43,7 @@ Built from the same checked tokens by `tools/build_exports.py`, through `tools/b
 | `tokens.tailwind.css` | Tailwind v4: `@import "tailwindcss";` then `@import` this file. Its `@theme` drops Tailwind's default palette, so `bg-bluebird-mist`, `text-navy` and `bg-region-fill` compile and black never does |
 | `tailwind.preset.js` | Tailwind v3: `presets: [require("./tailwind.preset.js")]`. The same colors; `theme.colors` replaces the default palette |
 | `figma/base.tokens.json` | Figma: import into a new collection named "Colorado Startups" (one mode) |
-| `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak` | Figma: drop all four into a second collection, "Region", for its four modes. Each value aliases a base variable |
+| `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak`, `outdoor-mesa`, `aerospace-ridge`, `bioscience-basin` | Figma: drop all seven into a second collection, "Region", for its seven modes. Each value aliases a base variable |
 | `quality-tokens.css` | Git Crafter's Quality and Process pages: a repo's `quality/config.json` names it in `tokens_css`. Navy text on white; the page's strong fill is navy |
 
 ## Brand skill (`skill/`, decision 87)

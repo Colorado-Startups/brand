@@ -218,9 +218,11 @@ def figma_files(m, h):
                         else {"$type": "number", "$value": int(v[:-2]), "$description": f"Characters per line (CSS {v})"})
                     for n, v in m["type"].items()}
     out = {"figma/base.tokens.json": base}
+    n = len(doc["region_mode"])
+    count = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}.get(n, str(n))
     for region, mode in doc["region_mode"].items():
-        f = {"$description": f"Region mode {region} for Figma, DTCG 2025.10: one of four files that make the \"{FIGMA_REGION}\" "
-                             f"collection's four modes. {GENERATED}",
+        f = {"$description": f"Region mode {region} for Figma, DTCG 2025.10: one of {count} files that make the \"{FIGMA_REGION}\" "
+                             f"collection's {count} modes. {GENERATED}",
              "$extensions": {EXT: {"figma": {"collection": FIGMA_REGION, "mode": region}}}}
         for k in REGION_VARS:
             step = mode[k]
@@ -337,7 +339,8 @@ def check_quality(values, m, h, draws=QUALITY_DRAWS):
 
 def quality_css(values, src):
     lines = [f"/* {GENERATED} */",
-             "/* Git Crafter's Quality and Process pages in the brand's colors: quality/config.json tokens_css names this file.",
+             "/* Git Crafter's Quality page in the brand's colors: quality/config.json tokens_css names this file. The",
+             "   Process page reads Git Crafter's own tokens.css at the pinned commit, not this file (decision 114).",
              "   It defines every name the template's quality/render/tokens.css defines (v7.2.0), each from a brand role or",
              "   Prism step; a comment names the source wherever it is not the role of the same name. Light only: navy",
              "   #001970 is the darkest color, and the text is navy on white. */",
@@ -347,6 +350,11 @@ def quality_css(values, src):
         note = f" /* {src[name]}{', ' + why if why else ''} */" if name in src and (src[name] != name[4:] or why) else ""
         lines.append(f"  {name}: {v};{note}")
     lines.append("}")
+    # Two colors the page leaves to the browser, which the rendered audit reads (decision 114): the tap flash, navy at
+    # 14% as on the guide (decision 103), and the default black of an SVG <use>, which its symbol inherits.
+    navy = values["--c-text"]
+    lines.append(f"html {{ -webkit-tap-highlight-color: rgba({int(navy[1:3], 16)}, {int(navy[3:5], 16)}, {int(navy[5:7], 16)}, .14); }}")
+    lines.append("use { fill: currentColor; }")
     return "\n".join(lines) + "\n"
 
 

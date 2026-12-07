@@ -934,4 +934,62 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | `check_ink.py --raster --block` on `dist/templates/` and the sheet | 0 findings |
 
     - Built on the Mac in 22 s: the cloud-test allowlist is read from main, and its `templates` entry diffs but returns no files. The cloud `templates` diff proves the committed files.
+
+113. **2026-12-07, Claude (bug fixes), under decision 4. Six regions in the live files, the last Mermaid init, plan citations at `plan-r4.md`, and the lightweight tags stay.** Fixes #186, #158, #173 and #129. The orchestrator sanctioned this one PR to cross the S1, S2, S3, S7, S10, S11 and orchestrator rows.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | "Three regions" becomes decision 105's six in every live file | `data/strategy.yaml`, `data/voice.yaml`, `data/world.yaml`, `data/architecture.yaml`, `data/map-style.yaml`, `art/DIRECTION.md`, `art/direction/02-the-five-places.md`, `art/prompts/scene.vgl.json` | Decision 105 set six regions (#186) | Restore the lines |
+    | The seat proof point keeps its claim for the first three regions, on its own line with its 2026-11-02 source | `data/strategy.yaml` `meet` | That page names seats for those three; no source names seats for the new ones | Merge the lines |
+    | The long boilerplate says "Six regions connect founders from Fort Collins to Colorado Springs and Grand Junction." without the names | `data/voice.yaml` `long` | Six names take it from 100 words to 108, past its goal. The names stay in `facts_used` and the `region` glossary entry, which now lists all six | Name the six |
+    | New source `d105` beside `web-d45` | `data/voice.yaml` sources | The six-region facts cite Paul's call | Delete it |
+    | `crests.status` says all six crests ship on light grounds; the navy-ground text and its alpha.1 and beta.1 plan drop, because both are done | `data/world.yaml` | #169 and #184 shipped them (decisions 89, 105 and 107) | Restore the text |
+    | Part 2 adds a table for the three new regions; its heading and two anchors become "the six regions" | `art/direction/02`, `01`, `art/DIRECTION.md` | Part 2 named three | Delete the table |
+    | `SUPPORT.md`'s Mermaid block takes the house init line | `SUPPORT.md` | The last of #158's eight; #160, #165 and #166 fixed the other seven | Drop the line |
+    | Eight citations of `docs/brand-update-plan.md` now name `docs/brand-update/plan-r4.md` | `art/DIRECTION.md`, `art/direction/12`, `data/map-style.yaml`, `data/voice.yaml`, `data/words.yaml`, three `tokens/` files | #163 moved the plan's numbered sections (#173). Bare "plan section N" stays: the one-screen plan says its full text holds those sections | Swap back |
+    | Earlier lightweight tags stay; from `v5.0.0-alpha.7` on, every tag is signed | `governance/releases/02-release-steps.md` | Moving a published tag breaks pins (#129). `alpha.7` is signed and GitHub reports it verified | Delete the line |
+    | The Figma region files and both READMEs say seven modes; `build_exports.py` counts the modes instead of writing "four" | `tools/build_exports.py`, `dist/figma/`, `dist/README.md`, `tokens/README.md` | The review of #192: U33 added three region files, and the text still said four | Restore "four" |
+
+    - Measured: outside `decisions.md`, `CHANGELOG.md`, `plan-r4.md`, `docs/brand-update-plan.md` and `progress.md`, a search for "three regions" finds only two unit evidence files, U15b and U16 (history). U26b (#198, decision 112) rewrote `templates/README.md` and the templates paragraph in `dist/README.md`. Every Mermaid block outside the two orchestrator files has the init line.
+
+114. **2026-12-07, Claude (S10, Tooling and gates), under decision 4. The rendered audit builds and walks the Quality and Process pages and reads every iframe; blocking waits for the Process page.** Issues #130, #98, #170 and #172; reserved by decision 111.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Build `quality/dist/` before the audit with the Git Crafter pages action's own steps in mode all, at the commit and with the inputs `pages.yml` names, read from `pages.yml` | `tools/render-audit/audit.mjs` `buildQuality` | The audit walked 4 of the 6 pages `pages.yml` publishes (#130) | Restore the empty folder and its note |
+    | The step is read wherever `uses:` and `with:` sit in it, quoted values unquoted. `pages` is checked as the action checks it: a block scalar or an unknown page stops the run at exit 3 | `audit.mjs` `gitCrafterStep` | Review of #200: a value the reader misread built the wrong pages with no error | Read `uses:` as the first key only |
+    | A page that did not load, or a walk pass that failed in the page or a frame, makes the run exit 3, "could not check". It was a note, so `--block` could pass a page it never read | `audit.mjs` `verdict` | Review of #200 | Make it a note again |
+    | In `audit.mjs`, not in the `before` list of `.github/cloud-test.json` | Same | The shared workflow reads that list from `main` on every dispatch, so a branch can test only code | Move the steps to the entry |
+    | No token: the metrics that read GitHub's API read "could not check", and the collect's gate exit (3) is a note | Same | The shared cloud-test workflow passes no token to the run step. Both pages build and draw every panel either way | Pass `GH_TOKEN` to the run |
+    | A frames pass: each iframe, nested ones too, walked light and dark, focused, its dialogs and canvases read. No clicks inside a frame | `audit.mjs` `frames`; `fixtures/bad.html` | #98. A click there could navigate the frame | Delete the pass and its sample |
+    | What the audit cannot reach, listed with what covers it instead: closed shadow roots, `:hover`, `::selection`, `::first-line`, scrollbars, clicks in frames | `tools/README.md` | #98 | Delete the table |
+    | The Quality page's tap flash is navy at 14%, and an SVG `<use>` fills with `currentColor` | `tools/build_exports.py`; `dist/quality-tokens.css` | They were its 24 findings: browser defaults, set as decision 103 set the guide's | Delete the two lines |
+    | `--block` stays off | `.github/cloud-test.json` unchanged | `quality/process.html` holds every remaining finding. Git Crafter's `pages/build.mjs` inlines its own `tokens.css` and never reads `tokens_css`, at the pin `feedd40` and on its `main` at `0719662`. #196 carries the fix and the switch | Add `--block` once #196 closes |
+    | One whole QR matrix pinned as a sha256 | `templates/qr.py --self-test` | #170. macOS CoreImage drew the same 29 by 29 modules and read the text back: version 3, level M, mask 2. Each of the other 7 masks gives another hash | Delete the vector |
+    | The plan exemption covers one file | `tools/check_ink_exempt.json` | #172: `docs/brand-update/plan-r4.md` alone holds the heading | Restore the glob |
+    | The Voice dial fallback from #98 moves to #197 | Issue #197 | #98 closes with this decision | |
+
+    | Rendered audit | Run | Pages | Findings | Raster files over |
+    |---|---|---|---|---|
+    | Before, `main` | [47877067322](https://github.com/Colorado-Startups/brand/actions/runs/47877067322) | 4; quality pages skipped | 0 | 0 |
+    | Quality pages built | [47921470174](https://github.com/Colorado-Startups/brand/actions/runs/47921470174) | 6 | 718: process 694, quality 24 | 6, all process |
+    | After | [47922527307](https://github.com/Colorado-Startups/brand/actions/runs/47922527307) | 6 | 694, all process | 6, all process |
+
+    - Measured: self-test 19 bad samples caught, the iframe one included, and 1 clean page; `check_ink.py --check-exempt` 7 rows, 0 stale; `qr.py --self-test` PASS.
+
+115. **2026-12-07, Claude (unit U30), under decision 4, applying decision 105's asset matrix. The guide shows what has shipped: crests, regions, cities, photos and templates, with a marked slot for each file still in work.** Evidence: `docs/brand-update/units/U30.md`. Issue #145.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Five new sections: Crests (`#crests`), Regions (`#regions`), Cities (`#places`), Photos (`#photos`) and Templates (`#templates`). The World section's place gallery moves into Cities | `guide/public/` | Decision 105: per region a crest, hue and painting; per city a painting, a photo and its credit. The board card names `#templates` and `#places` | Revert this decision's PR |
+    | Every image is found by its path in `dist/brand.json`'s `downloads`; no builder change | `guide/public/guide.js` `shelf` | A file that lands in `dist/` shows with no guide edit, and `guide/` is this unit's only folder. A `regions` key wins when the builder adds one | Read a `regions` key only |
+    | Region hues come from `tokens.css`: the panel sets `data-region`, and the fill, ink and mist are read from the computed custom properties | `regions()`, `huesOf` | One source: the swatches show the hexes the tokens ship, and the panel wears them | Hexes in the data |
+    | A photo belongs to a city when its `region` matches and its `place` names the town as a word | `places()` | `dist/photos/credits.json` has a region and a place but no city field. The golden eagle photo is statewide, so "Golden eagle" never matches Golden | A `city` field in the credits |
+    | A file still in work shows as a dashed slot naming its unit, and fills itself once `downloads` lists it: seals, icons and town bands (U22), crest loops (U25), 3D crests (U24), region paintings (U23), new-region templates (U26b) | `SLOTS`, `slot()` | The brief: clearly marked slots. The path patterns are in `guide/README.md` | Delete a slot |
+    | City panels show people and mount, never a creature | `places()` | Decision 105: creatures live in region art only | Show `creature` again |
+    | The Files section drops its text list of templates; the Templates section shows each one, statewide or a region's version, and links its files | `files()`, `templates()` | The list repeated the new section and held 482 of the page's words | Restore the Applications list |
+    | Fills sit only on small marks and bands; large areas take a region's mist | `guide/public/guide.css` | Light only (decisions 69 and 81). Every glow is at OKLCH lightness 0.72 or more, so even a filled area clears the audit's 0.70 ground rule | None |
+
+    - Measured: words on load fell from 1,401 on `main` to 1,197 at 375 px and 1,024 px (`document.body.innerText`), still over decision 15's 900 goal. Every control in the five sections (95) clicked at 1,024 px with 0 console errors and 0 broken images, in the Browser pane against a local copy of the site.
+    - `REQUEST:` S10, a `regions` key in `dist/brand.json` from `data/world.yaml` (id, name, plain_label, symbol, craft, towns), so the region panel can name each creature. U29 or S10, 480 px photo thumbnails: the Photos grid lazy-loads the 2,400 px files, 11.1 MB for all 11.
     - Reverse: revert this decision's PR.

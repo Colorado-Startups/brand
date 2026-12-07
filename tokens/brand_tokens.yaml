@@ -1,5 +1,5 @@
 # Colorado Startups design tokens, v5: the Prism. The one source of dist/tokens.css and dist/tokens.json.
-# Built by tools/build_guide_data.py. Edit here, never in dist/. Plan: docs/brand-update-plan.md section 6.
+# Built by tools/build_guide_data.py. Edit here, never in dist/. Plan: docs/brand-update/plan-r4.md section 6.
 #
 # Direction (decisions 68 and 69): white light is the source, and navy #001970 (State Blue) is the darkest color
 # anywhere. Seven hues named for Colorado come in four steps: mist for grounds, glow for fills under navy text, mark
