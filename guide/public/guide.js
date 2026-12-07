@@ -290,7 +290,7 @@ const isHex = (h) => /^#[0-9A-F]{6}$/.test(h);
 const slot = (what, unit, extra) => el("div", { class: "slot", "data-unit": unit }, el("b", { text: what }), el("span", { text: `In work: ${unit}` }), extra || null);
 const pic = (f, alt, w, h, cls) => el("img", { src: href(f), alt, width: w || null, height: h || null, loading: "lazy", decoding: "async", class: cls || null });
 // One file per asset, the 512 px one when it ships in sizes, so boulder-512.png and boulder-1024.png show once.
-const SIZE = /-(256|512|1024)(?=\.\w+$)/;
+const SIZE = /-(16|32|48|64|96|128|192|256|512|1024)(?=\.\w+$)/;
 const oneEach = (files) => Object.values(files.reduce((m, f) => { const k = f.replace(SIZE, ""); if (!m[k] || /-512\./.test(f)) m[k] = f; return m; }, {}));
 const stemName = (f) => f.split("/").pop().replace(SIZE, "").replace(/\.\w+$/, "").split("-").map(cap1).join(" ");
 
@@ -536,7 +536,7 @@ function sources(d) {
 
 fetch("dist/brand.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
   [sources, why, who, where, name, crests, color, type, voice, words, regions, places, photos, world, characters, family, templates, use, files].forEach((fn) => {
-    try { fn(d); } catch (e) { console.error(fn.name, e); }
+    try { fn(d); } catch (e) { console.error("Guide section failed:", fn.name, e); }
   });
   const target = location.hash && document.querySelector(location.hash);
   if (target) target.scrollIntoView({ behavior: "instant" });
