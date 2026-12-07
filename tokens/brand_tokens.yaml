@@ -11,8 +11,8 @@
 # to its new one (decision 80).
 #
 # The builder recomputes every recorded OKLCH value, contrast ratio and color-vision distance and fails on any drift.
-# It also fails on any role pair under its min, any matrix pair under its min, and any map-mark pair under the
-# separation minimum.
+# It also fails on any role pair under its min, any matrix pair under its min, and any neighbor regions' map marks
+# under the separation minimum.
 
 # The Prism (decision 68). oklch is [lightness, chroma, hue in degrees] to 3, 3 and 1 places; a hue with no chroma is
 # null. State Red, State Yellow and State Blue stay exact, so those steps name the State primary.
@@ -73,23 +73,32 @@ matrix:
 # Region mode (plan section 6). One set of names that each region fills, so one component works everywhere:
 # dist/tokens.css sets --cs-<key> to the statewide values on :root and to each region's under [data-region="<id>"].
 # region-fill carries on-region-fill text; region-ink is text and the region's map mark unless map-mark says
-# otherwise. A map mark with a keyline is drawn inside that keyline. Every value is a spectrum step.
+# otherwise. A map mark with a keyline is drawn inside that keyline. Every value is a spectrum step. One hue marks
+# one region's map: Red Rocks is Aerospace Ridge's alone, and Fusion Canyon is Alpenglow (decisions 106 and 109).
 region_mode:
-  statewide:       {region-fill: navy, on-region-fill: light, region-ink: navy, region-ground: light}
-  photon-mountain: {region-fill: aspen-gold.glow, on-region-fill: navy, region-ink: aspen-gold.ink, region-ground: aspen-gold.mist, map-mark: aspen-gold.glow, keyline: navy}
-  fusion-canyon:   {region-fill: alpenglow.glow, on-region-fill: navy, region-ink: red-rocks.ink, region-ground: alpenglow.mist, map-mark: red-rocks.mark}
-  space-peak:      {region-fill: bluebird.glow, on-region-fill: navy, region-ink: columbine.ink, region-ground: columbine.mist, map-mark: columbine.ink}
+  statewide:        {region-fill: navy, on-region-fill: light, region-ink: navy, region-ground: light}
+  photon-mountain:  {region-fill: aspen-gold.glow, on-region-fill: navy, region-ink: aspen-gold.ink, region-ground: aspen-gold.mist, map-mark: aspen-gold.glow, keyline: navy}
+  fusion-canyon:    {region-fill: alpenglow.glow, on-region-fill: navy, region-ink: alpenglow.ink, region-ground: alpenglow.mist, map-mark: alpenglow.mark}
+  space-peak:       {region-fill: bluebird.glow, on-region-fill: navy, region-ink: columbine.ink, region-ground: columbine.mist, map-mark: columbine.mark}
+  outdoor-mesa:     {region-fill: meadow.glow, on-region-fill: navy, region-ink: meadow.ink, region-ground: meadow.mist, map-mark: meadow.mark}
+  aerospace-ridge:  {region-fill: red-rocks.glow, on-region-fill: navy, region-ink: red-rocks.ink, region-ground: red-rocks.mist, map-mark: red-rocks.ink}
+  bioscience-basin: {region-fill: hanging-lake.glow, on-region-fill: navy, region-ink: hanging-lake.ink, region-ground: hanging-lake.mist, map-mark: hanging-lake.mark}
 
-# The three map marks must stay apart for every reader (plan section 6, "Accessibility of the palette"). Pairwise
-# OKLab distance in normal vision; in protan, deutan and tritan simulation (Machado, Oliveira and Fernandes 2009
-# matrices at full severity, on linear sRGB); and in grayscale (WCAG relative luminance). The bar is the repo's own
-# 0.110, from the separation check that data/world.yaml carried until decision 84 (tag v4.5.0).
+# Neighbors' map marks must stay apart for every reader (plan section 6, "Accessibility of the palette"). Neighbors
+# are data/world.yaml's: regions whose map zones touch (decision 109). Six marks cannot all clear the bar in five
+# visions, so the pairs are exactly the neighbor pairs; regions that never touch still differ by label, pattern and
+# dash (data/map-style.yaml). Pairwise OKLab distance in normal vision; in protan, deutan and tritan simulation
+# (Machado, Oliveira and Fernandes 2009 matrices at full severity, on linear sRGB); and in grayscale (WCAG relative
+# luminance). The bar is the repo's own 0.110, from the separation check that data/world.yaml carried until decision
+# 84 (tag v4.5.0).
 separation_check:
   minimum: 0.110
   pairs:
-    photon-mountain/fusion-canyon: {normal: 0.318, protan: 0.331, deutan: 0.263, tritan: 0.261, grayscale: 0.262}
-    photon-mountain/space-peak:    {normal: 0.508, protan: 0.486, deutan: 0.520, tritan: 0.378, grayscale: 0.392}
-    fusion-canyon/space-peak:      {normal: 0.267, protan: 0.203, deutan: 0.280, tritan: 0.272, grayscale: 0.130}
+    photon-mountain/fusion-canyon:    {normal: 0.274, protan: 0.293, deutan: 0.248, tritan: 0.250, grayscale: 0.260}
+    photon-mountain/aerospace-ridge:  {normal: 0.425, protan: 0.467, deutan: 0.364, tritan: 0.338, grayscale: 0.384}
+    photon-mountain/bioscience-basin: {normal: 0.354, protan: 0.284, deutan: 0.360, tritan: 0.303, grayscale: 0.261}
+    aerospace-ridge/bioscience-basin: {normal: 0.321, protan: 0.242, deutan: 0.140, tritan: 0.334, grayscale: 0.122}
+    aerospace-ridge/space-peak:       {normal: 0.282, protan: 0.299, deutan: 0.255, tritan: 0.253, grayscale: 0.122}
 
 # State web steps (research/color/state.yaml web) left out of --co-web-*, each with its reason.
 state_web_drop:
@@ -110,11 +119,11 @@ color:
   accent-deep:    {value: "#E0B800", why: "Pressed accent: Aspen Gold glow at 88% brightness."}
   on-accent:      {value: navy, why: "Text on the accent: navy, the pairing the State guide sets for Yellow."}
   # Links and status
-  link:           {value: bluebird.ink, why: "Links: Bluebird ink, underlined at rest so color is never the only cue; red now means Fusion Canyon or danger, never a link. Visited links take Columbine ink, --cs-columbine-ink."}
+  link:           {value: bluebird.ink, why: "Links: Bluebird ink, underlined at rest so color is never the only cue; red now means Aerospace Ridge or danger, never a link. Visited links take Columbine ink, --cs-columbine-ink."}
   community:      {value: hanging-lake.ink, why: "Community links and tags: Hanging Lake ink, the teal that follows State Right Mountain Teal, set apart from the Bluebird links."}
-  fire:           {value: red-rocks.ink, why: "Warm accent for decoration and large text: Red Rocks ink, State Red."}
+  fire:           {value: red-rocks.ink, why: "Warm accent for decoration and large text: Red Rocks ink, State Red. On a map, red is Aerospace Ridge's alone (decision 109)."}
   focus:          {value: navy, why: "Keyboard focus ring: navy on every ground."}
-  danger:         {value: red-rocks.ink, why: "Form errors: Red Rocks ink, State Red, always shown with words or an icon."}
+  danger:         {value: red-rocks.ink, why: "Form errors: Red Rocks ink, State Red, always shown with words or an icon, so an error never reads as Aerospace Ridge's red."}
   # Night band: kept for one major so the website's token sync test finds the names, now light (decision 69)
   night:          {value: bluebird.mist, deprecated: v6.0.0, why: "Deprecated. Was the dark footer band; now a light band in Bluebird mist."}
   on-night:       {value: navy, deprecated: v6.0.0, why: "Deprecated. Text on the band: navy."}
@@ -146,8 +155,14 @@ color:
   on-region-photon-mountain: {value: navy, why: "Navy text on Photon Mountain's fill."}
   region-space-peak:         {value: bluebird.glow, why: "Space Peak's fill: Bluebird glow, its slice of the spectrum (Bluebird and Columbine)."}
   on-region-space-peak:      {value: navy, why: "Navy text on Space Peak's fill."}
-  region-fusion-canyon:      {value: alpenglow.glow, why: "Fusion Canyon's fill: Alpenglow glow, its slice of the spectrum (Red Rocks and Alpenglow)."}
+  region-fusion-canyon:      {value: alpenglow.glow, why: "Fusion Canyon's fill: Alpenglow glow, its slice of the spectrum (Alpenglow alone since decision 109)."}
   on-region-fusion-canyon:   {value: navy, why: "Navy text on Fusion Canyon's fill."}
+  region-outdoor-mesa:       {value: meadow.glow, why: "Outdoor Mesa's fill: Meadow glow, its slice of the spectrum (Meadow)."}
+  on-region-outdoor-mesa:    {value: navy, why: "Navy text on Outdoor Mesa's fill."}
+  region-aerospace-ridge:    {value: red-rocks.glow, why: "Aerospace Ridge's fill: Red Rocks glow, its slice of the spectrum (Red Rocks)."}
+  on-region-aerospace-ridge: {value: navy, why: "Navy text on Aerospace Ridge's fill."}
+  region-bioscience-basin:   {value: hanging-lake.glow, why: "Bioscience Basin's fill: Hanging Lake glow, its slice of the spectrum (Hanging Lake)."}
+  on-region-bioscience-basin: {value: navy, why: "Navy text on Bioscience Basin's fill."}
 
 # Old names from the v1 palette, kept as v2 kept them so lane code written against them still renders.
 alias:
@@ -254,3 +269,6 @@ contrast:  # every text and UI pairing the components use; min 4.5 for text, 3 f
   - { fg: on-region-photon-mountain, bg: region-photon-mountain, ratio: 10.47, min: 4.5 }
   - { fg: on-region-space-peak, bg: region-space-peak, ratio: 7.72, min: 4.5 }
   - { fg: on-region-fusion-canyon, bg: region-fusion-canyon, ratio: 7.35, min: 4.5 }
+  - { fg: on-region-outdoor-mesa, bg: region-outdoor-mesa, ratio: 9.26, min: 4.5 }
+  - { fg: on-region-aerospace-ridge, bg: region-aerospace-ridge, ratio: 5.71, min: 4.5 }
+  - { fg: on-region-bioscience-basin, bg: region-bioscience-basin, ratio: 9.22, min: 4.5 }

@@ -95,6 +95,12 @@
   --c-on-region-space-peak: #001970;
   --c-region-fusion-canyon: #FF9B5A;
   --c-on-region-fusion-canyon: #001970;
+  --c-region-outdoor-mesa: #75E07C;
+  --c-on-region-outdoor-mesa: #001970;
+  --c-region-aerospace-ridge: #FD7276;
+  --c-on-region-aerospace-ridge: #001970;
+  --c-region-bioscience-basin: #14DFE0;
+  --c-on-region-bioscience-basin: #001970;
   /* Deprecated: the night band's names, light now (decision 69); removed in v6.0.0. */
   --c-night: #EBF5FE;
   --c-on-night: #001970;
@@ -167,7 +173,7 @@
 }
 [data-region="fusion-canyon"] {
   --cs-region-fill: var(--cs-alpenglow-glow);
-  --cs-region-ink: var(--cs-red-rocks-ink);
+  --cs-region-ink: var(--cs-alpenglow-ink);
   --cs-region-ground: var(--cs-alpenglow-mist);
   --cs-on-region-fill: var(--cs-navy);
 }
@@ -175,5 +181,23 @@
   --cs-region-fill: var(--cs-bluebird-glow);
   --cs-region-ink: var(--cs-columbine-ink);
   --cs-region-ground: var(--cs-columbine-mist);
+  --cs-on-region-fill: var(--cs-navy);
+}
+[data-region="outdoor-mesa"] {
+  --cs-region-fill: var(--cs-meadow-glow);
+  --cs-region-ink: var(--cs-meadow-ink);
+  --cs-region-ground: var(--cs-meadow-mist);
+  --cs-on-region-fill: var(--cs-navy);
+}
+[data-region="aerospace-ridge"] {
+  --cs-region-fill: var(--cs-red-rocks-glow);
+  --cs-region-ink: var(--cs-red-rocks-ink);
+  --cs-region-ground: var(--cs-red-rocks-mist);
+  --cs-on-region-fill: var(--cs-navy);
+}
+[data-region="bioscience-basin"] {
+  --cs-region-fill: var(--cs-hanging-lake-glow);
+  --cs-region-ink: var(--cs-hanging-lake-ink);
+  --cs-region-ground: var(--cs-hanging-lake-mist);
   --cs-on-region-fill: var(--cs-navy);
 }

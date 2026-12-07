@@ -1,6 +1,6 @@
 {
   "$description": "Colorado Startups map style (decision 94), built by tools/build_themes.py from data/map-style.yaml. A light basemap; each region a mist fill, a navy-cased line in its map mark, its own pattern, dash and label. Light only.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "basemap": {
     "land": "#FFFFFF",
     "water": "#EBF5FE",
@@ -90,8 +90,8 @@
     "fusion-canyon": {
       "name": "Fusion Canyon",
       "fill": "#FEF0E9",
-      "line": "#DE565D",
-      "line_step": "red-rocks.mark",
+      "line": "#D26600",
+      "line_step": "alpenglow.mark",
       "casing": "#001970",
       "width": 3,
       "casing_width": 1.5,
@@ -101,7 +101,7 @@
       ],
       "pattern": {
         "name": "diagonal",
-        "ink": "#C3002F",
+        "ink": "#9A4901",
         "line_width": 1,
         "gap": 8
       },
@@ -115,8 +115,8 @@
     "space-peak": {
       "name": "Space Peak",
       "fill": "#F4F1FF",
-      "line": "#6D47B8",
-      "line_step": "columbine.ink",
+      "line": "#926FE3",
+      "line_step": "columbine.mark",
       "casing": "#001970",
       "width": 3,
       "casing_width": 1.5,
@@ -132,6 +132,87 @@
       },
       "label": {
         "text": "Space Peak",
+        "ink": "#001970",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      }
+    },
+    "outdoor-mesa": {
+      "name": "Outdoor Mesa",
+      "fill": "#E8F9E7",
+      "line": "#269836",
+      "line_step": "meadow.mark",
+      "casing": "#001970",
+      "width": 3,
+      "casing_width": 1.5,
+      "dash": [
+        12,
+        4
+      ],
+      "pattern": {
+        "name": "horizontal",
+        "ink": "#03791F",
+        "line_width": 1,
+        "gap": 8
+      },
+      "label": {
+        "text": "Outdoor Mesa",
+        "ink": "#001970",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      }
+    },
+    "aerospace-ridge": {
+      "name": "Aerospace Ridge",
+      "fill": "#FEEFEF",
+      "line": "#C3002F",
+      "line_step": "red-rocks.ink",
+      "casing": "#001970",
+      "width": 3,
+      "casing_width": 1.5,
+      "dash": [
+        8,
+        3,
+        2,
+        3
+      ],
+      "pattern": {
+        "name": "back-diagonal",
+        "ink": "#C3002F",
+        "line_width": 1,
+        "gap": 8
+      },
+      "label": {
+        "text": "Aerospace Ridge",
+        "ink": "#001970",
+        "halo": "#FFFFFF",
+        "halo_width": 2
+      }
+    },
+    "bioscience-basin": {
+      "name": "Bioscience Basin",
+      "fill": "#DDFAFA",
+      "line": "#059394",
+      "line_step": "hanging-lake.mark",
+      "casing": "#001970",
+      "width": 3,
+      "casing_width": 1.5,
+      "dash": [
+        8,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "pattern": {
+        "name": "vertical",
+        "ink": "#067272",
+        "line_width": 1,
+        "gap": 8
+      },
+      "label": {
+        "text": "Bioscience Basin",
         "ink": "#001970",
         "halo": "#FFFFFF",
         "halo_width": 2
@@ -160,7 +241,17 @@
       },
       "fusion-canyon": {
         "oklch": [
-          0.633,
+          0.629,
+          0.162
+        ],
+        "in_band": true,
+        "over_chroma_floor": true,
+        "on_land": 3.72,
+        "casing_on_land": 15.29
+      },
+      "space-peak": {
+        "oklch": [
+          0.629,
           0.17
         ],
         "in_band": true,
@@ -168,14 +259,34 @@
         "on_land": 3.75,
         "casing_on_land": 15.29
       },
-      "space-peak": {
+      "outdoor-mesa": {
         "oklch": [
-          0.5,
-          0.171
+          0.597,
+          0.169
         ],
         "in_band": true,
         "over_chroma_floor": true,
-        "on_land": 6.47,
+        "on_land": 3.73,
+        "casing_on_land": 15.29
+      },
+      "aerospace-ridge": {
+        "oklch": [
+          0.517,
+          0.208
+        ],
+        "in_band": true,
+        "over_chroma_floor": true,
+        "on_land": 6.25,
+        "casing_on_land": 15.29
+      },
+      "bioscience-basin": {
+        "oklch": [
+          0.601,
+          0.102
+        ],
+        "in_band": true,
+        "over_chroma_floor": true,
+        "on_land": 3.74,
         "casing_on_land": 15.29
       }
     },
@@ -186,13 +297,16 @@
       ],
       "chroma": 0.1,
       "inside": [
+        "aerospace-ridge",
+        "bioscience-basin",
         "fusion-canyon",
+        "outdoor-mesa",
         "space-peak"
       ]
     },
     "separation": {
-      "distance": 0.13,
-      "pair": "fusion-canyon/space-peak",
+      "distance": 0.122,
+      "pair": "aerospace-ridge/space-peak",
       "vision": "grayscale"
     }
   },
@@ -206,7 +320,7 @@
       },
       {
         "finding": "The three region colors miss the validator's lightness band and chroma floor",
-        "fix": "Red Rocks mark and Columbine ink sit inside the band and over the floor; the gold glow clears the floor and sits above the band, exempt above",
+        "fix": "Every region line but the gold glow sits inside the band and over the floor, the three regions added by decision 109 included; the gold glow clears the floor and sits above the band, exempt above",
         "status": "open for the gold glow's band only"
       }
     ],

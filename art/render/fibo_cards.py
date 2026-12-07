@@ -13,6 +13,8 @@ Region crests (decision 60): R ... region_crest --seeds 7,11, then R ... crest_e
 Light grounds (decision 88): R ... crest --kinds white,mist --seeds 5,9,13; R ... banner --crest light --seeds 5,9;
 R ... icon --kinds shield,winged --seeds 5,9; R ... sheet --symbol crest; the picks ship with R ... logo_export_light,
 which runs tools/navy_point.py last (decision 82).
+Region crests on light grounds (decision 89): R ... region_crest --seeds 5,9,13 (the light master crest, crest A, edited;
+`--ground navy` is decision 60's record), then R ... sheet --symbol <region> --dest docs/brand-update/units/U21-sheets. Paul's finals ship with R ... crest_export.
 Raw renders and art/render/out/runs.json (every call's Bria attribution id and, since decision 88, its seconds) land in
 art/render/out/.
 """
@@ -712,10 +714,13 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
     font = lambda w, s: ImageFont.truetype(str(fonts / f"AtkinsonHyperlegible-{w}.ttf"), s)
     h1, h2, body, small = font("Bold", 40), font("Bold", 28), font("Regular", 22), font("Regular", 18)
     rows = []
+    picks = spec.get("finalists", {})  # file stem: "finalist A" (decision 89); a finalists sheet names exact files
     for stem, label in spec["rows"].items():
-        for p in sorted(here.glob(f"out/{stem}-*.png"), key=lambda p: int(p.stem.rsplit("-", 1)[1])):
+        found = [here / "out" / f"{stem}.png"] if spec.get("exact") else here.glob(f"out/{stem}-*.png")
+        for p in sorted(found, key=lambda p: int(p.stem.rsplit("-", 1)[1])):
             seed = int(p.stem.rsplit("-", 1)[1])
-            rows.append((f"{p.stem}: {label}, seed {seed}", grade(Image.open(p).convert("RGB"))))
+            pick = f" ({picks[p.stem]})" if p.stem in picks else ""
+            rows.append((f"{p.stem}{pick}: {label}, seed {seed}", grade(Image.open(p).convert("RGB"))))
     if not rows:
         raise SystemExit(f"sheet: no renders in art/render/out/ for {symbol}")
     M, gap = 40, 24
@@ -739,9 +744,11 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
     head = [l for t in ("Each candidate at full size, then 128, 48 and 32 px on white and on " + SHEET_MIST[0] + " #EBF5FE; "
                         "48 and 32 also 4x, nearest neighbour.",
                         "Graded with tools/navy_point.py (" + ("flat clamp" if spec["flat"] else "toe") + ") before "
-                        "placing, and the sheet again last. AI-made: FIBO 2.0 (Bria), " + spec["source"] + ".", LIGHT_REFS)
+                        "placing, and the sheet again last. AI-made: FIBO 2.0 (Bria), " + spec["source"] + ".",
+                        spec.get("refs", LIGHT_REFS))
             for l in wrap(t, body, W - 2 * M)]
-    shipped = grade(Image.open(root / spec["shipped"]).convert("RGB"))
+    shipped = Image.open(root / spec["shipped"]).convert("RGBA")  # a keyed file (decision 88) goes on white
+    shipped = grade(Image.alpha_composite(Image.new("RGBA", shipped.size, white + (255,)), shipped).convert("RGB"))
     head_h = M + 52 + 34 * len(head) + 20 + 30 + 256 + 40
     labels = [wrap(label, h2, W - 2 * M) for label, _ in rows]
     row_h = [36 * len(ls) + 8 + max(im.size[1], 2 * block_h + 20) + 48 for ls, (_, im) in zip(labels, rows)]
@@ -753,7 +760,8 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
     for line in head:
         d.text((M, y), line, font=body, fill=ink); y += 34
     y += 20
-    d.text((M, y), "Shipped today, for comparison: " + spec["shipped"] + " (dark ground, not a candidate)", font=small, fill=ink); y += 30
+    d.text((M, y), "Shipped today, for comparison: " + spec["shipped"] + spec.get("shipped_note", " (dark ground, not a candidate)"),
+           font=small, fill=ink); y += 30
     sheet_im.paste(fit(shipped, 256), (M, y)); y += 256 + 40
     for ls, (_, im), rh in zip(labels, rows, row_h):
         for i, l in enumerate(ls):
@@ -777,7 +785,8 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
         y += rh
     sheet_im = grade(sheet_im)
     out = root / dest; out.mkdir(parents=True, exist_ok=True)
-    prov = {"type": "compositeWithTrainedAlgorithmicMedia", "source": f"contact sheet of art/render/out/ candidates, {spec['source']} (decision 88)"}
+    prov = {"type": "compositeWithTrainedAlgorithmicMedia",
+            "source": f"contact sheet of art/render/out/ candidates, {spec['source']} (decision {spec.get('decision', 88)})"}
     info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
     buf = io.BytesIO(); sheet_im.save(buf, "PNG", optimize=True, pnginfo=info)
     name, data = f"{symbol}.png", buf.getvalue()
@@ -816,36 +825,223 @@ REGION_CREST = {  # creatures, Paul's call of 2026-11-15 (decision 60); the buil
 }
 
 
+# Region crests on light grounds (decision 89, unit U21). Each edits the light master crest Paul picked (crest A,
+# crest-white-13, shipped as dist/logo/emblem-1024.png, decision 88), so the family shares its frame: the gold rim, the
+# gold wings, the shield's outline, the faint gold haze and the white ground. The field takes the region's slice
+# (data/world.yaml crests.parts) and the charge becomes the region's creature (decision 72). Each prompt names its
+# references (decision 70); art/prompts/region-*.txt hold the same words with their reasons, and this file wins on
+# what a render was told. REGION_CREST and REGION_KEEP above stay as the record of decision 60's navy-ground crests.
+REGION_LIGHT_STYLE = {**STYLE["wow"], **LIGHT_LOOK, "background_setting": "plain pure white (#FFFFFF)",
+                      "context": "World of Warcraft race crest, like the race crests of the Alliance, for one region "
+                                 "of a community; a logo on a light page; no text, no letters"}
+REGION_LIGHT_KEEP = ("Keep the thick gleaming gold rim, the two great golden wings, the shield's outline, size and "
+                     "position, the faint warm gold haze and the plain pure white (#FFFFFF) background exactly as they "
+                     "are. Remove the violet C, its sky-blue disc and the snowy mountains from inside the shield; the "
+                     "creature is the only thing inside the rim. Outline the creature in bold navy (#001970) and shade "
+                     "it in colored shades, never black or grey. Make it one single clear silhouette that reads at 32 "
+                     "pixels. No text, no letters, no numbers.")
+REGION_CREST_LIGHT = {  # region: (the charge and its field, aesthetics.color_scheme)
+    "photon-mountain": (
+        "Turn this crest into a World of Warcraft race crest for Photon Mountain, on a plain white background. Inside "
+        "the gold rim, make the shield's enamel field glossy Aspen Gold (#FFD100), with paler white-gold rays of light "
+        "fanning up from behind the dragon and no sun disc anywhere. Place one bold white dragon of light inside the "
+        "field: only its head and long neck in profile, rising from the bottom of the shield, shaped like the Light "
+        "Fury of How to Train Your Dragon: The Hidden World and painted like the dragons of World of Warcraft: "
+        "Dragonflight. Give it smooth white scales with pearly highlights, curled gold horns like a Rocky Mountain "
+        "bighorn ram's, a short gold mane and one bright eye, shaded in soft gold and pale violet. No sun, no disc, no "
+        "mountains, no peak.",
+        "white, Aspen Gold (#FFD100) and white-gold light, navy (#001970) as the darkest value"),
+    "fusion-canyon": (
+        "Turn this crest into a World of Warcraft race crest for Fusion Canyon, on a plain white background. Inside the "
+        "gold rim, add a thin Red Rocks (#C3002F) keyline, and make the shield's enamel field a glossy light Alpenglow "
+        "mist (#FEF0E9). Place one bold phoenix rising with its wings spread wide, like Al'ar, the phoenix of World of "
+        "Warcraft's Tempest Keep, with a red-tailed hawk's build and a broad fanned tail. Paint its feathers as living "
+        "star plasma in Alpenglow orange (#FF9B5A) and Aspen Gold (#FFD100) with Red Rocks (#C3002F) tips, and set one "
+        "white-gold four-pointed star blazing in its chest. Shade it in warm rose and violet. No ring of fire, no sun, "
+        "no disc, no mountains.",
+        "Alpenglow (#FF9B5A), Red Rocks (#C3002F), Aspen Gold (#FFD100) on Alpenglow mist (#FEF0E9), navy (#001970) "
+        "as the darkest value"),
+    "space-peak": (
+        "Turn this crest into a World of Warcraft race crest for Space Peak, on a plain white background. Inside the "
+        "gold rim, add a thin Columbine violet (#6D47B8) keyline, and make the shield's enamel field glossy Bluebird "
+        "sky blue (#71BFFF), clear and empty like a high sky. Place one bold griffin rampant, rearing on its hind legs "
+        "with its wings raised, like the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of the "
+        "Great Eagles of The Lord of the Rings. Give it a golden eagle's head, wings and talons in Aspen Gold (#FFD100) "
+        "and warm brown-gold, and a mountain lion's tawny body and long tail, shaded in Columbine violet. Set one "
+        "white-gold four-pointed star above its head. No peak, no mountain, no horizon, no rock under its feet, no "
+        "sun, no disc.",
+        "Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF) and Columbine violet (#6D47B8), navy (#001970) as the "
+        "darkest value"),
+}
+# The retry round (decision 89): round 1's dragons sat on alternating white and gold rays, so at 32 px the white
+# dragon merged with the white rays; round 1's phoenix fields came back as a cloudy blue sky, not Alpenglow mist.
+# Space Peak's three held, so it has no retry.
+REGION_CREST_LIGHT2 = {
+    "photon-mountain": (
+        "Turn this crest into a World of Warcraft race crest for Photon Mountain, on a plain white background. Inside "
+        "the gold rim, make the shield's enamel field one rich, glossy Aspen Gold (#FFD100), with a few broad, soft "
+        "rays of paler gold light fanning up from behind the dragon. The rays are gold, never white, and there is no "
+        "sun disc anywhere. Place one bold white dragon of light inside the field, filling most of the shield: only "
+        "its head and long neck in profile, rising from the bottom of the shield, shaped like the Light Fury of How "
+        "to Train Your Dragon: The Hidden World and painted like the dragons of World of Warcraft: Dragonflight. The "
+        "dragon is the only white thing in the shield. Give it smooth white scales with pearly highlights, curled "
+        "gold horns like a Rocky Mountain bighorn ram's, a short gold mane and one bright eye, shaded in soft gold "
+        "and pale violet, with a thick bold navy (#001970) outline. No sun, no disc, no mountains, no peak.",
+        REGION_CREST_LIGHT["photon-mountain"][1]),
+    "fusion-canyon": (
+        "Turn this crest into a World of Warcraft race crest for Fusion Canyon, on a plain white background. Inside the "
+        "gold rim, add a thin Red Rocks (#C3002F) keyline, and make the shield's enamel field one plain, even, glossy "
+        "Alpenglow mist (#FEF0E9), a warm pale peach: no sky, no clouds, no blue. Place one bold phoenix rising with "
+        "its wings spread wide, like Al'ar, the phoenix of World of Warcraft's Tempest Keep, with a red-tailed hawk's "
+        "build and a broad fanned tail. Paint its feathers as living star plasma in Alpenglow orange (#FF9B5A) and "
+        "Aspen Gold (#FFD100) with Red Rocks (#C3002F) tips, and set one white-gold four-pointed star blazing in its "
+        "chest. Shade it in warm rose and Red Rocks; navy is for its outline only. No ring of fire, no sun, no disc, "
+        "no mountains.",
+        REGION_CREST_LIGHT["fusion-canyon"][1]),
+}
+REGION_CREST_PROMPTS = {"light": REGION_CREST_LIGHT, "light2": REGION_CREST_LIGHT2}
+# U21's contact sheets (decision 89): one per region, then the six finalists, A and B per region, for Paul's pick.
+REGION_REFS = {
+    "photon-mountain": "the Light Fury of How to Train Your Dragon: The Hidden World (DreamWorks, 2019), painted like the "
+                       "dragons of World of Warcraft: Dragonflight",
+    "fusion-canyon": "Al'ar, the phoenix of Tempest Keep in World of Warcraft: The Burning Crusade, on a red-tailed hawk's build",
+    "space-peak": "the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of the Great Eagles of The Lord "
+                  "of the Rings, on a mountain lion's body",
+}
+REGION_NAMES = {"photon-mountain": "Photon Mountain", "fusion-canyon": "Fusion Canyon", "space-peak": "Space Peak"}
+REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul picked A, A, A (REGION_FINALS, below)
+    "photon-mountain": ("crest-photon-mountain-light2-9", "crest-photon-mountain-light2-13"),
+    "fusion-canyon": ("crest-fusion-canyon-light2-5", "crest-fusion-canyon-light-9"),
+    "space-peak": ("crest-space-peak-light-13", "crest-space-peak-light-9"),
+}
+REGION_ROWS = {
+    "light": "round 1, prompt light",
+    "light2": {"photon-mountain": "retry, prompt light2: a solid gold field, gold rays, never white",
+               "fusion-canyon": "retry, prompt light2: a plain Alpenglow mist field, no sky"},
+}
+_FRAME_REFS = "the frame is World of Warcraft's race crests, like the Alliance's. Style: World of Warcraft, hand-painted."
+for _r, _name in REGION_NAMES.items():
+    SHEETS[_r] = {
+        "title": f"{_name} region crest on a light ground (U21, decision 89)", "flat": False, "decision": 89,
+        "shipped": f"dist/crests/{_r}-1024.png", "shipped_note": " (Paul's pick, finalist A, keyed)",
+        "rows": {f"crest-{_r}-light": REGION_ROWS["light"],
+                 **({f"crest-{_r}-light2": REGION_ROWS["light2"][_r]} if _r in REGION_ROWS["light2"] else {})},
+        "finalists": dict(zip(REGION_FINALISTS[_r], ("finalist A", "finalist B"))),
+        "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
+        "refs": f"References named in the prompt (decision 70): {REGION_REFS[_r]}; {_FRAME_REFS}"}
+SHEETS["finalists"] = {
+    "title": "Region crest finalists, A and B per region, for Paul's pick (U21, decision 89)", "flat": False, "decision": 89,
+    "exact": True, "shipped": MASTER_CREST, "shipped_note": " (crest A, the master crest every candidate edits)",
+    "rows": {stem: f"{REGION_NAMES[r]} {ab}" for r, picks in REGION_FINALISTS.items() for stem, ab in zip(picks, "AB")},
+    "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
+    "refs": "References named in the prompts (decision 70): " + "; ".join(f"{REGION_NAMES[r]}, {v}" for r, v in REGION_REFS.items())
+            + "; " + _FRAME_REFS}
+
+
 @app.local_entrypoint()
-def region_crest(regions: str = "photon-mountain,space-peak,fusion-canyon", seeds: str = "7,11"):
-    """Region crest candidates, each a FIBO edit of the master crest; writes out/crest-<region>-<seed>.png."""
+def region_crest(regions: str = "photon-mountain,space-peak,fusion-canyon", seeds: str = "5,9,13", ground: str = "light"):
+    """Region crest candidates, each a FIBO edit of the master crest. ground "light" and its retry "light2" (decision
+    89) edit the light master crest and write out/crest-<region>-<ground>-<seed>.png; "navy" is decision 60's method,
+    out/crest-<region>-<seed>.png."""
     here = pathlib.Path(__file__).parent
     out = here / "out"; out.mkdir(exist_ok=True)
     master = (here.parent.parent / MASTER_CREST).read_bytes()
     jobs = [(r, int(s)) for r in regions.split(",") for s in seeds.split(",")]
-    prompt = lambda r: json.dumps({"edit_instruction": REGION_CREST[r] + " " + REGION_KEEP, "style": REGION_CREST_STYLE}, ensure_ascii=False)
+    def prompt(r):
+        if ground in REGION_CREST_PROMPTS:
+            charge, scheme = REGION_CREST_PROMPTS[ground][r]
+            style = {**REGION_LIGHT_STYLE, "aesthetics": {**LIGHT_LOOK["aesthetics"], "color_scheme": scheme}}
+            return json.dumps({"edit_instruction": charge + " " + REGION_LIGHT_KEEP, "style": style}, ensure_ascii=False)
+        return json.dumps({"edit_instruction": REGION_CREST[r] + " " + REGION_KEEP, "style": REGION_CREST_STYLE}, ensure_ascii=False)
+    tag = f"-{ground}" if ground in REGION_CREST_PROMPTS else ""
     for (r, s), res in zip(jobs, fibo_map("edit", [(master, (0, 0, 1, 1), prompt(r), s, None, None, LOGO_SIZE) for r, s in jobs])):
-        (out / f"crest-{r}-{s}.png").write_bytes(res["png"])
-        log_runs(out, [{"card": f"crest-{r}", "seed": s, "mode": "region-crest", "photo": MASTER_CREST, "attribution_status": res["attribution_status"], "attribution": res["attribution"]}])
-        print("region crest", r, s, "attribution", res["attribution_status"])
+        (out / f"crest-{r}{tag}-{s}.png").write_bytes(res["png"])
+        log_runs(out, [{"card": f"crest-{r}{tag}", "seed": s, "mode": "region-crest" + tag, "photo": MASTER_CREST,
+                        "attribution_status": res["attribution_status"], "attribution": res["attribution"], "seconds": res.get("seconds")}])
+        print("region crest", r, ground, s, "attribution", res["attribution_status"], "seconds", res.get("seconds"))
+
+
+def finalists_board(dest: str = "docs/brand-update/units/U21-sheets"):
+    """<dest>/pick.png: one screen for Paul's pick (decision 89). A row per region, finalists A and B, each at 360 px
+    with 48 and 32 px on white and on Bluebird mist; graded with the navy point, the board graded last."""
+    from PIL import Image, ImageDraw, ImageFont
+    from PIL.PngImagePlugin import PngInfo
+    here = pathlib.Path(__file__).parent
+    root = here.parent.parent
+    sys.path.insert(0, str(root / "tools"))
+    import check_ink, navy_point
+    navy = check_ink.read_navy(str(root))
+    grade = navy_point.NavyPoint(navy).image
+    ink, white = tuple(navy), (255, 255, 255)
+    fonts = root / "guide" / "public" / "fonts"
+    h1, h2, small = (ImageFont.truetype(str(fonts / f"AtkinsonHyperlegible-{w}.ttf"), s) for w, s in (("Bold", 36), ("Bold", 26), ("Regular", 18)))
+    M, big, cell_w, row_h = 40, 360, 360 + 24 + 2 * (48 + 32 + 36), 420
+    W, H = M + 220 + 2 * cell_w + 40 + M, M + 90 + 3 * row_h + M
+    board = Image.new("RGB", (W, H), white)
+    d = ImageDraw.Draw(board)
+    d.text((M, M), "Region crests: pick A or B per region (U21, decision 89)", font=h1, fill=ink)
+    d.text((M, M + 50), "References (decision 70): the Light Fury and Dragonflight's dragons; Al'ar of World of Warcraft; "
+           "its Wildhammer gryphons with The Lord of the Rings' Great Eagles. Full sheets: finalists.jpg", font=small, fill=ink)
+    y = M + 90
+    for r, picks in REGION_FINALISTS.items():
+        d.text((M, y + big // 2 - 16), REGION_NAMES[r], font=h2, fill=ink)
+        for i, (stem, ab) in enumerate(zip(picks, "AB")):
+            im = grade(Image.open(here / "out" / f"{stem}.png").convert("RGB"))
+            x = M + 220 + i * (cell_w + 40)
+            d.text((x, y), f"{ab}: {stem}", font=small, fill=ink)
+            board.paste(im.resize((big, big), Image.LANCZOS), (x, y + 28))
+            for j, ground in enumerate((white, SHEET_MIST[1])):
+                gx = x + big + 24 + j * (48 + 32 + 36)
+                d.rectangle((gx - 6, y + 28, gx + 48 + 32 + 18, y + 28 + big), fill=ground, outline=(0xCC, 0xD1, 0xE3))
+                board.paste(im.resize((48, 48), Image.LANCZOS), (gx, y + 60))
+                board.paste(im.resize((32, 32), Image.LANCZOS), (gx + 56, y + 68))
+                board.paste(im.resize((32, 32), Image.LANCZOS).resize((96, 96), Image.NEAREST), (gx - 2, y + 140))
+                d.text((gx, y + 250), ("white" if j == 0 else "mist") + "\n48, 32\n32 x3", font=small, fill=ink)
+        y += row_h
+    board = grade(board)
+    prov = {"type": "compositeWithTrainedAlgorithmicMedia", "source": "pick board of the U21 finalists in art/render/out/, "
+            "edits of the light master crest, dist/logo/emblem-1024.png (decision 89)"}
+    info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
+    out = root / dest; out.mkdir(parents=True, exist_ok=True)
+    board.save(out / "pick.png", "PNG", optimize=True, pnginfo=info)
+    print("pick.png", board.size, (out / "pick.png").stat().st_size // 1024, "KB")
+
+
+REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 89)
+    "photon-mountain": "crest-photon-mountain-light2-9",
+    "fusion-canyon": "crest-fusion-canyon-light2-5",
+    "space-peak": "crest-space-peak-light-13",
+}
 
 
 def crest_export(picks: str = ""):
-    """dist/crests/<region>-1024.png and -512.png from the picked seeds, e.g. photon-mountain=5,space-peak=9. The AI-made
-    label rides in an XMP iTXt chunk, as in logo_export."""
+    """dist/crests/<region>-1024.png and -512.png. picks is <region>=<render>,..., e.g. photon-mountain=light2-9 for
+    out/crest-photon-mountain-light2-9.png; empty means Paul's finals, REGION_FINALS (decision 89). Each is keyed
+    transparent like decision 88's emblem (key_white), the AI-made label rides in an XMP iTXt chunk, then
+    tools/navy_point.py (the toe) runs on every file last and the raster test blocks (decision 82)."""
+    import subprocess
     from PIL import Image
     from PIL.PngImagePlugin import PngInfo
     here = pathlib.Path(__file__).parent
-    dest = here.parent.parent / "dist" / "crests"; dest.mkdir(parents=True, exist_ok=True)
-    for pair in picks.split(","):
-        r, seed = pair.split("=")
-        img = Image.open(here / "out" / f"crest-{r}-{seed}.png").convert("RGB")
-        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seed),
-                "source": f"edit of {MASTER_CREST} (decision 59), itself an edit of {SHIELD}, the 2014 shield"}
+    root = here.parent.parent
+    dest = root / "dist" / "crests"; dest.mkdir(parents=True, exist_ok=True)
+    chosen = dict(p.split("=") for p in picks.split(",")) if picks else {r: s.split(f"crest-{r}-", 1)[1] for r, s in REGION_FINALS.items()}
+    written = []
+    for r, render in chosen.items():
+        stem = f"crest-{r}-{render}"
+        img = key_white(Image.open(here / "out" / f"{stem}.png"))
+        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
+                "source": f"edit of {MASTER_CREST} (crest A, decision 88), itself an edit of {SHIELD}, the 2014 shield; "
+                          "white ground keyed out"}
         info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
         for s in (1024, 512):
             img.resize((s, s), Image.LANCZOS).save(dest / f"{r}-{s}.png", "PNG", optimize=True, pnginfo=info)
-            print(f"{r}-{s}.png", (dest / f"{r}-{s}.png").stat().st_size // 1024, "KB")
+            written.append(dest / f"{r}-{s}.png")
+    tools = root / "tools"
+    subprocess.run([sys.executable, "-I", str(tools / "navy_point.py"), *map(str, written)], check=True)
+    for f in written:
+        print(f.name, f.stat().st_size // 1024, "KB", Image.open(f).size, Image.open(f).mode)
+    subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--block", "--dir", str(dest)], check=True)
 
 
 # Claudius's square icon for the Claude Code plugin directory (Paul in the Claudius session, 2026-11-15: "You gotta make
@@ -1019,11 +1215,8 @@ def solarpunk_fibo(cards: str = "denver", seeds: str = "7", ref: str = ""):
         print(c, kind, s, "attribution", res["attribution_status"], res["seconds"])
 
 
-CITY_SHEETS = "docs/brand-update/units/U34-sheets"
-
-
 def _city_jpeg(stem: str, c: str) -> bytes:
-    """One city candidate, 1440x720 JPEG with the AI-made label and the photo credit in the XMP (graded after)."""
+    """One city painting, 1440x720 JPEG with the AI-made label and the photo credit in the XMP (graded after)."""
     from PIL import Image
     img = Image.open(pathlib.Path(__file__).parent / "out" / f"{stem}.png").convert("RGB").resize((1440, 720), Image.LANCZOS)
     buf = io.BytesIO(); img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
@@ -1031,39 +1224,18 @@ def _city_jpeg(stem: str, c: str) -> bytes:
                                             "source": photo_source(c)})
 
 
-def solarpunk_fibo_export(picks: str = "denver=solar-7/solar-13", today: str = "origin/main"):
-    """picks: <city>=<A>/<B>, comma-separated, A recommended. A ships to dist/places/<city>.jpg; B is kept, graded, as
-    U34-sheets/<city>-b.jpg so a swap needs no new call. Then the navy point and the blocking raster test on every file,
-    and one pick sheet per city, U34-sheets/<city>.jpg: today's painting (read from git at `today`), A, then B."""
+def solarpunk_fibo_export(picks: str = "denver=solar-13"):
+    """picks: <city>=<render>, comma-separated, one painting a city (Paul, 2026-12-07: no A/B; decision 110). Each ships
+    to dist/places/<city>.jpg, then the navy point and the blocking raster test."""
     import subprocess
-    from PIL import Image, ImageDraw, ImageFont
     root = pathlib.Path(__file__).resolve().parents[2]
-    sheets = root / CITY_SHEETS; sheets.mkdir(parents=True, exist_ok=True)
-    chosen = {c: ab.split("/") for c, ab in (p.split("=") for p in picks.split(","))}
     written = []
-    for c, (a, b) in chosen.items():
-        (root / "dist" / "places" / f"{c}.jpg").write_bytes(_city_jpeg(f"{c}-{a}", c))
-        (sheets / f"{c}-b.jpg").write_bytes(_city_jpeg(f"{c}-{b}", c))
-        written += [str(root / "dist" / "places" / f"{c}.jpg"), str(sheets / f"{c}-b.jpg")]
+    for c, pick in (p.split("=") for p in picks.split(",")):
+        out = root / "dist" / "places" / f"{c}.jpg"
+        out.write_bytes(_city_jpeg(f"{c}-{pick}", c))
+        written.append(str(out))
     subprocess.run([sys.executable, "-I", str(root / "tools" / "navy_point.py"), *written], check=True)
     subprocess.run([sys.executable, "-I", str(root / "tools" / "check_ink.py"), "--raster", "--block", *written], check=True)
-    navy, w, h, pad, top = (0, 25, 112), 720, 360, 24, 64
-    font = ImageFont.truetype(aileron(), 30)
-    for c, (a, b) in chosen.items():
-        before = subprocess.run(["git", "-C", str(root), "show", f"{today}:dist/places/{c}.jpg"], capture_output=True, check=True).stdout
-        tiles = [("Today", Image.open(io.BytesIO(before))), (f"A, recommended (seed {a.rsplit('-', 1)[1]})",
-                 Image.open(root / "dist" / "places" / f"{c}.jpg")), (f"B (seed {b.rsplit('-', 1)[1]})", Image.open(sheets / f"{c}-b.jpg"))]
-        sheet = Image.new("RGB", (3 * w + 4 * pad, h + top + pad), (255, 255, 255))
-        d = ImageDraw.Draw(sheet)
-        for i, (label, im) in enumerate(tiles):
-            x = pad + i * (w + pad)
-            sheet.paste(im.convert("RGB").resize((w, h), Image.LANCZOS), (x, top))
-            d.text((x, 18), label, font=font, fill=navy)
-            if i == 1:
-                d.rectangle((x - 4, top - 4, x + w + 3, top + h + 3), outline=(195, 0, 47), width=4)
-        sheet.save(sheets / f"{c}.jpg", "JPEG", quality=88, optimize=True, progressive=True)
-        print(c, "sheet", (sheets / f"{c}.jpg").stat().st_size // 1024, "KB")
-    subprocess.run([sys.executable, "-I", str(root / "tools" / "navy_point.py"), *[str(sheets / f"{c}.jpg") for c in chosen]], check=True)
 
 
 # The name alone, composited after (decision 37: no text inside the art; decision 46: no tagline, no on-image chip).
@@ -1512,7 +1684,7 @@ def logo_export_light(crest: str = LIGHT_FINALS["crest"], banner: str = LIGHT_FI
 
 
 ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_export": solarpunk_export, "solarpunk_fibo": solarpunk_fibo, "solarpunk_fibo_export": solarpunk_fibo_export,
-           "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
+           "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "finalists_board": finalists_board, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     LANE = "space"
     kw = {k.lstrip("-").replace("-", "_"): v for k, v in zip(sys.argv[2::2], sys.argv[3::2])}
