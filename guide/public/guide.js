@@ -300,7 +300,7 @@ const SLOTS = [
   { what: "Icons", unit: "U22", re: /^icons\/[^/]+\.(png|webp)$/i, show: "icon" },
   { what: "Town bands", unit: "U22", re: /^(crests\/towns|crests|bands|towns)\/(boulder|denver|golden|fort-collins|colorado-springs)[-.][^/]*\.(png|webp)$/i, show: "img" },
   { what: "Crest loops", unit: "U25", re: /^clips\/[^/]*crest[^/]*\.(webm|mp4)$/i, show: "video" },
-  { what: "3D crests", unit: "U24", re: /^3d\/[^/]+\.glb$/i, show: "link" },
+  { what: "3D crests", unit: "U24", re: /^3d\/[^/]+\.glb$/i, show: "glb" },
 ];
 function crestFamily(d) {
   const s = shelf(d);
@@ -312,6 +312,28 @@ function loops(files) {
   const stems = [...new Set(files.map((f) => f.replace(/\.(webm|mp4)$/i, "")))];
   return stems.map((st) => el("video", { controls: true, muted: true, loop: true, playsinline: true, preload: "metadata", width: 240, height: 240,
     "aria-label": st.split("/").pop() }, files.filter((f) => f.startsWith(st + ".")).map((f) => el("source", { src: href(f), type: `video/${f.split(".").pop()}` }))));
+}
+// A 3D crest (U24, decision 92): its poster, then the turntable over it once the figure is near the screen. The
+// viewer's script and the GLB load only then, so a reader who never scrolls here fetches neither.
+let viewer;
+const loadViewer = () => viewer || (viewer = new Promise((ok, no) => {
+  document.head.append(el("script", { src: "turntable.js", on: { load: ok, error: () => { viewer = null; no(new Error("turntable.js")); } } }));
+}));
+function model(f, s) {
+  const name = stemName(f), poster = f.replace(/\.glb$/i, "-poster.jpg"), note = el("span", { role: "status" });
+  const canvas = el("canvas", { role: "img", "aria-label": `${name}, a 3D model, turning. Drag to turn it.` });
+  const fig = el("figure", { class: "model" },
+    s.has(poster) ? pic(poster, `${name}: the statue the model was made from, AI-made`, 512, 512) : null, canvas,
+    el("figcaption", {}, el("a", { href: href(f), download: "", text: `${name}, GLB` }), " ", note));
+  const fail = () => { note.textContent = "The model could not load here. Download the GLB instead."; };
+  if (!("IntersectionObserver" in window)) return fig;
+  new IntersectionObserver((es, io) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    loadViewer().then(() => window.csTurntable(canvas, href(f), (t) => { note.textContent = t; }))
+      .then((tt) => { if (tt) fig.classList.add("live"); }, fail);
+  }, { rootMargin: "200px" }).observe(fig);
+  return fig;
 }
 function crests(d) {
   const row = $("#crest-row"), detail = $("#crest-detail"), s = shelf(d), fam = crestFamily(d);
@@ -333,6 +355,7 @@ function crests(d) {
     const files = s.find(k.re);
     if (!files.length) return slot(k.what, k.unit);
     const shown = k.show === "video" ? loops(files)
+      : k.show === "glb" ? files.map((f) => model(f, s))
       : k.show === "link" ? files.map((f) => el("a", { href: href(f), download: "", text: f.split("/").pop() }))
         : oneEach(files).slice(0, 24).map((f) => pic(f, stemName(f), k.show === "icon" ? 48 : 96, k.show === "icon" ? 48 : 96));
     return el("div", { class: `filled ${k.show}` }, el("b", { text: k.what }), el("div", {}, shown));
