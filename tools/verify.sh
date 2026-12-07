@@ -39,8 +39,9 @@ run python3 -I tools/grade_clips.py --check
 # The rendered audit's judge (U14), which reuses check_ink's rules. The browser half runs in the cloud only:
 # gh workflow run cloud-test.yml --ref <branch> -f script=rendered-audit
 run python3 -I tools/render-audit/judge.py --self-test
-# The Quality page's color collector (unit U03): stand-in runs, plus one real run of the lint above.
-run node --test quality/collectors/color.test.mjs
+# Every Quality collector's test (quality/collectors/*.test.mjs). The color collector (unit U03): stand-in runs, plus
+# one real run of the lint above. Bash expands the glob; a new collector's test is picked up with no edit here.
+run node --test quality/collectors/*.test.mjs
 run python3 -I tools/vendor/export_scan.py --self-test
 run python3 -I tools/fibo_budget.py --self-test
 run python3 -I tools/fibo_budget.py check
