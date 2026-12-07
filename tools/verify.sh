@@ -62,6 +62,10 @@ run python3 -I tools/build_skill.py --check
 # gh workflow run cloud-test.yml --ref <branch> -f script=templates
 run python3 -I templates/qr.py --self-test
 run python3 -I templates/build.py --self-test
+# The partner and sponsor lockups (decision 97): the self-test, then dist/lockups/ rebuilt in memory and diffed. Both
+# need Pillow and PyYAML; without them each exits 3, a note. The cloud builds: cloud-test's lockups entry.
+run python3 -I templates/lockups.py --self-test
+run python3 -I templates/lockups.py --check
 # The public tree, as git would publish it: names, keys, private links, image metadata.
 tree=$(mktemp -d)
 git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$tree"

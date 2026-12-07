@@ -114,9 +114,9 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 The keepers are AI agents: every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
-## Templates (`templates/`, decisions 54, 96, 100, 101 and 102)
+## Templates (`templates/`, decisions 54, 96, 100, 101, 102 and 112)
 
-Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the three regions, from the region mode roles, and region pieces carry the joint line (decision 102). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
+Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/regions/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the six regions, from the region mode roles, each region with its crest and its painting from `dist/regions/`; a region with a site carries the joint line (decisions 102 and 112). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
 
 | Files | Size | Where it goes |
 |---|---|---|
@@ -131,6 +131,22 @@ Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-
 | `swag-sheet-2400x1600.png`, `qr-style-1700x1000.png`, `qr-<site>.png` | | Merch print specs; the QR style and one code per site |
 | `newsletter.html`, `newsletter-crest-192.png` | 600 px wide | The Startupers email, light only |
 | `slots.json` | | Every file's text slots, crest slot and art box |
+
+## Lockups (`lockups/`, decision 97)
+
+Built by `templates/lockups.py` from `logo/emblem-1024.png` and `logo/wordmark-blue.png`, with no model call. Every size is a number in x, the crest's drawn height, read from `data/architecture.yaml` (`lockups.sponsor`, `co-host` and `partner-logo`). Each file is drawn at x = 200 px on a clear ground and carries the ½x clear space as its margin. The partner slot is empty: a white plate, a dashed outline and the words "Sponsor logo" or "Partner logo". No partner's logo ships here.
+
+| File | Size | What it is |
+|---|---|---|
+| `sponsor-presenting.png` | 1816 × 422 | Colorado Startups, the divider, "Presented by" and one ¾x by 2¼x box |
+| `sponsor-presenting-stacked.png` | 1147 × 838 | The same, stacked on one center axis |
+| `sponsor-supporting.png` | 1726 × 401 | "Supported by" and one 0.6x by 1.8x box |
+| `sponsor-community.png` | 2866 × 400 | "With thanks to" and a group row of four ½x by 1½x boxes |
+| `co-host.png` | 2266 × 425 | Two hosts as equals: a box x high and 4½x wide |
+| `partner-lockup-rule-1920x1080.png` | 1920 × 1080 | The rule in one picture, for the guide: clear space, measures, order and every box |
+| `slots.json` | | Every file's parts, logo boxes and plates, in pixels |
+
+Fill a slot with the owner's file: `python3 templates/lockups.py fill sponsor-presenting --logo partner.png --out event.png`. The logo goes in as sent, scaled to fit its box. A file that ships a partner's logo needs that owner's permission and a third-party-logo row in `tools/check_ink_exempt.json` (decisions 75 and 98).
 
 ## Clips (`clips/`, decisions 61, 62, 99)
 
