@@ -118,3 +118,5 @@
 }
 html { -webkit-tap-highlight-color: rgba(0, 25, 112, .14); }
 use { fill: currentColor; }
+:where(.t-step) > text { fill: var(--c-text); }
+.k-main { fill: none; }

@@ -355,6 +355,10 @@ def quality_css(values, src):
     navy = values["--c-text"]
     lines.append(f"html {{ -webkit-tap-highlight-color: rgba({int(navy[1:3], 16)}, {int(navy[3:5], 16)}, {int(navy[5:7], 16)}, .14); }}")
     lines.append("use { fill: currentColor; }")
+    # Two the Process page leaves to the browser (#196): each step's <text> holds only the spaces between its styled
+    # <tspan>s, and the key's critical-path line is a stroke. :where() keeps any class rule on a step's text ahead.
+    lines.append(":where(.t-step) > text { fill: var(--c-text); }")
+    lines.append(".k-main { fill: none; }")
     return "\n".join(lines) + "\n"
 
 
