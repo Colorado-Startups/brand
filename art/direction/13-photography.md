@@ -65,12 +65,12 @@ Pikes Peak is Tava, Tavá Kaa-vi to the Ute: the first peak the dawn reaches (`d
 | Shown only as the subject | A sacred place appears when the page or post is about that place, named by its Ute name beside its English one: "Tava (Pikes Peak)" |
 | Never a backdrop | Not behind text, not a texture, not a crop inside a layout, not a hero image for something else |
 | Never in a mark | No peak in the griffin crest (decision 84); no sacred place in any crest, seal, icon or lockup |
-| Never repainted | New art never builds on, carves into, perches on or lights a sacred place with magic. The five city paintings keep their designs (decision 71); their redesign pass takes up this rule |
+| Never repainted | New art never builds on, carves into, perches on or lights a sacred place with magic. The Solarpunk pass took up this rule: Colorado Springs now shows Cheyenne Mountain, never Tava (decision 110) |
 | Exact as photographed | If a sacred place falls in frame of another subject's photo, it stays exactly as taken |
 
 ## Shot list per region
 
-Real places from `data/world.yaml` (each sourced there, read 2026-11-28). Each shot has an id. The starter set in `dist/photos/` fills some of them: `art/photos/starter-set.json` names the candidate for each id, and `dist/photos/credits.json` lists what has shipped.
+Real places from `data/world.yaml` (each sourced there, read 2026-11-28). Each shot has an id. The starter set in `dist/photos/` fills some of them: `art/photos/starter-set.json` names the candidate for each id, and `dist/photos/credits.json` lists what has shipped. PM-09 joined on 2026-12-07 for Boulder's research labs (decision 108).
 
 ### 🐉 Photon Mountain: Boulder, Golden and Denver
 
@@ -84,6 +84,7 @@ Real places from `data/world.yaml` (each sourced there, read 2026-11-28). Each s
 | PM-06 | The National Laboratory of the Rockies campus, from public ground | Golden | Clear day | Energy research |
 | PM-07 | Confluence Park, where Cherry Creek meets the South Platte | Denver | Golden hour | None; the place |
 | PM-08 | The skyline with the Front Range behind it, from the plains | Denver | Clear morning | Quantum, aerospace |
+| PM-09 | The NCAR Mesa Laboratory on its mesa, from public ground | Boulder | Clear day | Atmospheric science |
 
 Arvada is a corridor town: it appears where the corridor does, never as a headline city (plan section 7).
 
@@ -132,8 +133,11 @@ The towns list and the mapped loop wait for Paul's word (decision 84), so the sh
 
 | Step | Rule |
 |---|---|
-| List | `art/photos/starter-set.json`: public-domain or CC0 photos with no identifiable people, each with its source page, file URL, licence evidence, size and credit |
-| Download | None before the owner approves that file. A page is read, never the file |
+| List | `art/photos/starter-set.json`: public-domain, CC0 or CC BY photos with no identifiable people, each with its source page, file URL, licence evidence, size and credit |
+| Download | None before the owner approves that file. A page is read, never the file. The candidate's `approved` field holds the date of that yes; `ingest` refuses a candidate without it |
+| Look | Every downloaded file is checked by eye at full size for people, plates and marks before it ships |
+| Crop | A candidate's `crop` box, in the upright photo's pixels, cuts out what must not ship: an incidental person, a licence plate, a business sign or billboard, a protected mark such as the Olympic rings. Never on a photo of people |
+| Hold | A downloaded file that breaks a rule moves to `held` in the candidate list, with its reason, and never ships |
 | Ingest | `python3 -I tools/photo_grade.py ingest ID FILE` writes `dist/photos/ID.jpg` and its row in `dist/photos/credits.json` |
 | No people | The navy point, long edge 2400 px at most, JPEG quality 92, EXIF and GPS dropped |
 | People | Never graded and never re-encoded (decision 98): the scan data is copied byte for byte, only the metadata changes. It must be an upright JPEG, with a release on file and a raster exception in `tools/check_ink_exempt.json` |

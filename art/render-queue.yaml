@@ -48,9 +48,10 @@ done:
   # Place art: one unmasked FIBO 2.0 edit per place, seed 51 (decisions 43 to 45).
   - {id: place-boulder, what: "Boulder: the Flatirons as an elven city with a great tree, dragons and hippogryphs", entry: painted, seed: 51, output: dist/places/boulder.jpg, decision: 45}
   - {id: place-golden, what: "Golden: Table Mountain as a dwarven kingdom's gate, with a stone wyrm and steam tank drills", entry: painted, seed: 51, output: dist/places/golden.jpg, decision: 45}
-  - {id: place-denver, what: "Denver: the skyline behind a human citadel, with white gryphons and glowing white horses", entry: painted, seed: 51, output: dist/places/denver.jpg, decision: 45}
-  - {id: place-springs, what: "Colorado Springs: Pikes Peak with a dwarven aerie, gryphons and gyrocopters", entry: painted, seed: 51, output: dist/places/springs.jpg, decision: 45}
-  - {id: place-fortcollins, what: "Fort Collins: Poudre Canyon as a gnome and hobbit town, with dragonlings and mechanostriders", entry: painted, seed: 51, output: dist/places/fortcollins.jpg, decision: 45}
+  - {id: place-denver, what: "Denver, Solarpunk Frontier: the skyline under the Front Range behind a sandstone and solar-glass campus with a light rail; seeds 7 and 13, 13 ships", entry: solarpunk_fibo, calls: 2, output: dist/places/denver.jpg, decision: 110}
+  - {id: place-springs, what: "Colorado Springs, Solarpunk Frontier: Cheyenne Mountain above an aerospace and space-science campus; seeds 7 and 13, 7 ships", entry: solarpunk_fibo, calls: 2, output: dist/places/springs.jpg, decision: 110}
+  - {id: place-fortcollins, what: "Fort Collins, Solarpunk Frontier: Poudre Canyon above a riverside clean-energy campus; seeds 7 and 13, 7 ships", entry: solarpunk_fibo, calls: 2, output: dist/places/fortcollins.jpg, decision: 110}
+  - {id: place-denver-styleref, what: "Denver with the Golden painting as a style reference (<image_2>): rejected, it copied Golden's mesas", entry: solarpunk_fibo --ref golden, calls: 1, output: none, decision: 110}
   # Social cards: the art with the name composited after (decisions 37 and 46).
   - {id: card-coloradostartups-org, what: "Card for coloradostartups.org, from the Boulder place art", entry: compose_all, output: dist/social/coloradostartups.org.jpg, decision: 45}
   - {id: card-brand, what: "Card for this repo, from the Golden place art", entry: compose_all, output: dist/social/brand.jpg, decision: 45}
@@ -89,24 +90,13 @@ deferred:
     what: "Communitas, Resourcus and Publicus restyled in the game style, from their sheets in art/keepers/"
     note: "Comes before any Rive rigging: no keeper is rigged until its restyle is approved (decision 64). Website plan step B1, then B2"
     decision: 48
-  - id: places-v2
-    what: "Place paintings v2: each place's own people at work on its region's craft (data/world.yaml regions[].craft). Same landmark, structure and creatures as v1; the people move from standing to working"
-    status: "Queued, not rendered. Waits for Paul's yes on the render batch (website plan step B4, which also needs his yes in chat) and his approval of each image"
-    estimate: "5 FIBO edits at one seed each, plus a second seed where the first fails review (computed here; goal: true)"
-    places:
-      - {id: place-boulder-v2, region: Photon Mountain, craft: light, work: "Moon elves tend lanterns and moon portals, and polish prisms that throw light over the city"}
-      - {id: place-golden-v2, region: Photon Mountain, craft: light, work: "Dwarves and gnome tinkers forge glowing crystal lamps at the gate, and hang them along the steam-cart rails"}
-      - {id: place-denver-v2, region: Photon Mountain, craft: light, work: "Knights and horse lords raise beacon fires on the walls and light the citadel's lamps"}
-      - {id: place-springs-v2, region: Space Peak, craft: flight and stars, work: "Aerie dwarves build and launch gyrocopters, and chart stars with a brass telescope on a spire"}
-      - {id: place-fortcollins-v2, region: Fusion Canyon, craft: fire and energy, work: "Gnomes and halflings stoke forges, turn water wheels and wind the dragonlings' fire cores"}
-    rules: "art/DIRECTION.md: one hero structure, the place's own people, the landmark recognisable, no letters. Source photos and v1 paintings are ours to upload (Bria's terms)"
-    decision: 64
   - id: clips
     what: "LTX-2.5 ambient loops from approved stills (art/motion.md). Regraded photonics, fusion and space loops shipped (decisions 61, 62, 99); new LTX-V 2.5 loops wait on approved region paintings (decision 73)"
     status: "Shipped regraded v5 clips; next region loops queued behind region art"
     decision: 73
 
 dropped:
+  - {id: places-v2, why: "The cities get the Solarpunk Frontier pass instead, with no creatures or peoples (decisions 105 and 110)"}
   # Items of the v4 queue (the Hall's scenes). Replaced by place art (decisions 43 to 45); the rows
   # stay in git history. The old rates priced hosted workflow nodes in credits and went with them.
   - {id: pilot-hero-hall, why: "The Hall hero in v4's look; the places lead now (decisions 43 and 44)"}
