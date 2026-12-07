@@ -643,3 +643,21 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Signature and newsletter in a browser, dark scheme emulated; every computed color through `tools/render-audit/judge.py` | scheme "light only"; 0 findings |
 
     - Reverse: revert this decision's PR. Main's channel kit stays as main built it.
+
+103. **2026-12-07, Claude (unit U12b), under decision 4. The guide sets the colors the browser would draw itself, and clears the rendered audit.** Applies decisions 69 and 81 to browser defaults. Issue #126. Evidence: `docs/brand-update/units/U12b.md`.
+
+    | Default | Was | Now | Where | Reverse |
+    |---|---|---|---|---|
+    | Tap highlight | black at 18% | navy at 14% (`--glow`), set once on `html`, inherited | `guide.css` | Delete the line |
+    | Focus ring | `#101010` on `404.html` | navy, the `--c-focus` role, on `:focus-visible` | `guide.css` `--focus` | `--focus: var(--co-blue)` |
+    | Placeholder | grey `#757575` | text-dim `#384C8F`, 7.34:1 on surface | `guide.css` | Delete the line |
+    | 404 base styles | its own inline copy | loads `guide.css` | `404.html` | Restore the inline rules |
+    | Tone dials | sRGB navy to red, under navy for its first quarter | OKLab, navy stop at -4% so gradient dithering stays above the floor | `guide.css` `.dial i` | Restore the sRGB gradient |
+
+    | Rendered audit | Run | `index.html` | `404.html` | `email-signature.html` | Raster on `index.html` |
+    |---|---|---|---|---|---|
+    | Before, `main` at `29caca3` | [47861535890](https://github.com/Colorado-Startups/brand/actions/runs/47861535890) | 63 | 2 | 3 | patches 701 px, 338 px |
+    | After, `7cf7c36` | [47863603663](https://github.com/Colorado-Startups/brand/actions/runs/47863603663) | 0 | 0 | 3 | 0 |
+
+    - Blocking stays off: `audit.mjs --block` covers every page, and `email-signature.html` belongs to U26 (issue #98).
+    - Reverse: revert this decision's PR.

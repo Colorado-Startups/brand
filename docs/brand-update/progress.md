@@ -24,6 +24,7 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | U11 Exports and `quality-tokens.css` | done | [#102](https://github.com/Colorado-Startups/brand/pull/102) `f281f1a` | One `quality/` PR points `tokens_css` at the file |
 | U13 Navy-point regrade | done | [#99](https://github.com/Colorado-Startups/brand/pull/99) `d7ea22d`; clips and CI in [#103](https://github.com/Colorado-Startups/brand/pull/103) `bba6289` | BT.709 for the clips: brand#107 |
 | U14 Rendered audit | done | [#95](https://github.com/Colorado-Startups/brand/pull/95) `01d6ff2` | None |
+| U12b Guide clears the rendered audit | doing | | Main at `29caca3` (cloud run 47861535890, 2026-12-07): the guide's last findings are the browser's default tap highlight, focus outline and placeholder grey. Decision 103 |
 | U15a Strategy data | done | [#59](https://github.com/Colorado-Startups/brand/pull/59) `c4d60ae` | None |
 | U15b Architecture and world data | done | [#66](https://github.com/Colorado-Startups/brand/pull/66) `a08b487` | None |
 | U15c Voice and words data | done | [#61](https://github.com/Colorado-Startups/brand/pull/61) `6ddc05a` | None |
@@ -35,11 +36,11 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | U23 Region art | todo | | After U21 |
 | U24 3D with Meshy | todo | | After U21 and Paul's Meshy sign-in |
 | U25 Motion | todo | | After U21 |
-| U26 Templates | done | This PR | LinkedIn cover (`linkedin-cover-1128x191.png`), light slides (`slide-title-1920x1080.png`, `slide-closing-1920x1080.png`), `square-512.png`, `email-signature.html` (decisions 96 and 100) |
+| U26 Templates | doing | [#110](https://github.com/Colorado-Startups/brand/pull/110) `984718f`, [#111](https://github.com/Colorado-Startups/brand/pull/111) `3bb9717`, [#113](https://github.com/Colorado-Startups/brand/pull/113) `0393d52`, [#115](https://github.com/Colorado-Startups/brand/pull/115) `f3d897b` | Shipped: `square-512.png`, the LinkedIn cover and the light slides (decisions 96, 100, 101). Next: the rest of the kit (social, events, cover, newsletter, badges, swag, QR, email signature) in one PR, decision 102 |
 | U27 Co-brand lockups | todo | | After U22 |
 | U28 Code theme, map style, chart theme, mono | done | [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | Chart gate floor: brand#105 |
 | U29 Photography | todo | | After U13 |
-| U30 Guide sections and interactive pieces | doing | This PR | Hero, light-only logo tiers open by default, light-only contrast matrix, Solarpunk Frontier copy |
+| U30 Guide sections and interactive pieces | doing | [#111](https://github.com/Colorado-Startups/brand/pull/111) `3bb9717`, [#115](https://github.com/Colorado-Startups/brand/pull/115) `f3d897b` | Shipped: the hero, light-only logo tiers, the light contrast matrix, Solarpunk Frontier copy. Next: the new sections and interactive pieces, after U22 |
 | U31 Asset library and kits | todo | | After U22 to U30 |
 | U32 Channel uploads | todo | | After U22 |
 | C1 space-peak (canary, live) | todo | | After `v5.0.0-alpha.1` |
@@ -55,20 +56,24 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 ## Tags
 
-| Tag | Status |
-|---|---|
-| `v5.0.0-alpha.1` | landed on `main` (`8aaefce`) |
-| `v5.0.0-alpha.2` | landed on `main` (`984718f`) |
-| `v5.0.0-alpha.3` | landed on `main` (`3bb9717`) | Solarpunk Frontier Boulder & Golden stills, LinkedIn banner, light slides, and guide updates (decision 100) |
-| `v5.0.0-alpha.4` | this PR, then the tag | Restores the architectural Solarpunk Frontier cover master on LinkedIn, slides, social cards, and Boulder/Golden place art (decision 101) |
-| `v5.0.0-beta.1` | todo |
-| `v5.0.0-rc.1` | todo |
-| `v5.0.0` | todo |
+| Tag | Status | Note |
+|---|---|---|
+| `v5.0.0-alpha.1` | never tagged | Gate A1 failed at `8aaefce`: the rendered audit found 70 findings. Its changes first shipped in `alpha.2` |
+| `v5.0.0-alpha.2` | published, `984718f` | Paul's crest finals (U20, decision 88) and the white-ground avatar (decision 96) |
+| `v5.0.0-alpha.3` | published, `3bb9717` | Solarpunk Frontier Boulder and Golden art, LinkedIn cover, light slides, guide updates (decision 100) |
+| `v5.0.0-alpha.4` | published, `dc85e48` | The architectural Solarpunk Frontier cover master (decision 101) |
+| `v5.0.0-alpha.5` | published, `2882b4d` | White RGB behind transparent pixels in `dist/logo/`; social avatars use `square-512.png` |
+| `v5.0.0-alpha.6` | published, `29caca3` | Option B avatar; brand#68, brand#69 and brand#105 fixed |
+| `v5.0.0-beta.1` | todo | Gate B1 |
+| `v5.0.0-rc.1` | todo | Gate RC |
+| `v5.0.0` | todo | Gate R |
 
 ## Decision numbers reserved
 
 | Number | Unit |
 |---|---|
+| 103 | U12b the guide clears the rendered audit |
+| 102 | U26 the template kit, extending 96 |
 | 101 | Decision 101: Restore architectural Solarpunk Frontier cover master, templates, and place art |
 | 100 | Decision 100: Solarpunk Frontier place art, light-only LinkedIn cover and slides, guide updates |
 | 79 | U01 navy floor tests |
@@ -91,7 +96,7 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | 97 | U27 co-brand lockups |
 | 98 | Paul: photos of real people and outside logos are kept as they are |
 | 99 | U13b graded clips and raster checks in CI |
-| 95 | U11 exports, or a spare |
+| 95 | U11 exports |
 
 ## Spend
 
