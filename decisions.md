@@ -987,5 +987,5 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | The `actions.lock` row for the workflow is added by hand, as a SHA ref | `.github/workflows/actions.lock` | `gh actions-lock` rewrites every workflow's SHA pin into a tag ref. The lock holds SHA refs as the workflows pin them (#4). `gh actions-lock --no-fix` passes all 6 workflows | Run `gh actions-lock` |
 
     - Measured: the self-test takes 0.4 s on this Mac. It fails on a wrong press list, on a zip whose bytes change between builds, and on a skipped hash check, each tried once by hand.
-    - Not here: the guide's Files section does not link the kits yet (`guide/`, U30). The long boilerplate in `data/voice.yaml` still says "Three regions", and `boilerplate.md` copies it as written.
+    - Not here: the guide's Files section does not link the kits yet (`guide/`, U30).
     - Reverse: revert this decision's PR.
