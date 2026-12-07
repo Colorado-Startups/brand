@@ -5,9 +5,9 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
 pie showData title 46 units on 2026-12-07
-  "✅ Done" : 29
-  "🔄 Doing" : 8
-  "⬜ To do" : 9
+  "✅ Done" : 36
+  "🔄 Doing" : 2
+  "⬜ To do" : 8
 ```
 
 ## Resume here
@@ -16,7 +16,7 @@ pie showData title 46 units on 2026-12-07
 2. Continue the first unblocked unit below whose needs (plan section 12) are done.
 3. Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
-## ✅ Done: 29
+## ✅ Done: 36
 
 | Unit, PR, sha | | |
 |---|---|---|
@@ -29,27 +29,22 @@ pie showData title 46 units on 2026-12-07
 | U20 [#106](https://github.com/Colorado-Startups/brand/pull/106) `ca4d577` | U28 [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | C7 startup-credits [#18](https://github.com/Colorado-Startups/startup-credits/pull/18) `314c8ee` |
 | U12b [#152](https://github.com/Colorado-Startups/brand/pull/152) `493bc28`: [`units/U12b.md`](units/U12b.md) | U26 [#110](https://github.com/Colorado-Startups/brand/pull/110) `984718f`, [#111](https://github.com/Colorado-Startups/brand/pull/111) `3bb9717`, [#113](https://github.com/Colorado-Startups/brand/pull/113) `0393d52`, [#115](https://github.com/Colorado-Startups/brand/pull/115) `f3d897b`, [#159](https://github.com/Colorado-Startups/brand/pull/159) `151bf5e`: [`units/U26.md`](units/U26.md) | C6 .github [#22](https://github.com/Colorado-Startups/.github/pull/22) `91e7a7b` |
 | U21 [#169](https://github.com/Colorado-Startups/brand/pull/169) `e5e0355`: Paul's A, A, A | U21b [#184](https://github.com/Colorado-Startups/brand/pull/184) `d247b3e`: three new crests | U29 [#161](https://github.com/Colorado-Startups/brand/pull/161), [#182](https://github.com/Colorado-Startups/brand/pull/182) `517447a`: 11 photos |
-| U33 [#181](https://github.com/Colorado-Startups/brand/pull/181) `5229386`: six regions in data and tokens | U34 [#180](https://github.com/Colorado-Startups/brand/pull/180) `b21b951`: three Solarpunk cities | |
+| U33 [#181](https://github.com/Colorado-Startups/brand/pull/181) `5229386`: six regions in data and tokens | U34 [#180](https://github.com/Colorado-Startups/brand/pull/180) `b21b951`: three Solarpunk cities | U22 [#199](https://github.com/Colorado-Startups/brand/pull/199) `9ede114`: seals, icons, favicons, channel kit, town bands (decision 90) |
+| U23 [#183](https://github.com/Colorado-Startups/brand/pull/183) `5bc98fc`: six region paintings (decision 91) | U24 [#203](https://github.com/Colorado-Startups/brand/pull/203) `298ed2c`: seven 3D crests (decision 92) | U26b [#198](https://github.com/Colorado-Startups/brand/pull/198) `193c8f9`: templates in six regions (decision 112) |
+| U27 [#201](https://github.com/Colorado-Startups/brand/pull/201) `1e3bc9e`: partner and sponsor lockups (decision 97) | U30 [#195](https://github.com/Colorado-Startups/brand/pull/195) `ec8a4b7`: guide sections and slots (decision 115) | U31 [#194](https://github.com/Colorado-Startups/brand/pull/194) `b6f0af7`: three kits on every release (decision 116) |
 
-## 🔄 Doing: 8
+## 🔄 Doing: 2
 
-| Unit | PR | Next |
+| Unit | Merged | Next |
 |---|---|---|
-| U22 | | Seals, favicons, channel kit, icons, town bands |
-| U23 | [#183](https://github.com/Colorado-Startups/brand/pull/183) | Six region paintings, 12 calls; merging now that the Actions outage (#189) is over |
-| U25 | | Seven crest loops; BT.709 (#107) |
-| U26b | | Templates for the three new regions; rebuild (#185) |
-| U27 | | Co-brand lockups (#86) |
-| U30 | #111, #115 | Six regions, five cities; slots for U22, U24, U25 |
-| U31 | | Brand, organizer and press kits (#89) |
-| C1 | Space Peak session | |
+| U25 | [#204](https://github.com/Colorado-Startups/brand/pull/204) `34fe4e8`: seven crest loops (decision 93); [#205](https://github.com/Colorado-Startups/brand/pull/205) `10d9cdd`: Rive crest states, keepers, Golden hero (decision 117) | Place clips: issue [#207](https://github.com/Colorado-Startups/brand/issues/207), decision 119 |
+| C1 | Space Peak session | space-peak on the v5 brand |
 
-## ⬜ To do: 9
+## ⬜ To do: 8
 
 | Waits for | Units |
 |---|---|
-| Paul's Meshy Pro | U24 |
-| U22 | U32 |
+| Nothing: U22 shipped | U32 channel uploads |
 | `rc.1` | C2, C3, C4, then C5 |
 | `v5.0.0` | U40, U41, U42 |
 
@@ -64,6 +59,12 @@ pie showData title 46 units on 2026-12-07
 | [#128](https://github.com/Colorado-Startups/brand/pull/128), [#138](https://github.com/Colorado-Startups/brand/pull/138) | `bff490b`, `8ba0d00` | Quality tokens-export tab; Dependabot pip |
 | [#156](https://github.com/Colorado-Startups/brand/pull/156), [#157](https://github.com/Colorado-Startups/brand/pull/157) | `cb61da9`, `430aa76` | `check_ink` exception kinds; `verify.sh` runs every collector test |
 | [#160](https://github.com/Colorado-Startups/brand/pull/160), [#163](https://github.com/Colorado-Startups/brand/pull/163), [#165](https://github.com/Colorado-Startups/brand/pull/165), [#166](https://github.com/Colorado-Startups/brand/pull/166), [#167](https://github.com/Colorado-Startups/brand/pull/167), [#168](https://github.com/Colorado-Startups/brand/pull/168) | `729e1dd`, `97932f4`, `5cabe0c`, `676e61a`, `8140028`, `2169148` | Visual pass |
+| [#191](https://github.com/Colorado-Startups/brand/pull/191) | `326223e` | Decision 111: no A/B testing; U26b added |
+| [#192](https://github.com/Colorado-Startups/brand/pull/192) | `c87aca7` | Fix sweep: six regions in live files, plan-r4 citations, signed tags from `alpha.7` (decision 113) |
+| [#193](https://github.com/Colorado-Startups/brand/pull/193), [#200](https://github.com/Colorado-Startups/brand/pull/200) | `62793a8`, `8c26962` | Cloud-test lockups entry; the rendered audit walks the Quality and Process pages (decision 114) |
+| [#208](https://github.com/Colorado-Startups/brand/pull/208) | `163b838` | `verify` runs one raster scan over every shipped folder (#206) |
+| [#171](https://github.com/Colorado-Startups/brand/pull/171) | `2d4505e` | Actions group bump |
+| [#209](https://github.com/Colorado-Startups/brand/pull/209) | `f21681e` | Fix sweep 2: the Process page in the brand's tokens, the rendered audit blocks, the dial fallback; fixes #196, #197 |
 
 ## Tags
 
@@ -76,6 +77,7 @@ pie showData title 46 units on 2026-12-07
 | `alpha.5` | `2882b4d` | White RGB behind transparent pixels in `dist/logo/`; social avatars use `square-512.png` |
 | `alpha.6` | `29caca3` | Option B avatar; brand#68, brand#69, brand#105 fixed |
 | `alpha.7` | `0d7a0af` | U12b, U26, U29 first pass; gate A1 passed; Denver credit fixed |
+| `beta.1` | this PR's merge | Gate B1: Paul's picks (decisions 88, 105, 111); symbols pass rasters (decision 90, #208); templates rebuilt (decision 112). Kits attach (decision 116) |
 
 ## Decision numbers
 
@@ -86,7 +88,9 @@ pie showData title 46 units on 2026-12-07
 | 98 · 100, 101 | Paul's portrait and outside-logo call · Solarpunk Frontier art |
 | 89, 107, 108, 109, 110 | U21, U21b, U29, U33, U34 |
 | 111 | Paul: no A/B testing; U26b added |
-| Reserved: 90, 92, 93, 97 · 91 · 112 to 116 | U22, U24, U25, U27 · U23 · U26b, fix sweep, CI gates, U30, U31 |
+| 90, 91, 92, 93, 97 · 112 to 117 | U22, U23, U24, U25, U27 · U26b, fix sweep, CI gates, U30, U31, U25 Rive |
+| 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
+| Reserved: 119 | U25 place clips (#207) |
 
 ## Spend
 
@@ -95,9 +99,11 @@ $0 billed on every lane.
 | Lane | Before | After | Note |
 |---|---|---|---|
 | FIBO calls, `2026-11` (`art/fibo-calls.yaml`) | 136 of 1,950 | 148 after U20 | Standing yes: 12 of 120 used |
-| FIBO calls, `2026-12` | 0 of 1,950 | 43: U21 15 under the standing yes (decision 89); U21b 21 and U34 7 under decision 105's 42. U23's 12 land with #183, making 40 of those 42 | U21b went 6 over its 15 at $0 (#188, decision 107) |
+| FIBO calls, `2026-12` | 0 of 1,950 | 70: U21 15 (decision 89); U21b 21, U34 7 and U23 12 under decision 105's 42; U24 7 (decision 92); U22 8 (decision 90) | U21b went 6 over its 15 at $0 (#188, decision 107) |
 | Hugging Face, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, period $0.28 | ZeroGPU 2.9 of 40 min, rest unchanged | Recharge off |
 | Hugging Face, U21 batch, 2026-12-07 | 09:11 MT: ZeroGPU 0 of 40 min, credit $2.00, period $0.00 | ZeroGPU 3.4 of 40 min, rest unchanged | Recharge off |
 | Hugging Face, U21b batch, 2026-12-07 | 11:43 MT: ZeroGPU 5.6 of 40 min, credit $2.00 | 11:59 MT: ZeroGPU 11.4 of 40 min, credit $2.00 | Recharge off |
-| LTX calls | | | Standing yes: 12 |
-| Meshy · Rive | not subscribed | | Paul's steps |
+| Hugging Face, U23 · U25 · U22 · U24, 2026-12-07 | ZeroGPU 7.4 · 11.4 · 16.0 · 19.3 of 40 min; credit $2.00 | 10.8 · 16.0 · 19.8 · 27.3 of 40 min; credit $2.00 | Recharge off; shared quota; decisions 91, 93, 90, 92 |
+| LTX calls | 0 of 12 | 8 of 12: seven crest loops and one retry (decision 93) | Standing yes: 12 |
+| Meshy Pro | 1,400 credits | 1,340: 210 spent on 7 models, 150 from Meshy's task rewards; none bought (decision 92) | Stays on (decision 118) |
+| Rive Cadet | flat seat | 0 agent credits (decision 117) | Stays on (decision 118) |
