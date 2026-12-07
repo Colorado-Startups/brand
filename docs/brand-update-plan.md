@@ -1,6 +1,6 @@
 # Brand update: the land of light, one screen
 
-Rev 4, approved by Paul on 2026-11-28; status on 2026-12-07. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status: [`progress.md`](brand-update/progress.md).
+Rev 4, approved by Paul on 2026-11-28; status on 2026-12-07. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
 
 **Core idea:** Colorado is the land of light; light makes color, so the brand has no black (decisions 68, 69, 77).
 
@@ -10,14 +10,16 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-07. Full text: [`plan-r
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   W0["W0 · U00 to U06<br/>✅ 7 of 7"] --> W1["W1 · U10 to U14<br/>✅ 7 of 7"]
-  W1 --> A1(["Gate A1<br/>🔄 clears with U26"])
+  W1 --> A1(["✅ Gate A1"])
   W0 --> W1b["W1 alongside · U15a to U17<br/>✅ 5 of 5"] --> A2(["✅ alpha.2 to alpha.6"])
   W1b --> W2["W2 renders · U20 to U25<br/>✅ U20 · 🔄 U21 · ⬜ 4"]
-  A1 --> W2b["W2 alongside · U26 to U30<br/>✅ U28 · 🔄 U26, U29, U30 · ⬜ U27"]
+  A1 --> W2b["W2 alongside · U26 to U30<br/>✅ U26, U28 · 🔄 U29, U30 · ⬜ U27"]
   W2 --> P{{"Paul picks<br/>✅ master · ⬜ regions"}} --> B1(["⬜ beta.1"])
   W2b --> B1
-  B1 --> U31["⬜ U31, U32"] --> RC(["⬜ rc.1"]) --> R(["⬜ v5.0.0"])
-  A1 --> W3["W3 consumers · C1 to C7<br/>✅ C7 · 🔄 C1, C6 · ⬜ 4"]
+  B1 --> U31["⬜ U31"] --> RC(["⬜ rc.1"]) --> R(["⬜ v5.0.0"])
+  W2 --> RC
+  W2 --> U32["⬜ U32"]
+  A1 --> W3["W3 consumers · C1 to C7<br/>✅ C6, C7 · 🔄 C1 · ⬜ 4"]
   RC --> W3 --> R
   R --> W4["W4 · U40 to U42<br/>⬜ 3"]
 ```
@@ -26,8 +28,7 @@ flowchart LR
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done | 22 | 42 | `progress.md`, 2026-12-07 |
-| Units doing · to do | 6 · 14 | 42 | same |
+| Units done · doing · to do | 24 · 4 · 14 | 42 | `progress.md`, 2026-12-07 |
 | FIBO calls, standing yes | 12 used | 120 | `progress.md` Spend (U20) |
 | LTX calls, standing yes | none logged | 12 | same |
 | Meshy credits | 0, not subscribed | 1,000 (Pro, $20, decision 74) | same |
@@ -59,15 +60,15 @@ flowchart LR
 | U16 | Art direction v6 | ✅ | [#97](https://github.com/Colorado-Startups/brand/pull/97) |
 | U17 | Brand skill | ✅ | [#94](https://github.com/Colorado-Startups/brand/pull/94) |
 | U20 | Master crest, banner, icon | ✅ | [#106](https://github.com/Colorado-Startups/brand/pull/106) |
-| U21 | Region crests | 🔄 | |
+| U21 | Region crests | 🔄 | [#169](https://github.com/Colorado-Startups/brand/pull/169), waits for Paul's A or B picks |
 | U22 | Seals, favicons, channel kit, icons | ⬜ | |
 | U23 | Region art | ⬜ | |
 | U24 | 3D with Meshy | ⬜ | |
 | U25 | Motion | ⬜ | |
-| U26 | Templates | 🔄 | [#159](https://github.com/Colorado-Startups/brand/pull/159) open |
+| U26 | Templates | ✅ | [#159](https://github.com/Colorado-Startups/brand/pull/159) |
 | U27 | Co-brand lockups | ⬜ | |
 | U28 | Code, chart, map themes, mono | ✅ | [#104](https://github.com/Colorado-Startups/brand/pull/104) |
-| U29 | Photography | 🔄 | |
+| U29 | Photography | 🔄 | [#161](https://github.com/Colorado-Startups/brand/pull/161) first pass; downloads wait for Paul |
 | U30 | Guide sections, interactive pieces | 🔄 | waits for U22 |
 | U31 | Asset library and kits | ⬜ | |
 | U32 | Channel uploads | ⬜ | |
@@ -76,7 +77,7 @@ flowchart LR
 | C3 | fusion-canyon | ⬜ | |
 | C4 | coloradostartups.org | ⬜ | |
 | C5 | coloradostartups-site | ⬜ | |
-| C6 | `.github` profile | 🔄 | [.github#22](https://github.com/Colorado-Startups/.github/pull/22) open |
+| C6 | `.github` profile | ✅ | [.github#22](https://github.com/Colorado-Startups/.github/pull/22) |
 | C7 | startup-credits | ✅ | [startup-credits#18](https://github.com/Colorado-Startups/startup-credits/pull/18) |
 | U40 | Quality feature tabs | ⬜ | |
 | U41 | Claude desktop, artifact, Figma, Canva | ⬜ | |
@@ -89,9 +90,10 @@ Every merged PR and sha: [`progress.md`](brand-update/progress.md). Needs and do
 | Gate | Tag | Passes when | Status |
 |---|---|---|---|
 | G0 | | Lint self-test, baseline counts, issues and cards | ✅ |
-| A1 | `alpha.1` | Verify, contrast matrix, rasters and rendered audit green | 🔄 findings: 70 at `8aaefce`, 3 after U12b, in U26's email signature (#159) |
+| A1 | `alpha.1` | Verify, contrast matrix, rasters and rendered audit green | ✅ `b20eae5`, [run 47871273107](https://github.com/Colorado-Startups/brand/actions/runs/47871273107): 0 site findings of 561 colors; 70 (68 text, 2 raster) at `8aaefce`; never tagged |
 | A2 | `alpha.2` | Builder and franchise gate pass; every figure sourced | ✅ `984718f` |
 | | `alpha.3` to `alpha.6` | Pre-releases between gates | ✅ `3bb9717`, `dc85e48`, `2882b4d`, `29caca3` |
+| | `alpha.7` | After the template credit fix (#162) | ⬜ next |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ⬜ |
 | RC | `rc.1` | Rasters pass; 3D loads; clips pass the frame check | ⬜ |
 | R | `v5.0.0` | Every consumer green on `rc.1`; changelog lists "Consumers must" | ⬜ |
@@ -134,15 +136,11 @@ Every merged PR and sha: [`progress.md`](brand-update/progress.md). Needs and do
 |---|---|---|
 | Symbol finals, two rounds | Everything else continues | ✅ master crest picked (decision 88); ⬜ region crests (U21) |
 | Black hair turns slate navy in a graded portrait | Paul sees one graded portrait first | ✅ settled by decision 98: a photo of a real person is never regraded |
-| City paintings | Regrade only, no redesign | open |
-| "Where light breaks into color." beside decision 46 | A copy line, never with the logo or on a card | open |
-| "Southern Colorado" on the live spacepeak.co | Label now; map and towns wait | open |
-| No-black rule for Colorado Compute's own kit | No; an issue in brand holds the gap | open |
-| Gaps in Git Crafter | Issues in brand that link the lines | open |
-| The city designs' own pass | Not in this plan; an issue holds it | open |
+| Six more: city paintings, the core line beside decision 46, "Southern Colorado" on spacepeak.co, Colorado Compute's kit, Git Crafter gaps, the city designs' pass | Plan section 14 | open |
 
 | Paul's step | Before | If skipped |
 |---|---|---|
 | Subscribe to Meshy Pro, $20, one month | U24 | 3D waits |
 | Subscribe to Rive Cadet, $17 a month | Rive part of U25 | Motion ships as LTX loops |
-| Pick the region crest finals | U21 to U25 | `beta.1` waits |
+| Pick the region crest finals, A or B (#169) | U21 to U25 | `beta.1` waits |
+| Approve the U29 photo downloads | U29 | Photos wait |
