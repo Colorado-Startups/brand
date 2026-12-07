@@ -82,6 +82,9 @@ jobs:
           mkdir -p site/dist && cp -R dist/. site/dist/
           cp dist/logo/favicon.ico dist/logo/apple-touch-icon.png site/
           cp -R quality/dist/. site/quality/
+          # The Process page in the brand's colors (#196). Git Crafter inlines its own tokens.css there and never
+          # reads tokens_css, so dist/quality-tokens.css goes in after it: the later :root wins. Its one </head> or stop.
+          python3 -I -c 'import sys; p, t = sys.argv[1:]; h = open(p, encoding="utf-8").read(); h.count("</head>") == 1 or sys.exit(p + ": not one </head>"); open(p, "w", encoding="utf-8").write(h.replace("</head>", "<style>\n" + open(t, encoding="utf-8").read() + "</style>\n</head>"))' site/quality/process.html dist/quality-tokens.css
 
       - name: Leak scan and franchise gate on the built site
         run: |
