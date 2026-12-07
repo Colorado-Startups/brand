@@ -15,7 +15,7 @@ Writes, from data/*.yaml, dist/brand.json, dist/tokens.json and dist/tokens.css:
 One definition: the navy floor's tests come from tools/check_ink.py, the franchise rule from tools/franchise_gate.py and
 the dash rule from tools/check_dashes.py. A color that fails the floor never reaches the skill; it is named, without its
 value, in a "left out" line. The build fails (exit 1) when the skill names a repo path that does not exist, runs past
-MAX_LINES, holds a dash, a franchise name or a color check_ink flags, or when the three regions disagree on the joint line.
+MAX_LINES, holds a dash, a franchise name or a color check_ink flags, or when the region sites disagree on the joint line.
 
 Exit: 0 written, fresh or self-test passed; 1 stale, a build rule failed or the self-test failed; 2 usage; 3 PyYAML is
 missing (could not build or check), which tools/verify.sh reports as a note.
@@ -46,7 +46,8 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 DESCRIPTION = (
     "Apply the Colorado Startups brand. Colorado is the land of light, and navy #001970 is the darkest color "
     "anywhere: no black, no near-black, no pure grey, no dark mode. It holds the palette and token roles with hex "
-    "values, and the regions Photon Mountain, Fusion Canyon and Space Peak. It also holds voice and humor rules, "
+    "values, and the six regions: Photon Mountain, Fusion Canyon, Space Peak, Outdoor Mesa, Aerospace Ridge and "
+    "Bioscience Basin. It also holds voice and humor rules, "
     "banned words, the four image tools, partner logos and the joint line with Colorado Compute. Load it before you "
     "write, design, build or review anything for Colorado Startups or a region. That covers a page, CSS, tokens, a "
     "post, newsletter, slide, template, card, image prompt, email or PR copy, even when the request never says brand."
@@ -443,7 +444,7 @@ def skill_text(src):
         "headquarters or hall (decision 58).")
     add("")
     L += table(("Region", "Site", "Where", "Meaning", "Symbol and logo", "Theme", "Slice"), [
-        (r["name"], r["site"], r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
+        (r["name"], r.get("site", "none yet"), r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
          r["slice_label"] + " (" + ", ".join(f"`{x}`" for x in r["slice"]) + ")") for r in regions])
     add("")
     for r in regions:
@@ -545,7 +546,7 @@ def skill_text(src):
     add("## Partners, the State and the joint line")
     add("")
     cc = lockups["colorado-compute"]
-    add(f'- On all three region sites: "{joint}" In type only, Colorado Startups first, marks never merged '
+    add(f'- On every region site: "{joint}" In type only, Colorado Startups first, marks never merged '
         "(decision 76). " + cell(cc["fixed_order"][1]))
     add(f"- {cell(lockups['sponsor']['color'])}")
     for rule in lockups["sponsor"]["never"]:

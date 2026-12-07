@@ -35,19 +35,19 @@
     "$value": {
       "colorSpace": "srgb",
       "components": [
-        0.76471,
-        0.0,
-        0.18431
+        0.60392,
+        0.28627,
+        0.00392
       ],
-      "hex": "#C3002F"
+      "hex": "#9A4901"
     },
     "$extensions": {
       "com.figma.aliasData": {
         "targetVariableSetName": "Colorado Startups",
-        "targetVariableName": "spectrum/red-rocks/ink"
+        "targetVariableName": "spectrum/alpenglow/ink"
       },
       "org.coloradostartups.brand": {
-        "step": "red-rocks.ink",
+        "step": "alpenglow.ink",
         "css": "--cs-region-ink"
       }
     }
