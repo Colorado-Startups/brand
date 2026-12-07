@@ -13,11 +13,12 @@
 Inputs are committed files only: dist/tokens.json (the Prism and region mode, decision 80), the crest slot
 (templates/kit.yaml `crest_slot`: dist/logo/emblem-1024.png and dist/crests/), the paintings in dist/places/, the CC0
 Aileron and the OFL Atkinson Hyperlegible in guide/public/fonts/, data/ and research/color/state.yaml for copy and
-print inks. No network and no model call. Needs Pillow and PyYAML (templates/requirements.txt pins both for the cloud).
+print inks. No network and no model call. Needs Pillow and PyYAML (pinned in tools/requirements.txt, decision 99).
 
 The land of light (plan section 6): grounds are white or a region mist; bands and cards use a glow under navy text;
-shadows are navy at 16%; nothing is darker than navy. Art is finished with the navy floor clamp of
-tools/check_ink.py's test 1 after it is resized, so a crest outline or a painting's shadow under navy becomes navy.
+shadows are navy at 16%; nothing is darker than navy. The art in dist/ arrives graded with the navy point (decision
+82); after it is resized here, any pixel failing tools/check_ink.py's test 1, such as resampling's ringing, becomes
+navy. The avatar and LinkedIn cover of the channel kit are kept as shipped (KEPT) until U22 redraws them.
 AI-made art keeps its IPTC label and credit in each output's XMP (decisions 8 and 46).
 """
 import io
@@ -186,24 +187,25 @@ _UNDER = {}
 
 
 def under(brand, c):
-    """Test 1 of tools/check_ink.py, the one test that applies to pixels (plan section 6)."""
+    """Test 1 of tools/check_ink.py, the one test that applies to pixels (plan section 6), cached by color."""
     hit = _UNDER.get(c)
     if hit is None:
-        fl = brand.floor
-        hit = _UNDER[c] = check_ink.oklch(c)[0] < fl.L - check_ink.FLOOR_SLACK or check_ink.luminance(c) < fl.Y
+        hit = _UNDER[c] = brand.floor.under(c)
     return hit
 
 
-def finish(brand, img):
+def finish(brand, img, min_alpha=128):
     """Every pixel of a piece of art under the navy floor becomes navy; nothing else moves. Runs after a resize, so it
     also catches resampling's ringing. Rec. 601 luma under 48 bounds every under-floor color (self-test), so art
-    with no dark pixel returns at once. In a cut-out crest only pixels at half alpha or more count: anything fainter
-    over the darkest ground in use, a glow at OKLCH lightness 0.72, stays well above navy."""
+    with no dark pixel returns at once. In a crest composited onto a ground only pixels at half alpha or more count:
+    anything fainter over the darkest ground in use, a glow at OKLCH lightness 0.72, stays well above navy. A crest
+    shipped on its own (min_alpha 1) clears every visible pixel, as the raster test reads it."""
     from PIL import Image
     base = img.convert("RGB")
     dark = base.convert("L").point(lambda v: 255 if v < 48 else 0)
     if img.mode == "RGBA":
-        dark = Image.composite(dark, Image.new("L", img.size, 0), img.getchannel("A").point(lambda v: 255 if v >= 128 else 0))
+        seen = img.getchannel("A").point(lambda v: 255 if v >= min_alpha else 0)
+        dark = Image.composite(dark, Image.new("L", img.size, 0), seen)
     if dark.getbbox() is None:
         return img
     colors = base.getcolors(base.width * base.height)
@@ -214,7 +216,7 @@ def finish(brand, img):
     px = pixels(base)
     if img.mode == "RGBA":
         al = pixels(img.getchannel("A"))
-        data = [navy if p in bad and a >= 128 else p for p, a in zip(px, al)]
+        data = [navy if p in bad and a >= min_alpha else p for p, a in zip(px, al)]
     else:
         data = [navy if p in bad else p for p in px]
     out = Image.new("RGB", base.size)
@@ -820,43 +822,11 @@ def render(brand, tid, rid):
     return c
 
 
-# ---- The channel kit as it stood (U22 owns it): avatar, LinkedIn cover, email signature ----
+# ---- The channel kit as it stood (U22 owns it) ----
 
-def legacy_name(img, x, y, size):
-    """The name on art as the channel kit drew it before the land of light (white type on a shadow). Kept byte for
-    byte until U22 rebuilds the channel kit, so this PR leaves those two files to U13's regrade."""
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
-    fnt = ImageFont.truetype(os.path.join(FONTS, FAMILY["aileron"]), size)
-    rule_h, gap = max(2, round(size * 0.08)), round(size * 0.27)
-    s = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(s).text((x, y + rule_h + gap + 3), "Colorado Startups", font=fnt, fill=(0, 10, 40, 200))
-    img.alpha_composite(s.filter(ImageFilter.GaussianBlur(max(2, size // 12))))
-    d = ImageDraw.Draw(img)
-    d.rectangle((x, y, x + round(size * 1.58), y + rule_h), fill=(195, 0, 47, 255))
-    d.text((x, y + rule_h + gap - fnt.getbbox("C")[1]), "Colorado Startups", font=fnt, fill=(255, 255, 255, 255))
-
-
-def legacy_square():
-    from PIL import Image
-    src = os.path.join(DIST, "logo", "emblem-1024.png")
-    em = Image.open(src).convert("RGB")
-    ground = Image.new("RGB", (512, 512), em.getpixel((8, 8)))
-    s = round(512 * 0.78)
-    ground.paste(em.resize((s, s), Image.LANCZOS), ((512 - s) // 2, (512 - s) // 2))
-    return ground, [src]
-
-
-def legacy_linkedin_cover():
-    from PIL import Image
-    src = os.path.join(DIST, "places", "boulder.jpg")
-    art = Image.open(src).convert("RGB")
-    w = 1128
-    h = round(art.height * w / art.width)
-    art = art.resize((w, h), Image.LANCZOS)
-    top = round(h * 0.42) - 95
-    img = art.crop((0, top, w, top + 191)).convert("RGBA")
-    legacy_name(img, 300, 48, 54)
-    return img, [src]
+# Kept as shipped, never rebuilt here: U13 graded these two with the navy point after they were drawn (decision 82),
+# and their inputs are graded now too, so no rebuild gives the same pixels. U22 redraws the channel kit.
+KEPT = ("square-512.png", "linkedin-cover-1128x191.png")
 
 
 def email_signature():
@@ -1019,20 +989,10 @@ def outputs(brand):
     def crest_192():
         src = brand.regions["statewide"].crest
         img = cutout(src).convert("RGBa").resize((192, 192), Image.LANCZOS).convert("RGBA")
-        return finish(brand, img), xmp_of(src), None, {"template": "newsletter", "crest": [{"box": [0, 0, 192, 192],
+        return finish(brand, img, min_alpha=1), xmp_of(src), None, {"template": "newsletter", "crest": [{"box": [0, 0, 192, 192],
                        "slot": "crest_slot.statewide", "source": "dist/" + os.path.relpath(src, DIST).replace(os.sep, "/")}]}
     items.append(("newsletter-crest-192.png", "png", crest_192))
     items.append(("newsletter.html", "text", lambda: newsletter(brand)))
-
-    def square():
-        img, src = legacy_square()
-        return img, xmp_of(src[0]), None, None
-
-    def cover():
-        img, src = legacy_linkedin_cover()
-        return img.convert("RGB"), xmp_of(src[0]), None, None
-    items.append(("square-512.png", "png", square))
-    items.append(("linkedin-cover-1128x191.png", "png", cover))
     items.append(("email-signature.html", "text", email_signature))
     return items
 
@@ -1088,7 +1048,8 @@ def run(check):
     brand = Brand()
     items = outputs(brand)
     names = [n for n, _, _ in items] + ["slots.json"]
-    errors = check_kit(brand, names)
+    errors = check_kit(brand, names + list(KEPT))
+    errors += [f"{n}: kept as shipped, but missing" for n in KEPT if not os.path.exists(os.path.join(OUT, n))]
     records, changed = {}, []
     os.makedirs(OUT, exist_ok=True)
     for name, kind, build in items:
@@ -1109,7 +1070,7 @@ def run(check):
         if rec:
             records[name] = rec
         same, detail = same_png(path, img, xmp, ppi)
-        if same:
+        if same and (check or detail == "same"):  # the drift margin is for --check only; a build writes any change
             print(f"{name}: {detail}")
         elif check:
             changed.append(f"{name}: {detail}")
@@ -1132,12 +1093,13 @@ def run(check):
                 fh.write(slots)
             print("slots.json: written")
     on_disk = {n for n in os.listdir(OUT) if not n.startswith(".")}
-    extra = sorted(on_disk - set(names))
+    extra = sorted(on_disk - set(names) - set(KEPT))
     errors += [f"{n}: in dist/templates/ but not made by build.py" for n in extra]
     for e in errors + changed:
         print("FAIL" if check else "NOTE", e)
     if check:
-        print(f"templates/build.py --check: {len(names)} files, {len(changed) + len(errors)} differ")
+        print(f"templates/build.py --check: {len(names)} files built, {len(KEPT)} kept as shipped, "
+              f"{len(changed) + len(errors)} differ")
         return 1 if changed or errors else 0
     return 1 if errors else 0
 
@@ -1180,7 +1142,7 @@ def cutout_cmd(args):
         return usage()
     brand = Brand()
     src = brand.regions[args[0]].crest
-    img = finish(brand, cutout(src))
+    img = finish(brand, cutout(src), min_alpha=1)
     with open(args[2], "wb") as fh:
         fh.write(png_bytes(img, xmp_of(src), 300))
     print(f"{args[2]}: {os.path.relpath(src, ROOT)} cut from its ground, {img.size[0]} x {img.size[1]}")

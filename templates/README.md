@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Builds | `dist/templates/`, by `templates/build.py` (Pillow and PyYAML; about 15 s on the Mac, no model call; decisions 49 and 96) |
+| Builds | `dist/templates/`, by `templates/build.py` (Pillow and PyYAML, pinned in `tools/requirements.txt`; about 15 s on the Mac, no model call; decisions 49 and 96) |
 | Inputs | Committed files only: `dist/tokens.json` (the Prism and region mode), the crest slot (`kit.yaml` `crest_slot`), `dist/places/`, `guide/public/fonts/` (Aileron, CC0; Atkinson Hyperlegible, OFL), `data/` and `research/color/state.yaml` |
 | Look | The land of light (plan section 6): white or a region mist as ground, a glow or the seven glows as the band, white cards with a navy shadow at 16%, navy type, no pixel under navy |
 | Regions | Each template in four variants: statewide and the three regions, from the region mode roles. Region pieces carry the joint line from `data/architecture.yaml`, word for word |
@@ -47,6 +47,6 @@ flowchart LR
 | `qr-style-1700x1000.png`, `qr-<site>.png` | sheet; 660 to 740 px | The QR style and one code per site |
 | `newsletter.html`, `newsletter-crest-192.png` | 600 px wide | The Startupers email; images load from the guide's site |
 | `slots.json` | JSON | Each file's text slots, crest slot and art box |
-| `square-512.png`, `linkedin-cover-1128x191.png`, `email-signature.html` | as named | The channel kit as it stood; U22 rebuilds it |
+| `square-512.png`, `linkedin-cover-1128x191.png`, `email-signature.html` | as named | The channel kit as it stood. The two images are kept as U13 graded them, never rebuilt here; the signature is rebuilt. U22 redraws the kit |
 
 A `*` is the statewide file, or `-photon-mountain`, `-fusion-canyon` or `-space-peak` before the size. Region pieces show the painting of a real place in the region beside the words, never behind them. Space Peak shows its crest instead: its painting repaints Tava (Pikes Peak), which is never a backdrop (`art/direction/13-photography.md`).

@@ -43,14 +43,13 @@
       "timeout": 5
     },
     "templates": {
-      "$comment": "Unit U26: rebuild dist/templates/ in memory with templates/build.py and diff it with the committed files: pixels, XMP, density and text. Pillow and PyYAML pinned in templates/requirements.txt, in a venv. Self-tests first",
+      "$comment": "Unit U26 (decision 96): rebuild dist/templates/ in memory with templates/build.py and diff it with the committed files: pixels, XMP, density and text. Self-tests first",
+      "pip": ["tools/requirements.txt"],
       "before": [
-        ["python3", "-m", "venv", ".venv-templates"],
-        [".venv-templates/bin/pip", "install", "--quiet", "--only-binary=:all:", "-r", "templates/requirements.txt"],
-        [".venv-templates/bin/python", "-I", "templates/qr.py", "--self-test"],
-        [".venv-templates/bin/python", "-I", "templates/build.py", "--self-test"]
+        ["python3", "-I", "templates/qr.py", "--self-test"],
+        ["python3", "-I", "templates/build.py", "--self-test"]
       ],
-      "run": [".venv-templates/bin/python", "-I", "templates/build.py", "--check"],
+      "run": ["python3", "-I", "templates/build.py", "--check"],
       "timeout": 10
     }
   }
