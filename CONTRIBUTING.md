@@ -11,6 +11,7 @@
 Claude makes every logo, mark, template and asset (decision 5). You use the brand, report what looks wrong, and suggest changes by issue or pull request. Paul approves every outside pull request before it merges (decision 34).
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart TD
   Q{What do you need?}
   Q -->|Use it in another repo| R[From v3.0.0, pin a tag in<br/>brand.lock.json and run brand_pull.py]
