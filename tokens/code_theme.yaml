@@ -1,6 +1,6 @@
 # Colorado Light: the brand's code theme (decision 94). The one source of dist/code-theme/colorado-light.shiki.json and
 # dist/code-theme/colorado-light.vscode.json. Built by tools/build_themes.py, which tools/build_guide_data.py runs.
-# Edit here, never in dist/. Plan: docs/brand-update-plan.md section 6, "Code themes".
+# Edit here, never in dist/. Plan: docs/brand-update/plan-r4.md section 6, "Code themes".
 #
 # White ground, navy text, the seven ink steps for syntax. Every value is a spectrum step ("bluebird.ink", "light",
 # "navy") or a color role from tokens/brand_tokens.yaml ("text-dim", "surface"). "step / 0.30" is that color at 30%

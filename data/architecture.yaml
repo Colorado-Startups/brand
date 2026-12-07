@@ -252,7 +252,7 @@ nodes:
       Area: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15.
       Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
 
-  # The three regions of decision 105. Each is a region only, with no project hat and no site yet, so no joint line
+  # The regions decision 105 added. Each is a region only, with no project hat and no site yet, so no joint line
   # (decision 76 puts it on region sites). Their towns are corridor towns, with no town band (decision 106).
   - id: region-outdoor-mesa
     name: Outdoor Mesa

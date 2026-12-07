@@ -22,7 +22,7 @@ Maintainer stills are FIBO 2.0, video is LTX-V 2.5, 3D is Meshy and animation is
 | The State palette by token role | The Prism: seven Colorado hues in four steps, white the source, navy the floor (decision 68; [Part 12](12-light-and-color.md)) |
 | A night look for one tile and a dark theme in the guide | No night, no dark mode; the night-stone tile retires (decision 69; [Part 11](11-renders-and-runs.md#texture-tiles)) |
 | FIBO 2.0, LTX-2.5 and Rive | Four tools: FIBO 2.0, LTX-V 2.5, Meshy for 3D, Rive for animation only (decision 73) |
-| Region art kept for later | Region art and crests are in scope, with their references named in `art/prompts/region-*.txt` (decision 86; [Part 2](02-the-five-places.md#the-three-regions)) |
+| Region art kept for later | Region art and crests are in scope, with their references named in `art/prompts/region-*.txt` (decision 86; [Part 2](02-the-five-places.md#the-six-regions)) |
 | Crests on a deep navy ground; the Summit Sun and two-walls site marks | The creature crest is each region's logo, on a light ground (decisions 72 and 84) |
 | Photos only as render inputs | Real Colorado photography is a first-class asset, with consent and sacred-place rules ([Part 13](13-photography.md)) |
 | Shadows in deep navy and warm bronze | Colored shadows: light casts color, shadows keep it, never black ([Part 12](12-light-and-color.md#how-light-color-and-shadow-look)) |
