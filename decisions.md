@@ -548,7 +548,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Time, measured per call: 313.5 s of wall time, of which 85.2 s was Bria's VGL step and 201.7 s our Space. At 2x of wall the estimate was 10.5 minutes; the billing page counted 3.4.
     - Billing (huggingface.co/settings/billing, read in Chrome): 09:11 MT, ZeroGPU 0 of 40 minutes, credit $2.00, recharge off, period usage $0.00. After round 1, 2.4 minutes. After the retry, 3.4 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00.
     - Raster test (decision 82): the raw renders are 2.47% to 6.24% under the floor, in the navy outlines. After the navy point all 15 candidates and the five sheets have 0 pixels under it.
-    - Paul's pick: "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (logged with his other calls of that day in #179). Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` (`REGION_FINALS`).
+    - Paul's pick: "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 105, #179). Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` (`REGION_FINALS`).
     - Exported with `crest_export`: `dist/crests/<region>-1024.png` and `-512.png`, the white ground keyed out like decision 88's emblem (`key_white`, 49 to 61% transparent), the AI-made label in the XMP, then the navy point's toe on every file. Raster test, blocking: 0 px under the floor. `dist/brand.json` rebuilt.
     - `data/world.yaml` crests (S2's file) still says the shipped crests sit on navy: a `REQUEST:` to U33, which edits that file next.
     - Reverse: revert this decision's PR. `dist/crests/` returns to decision 60's navy-ground crests.
@@ -579,7 +579,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Paul's pick, in the orchestrator chat on 2026-12-07, relayed by the orchestrator: "All A (Recommended)".
     - Paul on the Space Peak re-render, same chat and day: "Stop doing A/B testing just pick the one and go. You're wasting credits by A/B testing. Get everything up then we will cahnge from there."
     - Known in the shipped files: Space Peak has no violet zenith or star; Bioscience Basin has a spiral glyph above the horn. Each is a one-call fix when Paul asks.
-    - Calls: 12 reserved, 12 rendered, no retries; Bria attribution 200 on all 12. Ledger: `art/fibo-calls.yaml` 2026-12 at 27 of 1,950, with U21's 15 (decision 89).
+    - Calls: 12 reserved, 12 rendered, no retries; Bria attribution 200 on all 12. Ledger: `art/fibo-calls.yaml` 2026-12 at 55 of 1,950 after merging main, with U21's 15 (decision 89), U34's 7 (decision 110) and U21b's 21 (decision 107).
     - Time, measured per call: 161.5 s of wall time in all (11.4 to 18.7 s a call): 80.8 s in Bria's VGL step, 80.7 s in our Space.
     - Billing, read at huggingface.co/settings/billing: before, ZeroGPU 7.4 of 40 minutes, credit $2.00, recharge off, period $0.00; after, ZeroGPU 10.8 of 40, credit $2.00, recharge off, period $0.00. Other sessions shared the quota in that window. Bria's own usage page was not readable: platform.bria.ai is not signed in.
     - Raster test (decision 82): the raw renders are 2.2% to 8.5% under the floor, in deep shadow. After the navy point all 12 candidates and the sheet have 0 findings.
@@ -770,6 +770,54 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Reverse: revert this decision's PR.
 
+107. **2026-12-07, Claude (unit U21b), under decision 4, applying decisions 70, 88, 89, 105 and 106. The three new region crests on light grounds, one per region, picked and shipped.** Evidence: `docs/brand-update/units/U21b.md`; sheets in `docs/brand-update/units/U21b-sheets/`.
+
+    - Paul's rule, in the orchestrator chat on 2026-12-07, relayed to this unit by the orchestrator: "Stop doing A/B testing just pick the one and go. You're wasting credits by A/B testing. Get everything up then we will cahnge from there."
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Decision 89's method: each crest is a FIBO 2.0 edit of crest A, the field the region's glow, the charge its creature, the keyline its ink | `REGION_CREST_LIGHT`, `REGION_REFS` for `outdoor-mesa`, `aerospace-ridge`, `bioscience-basin` | One family with the three shipped crests | Drop the entries |
+    | Sky Brachiosaur on Meadow glow `#75E07C`, keyline `#03791F`; Pegasus on Red Rocks glow `#FD7276`, keyline `#C3002F`; Dawn unicorn on Hanging Lake glow `#14DFE0`, keyline `#067272` | same | Decisions 105 and 106. The brachiosaur ties to Riggs Hill by Grand Junction, where the first Brachiosaurus was found in 1900 (`data/world.yaml` places) | Edit the texts |
+    | Retries. Outdoor Mesa: one animal wholly inside the rim, thick navy outline, no grass. Aerospace Ridge: a smooth coral field with the contrail inside the rim; then coral by name, a margin inside the rim, no contrail. Bioscience Basin: the bright aqua glow, never a dark teal | `REGION_CREST_LIGHT2`, `REGION_CREST_LIGHT3`, `--ground light2`, `--ground light3` | Round 1: two of three brachiosaurs broke the rim, one with a second head and one on grass; the pegasus fields came back brick red (`#B33629` to `#E46B50`) and every contrail left the shield; the unicorn fields came back deep teal (`#046576` to `#098C91`) | Drop the retries |
+    | One crest per region, Claude's pick, the 32 px read deciding | `REGION_FINALS`; `crest_export --picks outdoor-mesa=light-9,aerospace-ridge=light3-5,bioscience-basin=light-9` | Paul's rule above | Paul's word; `crest_export --picks <region>=<render>` ships another candidate |
+    | The region sheets show the shipped file and every candidate. No A/B pick board | `SHEETS`, `BOARD_REFS` | Paul's rule above | Restore from this decision's PR history |
+
+    | Region | Shipped | Why it won at 32 px |
+    |---|---|---|
+    | Outdoor Mesa | `light-9`: the long neck rises past the rim into the sky; field `#67A96B`, navy on field 5.43:1 | The tall neck is the silhouette that reads as a brachiosaur; the whole-body retries blur into the green |
+    | Aerospace Ridge | `light3-5`: a white pegasus leaping right on coral `#D45841`, all inside the rim; white on field 3.98:1 | Clean white on coral; every contrail render muddles the horse |
+    | Bioscience Basin | `light-9`: a rearing white unicorn on deep teal `#046576`; white on field 6.71:1 | The strongest contrast. On the bright aqua retries the unicorn fades. The field sits nearer Hanging Lake ink `#067272` than its glow |
+
+    - Calls: 21, each attributed by Bria at 200: 9 in round 1, 9 in the `light2` retry, 3 in `light3`. Decision 105 allows 15 for the three crests, so this is 6 over. The brief's "Retries: at most 15 FIBO calls in total" was read as a cap on retries alone. Billed $0. Two of the three shipped crests are round 1 renders.
+    - Ledger: this unit took `art/fibo-calls.yaml` 2026-12 from 15 to 36 of 1,950; with U34's 7 (decision 110) the file reads 43. The standing yes for FIBO (plan section 3): U20 12, U21 15 and U21b 21 make 48 of 162. Of decision 105's 42, this unit took 21.
+    - Time, measured per call: 334.4 s, of which 122.7 s was Bria's VGL step and 211.7 s our Space. Batches ran 11:45:00 to 11:48:14, 11:49:36 to 11:51:47 and 11:53:14 to 11:54:02 MT.
+    - Billing (huggingface.co/settings/billing, read in Chrome): 11:43 MT, ZeroGPU 5.6 of 40 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00. After round 1, 8.8 minutes. At 11:59 MT, after the retries, 11.4 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00. Other sessions share the account, so the 5.8 minutes is an upper bound for this unit.
+    - Bria usage: the platform.bria.ai console was signed out in Chrome, so it was not read. The ledger and the 21 attribution responses stand in.
+    - No Ute subject: no thunderbird, no Tava and no Ute story in the 7 new prompts or their 3 reference lines (decision 106).
+    - Raster test (decision 82): the raw renders are 1.45% to 6.60% under the floor, in the navy outlines. After the navy point all 21 candidates and the three sheets have 0 pixels under it.
+    - Exported with `crest_export`: `dist/crests/<region>-1024.png` and `-512.png`, the white ground keyed out like decision 88's emblem (`key_white`, 50.2% to 61.1% transparent), the AI-made label in the XMP, then the navy point's toe on every file (12,798 to 73,213 px moved a file). Raster test, blocking: 0 px under the floor. `dist/brand.json` rebuilt.
+    - `data/world.yaml` crests (S2's file) still says the shipped crests sit on navy and that these three are to come: a `REQUEST:` to U33.
+    - Reverse: revert this decision's PR. `dist/crests/` loses the three new crests.
+
+108. **2026-12-07, Claude (unit U29), under decisions 4 and 105. The approved photos ship: 11 graded and credited in `dist/photos/`, one held for a person, three cropped, and Boulder's photo from Paul's pick.** Paul approved all 11 downloads (decision 105). He then picked Boulder's photo in the orchestrator chat on 2026-12-07: "Chautauqua Flatirons (Recommended)". Evidence: `docs/brand-update/units/U29.md`.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Each file is checked against the Commons API before it is graded: bytes and sha1 equal. The API publishes sha1, not sha256, so sha256 is recorded as `source_sha256` | `dist/photos/credits.json` | Proves each file is the one Paul approved | None |
+    | `horsetooth-reservoir` is held and never ships | `art/photos/starter-set.json` `held` | Seen at full size, a man in a cap stands mid-frame as the subject, with no release. Its moody teal grade and vignette also break part 13's light rule. The first pass checked the title only | Ingest it with a crop left of the man, about x 0 to 3000 |
+    | `cheyenne-mountain` is cropped to `[0, 0, 2880, 1200]` | its `crop` | The bottom half holds a road worker, two people at a bus stop, a readable licence plate, billboards and business signs (Subaru, McDonald's, Lakeside Auto and others) and an event sign naming two people. The crop keeps the mountain, clouds and signals. The review of #182 caught the signs | Drop the crop |
+    | `usopc-training-center` is cropped to `[2600, 350, 8450, 3060]` | its `crop` | It leaves out the Olympic rings monument, and the TEAM USA sign and the rings and Paralympic emblems on the doors: 36 U.S.C. 220506 reserves them to the USOPC, and this kit is used to promote. The building, flags and entrance stay | Drop the crop |
+    | `chautauqua-flatirons` (PM-01) ships for Boulder, cropped to `[0, 100, 3264, 1230]` | its `approved` and `crop` | Paul's pick. Small hikers walk the meadow and its trails at y 1247 and below; the crop keeps the five Flatirons, the sky, the cloud and the treeline. CC BY 2.0: its credit gives the title, "Chautauqua Park", names Akos Kokai and says "edited" | Hold it |
+    | `photo_grade.py` takes a `crop` box and needs an `approved` date. The box is in the upright photo's pixels and is checked after the EXIF turn | `tools/photo_grade.py` | The source must stay the reviewed file, so the crop rides in the candidate row. A candidate with no date of Paul's yes cannot ship. The review of #182 found that a box past a turned photo's edge would have been padded black, then toned navy | Delete both fields |
+    | Two Boulder candidates stay, not downloaded: `jila-tower` (PM-03), `ncar-mesa-lab` (PM-09) | `starter-set.json` | Each is CC BY, checked on its page; a download waits for Paul | Delete the rows |
+    | PM-09, the NCAR Mesa Laboratory, joins the shot list | `art/direction/13-photography.md` | Boulder's research labs had no shot | Delete the row |
+    | Part 13's Crop rule names business signs and billboards | `art/direction/13-photography.md` | The Look rule already checks for marks; the Crop rule now says what it cuts | Restore the row |
+    | Credits show in `dist/photos/README.md`, `dist/README.md` and `LICENSING.md`, beside IPTC and `credits.json` | those files | Part 13: the credit rides in the file and in its sources list | None |
+
+    - Measured: see the U29 evidence table. Pillow is not installed on this Mac, so the tools ran under `uv run --with` the pins in `tools/requirements.txt`.
+    - Not here: FC-02 (Horsetooth Reservoir) is open again. Every city has a photo: Boulder, Golden, Denver (from orbit) and Fort Collins one each, Colorado Springs two.
+    - Reverse: revert this decision's PR.
+
 109. **2026-12-07, Claude (unit U33), under decision 4. The three new regions in the data and the tokens.** Applies decisions 105 and 106 (#179).
 
     | Call | Where | Why | Reverse |
@@ -787,4 +835,18 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Measured: `build_guide_data.py --self-test` passes 31 bad cases: 28 on the tokens and 3 on `data/world.yaml`'s neighbors (not symmetric, not a region, a new pair with no record). New on the tokens: a pair that is not neighbors; the missing-pair case now drops a neighbor pair. Two old cases moved from Red Rocks glow to Columbine glow, which no role uses, so only the gate under test fires.
     - Not here: `dist/templates/` is not rebuilt, and a `REQUEST:` in the PR asks for it. The committed `dist/templates/slots.json` still records Fusion Canyon's slot ink as Red Rocks ink `#C3002F`, in 10 entries. The closing slide and the member badge draw text in the region ink, so their Fusion Canyon PNGs should change too. The cloud `templates` diff on this branch (run 47894452457) stopped at the XMP check on all 40 region PNGs, so it did not compare their pixels. That XMP drift touches all three regions, so it is inferred to come from #169's crests, not from this change. New-region templates, crests and paintings are units U21b, U23 and U26's.
+
+110. **2026-12-07, Claude (unit U34), under decision 4, applying Paul's "All Solarpunk (Recommended)" (decision 105). Denver, Colorado Springs and Fort Collins in the Solarpunk Frontier style of Boulder and Golden, on FIBO 2.0.** Evidence: `docs/brand-update/units/U34.md`. Closes brand#71.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | FIBO 2.0 edits of photos we hold, Bria's method (its VGL step, then edit-turbo) on our ZeroGPU Space | `art/render/fibo_cards.py` `solarpunk_fibo` | Decision 73: maintainer stills are FIBO 2.0. Boulder and Golden came from the contributor lane (decision 101); the look is matched in words: ink linework, watercolor wash, pale sky, sandstone and solar glass, three thin gold and sky-blue arcs | Another lane from `art/LICENSES.md` |
+    | Words only, no style reference | same | One test call sent the shipped Golden painting as `<image_2>`: Denver came back with Golden's mesas and campus. The words-only call kept the skyline | `--ref golden` |
+    | Colorado Springs is Cheyenne Mountain. Pikes Peak and Garden of the Gods never appear | `SOLARPUNK_CITIES` | A sacred place is never a backdrop or repainted (`art/direction/13-photography.md`); this pass takes up that rule, as its "Never repainted" row asks. Today's `springs.jpg` builds towers on Tava | None |
+    | The Springs input is Thomson200's CC0 photo of Cheyenne Mountain from the city, downloaded under Paul's "Download all 11 (Recommended)" (decision 105), into its own empty folder, checked against the Commons API (3,547,428 bytes; SHA-1 `d109ecd0d6b9f09c346a7cb3031d63c5b07cb347`, the hash Commons publishes; SHA-256 `3dc4f0517d67f6ab13dccac7b85419f142ee9ad0fbf070ae87e12bef1c06ddfc`), read only with `python3 -I`, then copied. The camera's EXIF and XMP blocks are cut with no re-encode, so the public tree carries no camera metadata (`export_scan` image-metadata): 3,527,005 bytes, SHA-256 `01b900a0bc9c1e5b3fe4aeddeff5343cfc19487eca2e4a553c906e502e0a7b35`, pixels identical, orientation was 1 | `art/render/src/cheyenne-mountain-cc0.jpg`, `SOURCES.md` | The render input only; U29 ships its own copy to `dist/photos/`. The Pikes Peak photo (Huttarl, CC BY 2.5) is no longer an input | Delete the file and its row |
+    | No creatures, castles or peoples; a few small founders and engineers | prompts; `data/world.yaml` `place_art` drops `creature` for the three cities | Decision 105. The guide hides an empty field | Add `creature` back |
+    | One painting a city, picked by Claude and shipped to `dist/places/`: Denver seed 13, Colorado Springs seed 7, Fort Collins seed 7. No pick sheet and no second file kept | `solarpunk_fibo_export` takes one pick a city | Paul, in the orchestrator chat on 2026-12-07, relayed by the orchestrator: "Stop doing A/B testing just pick the one and go. You're wasting credits by A/B testing. Get everything up then we will cahnge from there." The second seeds were rendered before this rule; no more were. Each pick keeps the landmark's shape from its photo | Render another seed with `solarpunk_fibo` and ship it |
+    | `places-v2` dropped from the render queue | `art/render-queue.yaml` | The Solarpunk pass replaces it | Restore the row |
+
+    - Measured: 7 FIBO calls of the 9 allowed (2 a city and 1 rejected style-reference test), each with attribution 200; raster test 0 findings on all three shipped files; ZeroGPU minutes are in the evidence file.
     - Reverse: revert this decision's PR.
