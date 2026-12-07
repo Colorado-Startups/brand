@@ -1,4 +1,4 @@
-# data/map-style.yaml: how the three region sites and coloradostartups.org draw a map (decision 94). The one source
+# data/map-style.yaml: how the region sites and coloradostartups.org draw a map (decision 94). The one source
 # of dist/map-style.json, which tools/build_themes.py builds with every value resolved to its hex. Plan:
 # docs/brand-update-plan.md section 6 (region mode, "Accessibility of the palette") and section 8, row 17.
 #
@@ -17,9 +17,9 @@
 #               line listed in band_exempt, which must name its reason and wear the casing.
 
 meta:
-  version: 1.0.0
-  date: "2026-11-28"
-  decided_by: Claude, under decision 4 (decision 94)
+  version: 1.1.0
+  date: "2026-12-07"
+  decided_by: Claude, under decision 4 (decisions 94 and 109)
   used_by: [coloradostartups.org, photonmountain.co, fusioncanyon.co, spacepeak.co]
 
 basemap:
@@ -51,20 +51,38 @@ regions:
     label: {text: navy, halo: light, halo_width: 2}
   fusion-canyon:
     fill: alpenglow.mist
-    line: red-rocks.mark
+    line: alpenglow.mark
     dash: [8, 4]
-    pattern: {name: diagonal, ink: red-rocks.ink, line_width: 1, gap: 8}
+    pattern: {name: diagonal, ink: alpenglow.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
   space-peak:
     fill: columbine.mist
-    line: columbine.ink
+    line: columbine.mark
     dash: [2, 3]
     pattern: {name: crosshatch, ink: columbine.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
+  outdoor-mesa:
+    fill: meadow.mist
+    line: meadow.mark
+    dash: [12, 4]
+    pattern: {name: horizontal, ink: meadow.ink, line_width: 1, gap: 8}
+    label: {text: navy, halo: light, halo_width: 2}
+  aerospace-ridge:
+    fill: red-rocks.mist
+    line: red-rocks.ink
+    dash: [8, 3, 2, 3]
+    pattern: {name: back-diagonal, ink: red-rocks.ink, line_width: 1, gap: 8}
+    label: {text: navy, halo: light, halo_width: 2}
+  bioscience-basin:
+    fill: hanging-lake.mist
+    line: hanging-lake.mark
+    dash: [8, 3, 2, 3, 2, 3]
+    pattern: {name: vertical, ink: hanging-lake.ink, line_width: 1, gap: 8}
+    label: {text: navy, halo: light, halo_width: 2}
 
 # The dataviz validator (its validate_palette.py) asks each mark for OKLCH lightness 0.43 to 0.77 and chroma 0.10 or
-# more. The gold glow is lighter than the band on purpose: it is the lightest of the three lightness steps that keep
-# the marks 0.110 apart in grayscale (brand_tokens.yaml separation_check).
+# more. The gold glow is lighter than the band on purpose: it keeps Photon Mountain's mark 0.110 or more from each
+# neighbor's in grayscale (brand_tokens.yaml separation_check).
 band_exempt:
   photon-mountain: >-
     The gold glow is drawn only inside the navy casing, which gives the line its contrast on every fill; the band's
@@ -78,6 +96,6 @@ issue_41:
       fix: The gold glow rides inside the navy casing; each zone also has its own label, pattern and dash
       status: closed
     - finding: The three region colors miss the validator's lightness band and chroma floor
-      fix: Red Rocks mark and Columbine ink sit inside the band and over the floor; the gold glow clears the floor and sits above the band, exempt above
+      fix: Every region line but the gold glow sits inside the band and over the floor, the three regions added by decision 109 included; the gold glow clears the floor and sits above the band, exempt above
       status: open for the gold glow's band only
   night_finding: Retired with the night theme (decision 69)

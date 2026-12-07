@@ -14,9 +14,9 @@ The tokens come from tokens/brand_tokens.yaml, tokens/type.yaml and the State pr
 tokens.css is :root custom properties (color-scheme: only light) and one [data-region] block per region; there is no
 dark theme (decision 69). tokens.json is the same set in the Design Tokens format (DTCG 2025.10). The build fails if a
 recorded OKLCH value, contrast ratio or color-vision distance is not the computed one; if a role pair is under its min;
-if any ink or mark in the contrast matrix is under 4.5 or 3 on a ground (plan section 6); or if two region map marks
-come closer than the separation minimum in normal vision, protan, deutan, tritan or grayscale. Its color math is
-tools/check_ink.py's, so the lint and the builder measure alike.
+if any ink or mark in the contrast matrix is under 4.5 or 3 on a ground (plan section 6); or if two neighbor regions'
+map marks come closer than the separation minimum in normal vision, protan, deutan, tritan or grayscale. Neighbors are
+data/world.yaml's (decision 109). Its color math is tools/check_ink.py's, so the lint and the builder measure alike.
 
 The floors are fixed here (FLOORS, SEPARATION_FLOOR, ROLE_FLOOR; issue #100): each gate takes the stricter of its
 floor and the YAML value, and the matrix must measure white, every mist, surface, surface-2 and stone. So a lowered
@@ -33,7 +33,6 @@ Needs PyYAML; the other tools are stdlib only, so whoever changes a source rerun
 art (decision 21).
 """
 import hashlib
-import itertools
 import json
 import math
 import os
@@ -348,14 +347,32 @@ def check_regions(doc, steps):
                 raise SystemExit(f"build_guide_data: region_mode.{region}: {fg} on {bg} {got:.2f} is under {need}")
 
 
-def separation(doc, steps):
-    """The map marks stay apart in every vision: each recorded distance true to three places and at the minimum."""
+def neighbor_pairs(world, marks):
+    """data/world.yaml's neighbor pairs, each once. Every neighbor is a region with a map mark, and the list is
+    symmetric: if A names B, B names A (decision 109)."""
+    named = {r["id"]: set(r.get("neighbors") or []) for r in world["regions"]["list"]}
+    if set(named) != set(marks):
+        raise SystemExit(f"build_guide_data: the regions with a map mark {sorted(marks)} are not data/world.yaml's {sorted(named)}")
+    for region, near in named.items():
+        for other in sorted(near):
+            if other not in named or other == region:
+                raise SystemExit(f"build_guide_data: data/world.yaml {region} names '{other}' as a neighbor, not another region")
+            if region not in named[other]:
+                raise SystemExit(f"build_guide_data: data/world.yaml neighbors are not symmetric: {region} names {other}, "
+                                 f"but {other} does not name {region}")
+    return {frozenset((a, b)) for a, near in named.items() for b in near}
+
+
+def separation(doc, steps, world):
+    """Neighbors' map marks stay apart in every vision: each recorded distance true to three places and at the minimum.
+    The recorded pairs are exactly data/world.yaml's neighbor pairs."""
     sc, floor = doc["separation_check"], separation_min(doc)
     marks = {r: steps[m["map-mark"]] for r, m in doc["region_mode"].items() if "map-mark" in m}
-    want = {frozenset(p) for p in itertools.combinations(marks, 2)}
+    want = neighbor_pairs(world, marks)
     have = {frozenset(p.split("/")): p for p in sc["pairs"]}
-    if set(have) != want:
-        raise SystemExit(f"build_guide_data: separation_check.pairs must list each pair of map marks once: {sorted(marks)}")
+    if set(have) != want or len(have) != len(sc["pairs"]):
+        raise SystemExit("build_guide_data: separation_check.pairs must list each neighbor pair once: "
+                         + ", ".join(sorted("/".join(sorted(p)) for p in want)))
     worst = (9.0, "", "")
     for pair, rec in sc["pairs"].items():
         a, b = pair.split("/")
@@ -370,11 +387,12 @@ def separation(doc, steps):
             "worst": {"distance": round(worst[0], 3), "pair": worst[1], "vision": worst[2]}}
 
 
-def token_model(doc=None, typ=None, state=None):
+def token_model(doc=None, typ=None, state=None, world=None):
     """The checked token set. The sources are read from disk unless given (the self-test passes altered copies)."""
     doc = doc if doc is not None else load("tokens/brand_tokens.yaml")
     typ = typ if typ is not None else load("tokens/type.yaml")
     state = state if state is not None else load("research/color/state.yaml")
+    world = world if world is not None else load("data/world.yaml")
     primaries = {c["name"]: c["hex"].upper() for c in state["primary"]}
     if "contrast-night" in doc:
         raise SystemExit("build_guide_data: contrast-night is gone: light only (decision 69)")
@@ -390,7 +408,7 @@ def token_model(doc=None, typ=None, state=None):
     check_contrast(doc["contrast"], roles)
     matrix = contrast_matrix(doc, steps, roles)
     check_regions(doc, steps)
-    sep = separation(doc, steps)
+    sep = separation(doc, steps, world)
     drop = doc.get("state_web_drop", {})
     web = state.get("web", {})
     if set(drop) - set(web):
@@ -573,7 +591,8 @@ def self_test():
     """Known-clean: today's token sources pass every gate. Known-bad: each altered copy below must fail, with a
     message naming the gate it broke. Nothing is written."""
     import copy
-    base = (load("tokens/brand_tokens.yaml"), load("tokens/type.yaml"), load("research/color/state.yaml"))
+    base = (load("tokens/brand_tokens.yaml"), load("tokens/type.yaml"), load("research/color/state.yaml"),
+            load("data/world.yaml"))
 
     def step(hx):  # a spectrum entry with its true OKLCH, so only the gate under test can fire
         L, C, H = ink_tool().oklch(rgb_of(hx))
@@ -597,8 +616,8 @@ def self_test():
         row = next(r for r in d["contrast"] if r["fg"] == fg and r["bg"] == bg)
         row.update(min=1, ratio=round(contrast_ratio(value, "#FFFFFF"), 2))
 
-    def close_marks(d):  # Space Peak's map mark beside Fusion Canyon's, the records true, the minimum lowered
-        region(d, "space-peak")["map-mark"] = "alpenglow.mark"
+    def close_marks(d):  # Space Peak's map mark beside its neighbor Aerospace Ridge's, the records true, the minimum lowered
+        region(d, "space-peak")["map-mark"] = "red-rocks.mark"
         sep(d)["minimum"] = 0.01
         steps = spectrum(d, {c["name"]: c["hex"].upper() for c in base[2]["primary"]})
         marks = {r: steps[m["map-mark"]] for r, m in d["region_mode"].items() if "map-mark" in m}
@@ -614,13 +633,15 @@ def self_test():
         ("a role pair under its min", lambda d: d["contrast"][0].update(min=20), "is under 20"),
         ("an ink under 4.5 on white", lambda d: hue(d, "alpenglow").update(ink=step("#D26600")), "contrast matrix"),
         ("a mark under 3 on white", lambda d: hue(d, "columbine").update(mark=step("#B296FF")), "contrast matrix"),
-        ("navy under 4.5 on a glow", lambda d: hue(d, "red-rocks").update(glow=step("#DE565D")), "navy on red-rocks.glow"),
+        ("navy under 4.5 on a glow", lambda d: hue(d, "columbine").update(glow=step("#8F70E6")), "navy on columbine.glow"),
         ("a mist too dark", lambda d: hue(d, "red-rocks").update(mist=step("#FAD2D2")), "red-rocks.mist"),
         ("white text on a region glow", lambda d: region(d, "space-peak").update({"on-region-fill": "light"}), "region_mode.space-peak"),
         ("a region value that is not a step", lambda d: region(d, "fusion-canyon").update({"region-ink": "#C3002F"}), "not a spectrum step"),
         ("map marks under the minimum", lambda d: sep(d).update(minimum=0.2), "is under 0.2"),
-        ("a separation record that drifted", lambda d: sep(d)["pairs"]["fusion-canyon/space-peak"].update(grayscale=0.2), "recorded"),
-        ("a missing map-mark pair", lambda d: sep(d)["pairs"].pop("photon-mountain/space-peak"), "each pair"),
+        ("a separation record that drifted", lambda d: sep(d)["pairs"]["aerospace-ridge/space-peak"].update(grayscale=0.2), "recorded"),
+        ("a missing neighbor pair", lambda d: sep(d)["pairs"].pop("photon-mountain/aerospace-ridge"), "each neighbor pair"),
+        ("a pair that is not neighbors", lambda d: sep(d)["pairs"].update({"fusion-canyon/space-peak": dict(
+            sep(d)["pairs"]["aerospace-ridge/space-peak"])}), "each neighbor pair"),
         ("a State web drop with no such step", lambda d: d["state_web_drop"].update({"primary-darkest": "test"}), "state_web_drop"),
         # Issue #100: a minimum lowered in the YAML, or a ground dropped from it, must not weaken a gate.
         ("ink minimum lowered to 1", lambda d: lowered(d, "ink", 1, lambda e: hue(e, "alpenglow").update(ink=step("#D26600"))),
@@ -628,7 +649,7 @@ def self_test():
         ("mark minimum lowered to 1", lambda d: lowered(d, "mark", 1, lambda e: hue(e, "columbine").update(mark=step("#B296FF"))),
          "columbine.mark on light 2.41 < 3"),
         ("navy-on-glow minimum lowered to 1",
-         lambda d: lowered(d, "navy-on-glow", 1, lambda e: hue(e, "red-rocks").update(glow=step("#DE565D"))), "red-rocks.glow 4.08 < 4.5"),
+         lambda d: lowered(d, "navy-on-glow", 1, lambda e: hue(e, "columbine").update(glow=step("#8F70E6"))), "columbine.glow 4.10 < 4.5"),
         ("navy-on-mist minimum lowered to 1",
          lambda d: lowered(d, "navy-on-mist", 1, lambda e: hue(e, "red-rocks").update(mist=step("#F8EDED"))), "red-rocks.mist 13."),
         ("mist lightness minimum lowered to 0.5",
@@ -646,11 +667,23 @@ def self_test():
         token_model(*copy.deepcopy(base))
     except SystemExit as exc:
         errors.append(f"clean sources failed: {exc}")
-    for what, breaks, words in bad:
-        doc = copy.deepcopy(base[0])
-        breaks(doc)
+    def world_region(w, name):
+        return next(r for r in w["regions"]["list"] if r["id"] == name)
+
+    bad_world = [  # (what, how to break data/world.yaml's neighbors, words the failure must contain)
+        ("neighbors that are not symmetric", lambda w: world_region(w, "space-peak")["neighbors"].clear(), "not symmetric"),
+        ("a neighbor that is not a region", lambda w: world_region(w, "outdoor-mesa")["neighbors"].append("grand-junction"),
+         "not another region"),
+        ("a new neighbor pair with no record", lambda w: (world_region(w, "outdoor-mesa")["neighbors"].append("fusion-canyon"),
+                                                          world_region(w, "fusion-canyon")["neighbors"].append("outdoor-mesa")),
+         "each neighbor pair"),
+    ]
+    cases = [(0, *c) for c in bad] + [(3, *c) for c in bad_world]  # 0 breaks the tokens, 3 breaks data/world.yaml
+    for source, what, breaks, words in cases:
+        sources = copy.deepcopy(base)
+        breaks(sources[source])
         try:
-            token_model(doc, *copy.deepcopy(base[1:]))
+            token_model(*sources)
             errors.append(f"{what}: passed, should fail")
         except SystemExit as exc:
             if words not in str(exc):
@@ -666,7 +699,7 @@ def self_test():
     for e in errors:
         print("build_guide_data self-test:", e)
     print("build_guide_data self-test:", "pass" if not errors else f"FAIL ({len(errors)})",
-          f"(1 clean, {len(bad)} bad; themes 1 clean, {theme_bad} bad; exports 1 clean, {export_bad} bad)")
+          f"(1 clean, {len(cases)} bad; themes 1 clean, {theme_bad} bad; exports 1 clean, {export_bad} bad)")
     return 1 if errors else 0
 
 
