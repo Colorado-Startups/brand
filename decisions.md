@@ -638,3 +638,21 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - **Places and social cards (`dist/places/boulder.jpg`, `dist/places/golden.jpg`, `dist/social/coloradostartups.org.jpg`, `dist/social/brand.jpg`)**: Generated matching full-bleed architectural ink-and-wash Boulder Flatirons and Golden North/South Table Mountains renders via Gemini Image Generation (`1440 x 720`), graded via `tools/navy_point.py`, and rebuilt `coloradostartups.org.jpg` (open mist wordmark over master art) and `brand.jpg` (light plate over Golden architectural campus).
     - **Licensing (`art/LICENSES.md`, `tools/build_skill.py`, `dist/README.md`)**: Approved `Gemini Image Generation (Google)` ($0 included contributor plan) as a documented contributor Solarpunk Frontier still lane while leaving `art/fibo-calls.yaml` `2026-12` at `0` of `1,950` and touching zero `paul-co-startups` secrets.
     - Reverse: revert this PR and restore `v5.0.0-alpha.3` renders.
+
+103. **2026-12-07, Claude (unit U12b), under decision 4. The guide sets the colors the browser would draw itself, and clears the rendered audit.** Applies decisions 69 and 81 to browser defaults. Issue #126. Evidence: `docs/brand-update/units/U12b.md`.
+
+    | Default | Was | Now | Where | Reverse |
+    |---|---|---|---|---|
+    | Tap highlight | black at 18% | navy at 14% (`--glow`), set once on `html`, inherited | `guide.css` | Delete the line |
+    | Focus ring | `#101010` on `404.html` | navy, the `--c-focus` role, on `:focus-visible` | `guide.css` `--focus` | `--focus: var(--co-blue)` |
+    | Placeholder | grey `#757575` | text-dim `#384C8F`, 7.34:1 on surface | `guide.css` | Delete the line |
+    | 404 base styles | its own inline copy | loads `guide.css` | `404.html` | Restore the inline rules |
+    | Tone dials | sRGB navy to red, under navy for its first quarter | OKLab, navy stop at -4% so gradient dithering stays above the floor | `guide.css` `.dial i` | Restore the sRGB gradient |
+
+    | Rendered audit | Run | `index.html` | `404.html` | `email-signature.html` | Raster on `index.html` |
+    |---|---|---|---|---|---|
+    | Before, `main` at `29caca3` | [47861535890](https://github.com/Colorado-Startups/brand/actions/runs/47861535890) | 63 | 2 | 3 | patches 701 px, 338 px |
+    | After, `7cf7c36` | [47863603663](https://github.com/Colorado-Startups/brand/actions/runs/47863603663) | 0 | 0 | 3 | 0 |
+
+    - Blocking stays off: `audit.mjs --block` covers every page, and `email-signature.html` belongs to U26 (issue #98).
+    - Reverse: revert this decision's PR.
