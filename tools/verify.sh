@@ -26,11 +26,11 @@ run python3 -I tools/check_ink.py --dir tokens --block
 run python3 -I tools/check_ink.py --dir dist --block
 # Pixels (decision 82): the navy point and the raster test on every shipped image, as shipped. Both need Pillow;
 # without it each exits 3 and is reported as a note, not a finding. CI installs Pillow from tools/requirements.txt
-# (decision 99), so there they always run. The scan of every shipped folder warns; the scan of dist/ blocks.
+# (decision 99), so there they always run. One scan of every shipped folder blocks: every shipped raster is in dist/
+# (180 of 180 on 2026-12-07), and a warn scan of all of them before a block scan of dist/ read each file twice (#206).
 run python3 -I tools/navy_point.py --self-test
 run python3 -I tools/check_ink.py --raster --self-test
-run python3 -I tools/check_ink.py --raster
-run python3 -I tools/check_ink.py --raster --dir dist --block
+run python3 -I tools/check_ink.py --raster --block
 # Photos of real Colorado (decision 104): the credit tool's self-test, then the candidate list, dist/photos and its
 # credits file against the rules. Needs Pillow; without it each exits 3, a note.
 run python3 -I tools/photo_grade.py --self-test
