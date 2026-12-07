@@ -4,10 +4,10 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
-pie showData title 42 units on 2026-12-07
+pie showData title 45 units on 2026-12-07
   "✅ Done" : 24
   "🔄 Doing" : 4
-  "⬜ To do" : 14
+  "⬜ To do" : 17
 ```
 
 ## Resume here
@@ -33,8 +33,8 @@ pie showData title 42 units on 2026-12-07
 
 | Unit | PR | Next |
 |---|---|---|
-| U21 | [#169](https://github.com/Colorado-Startups/brand/pull/169) open | Waits for Paul's A or B picks |
-| U29 | [#161](https://github.com/Colorado-Startups/brand/pull/161) `b20eae5` | First pass: shot list, 11 candidates, `photo_grade.py` (decision 104). Downloads wait for Paul |
+| U21 | [#169](https://github.com/Colorado-Startups/brand/pull/169) open | Paul picked A, A, A (decision 105); export to `dist/crests/` next |
+| U29 | [#161](https://github.com/Colorado-Startups/brand/pull/161) `b20eae5` | First pass: shot list, 11 candidates, `photo_grade.py` (decision 104). Downloads approved (decision 105) |
 | U30 | #111, #115 | Shipped hero, light-only logo tiers, light contrast matrix, Solarpunk Frontier copy. After U22: new sections, interactive pieces |
 | C1 | Space Peak session | Planned after `alpha.2` |
 
@@ -56,6 +56,8 @@ pie showData title 42 units on 2026-12-07
 | PR | Sha | What |
 |---|---|---|
 | [#164](https://github.com/Colorado-Startups/brand/pull/164), [#174](https://github.com/Colorado-Startups/brand/pull/174) | `c8d3fbb`, `305f4e6` | Denver credit CC BY 2.0 in text and XMP; closes #162 |
+| [#175](https://github.com/Colorado-Startups/brand/pull/175) | `0d7a0af` | `alpha.7` changelog and progress |
+| [#178](https://github.com/Colorado-Startups/brand/pull/178) | `9e17551` | Hosted `verify` installs `tools/requirements.txt`: 12 more checks run; closes #177 |
 | [#128](https://github.com/Colorado-Startups/brand/pull/128), [#138](https://github.com/Colorado-Startups/brand/pull/138) | `bff490b`, `8ba0d00` | Quality tokens-export tab; Dependabot pip |
 | [#156](https://github.com/Colorado-Startups/brand/pull/156), [#157](https://github.com/Colorado-Startups/brand/pull/157) | `cb61da9`, `430aa76` | `check_ink` exception kinds; `verify.sh` runs every collector test |
 | [#160](https://github.com/Colorado-Startups/brand/pull/160), [#163](https://github.com/Colorado-Startups/brand/pull/163), [#165](https://github.com/Colorado-Startups/brand/pull/165), [#166](https://github.com/Colorado-Startups/brand/pull/166), [#167](https://github.com/Colorado-Startups/brand/pull/167), [#168](https://github.com/Colorado-Startups/brand/pull/168) | `729e1dd`, `97932f4`, `5cabe0c`, `676e61a`, `8140028`, `2169148` | Visual pass |
@@ -70,7 +72,7 @@ pie showData title 42 units on 2026-12-07
 | `alpha.4` | `dc85e48` | Architectural Solarpunk Frontier cover master (decision 101) |
 | `alpha.5` | `2882b4d` | White RGB behind transparent pixels in `dist/logo/`; social avatars use `square-512.png` |
 | `alpha.6` | `29caca3` | Option B avatar; brand#68, brand#69, brand#105 fixed |
-| `alpha.7` | this PR's merge | U12b, U26, U29 first pass; gate A1 passed; Denver credit fixed |
+| `alpha.7` | `0d7a0af` | U12b, U26, U29 first pass; gate A1 passed; Denver credit fixed |
 
 ## Decision numbers
 
