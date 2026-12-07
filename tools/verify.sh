@@ -57,6 +57,10 @@ run python3 -I tools/build_guide_data.py --check
 # The brand skill, its CLAUDE.md block and its plugin (decision 87) match data/ and dist/. Also needs PyYAML: exit 3 is a note.
 run python3 -I tools/build_skill.py --self-test
 run python3 -I tools/build_skill.py --check
+# The release kits (decision 116): the rules on a made-up dist/, then the three kits from today's dist/ in a scratch
+# folder, each file checked against its row in dist/brand.json. The release workflow (.github/workflows/release.yml)
+# builds them again at each tag and attaches them.
+run python3 -I tools/build_kits.py --self-test
 # The templates (decision 102). The QR encoder's self-test needs nothing; build.py's needs Pillow and PyYAML, and
 # without them exits 3, a note. The rebuild-and-diff of dist/templates/ runs in the cloud:
 # gh workflow run cloud-test.yml --ref <branch> -f script=templates
