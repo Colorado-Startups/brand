@@ -5,8 +5,9 @@
       FILE is a photo the owner has approved and downloaded for candidate ID in art/photos/starter-set.json; the
       candidate's "approved" field holds the date of that yes. Writes DIR/ID.jpg (default dist/photos/), with its
       credit in the IPTC fields and the XMP provenance packet, and one row in DIR/credits.json.
-        no people:  the candidate's "crop" box if it has one, the toe of tools/navy_point.py, settled, long edge at
-                    most 2400 px, quality 92, EXIF dropped
+        no people:  the candidate's "crop" box if it has one ([left, top, right, bottom] in the upright photo's
+                    pixels, after its EXIF turn), the toe of tools/navy_point.py, settled, long edge at most 2400 px,
+                    quality 92, EXIF dropped
         people:     NOT graded and NOT re-encoded (decision 98): the compressed scan data is copied byte for byte.
                     Only the metadata segments change. A people photo needs a release on file (art/direction/13)
   photo_grade.py --check       the candidate list and the credits file against each other, the files and the rules
@@ -175,9 +176,11 @@ def refuse_unless_allowed(c):
         box = c["crop"]
         if c["people"]:
             raise Refused(f"{c['id']}: a photo of people is kept exactly as taken, so it is never cropped")
+        # An EXIF turn can swap width and height, so this bound is loose; grade_photo checks the upright size.
+        edge = max(c["width"], c["height"])
         if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, int) for v in box)
-                and 0 <= box[0] < box[2] <= c["width"] and 0 <= box[1] < box[3] <= c["height"]):
-            raise Refused(f"{c['id']}: crop is [left, top, right, bottom] in the file's pixels, inside the file")
+                and 0 <= box[0] < box[2] <= edge and 0 <= box[1] < box[3] <= edge):
+            raise Refused(f"{c['id']}: crop is [left, top, right, bottom] in the upright photo's pixels, inside it")
 
 
 def load_set(path=None):
@@ -214,7 +217,11 @@ def grade_photo(raw, c, curve):
         except (ImageCms.PyCMSError, OSError) as exc:
             raise Refused(f"{c['id']}: color profile not readable ({exc})")
     if c.get("crop"):
-        img = img.crop(tuple(c["crop"]))
+        box = c["crop"]
+        if box[2] > img.width or box[3] > img.height:
+            # Pillow would pad the gap with black, and the toe would hide it as navy.
+            raise Refused(f"{c['id']}: crop {box} is outside the upright photo, {img.width} x {img.height} px")
+        img = img.crop(tuple(box))
     if max(img.size) > LONG_EDGE:
         scale = LONG_EDGE / max(img.size)
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
@@ -484,6 +491,10 @@ def self_test():
         rot, _ = _synthetic(exif=True, orient=6)
         refused(lambda: ingest(_candidate(people=True, release_on_file="2026-12-01"), rot, tmp, "d", curve),
                 "a turned people photo")
+        # A turned photo (stored 640 x 480, upright 480 x 640): the crop box is in its upright pixels.
+        row = ingest(_candidate(id="test-turned", crop=[0, 0, 400, 600]), rot, tmp, "2026-12-07", curve)
+        expect((row["width"], row["height"]) == (400, 600), "crop box on a turned photo uses its upright pixels")
+        refused(lambda: ingest(_candidate(crop=[0, 0, 600, 280]), rot, tmp, "d", curve), "a crop outside the turned photo")
         refused(lambda: ingest(_candidate(people=True), raw, tmp, "d", curve), "a people photo with no release")
         cmyk = io.BytesIO()
         Image.new("CMYK", (640, 480)).save(cmyk, "JPEG")
@@ -533,7 +544,7 @@ def self_test():
         for b in bad:
             print("  -", b)
         return 1
-    print("photo_grade: self-test passed (graded, crop and people paths, 15 refusals, 5 check cases)")
+    print("photo_grade: self-test passed (graded, crop, turned and people paths, 16 refusals, 5 check cases)")
     return 0
 
 

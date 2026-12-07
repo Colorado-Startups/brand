@@ -737,19 +737,21 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Reverse: revert this decision's PR.
 
-108. **2026-12-07, Claude (unit U29), under decisions 4 and 105. The approved photos ship: 10 graded and credited in `dist/photos/`, one held for a person, two cropped, three Boulder candidates.** Paul approved all 11 downloads (decision 105). Evidence: `docs/brand-update/units/U29.md`.
+108. **2026-12-07, Claude (unit U29), under decisions 4 and 105. The approved photos ship: 11 graded and credited in `dist/photos/`, one held for a person, three cropped, and Boulder's photo from Paul's pick.** Paul approved all 11 downloads (decision 105). He then picked Boulder's photo in the orchestrator chat on 2026-12-07: "Chautauqua Flatirons (Recommended)". Evidence: `docs/brand-update/units/U29.md`.
 
     | Call | Where | Why | Reverse |
     |---|---|---|---|
     | Each file is checked against the Commons API before it is graded: bytes and sha1 equal. The API publishes sha1, not sha256, so sha256 is recorded as `source_sha256` | `dist/photos/credits.json` | Proves each file is the one Paul approved | None |
     | `horsetooth-reservoir` is held and never ships | `art/photos/starter-set.json` `held` | Seen at full size, a man in a cap stands mid-frame as the subject, with no release. Its moody teal grade and vignette also break part 13's light rule. The first pass checked the title only | Ingest it with a crop left of the man, about x 0 to 3000 |
-    | `cheyenne-mountain` is cropped to its top 1680 px | its `crop` | A road worker, two people at a bus stop and a readable licence plate sit in the bottom quarter. The crop keeps the mountain, clouds and signals | Drop the crop |
-    | `usopc-training-center` is cropped from x 2600 | its `crop` | It leaves out the Olympic rings monument: 36 U.S.C. 220506 reserves the rings to the USOPC, and this kit is used to promote. The building, flags and lawn stay | Drop the crop |
-    | `photo_grade.py` takes a `crop` box and needs an `approved` date | `tools/photo_grade.py` | The source must stay the reviewed file, so the crop rides in the candidate row. A candidate with no date of Paul's yes cannot ship | Delete both fields |
-    | Three Boulder candidates, not downloaded: `chautauqua-flatirons` (PM-01), `jila-tower` (PM-03), `ncar-mesa-lab` (PM-09) | `starter-set.json` | Boulder had none. Each is CC BY, checked on its page; each download waits for Paul | Delete the rows |
+    | `cheyenne-mountain` is cropped to `[0, 0, 2880, 1200]` | its `crop` | The bottom half holds a road worker, two people at a bus stop, a readable licence plate, billboards and business signs (Subaru, McDonald's, Lakeside Auto and others) and an event sign naming two people. The crop keeps the mountain, clouds and signals. The review of #182 caught the signs | Drop the crop |
+    | `usopc-training-center` is cropped to `[2600, 350, 8450, 3060]` | its `crop` | It leaves out the Olympic rings monument, and the TEAM USA sign and the rings and Paralympic emblems on the doors: 36 U.S.C. 220506 reserves them to the USOPC, and this kit is used to promote. The building, flags and entrance stay | Drop the crop |
+    | `chautauqua-flatirons` (PM-01) ships for Boulder, cropped to `[0, 100, 3264, 1230]` | its `approved` and `crop` | Paul's pick. Small hikers walk the meadow and its trails at y 1247 and below; the crop keeps the five Flatirons, the sky, the cloud and the treeline. CC BY 2.0: its credit names Akos Kokai and says "edited" | Hold it |
+    | `photo_grade.py` takes a `crop` box and needs an `approved` date. The box is in the upright photo's pixels and is checked after the EXIF turn | `tools/photo_grade.py` | The source must stay the reviewed file, so the crop rides in the candidate row. A candidate with no date of Paul's yes cannot ship. The review of #182 found that a box past a turned photo's edge would have been padded black, then toned navy | Delete both fields |
+    | Two Boulder candidates stay, not downloaded: `jila-tower` (PM-03), `ncar-mesa-lab` (PM-09) | `starter-set.json` | Each is CC BY, checked on its page; a download waits for Paul | Delete the rows |
     | PM-09, the NCAR Mesa Laboratory, joins the shot list | `art/direction/13-photography.md` | Boulder's research labs had no shot | Delete the row |
+    | Part 13's Crop rule names business signs and billboards | `art/direction/13-photography.md` | The Look rule already checks for marks; the Crop rule now says what it cuts | Restore the row |
     | Credits show in `dist/photos/README.md`, `dist/README.md` and `LICENSING.md`, beside IPTC and `credits.json` | those files | Part 13: the credit rides in the file and in its sources list | None |
 
     - Measured: see the U29 evidence table. Pillow is not installed on this Mac, so the tools ran under `uv run --with` the pins in `tools/requirements.txt`.
-    - Not here: FC-02 (Horsetooth Reservoir) is open again. City photos: Golden, Denver (from orbit) and Fort Collins ship one each, Colorado Springs two; Boulder waits for Paul's pick.
+    - Not here: FC-02 (Horsetooth Reservoir) is open again. Every city has a photo: Boulder, Golden, Denver (from orbit) and Fort Collins one each, Colorado Springs two.
     - Reverse: revert this decision's PR.
