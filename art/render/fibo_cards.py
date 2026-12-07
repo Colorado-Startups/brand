@@ -15,6 +15,9 @@ R ... icon --kinds shield,winged --seeds 5,9; R ... sheet --symbol crest; the pi
 which runs tools/navy_point.py last (decision 82).
 Region crests on light grounds (decision 89): R ... region_crest --seeds 5,9,13 (the light master crest, crest A, edited;
 `--ground navy` is decision 60's record), then R ... sheet --symbol <region> --dest docs/brand-update/units/U21-sheets. Paul's finals ship with R ... crest_export.
+The new regions (decision 107): R ... region_crest --regions outdoor-mesa,aerospace-ridge,bioscience-basin --ground light
+(retries light2, light3), then sheet --symbol <region> and --symbol finalists-new, and finalists_board --regions <the three>,
+all --dest docs/brand-update/units/U21b-sheets. Paul's picks ship with R ... crest_export --picks <region>=<render>,...
 Raw renders and art/render/out/runs.json (every call's Bria attribution id and, since decision 88, its seconds) land in
 art/render/out/.
 """
@@ -899,7 +902,103 @@ REGION_CREST_LIGHT2 = {
         "no mountains.",
         REGION_CREST_LIGHT["fusion-canyon"][1]),
 }
-REGION_CREST_PROMPTS = {"light": REGION_CREST_LIGHT, "light2": REGION_CREST_LIGHT2}
+# The three new regions (decision 105), unit U21b (decision 107): the same frame and keep text, the field the region's
+# Prism glow (tokens/brand_tokens.yaml, decision 106), the charge Paul's creature. Each field is one plain enamel with
+# no landscape, so the creature carries the region at 32 px.
+NEW_REGIONS = ("outdoor-mesa", "aerospace-ridge", "bioscience-basin")
+REGION_CREST_LIGHT.update({
+    "outdoor-mesa": (
+        "Turn this crest into a World of Warcraft race crest for Outdoor Mesa, on a plain white background. Inside the "
+        "gold rim, add a thin deep Meadow green (#03791F) keyline, and make the shield's enamel field one plain, glossy "
+        "Meadow green (#75E07C), bright like a spring meadow: no landscape, no ground line, no mesa. Place one bold sky "
+        "brachiosaur inside the field: its whole body in side profile, walking toward the left, its very long neck "
+        "rising steeply so its small head reaches the top of the shield, high in the sky, like the Brachiosaurus of "
+        "Jurassic Park's first reveal, painted like the dinosaurs of World of Warcraft's Un'Goro Crater. Give it a "
+        "gentle face, a warm sandstone gold and terracotta hide like the red rock of the Colorado National Monument, a "
+        "cream belly and soft sky blue (#71BFFF) stripes along its back and neck, shaded in rose and violet. Set one "
+        "small white cloud drifting behind its head. No sun, no disc, no mountains, no trees, no ground.",
+        "Meadow green (#75E07C), sandstone gold and terracotta, sky blue (#71BFFF), cream, navy (#001970) as the "
+        "darkest value"),
+    "aerospace-ridge": (
+        "Turn this crest into a World of Warcraft race crest for Aerospace Ridge, on a plain white background. Inside "
+        "the gold rim, add a thin State Red (#C3002F) keyline, and make the shield's enamel field one plain, glossy "
+        "Red Rocks coral (#FD7276), warm like sandstone fins at sunrise: no sky, no clouds, no landscape. Place one "
+        "bold pegasus leaping upward in flight from the bottom left toward the top right, as if launching, its great "
+        "feathered wings spread wide and raised, like Pegasus of Disney's Hercules, painted like World of Warcraft's "
+        "winged mounts. Give it a pearl-white coat, white wings with Aspen Gold (#FFD100) tips, a flowing Aspen Gold "
+        "mane and tail, and one thin white-gold contrail streaming from its hooves, shaded in rose and sky blue. Its "
+        "wings are white, never gold like the crest's own wings. No sun, no disc, no mountains, no rocket, no stars.",
+        "Red Rocks coral (#FD7276), pearl white, Aspen Gold (#FFD100), State Red (#C3002F), navy (#001970) as the "
+        "darkest value"),
+    "bioscience-basin": (
+        "Turn this crest into a World of Warcraft race crest for Bioscience Basin, on a plain white background. Inside "
+        "the gold rim, add a thin deep Hanging Lake teal (#067272) keyline, and make the shield's enamel field one "
+        "plain, glossy Hanging Lake teal (#14DFE0), clear like the water of Hanging Lake: no landscape, no waterfall. "
+        "Place one bold dawn unicorn rampant, rearing on its hind legs with its forelegs raised, like the Last Unicorn "
+        "of the 1982 film, painted like World of Warcraft's creatures. Give it a pearl-white coat blushed with dawn "
+        "rose, one long spiral horn of Aspen Gold (#FFD100), and a flowing mane and tail in dawn colors, rose pink, "
+        "peach and gold, shaded in soft rose and violet. No wings, no sun, no disc, no rainbow, no mountains.",
+        "Hanging Lake teal (#14DFE0), pearl white, dawn rose and peach, Aspen Gold (#FFD100), navy (#001970) as the "
+        "darkest value"),
+})
+# U21b's retry (decision 107): round 1's brachiosaurs all put their heads over the rim, and one grew a second head; the
+# pegasus fields came back cobbled or the contrail crossed the rim; the unicorns held, on a deep teal near the region's
+# ink, so the retry asks for the bright glow as a B option.
+REGION_CREST_LIGHT2.update({
+    "outdoor-mesa": (
+        "Turn this crest into a World of Warcraft race crest for Outdoor Mesa, on a plain white background. Inside the "
+        "gold rim, add a thin deep Meadow green (#03791F) keyline, and make the shield's enamel field one plain, even, "
+        "glossy Meadow green (#75E07C): no landscape, no grass, no ground, no trees. Place one single bold sky "
+        "brachiosaur inside the field, filling most of the shield and drawn entirely inside the gold rim: its whole "
+        "body in side profile, walking toward the left, its long neck curving up so its small head sits just below "
+        "the top of the rim, never over it. Make it like the Brachiosaurus of Jurassic Park's first reveal, painted "
+        "like the dinosaurs of World of Warcraft's Un'Goro Crater. Give it a gentle face, a warm sandstone gold and "
+        "terracotta hide like the red rock of the Colorado National Monument, a cream belly and soft sky blue "
+        "(#71BFFF) stripes along its back and neck, shaded in rose and violet, with a thick bold navy (#001970) "
+        "outline. Set one small white cloud behind its head. Only one animal with one head. Nothing crosses the gold "
+        "rim. No sun, no disc, no mountains.",
+        REGION_CREST_LIGHT["outdoor-mesa"][1]),
+    "aerospace-ridge": (
+        "Turn this crest into a World of Warcraft race crest for Aerospace Ridge, on a plain white background. Inside "
+        "the gold rim, add a thin State Red (#C3002F) keyline, and make the shield's enamel field one plain, smooth, "
+        "even, glossy Red Rocks coral (#FD7276), like polished enamel: no stone texture, no rocks, no sky, no clouds. "
+        "Place one single bold pegasus filling most of the shield, leaping upward in flight from the bottom left "
+        "toward the top right, as if launching, its great feathered wings spread wide and raised, like Pegasus of "
+        "Disney's Hercules, painted like World of Warcraft's winged mounts. Give it a pearl-white coat, white wings "
+        "with Aspen Gold (#FFD100) tips, a flowing Aspen Gold mane and tail, and a short white-gold contrail behind "
+        "its hooves that stays inside the gold rim, shaded in rose and sky blue, with a thick bold navy (#001970) "
+        "outline. Its wings are white, never gold like the crest's own wings. Nothing crosses the gold rim. No sun, no "
+        "disc, no mountains, no rocket, no stars.",
+        REGION_CREST_LIGHT["aerospace-ridge"][1]),
+    "bioscience-basin": (
+        "Turn this crest into a World of Warcraft race crest for Bioscience Basin, on a plain white background. Inside "
+        "the gold rim, add a thin deep Hanging Lake teal (#067272) keyline, and make the shield's enamel field one "
+        "plain, even, glossy bright Hanging Lake aqua (#14DFE0), a light, luminous turquoise like the water of "
+        "Hanging Lake in sunlight, never a dark teal: no landscape, no waterfall. Place one bold dawn unicorn "
+        "rampant filling most of the shield, rearing on its hind legs with its forelegs raised, like the Last Unicorn "
+        "of the 1982 film, painted like World of Warcraft's creatures. Give it a pearl-white coat blushed with dawn "
+        "rose, one long spiral horn of Aspen Gold (#FFD100), and a flowing mane and tail in dawn colors, rose pink, "
+        "peach and gold, shaded in soft rose and violet, with a thick bold navy (#001970) outline. No wings, no sun, "
+        "no disc, no rainbow, no mountains.",
+        REGION_CREST_LIGHT["bioscience-basin"][1]),
+})
+# U21b's second retry, Aerospace Ridge only: light2's fields came back a deep State Red, not the coral glow, and two
+# contrails still crossed the rim. light3 asks for the coral by name, keeps a margin and drops the contrail.
+REGION_CREST_LIGHT3 = {
+    "aerospace-ridge": (
+        "Turn this crest into a World of Warcraft race crest for Aerospace Ridge, on a plain white background. Inside "
+        "the gold rim, add a thin State Red (#C3002F) keyline, and make the shield's enamel field one plain, smooth, "
+        "even, glossy light Red Rocks coral (#FD7276), a warm pinkish coral like red sandstone at sunrise, never a "
+        "deep red: no stone texture, no sky, no clouds. Place one single bold pegasus leaping upward in flight from "
+        "the bottom left toward the top right, as if launching, its great feathered wings spread and raised, like "
+        "Pegasus of Disney's Hercules, painted like World of Warcraft's winged mounts. Draw the whole pegasus, wings, "
+        "hooves and tail, inside the gold rim with a small margin of coral all around it. Give it a pearl-white coat, "
+        "white wings with Aspen Gold (#FFD100) tips and a flowing Aspen Gold mane and tail, shaded in rose and sky "
+        "blue, with a thick bold navy (#001970) outline. Its wings are white, never gold like the crest's own wings. "
+        "No contrail, no smoke, no sun, no disc, no mountains, no rocket, no stars.",
+        REGION_CREST_LIGHT["aerospace-ridge"][1]),
+}
+REGION_CREST_PROMPTS = {"light": REGION_CREST_LIGHT, "light2": REGION_CREST_LIGHT2, "light3": REGION_CREST_LIGHT3}
 # U21's contact sheets (decision 89): one per region, then the six finalists, A and B per region, for Paul's pick.
 REGION_REFS = {
     "photon-mountain": "the Light Fury of How to Train Your Dragon: The Hidden World (DreamWorks, 2019), painted like the "
@@ -907,35 +1006,53 @@ REGION_REFS = {
     "fusion-canyon": "Al'ar, the phoenix of Tempest Keep in World of Warcraft: The Burning Crusade, on a red-tailed hawk's build",
     "space-peak": "the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of the Great Eagles of The Lord "
                   "of the Rings, on a mountain lion's body",
+    "outdoor-mesa": "the Brachiosaurus of Jurassic Park (Universal, 1993), painted like the dinosaurs of World of Warcraft's "
+                    "Un'Goro Crater; real Colorado: Brachiosaurus altithorax, found on Riggs Hill by Grand Junction in 1900",
+    "aerospace-ridge": "Pegasus of Disney's Hercules (1997), painted like World of Warcraft's winged mounts",
+    "bioscience-basin": "the Last Unicorn of the 1982 film, painted like World of Warcraft's creatures",
 }
-REGION_NAMES = {"photon-mountain": "Photon Mountain", "fusion-canyon": "Fusion Canyon", "space-peak": "Space Peak"}
-REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul picked A, A, A (REGION_FINALS, below)
+REGION_NAMES = {"photon-mountain": "Photon Mountain", "fusion-canyon": "Fusion Canyon", "space-peak": "Space Peak",
+                "outdoor-mesa": "Outdoor Mesa", "aerospace-ridge": "Aerospace Ridge", "bioscience-basin": "Bioscience Basin"}
+REGION_UNIT = {r: ("U21b", 107) if r in NEW_REGIONS else ("U21", 89) for r in REGION_NAMES}
+REGION_FINALISTS = {  # Claude's legibility-first picks (decisions 89, 107); Paul picked A, A, A for U21 (REGION_FINALS, below)
     "photon-mountain": ("crest-photon-mountain-light2-9", "crest-photon-mountain-light2-13"),
     "fusion-canyon": ("crest-fusion-canyon-light2-5", "crest-fusion-canyon-light-9"),
     "space-peak": ("crest-space-peak-light-13", "crest-space-peak-light-9"),
+    # U21b (decision 107): A is legible and inside the rim on the glow hue; B is the real alternative
+    "outdoor-mesa": ("crest-outdoor-mesa-light2-9", "crest-outdoor-mesa-light-9"),
+    "aerospace-ridge": ("crest-aerospace-ridge-light3-5", "crest-aerospace-ridge-light2-5"),
+    "bioscience-basin": ("crest-bioscience-basin-light2-5", "crest-bioscience-basin-light-9"),
 }
 REGION_ROWS = {
     "light": "round 1, prompt light",
     "light2": {"photon-mountain": "retry, prompt light2: a solid gold field, gold rays, never white",
-               "fusion-canyon": "retry, prompt light2: a plain Alpenglow mist field, no sky"},
+               "fusion-canyon": "retry, prompt light2: a plain Alpenglow mist field, no sky",
+               "outdoor-mesa": "retry, prompt light2: one animal drawn wholly inside the rim, larger",
+               "aerospace-ridge": "retry, prompt light2: a smooth coral field, the contrail inside the rim, a larger pegasus",
+               "bioscience-basin": "retry, prompt light2: the bright aqua glow, not a deep teal"},
+    "light3": {"aerospace-ridge": "second retry, prompt light3: the coral glow by name, a margin inside the rim, no contrail"},
 }
 _FRAME_REFS = "the frame is World of Warcraft's race crests, like the Alliance's. Style: World of Warcraft, hand-painted."
 for _r, _name in REGION_NAMES.items():
+    _unit, _dec = REGION_UNIT[_r]
     SHEETS[_r] = {
-        "title": f"{_name} region crest on a light ground (U21, decision 89)", "flat": False, "decision": 89,
-        "shipped": f"dist/crests/{_r}-1024.png", "shipped_note": " (Paul's pick, finalist A, keyed)",
+        "title": f"{_name} region crest on a light ground ({_unit}, decision {_dec})", "flat": False, "decision": _dec,
+        **({"shipped": MASTER_CREST, "shipped_note": " (crest A, the master crest every candidate edits)"} if _r in NEW_REGIONS
+           else {"shipped": f"dist/crests/{_r}-1024.png", "shipped_note": " (Paul's pick, finalist A, keyed)"}),
         "rows": {f"crest-{_r}-light": REGION_ROWS["light"],
-                 **({f"crest-{_r}-light2": REGION_ROWS["light2"][_r]} if _r in REGION_ROWS["light2"] else {})},
-        "finalists": dict(zip(REGION_FINALISTS[_r], ("finalist A", "finalist B"))),
+                 **{f"crest-{_r}-{g}": REGION_ROWS[g][_r] for g in ("light2", "light3") if _r in REGION_ROWS[g]}},
+        "finalists": dict(zip(REGION_FINALISTS.get(_r, ()), ("finalist A", "finalist B"))),
         "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
         "refs": f"References named in the prompt (decision 70): {REGION_REFS[_r]}; {_FRAME_REFS}"}
-SHEETS["finalists"] = {
-    "title": "Region crest finalists, A and B per region, for Paul's pick (U21, decision 89)", "flat": False, "decision": 89,
-    "exact": True, "shipped": MASTER_CREST, "shipped_note": " (crest A, the master crest every candidate edits)",
-    "rows": {stem: f"{REGION_NAMES[r]} {ab}" for r, picks in REGION_FINALISTS.items() for stem, ab in zip(picks, "AB")},
-    "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
-    "refs": "References named in the prompts (decision 70): " + "; ".join(f"{REGION_NAMES[r]}, {v}" for r, v in REGION_REFS.items())
-            + "; " + _FRAME_REFS}
+for _key, _regions in (("finalists", [r for r in REGION_NAMES if r not in NEW_REGIONS]), ("finalists-new", list(NEW_REGIONS))):
+    _unit, _dec = REGION_UNIT[_regions[0]]
+    SHEETS[_key] = {
+        "title": f"Region crest finalists, A and B per region, for Paul's pick ({_unit}, decision {_dec})", "flat": False,
+        "decision": _dec, "exact": True, "shipped": MASTER_CREST, "shipped_note": " (crest A, the master crest every candidate edits)",
+        "rows": {stem: f"{REGION_NAMES[r]} {ab}" for r in _regions for stem, ab in zip(REGION_FINALISTS.get(r, ()), "AB")},
+        "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
+        "refs": "References named in the prompts (decision 70): " + "; ".join(f"{REGION_NAMES[r]}, {REGION_REFS[r]}" for r in _regions)
+                + "; " + _FRAME_REFS}
 
 
 @app.local_entrypoint()
@@ -961,9 +1078,18 @@ def region_crest(regions: str = "photon-mountain,space-peak,fusion-canyon", seed
         print("region crest", r, ground, s, "attribution", res["attribution_status"], "seconds", res.get("seconds"))
 
 
-def finalists_board(dest: str = "docs/brand-update/units/U21-sheets"):
-    """<dest>/pick.png: one screen for Paul's pick (decision 89). A row per region, finalists A and B, each at 360 px
-    with 48 and 32 px on white and on Bluebird mist; graded with the navy point, the board graded last."""
+BOARD_REFS = {  # the pick screen's one line of references (decision 70), per unit
+    "U21": "References (decision 70): the Light Fury and Dragonflight's dragons; Al'ar of World of Warcraft; "
+           "its Wildhammer gryphons with The Lord of the Rings' Great Eagles. Full sheets: finalists.jpg",
+    "U21b": "References (decision 70): Jurassic Park's Brachiosaurus and Un'Goro's dinosaurs; Pegasus of Disney's "
+            "Hercules; the Last Unicorn. World of Warcraft's style. Full sheets: finalists-new.jpg",
+}
+
+
+def finalists_board(dest: str = "docs/brand-update/units/U21-sheets", regions: str = "photon-mountain,fusion-canyon,space-peak"):
+    """<dest>/pick.png: one screen for Paul's pick (decision 89; decision 107 for the new regions). A row per region,
+    finalists A and B, each at 360 px with 48 and 32 px on white and on Bluebird mist; graded with the navy point, the
+    board graded last."""
     from PIL import Image, ImageDraw, ImageFont
     from PIL.PngImagePlugin import PngInfo
     here = pathlib.Path(__file__).parent
@@ -979,11 +1105,13 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets"):
     W, H = M + 220 + 2 * cell_w + 40 + M, M + 90 + 3 * row_h + M
     board = Image.new("RGB", (W, H), white)
     d = ImageDraw.Draw(board)
-    d.text((M, M), "Region crests: pick A or B per region (U21, decision 89)", font=h1, fill=ink)
-    d.text((M, M + 50), "References (decision 70): the Light Fury and Dragonflight's dragons; Al'ar of World of Warcraft; "
-           "its Wildhammer gryphons with The Lord of the Rings' Great Eagles. Full sheets: finalists.jpg", font=small, fill=ink)
+    rows = regions.split(",")
+    unit, dec = REGION_UNIT[rows[0]]
+    d.text((M, M), f"Region crests: pick A or B per region ({unit}, decision {dec})", font=h1, fill=ink)
+    d.text((M, M + 50), BOARD_REFS[unit], font=small, fill=ink)
     y = M + 90
-    for r, picks in REGION_FINALISTS.items():
+    for r in rows:
+        picks = REGION_FINALISTS[r]
         d.text((M, y + big // 2 - 16), REGION_NAMES[r], font=h2, fill=ink)
         for i, (stem, ab) in enumerate(zip(picks, "AB")):
             im = grade(Image.open(here / "out" / f"{stem}.png").convert("RGB"))
@@ -999,8 +1127,8 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets"):
                 d.text((gx, y + 250), ("white" if j == 0 else "mist") + "\n48, 32\n32 x3", font=small, fill=ink)
         y += row_h
     board = grade(board)
-    prov = {"type": "compositeWithTrainedAlgorithmicMedia", "source": "pick board of the U21 finalists in art/render/out/, "
-            "edits of the light master crest, dist/logo/emblem-1024.png (decision 89)"}
+    prov = {"type": "compositeWithTrainedAlgorithmicMedia", "source": f"pick board of the {unit} finalists in art/render/out/, "
+            f"edits of the light master crest, dist/logo/emblem-1024.png (decision {dec})"}
     info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
     out = root / dest; out.mkdir(parents=True, exist_ok=True)
     board.save(out / "pick.png", "PNG", optimize=True, pnginfo=info)
