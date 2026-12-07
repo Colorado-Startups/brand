@@ -4,6 +4,34 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.7] - 2026-12-07
+
+Gate A1 passes: the guide clears the rendered audit (decision 103). `dist/templates/` gains 59 light-only files (decision 102). The Denver photo is credited as CC BY 2.0. Photos of real Colorado get a first pass (decision 104).
+
+| Measure | `alpha.6` | `alpha.7` |
+|---|---|---|
+| Files in `dist/` | 76 | 137 |
+| Rendered audit findings | 68 text, 2 raster | 0 at `b20eae5` ([run 47871273107](https://github.com/Colorado-Startups/brand/actions/runs/47871273107)) |
+| Photos shipped · candidates | 0 · 0 | 0 · 11, waiting for download approval |
+
+### Consumers must
+- Re-pull `dist/templates/`, `dist/brand.json` and `dist/README.md` at `v5.0.0-alpha.7` (decision 102).
+- Re-pull `dist/places/denver.jpg` and `dist/social/photon-mountain.jpg`, and show the Denver credit as "Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, CC BY 2.0, edited".
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| #159 (U26, decision 102) | `templates/`, `dist/templates/` | Event cover, poster, signage and table card; member and name badges; QR codes; slides; social cards; newsletter; swag sheet; `slots.json`. Most come in a version per region. The email signature is rewritten |
+| #152 (U12b, decision 103) | `guide/` | Navy tap highlight and focus ring, `#384C8F` placeholder, no under-floor patch |
+| #161 (U29, decision 104) | `art/photos/`, `tools/photo_grade.py`, `dist/photos/` | Shot list, 11 candidates, the grading tool and an empty `credits.json` |
+| #164, #174 | `dist/places/denver.jpg`, `dist/social/photon-mountain.jpg`, two Photon Mountain templates | Denver credit as CC BY 2.0, in the text and the XMP |
+| #156, #157 | `tools/` | `check_ink` exception kinds for real-person photos and outside logos (decision 98); `verify.sh` runs every collector test |
+| #128 | `quality/` | `tokens_css` reads `dist/quality-tokens.css`; a tokens-export tab |
+| #117, #138 | `.github/` | Actions group bump; a Dependabot pip entry |
+| #118, #141, #144 | docs, `governance/`, `LICENSING.md` | Progress tags; an owner row for `data/map-style.yaml`; Atkinson Hyperlegible Mono and the U20 sheets |
+| #160, #163, #165 to #168 | docs, README, PR template | Visual pass: one-screen plan, visual progress, README crest, brand Mermaid colors |
+
 ## [5.0.0-alpha.6] - 2026-12-01
 
 Option B (`124%` wing-bleed) white-ground avatar, Brand Guide avatar pointer fix, and maintenance fixes across release configuration, chart gate hardening, and the render queue (`#68`, `#69`, `#105`).
