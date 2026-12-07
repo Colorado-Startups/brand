@@ -1,0 +1,14 @@
+{
+  "tokens-export.tailwind_colors_failed": {
+    "could_not_check": "not measured: the Tailwind compile needs Tailwind 3 and 4 from npm, which this collector does not install; it runs in cloud-test tailwind-exports only",
+    "source": "quality/collectors/tokens-export.mjs"
+  },
+  "tokens-export.build_seconds": {
+    "could_not_check": "not measured: the export build runs inside the token build that color.token_build_seconds already times; a second reading would count one run twice",
+    "source": "quality/collectors/tokens-export.mjs"
+  },
+  "tokens-export.quality_tokens_css_bytes": {
+    "could_not_check": "not measured: this first version reads no file; the size of dist/quality-tokens.css comes with the tab's first reading",
+    "source": "quality/collectors/tokens-export.mjs"
+  }
+}
