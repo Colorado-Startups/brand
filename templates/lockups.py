@@ -476,12 +476,24 @@ def fill_cmd(args):
         return 2
     brand = build.Brand()
     rule = Rule(brand.arch)
+    from PIL import Image
+    for path in logos:  # the partner's files: missing, unreadable or not an image (UnidentifiedImageError) is a usage error
+        try:
+            with Image.open(path) as im:
+                im.load()
+        except OSError as e:
+            print(f"fill: {e}", file=sys.stderr)
+            return 2
     lay = layout(rule, kind, x, slots=len(logos))
     try:
         img, notes = draw(brand, rule, lay, logos=logos)
+    except OSError as e:  # our own crest, wordmark or a font is missing: could not build
+        print(f"fill: could not build: {e}", file=sys.stderr)
+        return 3
+    try:
         with open(out, "wb") as fh:
             fh.write(build.png_bytes(img, build.xmp_merge([str(CREST), str(WORDMARK)]), None))
-    except OSError as e:  # a missing or unreadable file, not an image (PIL.UnidentifiedImageError), or no such folder
+    except OSError as e:  # no such folder for --out, or it cannot be written
         print(f"fill: {e}", file=sys.stderr)
         return 2
     print(f"{out}: {kind} at x = {x} px, {img.size[0]} x {img.size[1]}")
