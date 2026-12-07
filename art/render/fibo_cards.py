@@ -14,7 +14,7 @@ Light grounds (decision 88): R ... crest --kinds white,mist --seeds 5,9,13; R ..
 R ... icon --kinds shield,winged --seeds 5,9; R ... sheet --symbol crest; the picks ship with R ... logo_export_light,
 which runs tools/navy_point.py last (decision 82).
 Region crests on light grounds (decision 89): R ... region_crest --seeds 5,9,13 (the light master crest, crest A, edited;
-`--ground navy` is decision 60's record), then R ... sheet --symbol <region> --dest docs/brand-update/units/U21-sheets.
+`--ground navy` is decision 60's record), then R ... sheet --symbol <region> --dest docs/brand-update/units/U21-sheets. Paul's finals ship with R ... crest_export.
 Raw renders and art/render/out/runs.json (every call's Bria attribution id and, since decision 88, its seconds) land in
 art/render/out/.
 """
@@ -909,7 +909,7 @@ REGION_REFS = {
                   "of the Rings, on a mountain lion's body",
 }
 REGION_NAMES = {"photon-mountain": "Photon Mountain", "fusion-canyon": "Fusion Canyon", "space-peak": "Space Peak"}
-REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul picks one per region
+REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul picked A, A, A (REGION_FINALS, below)
     "photon-mountain": ("crest-photon-mountain-light2-9", "crest-photon-mountain-light2-13"),
     "fusion-canyon": ("crest-fusion-canyon-light2-5", "crest-fusion-canyon-light-9"),
     "space-peak": ("crest-space-peak-light-13", "crest-space-peak-light-9"),
@@ -1007,22 +1007,41 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets"):
     print("pick.png", board.size, (out / "pick.png").stat().st_size // 1024, "KB")
 
 
+REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 105)
+    "photon-mountain": "crest-photon-mountain-light2-9",
+    "fusion-canyon": "crest-fusion-canyon-light2-5",
+    "space-peak": "crest-space-peak-light-13",
+}
+
+
 def crest_export(picks: str = ""):
-    """dist/crests/<region>-1024.png and -512.png from the picked seeds, e.g. photon-mountain=5,space-peak=9. The AI-made
-    label rides in an XMP iTXt chunk, as in logo_export."""
+    """dist/crests/<region>-1024.png and -512.png. picks is <region>=<render>,..., e.g. photon-mountain=light2-9 for
+    out/crest-photon-mountain-light2-9.png; empty means Paul's finals, REGION_FINALS (decision 89). Each is keyed
+    transparent like decision 88's emblem (key_white), the AI-made label rides in an XMP iTXt chunk, then
+    tools/navy_point.py (the toe) runs on every file last and the raster test blocks (decision 82)."""
+    import subprocess
     from PIL import Image
     from PIL.PngImagePlugin import PngInfo
     here = pathlib.Path(__file__).parent
-    dest = here.parent.parent / "dist" / "crests"; dest.mkdir(parents=True, exist_ok=True)
-    for pair in picks.split(","):
-        r, seed = pair.split("=")
-        img = Image.open(here / "out" / f"crest-{r}-{seed}.png").convert("RGB")
-        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seed),
-                "source": f"edit of {MASTER_CREST} (decision 59), itself an edit of {SHIELD}, the 2014 shield"}
+    root = here.parent.parent
+    dest = root / "dist" / "crests"; dest.mkdir(parents=True, exist_ok=True)
+    chosen = dict(p.split("=") for p in picks.split(",")) if picks else {r: s.split(f"crest-{r}-", 1)[1] for r, s in REGION_FINALS.items()}
+    written = []
+    for r, render in chosen.items():
+        stem = f"crest-{r}-{render}"
+        img = key_white(Image.open(here / "out" / f"{stem}.png"))
+        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
+                "source": f"edit of {MASTER_CREST} (crest A, decision 88), itself an edit of {SHIELD}, the 2014 shield; "
+                          "white ground keyed out"}
         info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
         for s in (1024, 512):
             img.resize((s, s), Image.LANCZOS).save(dest / f"{r}-{s}.png", "PNG", optimize=True, pnginfo=info)
-            print(f"{r}-{s}.png", (dest / f"{r}-{s}.png").stat().st_size // 1024, "KB")
+            written.append(dest / f"{r}-{s}.png")
+    tools = root / "tools"
+    subprocess.run([sys.executable, "-I", str(tools / "navy_point.py"), *map(str, written)], check=True)
+    for f in written:
+        print(f.name, f.stat().st_size // 1024, "KB", Image.open(f).size, Image.open(f).mode)
+    subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--block", "--dir", str(dest)], check=True)
 
 
 # Claudius's square icon for the Claude Code plugin directory (Paul in the Claudius session, 2026-11-15: "You gotta make

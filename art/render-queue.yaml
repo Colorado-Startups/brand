@@ -75,7 +75,7 @@ done:
 
 in_progress:
   # Region crests on light grounds (decision 89): seeds 5, 9 and 13, plus one retry round for two regions.
-  - {id: region-crests-light, what: "One crest per region, a FIBO 2.0 edit of crest A: the white dragon (Photon Mountain), the plasma phoenix (Fusion Canyon), the griffin rampant (Space Peak)", entry: region_crest, calls: 15, status: "Sheet posted in docs/brand-update/units/U21-sheets/; Paul picks one of two finalists per region, then the finals export to dist/crests/", decision: 89}
+  - {id: region-crests-light, what: "One crest per region, a FIBO 2.0 edit of crest A: the white dragon (Photon Mountain), the plasma phoenix (Fusion Canyon), the griffin rampant (Space Peak)", entry: region_crest, calls: 15, status: "Shipped: Paul picked A, A, A (decision 105); crest_export keyed them into dist/crests/", decision: 89}
 
 deferred:
   - id: region-art
