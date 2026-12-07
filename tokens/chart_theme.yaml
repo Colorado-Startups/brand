@@ -1,5 +1,5 @@
 # The chart theme (decision 94). The one source of dist/chart-theme.json. Built by tools/build_themes.py, which
-# tools/build_guide_data.py runs. Edit here, never in dist/. Plan: docs/brand-update-plan.md section 6,
+# tools/build_guide_data.py runs. Edit here, never in dist/. Plan: docs/brand-update/plan-r4.md section 6,
 # "Accessibility of the palette".
 #
 # Series take a fixed order and are never cycled. Neighbors alternate the mark and ink steps, so they differ in

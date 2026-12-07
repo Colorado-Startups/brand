@@ -58,7 +58,7 @@ meta:
     - id: web-d21
       what: Website decision 21 (2026-10-08). The brand is gold, fire and light, never dark. Its "never dark" stands; light and color replace gold and fire (decisions 68, 69 and 77).
     - id: plan-u
-      what: The brand update plan, docs/brand-update-plan.md (approved 2026-11-28); section 6 for the Prism and the navy point, section 8 row 19 for voice.
+      what: The brand update plan, docs/brand-update/plan-r4.md (approved 2026-11-28); section 6 for the Prism and the navy point, section 8 row 19 for voice.
     - id: d68
       what: Decision 68 (2026-11-28). The Prism palette, its four steps per hue, and navy as the darkest color.
     - id: d69
@@ -96,7 +96,9 @@ meta:
     - id: web-d43
       what: Website decision 43 (2026-10-18). People fill every moderator and organizer seat.
     - id: web-d45
-      what: Website decision 45 (2026-10-18). The three regions and their cities.
+      what: Website decision 45 (2026-10-18). The first regions, Photon Mountain, Space Peak and Fusion Canyon, and their cities.
+    - id: d105
+      what: Decision 105 (2026-12-07). Paul set six regions, adding Outdoor Mesa, Aerospace Ridge and Bioscience Basin.
     - id: web-d46
       what: Website decision 46 (2026-10-18). Founders first; the positioning line and the tagline.
     - id: web-d67
@@ -519,12 +521,12 @@ closing:
 
 boilerplates:
   opener_note: Each opens with data/strategy.yaml's boilerplate_opener, which says "founders" where website decision 46 said "entrepreneurs" (decision 26).
-  source: [web-d46, web-llms, web-d45]
+  source: [web-d46, web-llms, web-d45, d105]
   facts_used:
     - fact: Paul Foley founded Colorado Startups in 2014, and Colorado Startups, Ltd. runs it from Denver.
       source: web-llms
-    - fact: The three regions are Photon Mountain, Space Peak and Fusion Canyon, from Fort Collins to Colorado Springs.
-      source: web-d45
+    - fact: The six regions are Photon Mountain, Fusion Canyon, Space Peak, Outdoor Mesa, Aerospace Ridge and Bioscience Basin, from Fort Collins to Colorado Springs and Grand Junction.
+      source: [web-d45, d105]
   items:
     - id: short
       target_words: 25
@@ -537,7 +539,7 @@ boilerplates:
     - id: long
       target_words: 100
       goal: true
-      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Three regions, Photon Mountain, Space Peak and Fusion Canyon, connect founders from Fort Collins to Colorado Springs. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
+      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Six regions connect founders from Fort Collins to Colorado Springs and Grand Junction. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
     - id: light
       note: One line to add after any of the three, or to use alone where a page needs the idea in one sentence (decision 77).
       source: [d77, d68]
@@ -806,8 +808,8 @@ glossary:
       means: The sentence each keeper carries wherever it appears, copied word for word from dwarves.yaml.
       source: [dwarves, claude-md]
     - term: region
-      means: "The website's word for the three areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Space Peak (Colorado Springs, Fountain) and Fusion Canyon (Fort Collins, Loveland, Windsor)."
-      source: web-d45
+      means: "The website's word for each of the six areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor), Space Peak (Colorado Springs, Fountain), Outdoor Mesa (Grand Junction, Fruita, Palisade), Aerospace Ridge (Centennial, Littleton, Lone Tree) and Bioscience Basin (Aurora)."
+      source: [web-d45, d105]
     - term: seat
       means: A role a person fills, such as moderator, organizer, Slack Community Lead or Connector. Keepers never hold one.
       source: [web-d43, web-d67]

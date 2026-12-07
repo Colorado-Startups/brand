@@ -1,0 +1,34 @@
+name: release
+
+# The release workflow (unit U31, decision 116). When a release is published, prereleases included, it builds the three
+# kits from dist/ at the release's tag and attaches them with their checksums: brand-kit.zip, organizer-kit.zip,
+# press-kit.zip and SHA256SUMS. tools/build_kits.py holds every rule and checks each file against its sha256 in
+# dist/brand.json first, so a file that disagrees with its row attaches nothing. A failed run is re-run from its page;
+# --clobber replaces what a run attached before. governance/releases/02-release-steps.md says what to check (step 5) and
+# keeps dist/ current with its sources (step 2).
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  kits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # gh release upload
+    steps:
+      # A release event checks out its own tag, so the kits come from that tag's dist/ and tool.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the kits and attach them
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I tools/build_kits.py --out "$RUNNER_TEMP/kits" --tag "$TAG"
+          gh release upload "$TAG" "$RUNNER_TEMP"/kits/* --clobber --repo "$GITHUB_REPOSITORY"

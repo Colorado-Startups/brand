@@ -586,6 +586,32 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Seen on the sheet: Photon Mountain keeps the great third Flatiron and the ridge but turns the first two slabs into separate spires. Fusion Canyon's walls become taller and sheerer than the real slopes; seed 7 turns the brick building into the brass workshop. Space Peak 7 keeps the summit masts and the ski runs but has no violet zenith and no star; seed 11 has both and adds a large bluebird nobody asked for. Outdoor Mesa adds a snowy Grand Mesa on the right; its brachiosaurs stand on the rim, not head-high in the clouds; its giants read as ogres (7) or carry tails (11). Bioscience Basin loses the photo's light streak and gains a spiral glyph above the horn in both seeds. No letters in any render.
     - Reverse: revert this decision's PR; `dist/regions/` and its `brand.json` rows go with it.
 
+92. **2026-12-07, Claude (U24), under decision 4, applying decisions 46, 68, 70, 82, 86 and 111. Seven 3D crests: a FIBO 2.0 statue of each symbol, modelled by Meshy, shipped as web GLBs in `dist/3d/` with a poster each, and turning in the guide's 3D crests slot.** Plan section 12, row U24. Evidence: `docs/brand-update/units/U24.md`; sheet `docs/brand-update/units/U24-sheets/models.jpg`. Fixes #82.
+
+    - Meshy's training opt-out (decision 86, Meshy ToS 2.9) was sent on 2026-12-07 after Paul's "Yes, send it" in the orchestrator chat. Subject "Request to opt out of Meshy data training", Gmail thread `1a2526e0e813ded1`. The first upload came after it; no reply was awaited.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | One FIBO 2.0 statue per symbol, text to image: three-quarter view, one creature on a round enamel plinth, white ground, seed 9, one call each | `STATUES`, `render` in `art/render/statues.py` | The plan rejects a model made from the flat crest, which gives only a relief (plan section 1). A whole statue gives Meshy a form to model | Model the crest PNG |
+    | The prompts name their influences (World of Warcraft, Al'ar, the Wildhammer gryphons, the Light Fury, Jurassic Park's Brachiosaurus and others) | `STATUES` | Decisions 44 and 70. `tools/franchise_gate.py` passes, and no shipped file names them | Name others |
+    | Meshy gets only the graded still: no prompt, no words | Meshy's web app | Decision 86 and Meshy's Acceptable Use Policy, rule 3 | None needed |
+    | Meshy settings: High Detail, Meshy 7.5 Flagship, Standard resolution, Meshy 7 texture at 2K, Pose off, Image Enhancement off, License Private. Meshy showed 30 credits a model | Meshy's web app | Ultra showed 35 credits. Enhancement redraws the input, and ours is already graded. Private keeps our output out of Meshy's public gallery | Regenerate at Ultra |
+    | Each model remeshed to a fixed 30,000 triangles, which Meshy charged 0 credits for and which kept the texture | Meshy's Remesh | High Detail meshes ran 1.36 to 3.25 million triangles as Meshy reported them, far past a web page. The remeshed downloads were 14.3 to 18.9 MB | Remesh at 100,000 |
+    | Ship step: every map at most 1024 px; the base color map through the navy point, as PNG when a JPEG cannot hold the floor; the other maps JPEG at quality 88. Meshy's own asset fields stay, and our AI-made label sits beside them in `asset.extras.coloradoStartups` | `ship` in `art/render/statues.py`; `dist/3d/<symbol>.glb` | Decisions 46 and 82; Meshy ToS 2.4 asks that its AI identifiers and metadata stay. In all seven a quality 88 JPEG put texels back under the floor, so all seven base maps are PNG | Reship at 2048 px |
+    | Posters: each graded statue at 512 px, JPEG, the AI-made label in its XMP | `posters`; `dist/3d/<symbol>-poster.jpg` | The guide shows the poster while the GLB loads and where WebGL2 is missing | Delete the posters |
+    | A gate: each GLB loads as glTF 2.0, stays under 8 MB (a goal), and no texel its mesh shows is under the navy floor. Self-test of 8 cases; wired into `tools/verify.sh` | `tools/check_glb.py`, `tools/verify.sh` | The brief's three checks, in one definition with a self-test (house rule `rules/gates.md`). Written here because the brief asks for it; `tools/` is S10's | Drop the two `verify.sh` lines |
+    | The viewer: WebGL2 with no library, a navy-tinted ground shadow, the shader's toe holding navy as the darkest tone, drag to turn, paused off screen and under reduced motion | `guide/public/turntable.js` | No dependency (CLAUDE.md), decision 68. Written here because the brief asks for it; `guide/` is S8's | Show links instead |
+    | The guide's 3D crests slot (U30, decision 115) shows each poster, then the turntable over it once the figure nears the screen; the script and the GLB load only then. A failed load leaves the poster and says to download the GLB | `model`, `SLOTS` in `guide/public/guide.js`; `.model` in `guide.css` | A reader who never scrolls there fetches none of the 25 MB | Set the slot's `show` back to `"link"` |
+    | One render per asset: 7 FIBO calls and 7 Meshy models, no retries, no picks | | Decision 111 | |
+
+    - FIBO calls: 7 reserved, 7 rendered, no retries; Bria attribution 200 on all 7. Ledger `art/fibo-calls.yaml` 2026-12 from 55 to 62 of 1,950.
+    - Meshy credits, read in its credits panel: before, 1,400 (1,100 general and 300 agent); after, 1,340 (1,040 general and 300 agent). Its usage list shows 14 charges, a model stage at 20 and a texture stage at 10 for each of the 7, so 210 spent. Remesh charged nothing. Meshy's "Getting Started" panel paid three task rewards of 50, so 150, during the work: 1,100 less 210 plus 150 is 1,040. No credits were bought.
+    - Billing, read at huggingface.co/settings/billing: before, ZeroGPU 19.3 of 40 minutes, credit $2.00, recharge off, period $0.00; after, 27.3 of 40, $2.00, recharge off, $0.00. Other sessions shared the quota in that window. Bria's usage page showed 7.00 free credits and no usage, before and after.
+    - Shipped, each 30,000 triangles and 3 maps: `colorado-startups.glb` 3,343,904 bytes, `photon-mountain.glb` 3,442,060, `fusion-canyon.glb` 4,113,084, `space-peak.glb` 3,812,352, `outdoor-mesa.glb` 3,192,200, `aerospace-ridge.glb` 3,972,176, `bioscience-basin.glb` 3,419,440. 25.3 MB in all; a reader fetches only the models they scroll to.
+    - Checked by eye, statue and model: each reads as a generic creature of its kind, not a copy of a named character. In the guide each keeps its statue's colors.
+    - Review fixes before merge: the viewer decoded sRGB twice (its texture is `SRGB8_ALPHA8`, and the shader decoded again), which drew every model too dark; a touch drag the browser took over never ended; a failed fetch was not caught by name. `check_glb.py` now exits 3 when navy is unreadable and 2 for a missing file; `ship` checks a temporary file before it replaces the shipped one.
+    - Reverse: revert this decision's PR; `dist/3d/` and its `brand.json` rows go with it.
+
 94. **2026-11-28, Claude (unit U28), under decision 4. The code theme, the chart theme, the map style and the mono typeface.** Plan: `docs/brand-update-plan.md` section 6 and section 8, rows 9, 16, 17 and 24. Evidence: `docs/brand-update/units/U28.md`. Refs brand#41.
 
     | Call | Where | Why | Reverse |
@@ -912,6 +938,23 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Built on the Mac in 22 s: the cloud-test allowlist is read from main, and its `templates` entry diffs but returns no files. The cloud `templates` diff proves the committed files.
 
+113. **2026-12-07, Claude (bug fixes), under decision 4. Six regions in the live files, the last Mermaid init, plan citations at `plan-r4.md`, and the lightweight tags stay.** Fixes #186, #158, #173 and #129. The orchestrator sanctioned this one PR to cross the S1, S2, S3, S7, S10, S11 and orchestrator rows.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | "Three regions" becomes decision 105's six in every live file | `data/strategy.yaml`, `data/voice.yaml`, `data/world.yaml`, `data/architecture.yaml`, `data/map-style.yaml`, `art/DIRECTION.md`, `art/direction/02-the-five-places.md`, `art/prompts/scene.vgl.json` | Decision 105 set six regions (#186) | Restore the lines |
+    | The seat proof point keeps its claim for the first three regions, on its own line with its 2026-11-02 source | `data/strategy.yaml` `meet` | That page names seats for those three; no source names seats for the new ones | Merge the lines |
+    | The long boilerplate says "Six regions connect founders from Fort Collins to Colorado Springs and Grand Junction." without the names | `data/voice.yaml` `long` | Six names take it from 100 words to 108, past its goal. The names stay in `facts_used` and the `region` glossary entry, which now lists all six | Name the six |
+    | New source `d105` beside `web-d45` | `data/voice.yaml` sources | The six-region facts cite Paul's call | Delete it |
+    | `crests.status` says all six crests ship on light grounds; the navy-ground text and its alpha.1 and beta.1 plan drop, because both are done | `data/world.yaml` | #169 and #184 shipped them (decisions 89, 105 and 107) | Restore the text |
+    | Part 2 adds a table for the three new regions; its heading and two anchors become "the six regions" | `art/direction/02`, `01`, `art/DIRECTION.md` | Part 2 named three | Delete the table |
+    | `SUPPORT.md`'s Mermaid block takes the house init line | `SUPPORT.md` | The last of #158's eight; #160, #165 and #166 fixed the other seven | Drop the line |
+    | Eight citations of `docs/brand-update-plan.md` now name `docs/brand-update/plan-r4.md` | `art/DIRECTION.md`, `art/direction/12`, `data/map-style.yaml`, `data/voice.yaml`, `data/words.yaml`, three `tokens/` files | #163 moved the plan's numbered sections (#173). Bare "plan section N" stays: the one-screen plan says its full text holds those sections | Swap back |
+    | Earlier lightweight tags stay; from `v5.0.0-alpha.7` on, every tag is signed | `governance/releases/02-release-steps.md` | Moving a published tag breaks pins (#129). `alpha.7` is signed and GitHub reports it verified | Delete the line |
+    | The Figma region files and both READMEs say seven modes; `build_exports.py` counts the modes instead of writing "four" | `tools/build_exports.py`, `dist/figma/`, `dist/README.md`, `tokens/README.md` | The review of #192: U33 added three region files, and the text still said four | Restore "four" |
+
+    - Measured: outside `decisions.md`, `CHANGELOG.md`, `plan-r4.md`, `docs/brand-update-plan.md` and `progress.md`, a search for "three regions" finds only two unit evidence files, U15b and U16 (history). U26b (#198, decision 112) rewrote `templates/README.md` and the templates paragraph in `dist/README.md`. Every Mermaid block outside the two orchestrator files has the init line.
+
 114. **2026-12-07, Claude (S10, Tooling and gates), under decision 4. The rendered audit builds and walks the Quality and Process pages and reads every iframe; blocking waits for the Process page.** Issues #130, #98, #170 and #172; reserved by decision 111.
 
     | Call | Where | Why | Reverse |
@@ -953,6 +996,24 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: words on load fell from 1,401 on `main` to 1,197 at 375 px and 1,024 px (`document.body.innerText`), still over decision 15's 900 goal. Every control in the five sections (95) clicked at 1,024 px with 0 console errors and 0 broken images, in the Browser pane against a local copy of the site.
     - `REQUEST:` S10, a `regions` key in `dist/brand.json` from `data/world.yaml` (id, name, plain_label, symbol, craft, towns), so the region panel can name each creature. U29 or S10, 480 px photo thumbnails: the Photos grid lazy-loads the 2,400 px files, 11.1 MB for all 11.
     - Reverse: revert this decision's PR.
+
+116. **2026-12-07, Claude (unit U31), under decision 4. Three kits on every release, built from `dist/` by one tool.** Carries out plan-r4 deliverables 23 and 27 (#89).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | `brand-kit.zip`, `organizer-kit.zip` and `press-kit.zip` attach to every published release, prereleases too, with a `SHA256SUMS` beside them | `.github/workflows/release.yml` | Deliverables 23 and 27. No release workflow existed, so this one has one job: check out the tag, then one step builds and uploads | Delete the workflow |
+    | Every kit fills from the `downloads` rows of `dist/brand.json`, by folder | `tools/build_kits.py` `KITS` | Loops (`clips/`) and 3D (`3d/`) join the brand kit, and seals join all three through `logo/`, with no edit. `lockups/` and `regions/` are named now, the plan's homes for files still to land | List files one by one |
+    | Brand kit: every row and `brand.json`. Organizer kit: logos and crests, every template, photos, the painted place and region art. Press kit: logos and crests, the slide templates, photos | `KITS` | Deliverable 23 gives both kits logos, templates, boilerplate, photos and a fact sheet. The glossary gives press and decks the core register (logo, palette, type, plain layout), so the press kit takes the slides and no lore art. Developer exports (tokens, Figma, code theme) and the sites' own art and cards stay in the brand kit | Edit the prefixes |
+    | Each file is checked against its row's size and sha256 before it goes in. One mismatch stops the build, and nothing attaches | `read_rows` | The check `brand_pull.py` makes on a pin (decision 10), so a kit never ships bytes `brand.json` does not record | None |
+    | `boilerplate.md` and `fact-sheet.md` are written from `brand.json`: descriptor, pyramid, regions, the State colors with Pantone and CMYK, type, brand use, contact, and the credit of each picture in that kit | `boilerplate`, `fact_sheet` | The plan's boilerplate and fact sheet, with no fact typed twice | Drop the two files |
+    | Each zip holds a `SHA256SUMS` of its own files, and the release one of the zips, in the format `sha256sum -c` reads | `sums` | Checksums beside the kits. The inner hashes equal `brand.json`'s rows | Drop either file |
+    | Zips are stored, not deflated, with fixed dates and modes | `zip_bytes` | Images and clips are compressed already. One `dist/` makes the same bytes on any machine, so a re-run attaches identical files | Deflate |
+    | Asset names carry no version | `KITS` | `releases/latest/download/brand-kit.zip` then always serves the newest full release, a link the guide can keep | Add the tag to each name |
+    | The self-test runs in `verify.sh`: a made-up `dist/` with exact file lists and 4 refusals, then the three kits from today's `dist/` against the plan's list | `--self-test` | The shared cloud-test reads its allowlist from `main`, so a new entry cannot run on a branch. `verify` builds the kits there instead | Add a `kits` entry to `.github/cloud-test.json` |
+    | The `actions.lock` row for the workflow is added by hand, as a SHA ref | `.github/workflows/actions.lock` | `gh actions-lock` rewrites every workflow's SHA pin into a tag ref. The lock holds SHA refs as the workflows pin them (#4). `gh actions-lock --no-fix` passes all 6 workflows | Run `gh actions-lock` |
+
+    - Measured: the self-test takes 0.4 s on this Mac. It fails on a wrong press list, on a zip whose bytes change between builds, and on a skipped hash check, each tried once by hand.
+    - Not here: the guide's Files section does not link the kits yet (`guide/`, U30).
 
 117. **2026-12-07, Claude (unit U25, its Rive part), under decision 4. The crests, the keepers and the Golden hero move in Rive: eleven files in `dist/rive/`.** Applies decisions 64 and 73, and plan-r4 §7 step 8 (deliverable 13), on the Rive Cadet seat Paul confirmed active on 2026-12-07 (decision 78 records it). Board 5's B1, B2 and B3. Part of #83.
 
