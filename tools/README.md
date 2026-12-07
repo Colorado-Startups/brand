@@ -49,7 +49,7 @@ flowchart LR
 
 ## What the rendered audit does not cover
 
-The cloud entry runs in warn mode until `quality/process.html` is clean (#196), then with `--block`. These states stay out of its reach (#98).
+The cloud entry runs with `--block` since `quality/process.html` draws in the brand's tokens (#196). These states stay out of its reach (#98).
 
 | Not covered | Why | Covered instead |
 |---|---|---|

@@ -340,7 +340,7 @@ def check_quality(values, m, h, draws=QUALITY_DRAWS):
 def quality_css(values, src):
     lines = [f"/* {GENERATED} */",
              "/* Git Crafter's Quality page in the brand's colors: quality/config.json tokens_css names this file. The",
-             "   Process page reads Git Crafter's own tokens.css at the pinned commit, not this file (decision 114).",
+             "   Process page inlines Git Crafter's own tokens.css; pages.yml puts this file after it, so this wins (#196).",
              "   It defines every name the template's quality/render/tokens.css defines (v7.2.0), each from a brand role or",
              "   Prism step; a comment names the source wherever it is not the role of the same name. Light only: navy",
              "   #001970 is the darkest color, and the text is navy on white. */",
