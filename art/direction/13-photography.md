@@ -133,7 +133,7 @@ The towns list and the mapped loop wait for Paul's word (decision 84), so the sh
 
 | Step | Rule |
 |---|---|
-| List | `art/photos/starter-set.json`: public-domain or CC0 photos with no identifiable people, each with its source page, file URL, licence evidence, size and credit |
+| List | `art/photos/starter-set.json`: public-domain, CC0 or CC BY photos with no identifiable people, each with its source page, file URL, licence evidence, size and credit |
 | Download | None before the owner approves that file. A page is read, never the file. The candidate's `approved` field holds the date of that yes; `ingest` refuses a candidate without it |
 | Look | Every downloaded file is checked by eye at full size for people, plates and marks before it ships |
 | Crop | A candidate's `crop` box, in the upright photo's pixels, cuts out what must not ship: an incidental person, a licence plate, a business sign or billboard, a protected mark such as the Olympic rings. Never on a photo of people |

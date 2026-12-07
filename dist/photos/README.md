@@ -16,11 +16,11 @@ Real photographs, never AI-made (decision 73 leaves photos outside its four tool
 
 ## Credits
 
-Show the credit line wherever a photo appears. A CC BY photo requires it, with its licence link and the word "edited". CC0 and public-domain photos ask for none; we credit every photographer and agency anyway. A federal agency's photo implies no endorsement by that agency.
+Show the credit line wherever a photo appears. A CC BY photo requires it, with its title, its licence link and the word "edited". CC0 and public-domain photos ask for none; we credit every photographer and agency anyway. A federal agency's photo implies no endorsement by that agency.
 
 | File | Shot | Place | Credit | Licence | Pixels |
 |---|---|---|---|---|---|
-| `chautauqua-flatirons.jpg` | PM-01 | The Flatirons from Chautauqua Park's meadow, Boulder | Photo: Akos Kokai, CC BY 2.0, via Flickr and Wikimedia Commons, edited ([source](https://commons.wikimedia.org/wiki/File:Chautauqua_Park_(9712391194).jpg)), cropped | [CC BY](https://creativecommons.org/licenses/by/2.0/) | 2400 × 831 |
+| `chautauqua-flatirons.jpg` | PM-01 | The Flatirons from Chautauqua Park's meadow, Boulder | Photo: "Chautauqua Park" by Akos Kokai, CC BY 2.0, via Flickr and Wikimedia Commons, edited ([source](https://commons.wikimedia.org/wiki/File:Chautauqua_Park_(9712391194).jpg)), cropped | [CC BY](https://creativecommons.org/licenses/by/2.0/) | 2400 × 831 |
 | `mount-zion-m.jpg` | PM-04 | The M on Mount Zion, Golden | Photo: Nolabob, own work, Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:Mount_Zion_near_Golden,_Colorado.jpg)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2400 × 1600 |
 | `denver-from-orbit.jpg` | PM-08 | Denver and the Front Range, from orbit | Image: NASA Earth Observatory, from Landsat 7 and SRTM data ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(4801).jpg)) | [Public domain (US federal work)](https://www.nasa.gov/nasa-brand-center/images-and-media/) | 2400 × 1600 |
 | `horsetooth-trail.jpg` | FC-07 | Horsetooth Mountain trail, Fort Collins | Photo: Jamesmartin111, own work, Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:Horsetooth_mtn6.jpg)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2400 × 1834 |
