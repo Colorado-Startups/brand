@@ -13,7 +13,7 @@ Photos of real Colorado ship: 10 in `dist/photos/`, graded with the navy point a
 
 | PR | Where | What |
 |---|---|---|
-| PR_NUMBER (U29, decision 108) | `dist/photos/`, `tools/photo_grade.py`, `art/photos/starter-set.json` | 10 photos, 11.5 MB. The tool takes a crop box and needs the date of Paul's yes. `horsetooth-reservoir` is held for a person. Three Boulder candidates wait for Paul's download approval |
+| #182 (U29, decision 108) | `dist/photos/`, `tools/photo_grade.py`, `art/photos/starter-set.json` | 10 photos, 11.5 MB. The tool takes a crop box and needs the date of Paul's yes. `horsetooth-reservoir` is held for a person. Three Boulder candidates wait for Paul's download approval |
 
 ## [5.0.0-alpha.7] - 2026-12-07
 
