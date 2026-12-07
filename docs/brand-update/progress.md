@@ -36,7 +36,7 @@ pie showData title 46 units on 2026-12-07
 | Unit | PR | Next |
 |---|---|---|
 | U22 | | Seals, favicons, channel kit, icons, town bands |
-| U23 | [#183](https://github.com/Colorado-Startups/brand/pull/183) | Six region paintings; merge after the Actions outage (#189) |
+| U23 | [#183](https://github.com/Colorado-Startups/brand/pull/183) | Six region paintings, 12 calls; merging now that the Actions outage (#189) is over |
 | U25 | | Seven crest loops; BT.709 (#107) |
 | U26b | | Templates for the three new regions; rebuild (#185) |
 | U27 | | Co-brand lockups (#86) |
@@ -95,7 +95,7 @@ $0 billed on every lane.
 | Lane | Before | After | Note |
 |---|---|---|---|
 | FIBO calls, `2026-11` (`art/fibo-calls.yaml`) | 136 of 1,950 | 148 after U20 | Standing yes: 12 of 120 used |
-| FIBO calls, `2026-12` | 0 of 1,950 | 43: U21 15, U21b 21, U34 7; U23's land with #183 | U21b went 6 over its 15 at $0 (#188, decision 107) |
+| FIBO calls, `2026-12` | 0 of 1,950 | 43: U21 15 under the standing yes (decision 89); U21b 21 and U34 7 under decision 105's 42. U23's 12 land with #183, making 40 of those 42 | U21b went 6 over its 15 at $0 (#188, decision 107) |
 | Hugging Face, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, period $0.28 | ZeroGPU 2.9 of 40 min, rest unchanged | Recharge off |
 | Hugging Face, U21 batch, 2026-12-07 | 09:11 MT: ZeroGPU 0 of 40 min, credit $2.00, period $0.00 | ZeroGPU 3.4 of 40 min, rest unchanged | Recharge off |
 | Hugging Face, U21b batch, 2026-12-07 | 11:43 MT: ZeroGPU 5.6 of 40 min, credit $2.00 | 11:59 MT: ZeroGPU 11.4 of 40 min, credit $2.00 | Recharge off |

@@ -824,7 +824,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     |---|---|---|---|
     | One render per asset. A retry only when a hard check fails: raster gate, sacred rule, franchise gate, unreadable at 32 px | Every worker brief; the render tools | Paul's words above | Paul asks for options again |
     | Claude picks every final and ships it; no pick sheets for Paul. This ends the "Paul picks every final" line of decision 105 | `docs/brand-update-plan.md` | Same | Same |
-    | Paul changes an asset once it is live | The guide | "Get everything up then we will change" | |
+    | Paul changes an asset once it is live | The guide | "Get everything up then we will cahnge from there." | |
     | Paul still answers money, downloads and sign-ins | House rules | `~/.claude/rules/delegation.md` | |
     | U26b added: templates for the three new regions and a rebuild for Alpenglow ink | Plan, progress, board 5 | The asset matrix's Templates column (decision 105) | Fold back into U26 |
     | Numbers reserved: 112 U26b, 113 fix sweep, 114 CI gates, 115 U30, 116 U31 | `docs/brand-update/progress.md` | Workers run in parallel | |

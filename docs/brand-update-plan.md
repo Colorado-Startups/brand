@@ -29,7 +29,7 @@ flowchart LR
 | Metric | Now | Of | Source |
 |---|---|---|---|
 | Units done · doing · to do | 29 · 8 · 9 | 46 | `progress.md`, 2026-12-07; U21b, U33, U34 added (decision 106); U26b added (decision 111) |
-| FIBO calls, standing yes | 55 used (U20 12, U21 15, U21b 21, U34 7); U23's land with #183 | 162: 120, plus 42 on 2026-12-07 (decision 105) | `progress.md` Spend; `art/fibo-calls.yaml` |
+| FIBO calls, standing yes | 55 used: U20 12 and U21 15 of the standing 120; U21b 21 and U34 7 of decision 105's 42. U23's 12 land with #183 | 162: 120, plus 42 on 2026-12-07 (decision 105) | `progress.md` Spend; `art/fibo-calls.yaml` |
 | LTX calls, standing yes | none logged | 12, covering the 7 crest loops (decision 105) | same |
 | Meshy credits | 0, not subscribed | 1,000 (Pro, $20, decision 74) | same |
 | Rive Cadet | not subscribed | $17 a month, approved 2026-11-16 | same; plan section 3 |
