@@ -191,9 +191,11 @@ def sha256(raw):
 
 
 def grade_photo(raw, c, curve):
-    """(file bytes, graded?) for a photo that has no people: upright, sRGB, at most LONG_EDGE, the toe, settled."""
+    """The graded JPEG bytes for a photo that has no people: upright, sRGB, at most LONG_EDGE, the toe, settled."""
     from PIL import Image, ImageCms, ImageOps
     with Image.open(io.BytesIO(raw)) as img:
+        if img.mode == "CMYK":
+            raise Refused(f"{c['id']}: a CMYK photo is not handled; convert it to sRGB first")
         img.load()
         icc = img.info.get("icc_profile")
         img = ImageOps.exif_transpose(img).convert("RGB") if img.mode != "RGB" else ImageOps.exif_transpose(img)
@@ -228,6 +230,8 @@ def ingest(c, raw, out_dir, today, curve=None):
     if people:
         if fmt != "JPEG":
             raise Refused(f"{c['id']}: a photo of people is kept exactly as taken, so it must be a JPEG already")
+        if not c.get("release_on_file"):
+            raise Refused(f"{c['id']}: a photo of people needs release_on_file (a date) in its candidate row")
         if orientation(raw) != 1:
             raise Refused(f"{c['id']}: rotate it losslessly first; dropping EXIF would turn it")
         body = raw
@@ -285,6 +289,8 @@ def check(root=ROOT, set_path=None, out_dir=None, rules_path=None):
         return [f"{os.path.relpath(set_path, root)}: {exc}"], notes
     with open(rules_path, encoding="utf-8") as fh:
         shots = set(SHOT_ID.findall(fh.read()))
+    if not data["candidates"]:
+        found.append("art/photos/starter-set.json lists no candidates")
     for c in data["candidates"]:
         if c["shot"] not in shots:
             found.append(f"{c['id']}: shot {c['shot']} is not in art/direction/13-photography.md")
@@ -459,7 +465,12 @@ def self_test():
         refused(lambda: ingest(_candidate(width=641), raw, tmp, "d", curve), "a different file than reviewed")
         refused(lambda: ingest(_candidate(source_page="http://x"), raw, tmp, "d", curve), "a plain http source")
         rot, _ = _synthetic(exif=True, orient=6)
-        refused(lambda: ingest(_candidate(people=True), rot, tmp, "d", curve), "a turned people photo")
+        refused(lambda: ingest(_candidate(people=True, release_on_file="2026-12-01"), rot, tmp, "d", curve),
+                "a turned people photo")
+        refused(lambda: ingest(_candidate(people=True), raw, tmp, "d", curve), "a people photo with no release")
+        cmyk = io.BytesIO()
+        Image.new("CMYK", (640, 480)).save(cmyk, "JPEG")
+        refused(lambda: ingest(_candidate(), cmyk.getvalue(), tmp, "d", curve), "a CMYK photo")
         buf = io.BytesIO()
         Image.new("RGB", (640, 480), (200, 200, 200)).save(buf, "PNG")
         refused(lambda: ingest(_candidate(people=True), buf.getvalue(), tmp, "d", curve), "a people PNG")
@@ -492,12 +503,16 @@ def self_test():
         os.remove(os.path.join(out_dir, "test-ridge.jpg"))
         found, _ = check(root)
         expect(any("is not in art/direction" in f for f in found), "check: a shot that is not in the rules is found")
+        with open(os.path.join(root, "art", "photos", "starter-set.json"), "w") as fh:
+            json.dump({"candidates": []}, fh)
+        found, _ = check(root)
+        expect(any("no candidates" in f for f in found), "check: an empty candidate list is found")
     if bad:
         print("photo_grade: self-test FAILED:")
         for b in bad:
             print("  -", b)
         return 1
-    print("photo_grade: self-test passed (graded and people paths, 10 refusals, 4 check cases)")
+    print("photo_grade: self-test passed (graded and people paths, 12 refusals, 5 check cases)")
     return 0
 
 

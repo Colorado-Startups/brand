@@ -632,8 +632,9 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | After, `7cf7c36` | [47863603663](https://github.com/Colorado-Startups/brand/actions/runs/47863603663) | 0 | 0 | 3 | 0 |
 
     - Blocking stays off: `audit.mjs --block` covers every page, and `email-signature.html` belongs to U26 (issue #98).
+    - Reverse: revert this decision's PR.
 
-104. **2026-12-07, Claude (unit U29), under decision 4. Photos of real Colorado: a shot list with ids, a 12-photo candidate set, and one tool that grades, credits and records a photo.** Evidence: `docs/brand-update/units/U29.md`.
+104. **2026-12-07, Claude (unit U29), under decision 4. Photos of real Colorado: a shot list with ids, an 11-photo candidate set, and one tool that grades, credits and records a photo.** Evidence: `docs/brand-update/units/U29.md`.
 
     | Call | Where | Why | Reverse |
     |---|---|---|---|
@@ -646,7 +647,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Licences allowed: US federal work, public domain, CC0, CC BY. Refused: a sacred place, anything else | same | Part 13's licence table | Edit `LICENCES` |
     | `--self-test` and `--check` run in `verify.sh` | `tools/verify.sh` | Both exit 3 without Pillow, as the other raster checks do | Delete the lines |
 
-    - Measured: self-test passes with Pillow 13.0.0 (graded path, people path, 10 refusals, 4 check cases) and fails when the grade is switched off.
+    - Measured: self-test passes with Pillow 13.0.0 (graded path, people path, 12 refusals, 5 check cases) and fails when the grade is switched off.
     - Not here: no photo is downloaded, so `dist/photos/` holds `credits.json` with no rows. A people photo needs its own `tools/check_ink_exempt.json` row from the unit that ships it.
     - Found: `dist/places/denver.jpg`'s credit says public domain, but its Commons page carries both CC BY 2.0 and PD-USGov-FWS and names a contractor as photographer (Rich Keen, DPRA). Treat it as CC BY 2.0 until the orchestrator decides; a `REQUEST:` is in the PR.
     - Reverse: revert this decision's PR.

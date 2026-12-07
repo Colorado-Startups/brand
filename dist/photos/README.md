@@ -10,6 +10,6 @@ Real photographs, never AI-made (decision 73 leaves photos outside its four tool
 | Status | Value |
 |---|---|
 | Shipped | 0 |
-| Candidates, waiting for the owner's download approval | 12, in [`art/photos/starter-set.json`](../../art/photos/starter-set.json) |
+| Candidates, waiting for the owner's download approval | 11, in [`art/photos/starter-set.json`](../../art/photos/starter-set.json) |
 
 Every photo carries its credit in IPTC (Creator, Credit Line, Copyright Notice, Source) and the XMP capture label. A photo of a real person is kept exactly as taken (decision 98), carries a release on file, and has a raster exception in `tools/check_ink_exempt.json`.
