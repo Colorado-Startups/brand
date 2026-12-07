@@ -136,10 +136,15 @@ CRESTS = {
         "moves": "The unicorn keeps its pose. Only its pink mane and tail stir gently in a light breeze, and its golden "
                  "horn glints softly, never flashing."},
 }
-# The frame check (decision 93), read from the clip Space's sheet of every 8th frame: the camera holds when the crest's
-# box moves no edge more than CAMERA_PX (in the 768 px frame), and nothing flashes when no step in mean luma between
-# neighbouring frames passes FLASH_STEP. The painting loops shipped with steps of 0.32 to 0.74 (decisions 61, 62).
-CAMERA_PX, FLASH_STEP = 4, 2.0
+# The frame check (decision 93), read from the clip Space's sheet of every 8th frame. The camera holds when the scale and
+# shift that best lay each frame's shield on frame 0's move its edge no more than CAMERA_PX (in the 768 px frame), and
+# the match is trusted (correlation at least TRUST). The shield is the tile's middle columns, SHIELD_COLS, clear of the
+# wings: the wings and the glow move on their own, and a box around the whole crest read that as a camera move (25.2 px
+# on Photon Mountain, whose shield held at scale 1.000). Nothing flashes when no step in mean luma between neighbouring
+# frames passes FLASH_STEP. The painting loops shipped with steps of 0.32 to 0.74 (decisions 61, 62).
+CAMERA_PX, FLASH_STEP, TRUST = 4, 2.0, 0.9
+SHIELD_COLS = (0.34, 0.66)
+SCALES = tuple(round(0.9 + i * 0.0025, 4) for i in range(81))  # 0.90 to 1.10; a best fit at either end fails
 
 
 def crest_prompt(c, sent):
@@ -218,30 +223,88 @@ def cinemagraph(clip, seed, strength=CINE_STRENGTH):
 
 
 def crest_box(tile, threshold=235, min_px=3):
-    """The crest's box in one sheet tile: rows and columns holding more than min_px pixels darker than the white ground."""
+    """The crest's box in one sheet tile, wings and glow included: rows and columns holding more than min_px pixels
+    darker than the white ground. Reported beside the camera; it does not decide."""
     import numpy as np
     dark = (np.asarray(tile.convert("RGB")).min(axis=-1) < threshold)
     rows, cols = np.nonzero(dark.sum(axis=1) > min_px)[0], np.nonzero(dark.sum(axis=0) > min_px)[0]
     return (int(cols[0]), int(rows[0]), int(cols[-1]), int(rows[-1])) if len(rows) and len(cols) else None
 
 
+def _shift(a, b):
+    """Phase correlation: the whole-pixel shift that lays b on a, and the normalized correlation at that shift."""
+    import numpy as np
+    a0, b0 = a - a.mean(), b - b.mean()
+    f = np.fft.fft2(a0) * np.conj(np.fft.fft2(b0))
+    r = np.fft.ifft2(f / (np.abs(f) + 1e-9)).real
+    dy, dx = (int(v) for v in np.unravel_index(np.argmax(r), r.shape))
+    dy, dx = dy - r.shape[0] if dy > r.shape[0] // 2 else dy, dx - r.shape[1] if dx > r.shape[1] // 2 else dx
+    bs = np.roll(b0, (dy, dx), (0, 1))
+    return dy, dx, float((a0 * bs).sum() / np.sqrt((a0 ** 2).sum() * (bs ** 2).sum()))
+
+
+def _zoom(tile, s):
+    """A square grey tile scaled by s about its center, cropped, or padded with white, to its own size."""
+    from PIL import Image
+    w = tile.width
+    big = tile.resize((round(w * s), round(w * s)), Image.BICUBIC)
+    off = (big.width - w) // 2
+    if off >= 0:
+        return big.crop((off, off, off + w, off + w))
+    out = Image.new("L", (w, w), 255)
+    out.paste(big, (-off, -off))
+    return out
+
+
+def camera(ref, tile):
+    """How far the camera moved from ref to tile (grey sheet tiles), read from the shield alone: the scale in SCALES and
+    the shift that best lay tile on ref over SHIELD_COLS. edge_px is how far that moves the tile's edge, in its pixels."""
+    import numpy as np
+    w = ref.width
+    c0, c1 = (int(w * f) for f in SHIELD_COLS)
+    a = np.asarray(ref, np.float64)[:, c0:c1]
+    s, dy, dx, ncc = max(((s,) + _shift(a, np.asarray(_zoom(tile, 1 / s), np.float64)[:, c0:c1]) for s in SCALES),
+                         key=lambda x: x[3])
+    return {"scale": s, "shift": [dy, dx], "ncc": round(ncc, 3), "edge_px": abs(s - 1) * w / 2 + max(abs(dy), abs(dx))}
+
+
 def frame_check(sheet_path, stats, side=CREST_SIDE):
     """The retry test for a crest loop (decision 93): the camera holds and nothing flashes. The sheet tiles every 8th
-    frame (0, 8 ... 120) at 640 px wide, 4 x 4; each tile's crest box is compared with frame 0's, in the frame's pixels."""
+    frame (0, 8 ... 120) at 640 px wide, 4 x 4; each tile's shield is laid on frame 0's, in the frame's pixels."""
     from PIL import Image
     with Image.open(sheet_path) as sheet:
         w = sheet.width // 4
         tiles = [sheet.crop((i % 4 * w, i // 4 * w, i % 4 * w + w, i // 4 * w + w)) for i in range(16)]
-        boxes = [crest_box(t) for t in tiles]
     scale = side / w
-    first = boxes[0]
-    moved = [max(abs(a - b) for a, b in zip(box, first)) * scale if box and first else float("inf") for box in boxes]
+    grey = [t.convert("L") for t in tiles]
+    cams = [camera(grey[0], t) for t in grey]
+    boxes = [crest_box(t) for t in tiles]
+    moved = [max(abs(a - b) for a, b in zip(box, boxes[0])) * scale if box and boxes[0] else float("inf") for box in boxes]
+    camera_px, trust = max(c["edge_px"] for c in cams) * scale, min(c["ncc"] for c in cams)
+    in_range = all(SCALES[0] < c["scale"] < SCALES[-1] for c in cams)
     step = stats["largest_luma_step"]
-    result = {"boxes_at_640": boxes, "edge_moved_px": round(max(moved), 1), "camera_limit_px": CAMERA_PX,
+    result = {"camera_px": round(camera_px, 1), "camera_limit_px": CAMERA_PX, "scales": [c["scale"] for c in cams],
+              "shifts_at_640": [c["shift"] for c in cams], "lowest_correlation": trust, "trust": TRUST,
+              "crest_box_moved_px": round(max(moved), 1), "boxes_at_640": boxes,
               "largest_luma_step": step, "flash_limit": FLASH_STEP,
-              "camera_holds": max(moved) <= CAMERA_PX, "no_flash": step <= FLASH_STEP}
+              "camera_holds": camera_px <= CAMERA_PX and trust >= TRUST and in_range, "no_flash": step <= FLASH_STEP}
     result["pass"] = result["camera_holds"] and result["no_flash"]
     return result
+
+
+def check(clip, seed):
+    """The frame check again, from the sheet and stats the frames step saved; logged in runs.json."""
+    rows = json.loads((OUT / "runs.json").read_text())
+    for r in rows:
+        if r["clip"] == clip and r["seed"] == seed:
+            r["frame_check"] = frame_check(OUT / f"{clip}-{seed}-sheet.jpg", r["stats"])
+            (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(x) for x in rows) + "\n]\n")
+            fc = r["frame_check"]
+            print(clip, seed, "frame check:", "pass" if fc["pass"] else "FAIL", f"camera {fc['camera_px']} px, "
+                  f"scales {min(fc['scales'])} to {max(fc['scales'])}, correlation {fc['lowest_correlation']}, "
+                  f"crest box {fc['crest_box_moved_px']} px, luma step {fc['largest_luma_step']}")
+            return fc
+    raise SystemExit(f"{clip} seed {seed}: no frames step in runs.json")
 
 
 def frames(clip, seed, picks="0,60,96,120"):
@@ -253,13 +316,12 @@ def frames(clip, seed, picks="0,60,96,120"):
         shutil.copyfile(got, OUT / f"{clip}-{seed}-{name}.jpg")
     print(stats, OUT / f"{clip}-{seed}-sheet.jpg", OUT / f"{clip}-{seed}-picks.jpg")
     if clip in CRESTS:
-        check = frame_check(OUT / f"{clip}-{seed}-sheet.jpg", json.loads(stats))
         rows = json.loads((OUT / "runs.json").read_text())
         for r in rows:
             if r["clip"] == clip and r["seed"] == seed:
-                r["stats"], r["frame_check"] = json.loads(stats), check
+                r["stats"] = json.loads(stats)
         (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
-        print("frame check:", "pass" if check["pass"] else "FAIL", json.dumps(check))
+        check(clip, seed)
 
 
 def export(clip, seed, webm_crf, mp4_crf, approved, spend):
@@ -307,7 +369,7 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["render", "cinemagraph", "frames", "export"])
+    p.add_argument("step", choices=["render", "cinemagraph", "frames", "check", "export"])
     p.add_argument("clip", choices=sorted(CLIPS) + sorted(CRESTS))
     p.add_argument("--seed", type=int, default=None, help=f"required for the painting clips; a crest's is {CREST_SEED}")
     p.add_argument("--webm-crf", type=int, default=40)
@@ -329,5 +391,7 @@ if __name__ == "__main__":
         cinemagraph(a.clip, a.seed, a.strength)
     elif a.step == "frames":
         frames(a.clip, a.seed)
+    elif a.step == "check":
+        check(a.clip, a.seed)
     else:
         export(a.clip, a.seed, a.webm_crf, a.mp4_crf, a.approved, a.spend)

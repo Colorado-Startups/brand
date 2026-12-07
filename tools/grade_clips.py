@@ -75,6 +75,12 @@ NEAR = 1e-6  # the numpy lightness is within 1e-15 of check_ink's; anything this
 # navy_point's 6, and the settle stops at the first round in which every frame passes the raster test.
 SPREAD = 2
 ROUNDS = 16
+# Headroom (decision 93). A BT.709 file decoded as BT.601 shows navy 0.009 darker in OKLab L, more than the floor's
+# 0.007 slack, so a pixel graded to the floor fails the second matrix before the codec moves it at all. With only the
+# settle, photonics.webm still had 11 failing frames after 16 rounds and space.webm 3 (actions/runs/47922939467). So
+# before the first encode every pixel darker than the floor's L + HEADROOM is raised to it, its a and b kept: the
+# darkest shades of the toe (L under navy_point.TOE, 0.30) go flat at 0.2972, and the codec and the matrix get room.
+HEADROOM = 0.02
 
 
 def need_numpy():
@@ -391,6 +397,21 @@ def darker(decs, bads, lin):
     return dec, bad
 
 
+def headroom(frames, tables):
+    """Every pixel darker than the floor's L + HEADROOM raised to it, its OKLab a and b kept, in place. Returns the
+    pixels raised and the darkest L left (the round back to 8 bits can land a hair under the target)."""
+    import numpy as np
+    target, raised, darkest = tables.floor_fn.L + HEADROOM, 0, 1.0
+    for f in frames:
+        L, a, b, _ = oklab(pack(f), tables.lin)
+        need = L < target
+        if need.any():
+            f[need] = oklab_to_rgb(np.full(int(need.sum()), target), a[need], b[need])
+            raised += int(need.sum())
+            darkest = min(darkest, float(oklab(pack(f[need]), tables.lin)[0].min()))
+    return raised, round(darkest, 4)
+
+
 def settle(graded, info, path, tables):
     """Encode (BT.709); decode as BT.709 and as BT.601; in each frame that fails the raster test under either, lift
     every pixel an encode put under the floor and the darker pixels around it, and encode again (navy_point.settle_jpeg,
@@ -436,6 +457,7 @@ def grade_file(src, dest, tables, tmp, curve=True):
     before["check_ink"] = cross_check(frames[before["worst_under_frame"]], floor, stats[before["worst_under_frame"]])
     graded = grade(frames, tables) if curve else frames.copy()
     moved = [int((f != g).any(axis=-1).sum()) for f, g in zip(frames, graded)]
+    raised, darkest = headroom(graded, tables)
     work = os.path.join(tmp, "settle" + os.path.splitext(src)[1])
     rounds = settle(graded, info, work, tables)
     shutil.copyfile(work, dest)
@@ -468,6 +490,8 @@ def grade_file(src, dest, tables, tmp, curve=True):
     del alt_summary["per_frame"]
     entry = {"mode": "grade" if curve else "convert", "source": info, "before": before, "toe_moved": {"mean_px": round(statistics.mean(moved)), "max_px": max(moved),
                                                              "share": f"{sum(moved) / (px * len(moved)):.2%}"},
+             "headroom": {"target_L": round(tables.floor_fn.L + HEADROOM, 4), "raised_px": raised,
+                          "share": f"{raised / (px * len(moved)):.2%}", "darkest_L": darkest},
              "rounds": rounds, "after": after, "alt_matrix": dict(alt_summary, matrix=alt), "output": out,
              "luma": {"before": luma(src), "after": luma(dest)}, "problems": problems}
     if info["codec"] == "h264":
@@ -572,14 +596,16 @@ def write_records(report_path):
             if "seam" in r:
                 rec["seam"] = r["seam"]["after"]
         rec["still_sha256"] = sha(os.path.join(ROOT, rec["still"]))
-        how = ("the navy point (decision 82) on every frame, settled, then every frame tested as shipped (decision 99); "
-               "the seam is measured again on the graded MP4")
+        how = ("the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested "
+               "as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4")
         if clip.get("mode") == "convert":
             how = (f"graded in BT.601 by {rec['grade']['run']} (decision 99), then converted to BT.709 with no second "
-                   "curve and settled again (decision 93); the seam is measured again on the converted MP4")
+                   "curve, given the headroom and settled again, every frame tested under BT.709 and BT.601 (decision "
+                   "93); the seam is measured again on the converted MP4")
         grade_note = {"how": how, "tool": "tools/grade_clips.py", "matrix": SHIP_COLOR["color_space"],
                       "tested_as": list(TESTED),
                       "run": report["run"], "from_sha256": {f: r["source"]["sha256"] for f, r in clip["files"].items()},
+                      "headroom": {f: r["headroom"] for f, r in clip["files"].items()},
                       "settle_rounds": {f: len(r["rounds"]) for f, r in clip["files"].items()},
                       "worst_frame": {f: {"under": r["after"]["worst_under"], "patch_px": r["after"]["worst_patch_px"],
                                           "under_bt601": r["alt_matrix"]["worst_under"],
@@ -635,6 +661,7 @@ def self_test():
         errors.append("lift_pixels without the spread differs from navy_point.lift")
     errors += _spread_tests(tables)
     errors += _darker_tests(tables)
+    errors += _headroom_tests(tables)
     for rgb in colors[:3000]:
         L, a, b, _ = (float(v[0]) for v in oklab(np.array([_pack1(rgb)]), tables.lin))
         back = tuple(oklab_to_rgb(np.array([L]), np.array([a]), np.array([b]))[0].tolist())
@@ -693,6 +720,17 @@ def _darker_tests(tables):
     if not (bad_a | bad_b).tolist() == bad.tolist() or tuple(dec[0, 0, 0]) != (0, 10, 60) or tuple(dec[0, 0, 1]) != (40, 40, 40):
         errors.append("darker: the union of bad pixels should take the darker decode, others stay the first")
     return errors
+
+
+def _headroom_tests(tables):
+    """A navy pixel at the floor is raised to within 0.003 of the floor's L + HEADROOM; a lighter pixel is left."""
+    import numpy as np
+    f = np.array([[[[0, 25, 112], [120, 140, 200]]]], np.uint8)
+    raised, darkest = headroom(f, tables)
+    L = oklab(pack(f[0, 0]), tables.lin)[0]
+    if raised != 1 or tuple(f[0, 0, 1]) != (120, 140, 200) or abs(L[0] - (tables.floor_fn.L + HEADROOM)) > 0.003:
+        return [f"headroom: raised {raised}, L {L.tolist()}, should be 1 pixel at {tables.floor_fn.L + HEADROOM:.4f}"]
+    return []
 
 
 def _clip_tests(tables):
