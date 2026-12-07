@@ -1,6 +1,6 @@
 region-fusion-canyon.txt: the crest, the region art and the 3D statue for Fusion Canyon (owner S7, decision 86).
 
-This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The crest rendered in unit U21 (decision 89): art/render/fibo_cards.py holds its words in REGION_CREST_LIGHT, with "remove the C, its disc and the snowy mountains" made explicit, and wins on what a render was told. The region art and the statue render in units U23 and U24.
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The crest rendered in unit U21 (decision 89): art/render/fibo_cards.py holds its words in REGION_CREST_LIGHT, with "remove the C, its disc and the snowy mountains" made explicit, and wins on what a render was told. The region art rendered in unit U23 (decision 91) and ships as dist/regions/fusion-canyon.jpg; the statue renders in unit U24.
 
 REGION
 name: Fusion Canyon (fusioncanyon.co)
@@ -8,7 +8,7 @@ where: Fort Collins. Loveland and Windsor are on hold: no art, crest or lore for
 meaning: The place of fusion energy, the place of stars
 symbol and logo: the phoenix (decision 72)
 theme: gnomes that build things, and gnomes and halflings in nature
-slice: Red Rocks and Alpenglow. Fill Alpenglow glow #FF9B5A; ink Red Rocks ink #C3002F; ground Alpenglow mist #FEF0E9; accent Hanging Lake #14DFE0 for plasma; navy #001970 is the darkest value
+slice: Alpenglow alone since decision 106. Fill Alpenglow glow #FF9B5A; ink Alpenglow ink #9A4901; map mark Alpenglow mark #D26600; ground Alpenglow mist #FEF0E9; accent Hanging Lake #14DFE0 for plasma; navy #001970 is the darkest value
 real Colorado first: Poudre Canyon and the Cache la Poudre River, Horsetooth Rock, CSU's ATLAS laser fusion facility on the Foothills Campus, a red-tailed hawk's build (data/world.yaml; plan section 7)
 
 REFERENCES (decision 44's pairing stands; the phoenix is Claude's pick, decision 86)
@@ -36,14 +36,15 @@ style:
 edit_instruction:
   Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent warm sunrise light, blending World of Warcraft's New Tinkertown with The Lord of the Rings' Shire. Keep Poudre Canyon's walls, the river and the far ridge exactly as they are and clearly recognisable. Add one great plasma phoenix rising out of the canyon toward the sky with its wings spread, like Al'ar of World of Warcraft's Tempest Keep, its feathers of living star plasma in Alpenglow orange and gold with teal plasma edges (#14DFE0), and a white-gold star blazing in its chest that lights the canyon walls. On the canyon floor, add a few gnome workshops of brass and copper, like New Tinkertown's, with water wheels on the river and softly glowing teal energy cores, and a few gnomes in goggles building a small brass fusion machine. Along the river banks, add round green doors in grassy hills and flower gardens, like the Shire's, with a few barefoot hobbits with curly hair tending them. Keep the people small in the frame. Make the sky luminous Alpenglow mist (#FEF0E9) and bluebird. Shade everything with soft colored shadows in rose, violet and sky blue, the deepest in navy (#001970), never black. No night, no dark sky. No text, letters or signs.
 order: the canyon first and largest; the phoenix second; the gnomes and hobbits small (decision 44's order of importance)
+rendered (decision 91): seeds 7 and 11 from art/render/src/poudre-canyon-nrcs-pd.jpg. The words the render was told live in art/render/region_art.py REGIONS["fusion-canyon"], which wins over the draft above: the people at work on the region's craft, the decision 106 hue in the style fields. Sheet: docs/brand-update/units/U23-sheets/pick.jpg. Shipped: dist/regions/fusion-canyon.jpg, seed 7 (Paul, 2026-12-07: "All A (Recommended)").
 
 3D STATUE (FIBO 2.0 text to image, then Meshy image to 3D with texture; unit U24)
 fibo structured_prompt:
   short_description: A three-quarter view of a full-body statue of a plasma phoenix rising, on a low plinth of red sandstone, on a plain white background.
-  objects: one. A phoenix like Al'ar of World of Warcraft's Tempest Keep, painted like a World of Warcraft collectible statue: a red-tailed hawk's build, wings raised and spread, broad fanned tail, feathers of solid sculpted plasma in Alpenglow orange and gold with red tips, and a white-gold star set in its chest. Its talons grip a low round plinth of red Stout sandstone, the stone Fort Collins built with. Whole body in frame with an even margin, nothing cropped.
+  objects: one. A phoenix like Al'ar of World of Warcraft's Tempest Keep, painted like a World of Warcraft collectible statue: a red-tailed hawk's build, wings raised and spread, broad fanned tail, feathers of solid sculpted plasma in Alpenglow orange and gold with deep amber tips, and a white-gold star set in its chest. Its talons grip a low round plinth of red Stout sandstone, the stone Fort Collins built with. Whole body in frame with an even margin, nothing cropped.
   background_setting: a plain white studio background, nothing else
   lighting: soft, even daylight from the upper left; soft colored shadows in rose and violet; a faint navy-tinted contact shadow under the plinth only
-  aesthetics: centred single object; color_scheme Alpenglow (#FF9B5A), Aspen Gold (#FFD100), Red Rocks (#C3002F), red sandstone, navy (#001970) as the darkest value; mood heroic, radiant
+  aesthetics: centred single object; color_scheme Alpenglow (#FF9B5A), Aspen Gold (#FFD100), Alpenglow ink (#9A4901), red sandstone, navy (#001970) as the darkest value; mood heroic, radiant
   photographic_characteristics: camera at eye level, three-quarter view from the front left; deep depth of field; sharp focus on the whole statue
   style_medium: stylized hand-painted 3D game statue
   artistic_style: World of Warcraft, hand-painted
