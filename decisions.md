@@ -528,6 +528,29 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - The icon at small sizes: at 32 px the winged shield and the C read, and the peak inside the C turns to a navy smudge. At 16 px the C is a pale ring about 4 px across and the peak is gone; on the white tile at 16 px the C is a grey smudge. Not redrawn (decision 73).
     - Reverse: restore `dist/logo/` from this PR's parent, or revert this decision's PR. The raw renders of decision 59 are gone, so `logo_export` cannot rebuild its files.
 
+89. **2026-12-07, Claude (U21), under decision 4, applying decisions 70, 72, 73, 86 and 88. The region crests, rendered on light grounds as edits of crest A; two finalists per region for Paul's pick.** Plan section 7, "Symbol direction", and section 12, row U21 ("Sheet posted; Paul picks"). Evidence: `docs/brand-update/units/U21.md`; sheets in `docs/brand-update/units/U21-sheets/`.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Each region crest edits the light master crest, crest A (`dist/logo/emblem-1024.png`, flattened on white), not decision 60's navy crests | `region_crest --ground light` (now the default); `REGION_LIGHT_STYLE`, `REGION_LIGHT_KEEP` | One family: the same gold rim, wings, haze and white ground as the site logo (decision 72) | `region_crest --ground navy` runs decision 60's method |
+    | The charge texts are `art/prompts/region-*.txt`'s, references named, with "remove the C, its disc and the snowy mountains" made explicit | `REGION_CREST_LIGHT` | Decision 70; the VGL step keeps what the edit does not name | Edit the texts |
+    | A retry for two regions: Photon Mountain asks for one gold field with gold rays, never white, the dragon the only white thing, with a thick navy outline; Fusion Canyon asks for one plain Alpenglow mist field, no sky, no blue, navy for the outline only | `REGION_CREST_LIGHT2`, `--ground light2` | Round 1's white rays merged with the white dragon at 32 px (0.25 to 0.38 of the field near-white; the retry 0.04 to 0.05). Round 1's phoenix fields came back as a grey or blue sky. Space Peak's three held | Drop the retry |
+    | Finalists by legibility at 32 px first, then the slice and the real Colorado tie | `REGION_FINALISTS` | Plan section 7 step 2 | Paul picks others from the region sheets |
+    | `sheet` takes per-sheet references, decision, finalist labels and exact files; a new `finalists_board` writes one screen, `pick.png` | `sheet`, `SHEETS`, `finalists_board` | Paul's visual-first rule: the sheet is the deliverable | Delete the entries |
+
+    | Region | A | B |
+    |---|---|---|
+    | Photon Mountain | `light2-9`: tight bighorn curl, one gold field (32 px: 9) | `light2-13`: larger head, open jaw (8) |
+    | Fusion Canyon | `light2-5`: Alpenglow peach field `#FDD8B2`, phoenix on field 5.14:1 (8) | `light-9`: the cleanest silhouette, on a pale sky (7) |
+    | Space Peak | `light-13`: violet keyline, the largest griffin (8) | `light-9`: the brightest field (8) |
+
+    - Calls: 15 of the 18 the plan allows (9 in round 1, 6 in the retry), each attributed by Bria at 200. Ledger: `art/fibo-calls.yaml` 2026-12 from 0 to 15 of 1,950. The standing yes for FIBO (plan section 3): 27 of 120 used, computed here from U20's 12 and these 15.
+    - Time, measured per call: 313.5 s of wall time, of which 85.2 s was Bria's VGL step and 201.7 s our Space. At 2x of wall the estimate was 10.5 minutes; the billing page counted 3.4.
+    - Billing (huggingface.co/settings/billing, read in Chrome): 09:11 MT, ZeroGPU 0 of 40 minutes, credit $2.00, recharge off, period usage $0.00. After round 1, 2.4 minutes. After the retry, 3.4 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00.
+    - Raster test (decision 82): the raw renders are 2.47% to 6.24% under the floor, in the navy outlines. After the navy point all 15 candidates and the five sheets have 0 pixels under it.
+    - Not exported: the finals go to `dist/crests/` after Paul's pick, keyed like decision 88's, and `data/world.yaml` crests follow.
+    - Reverse: revert this decision's PR. `dist/` is unchanged.
+
 94. **2026-11-28, Claude (unit U28), under decision 4. The code theme, the chart theme, the map style and the mono typeface.** Plan: `docs/brand-update-plan.md` section 6 and section 8, rows 9, 16, 17 and 24. Evidence: `docs/brand-update/units/U28.md`. Refs brand#41.
 
     | Call | Where | Why | Reverse |
