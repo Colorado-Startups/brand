@@ -584,6 +584,9 @@ def check(paths, tables):
 def write_records(report_path):
     with open(report_path, encoding="utf-8") as fh:
         report = json.load(fh)
+    if not report.get("pass"):
+        print("grade_clips --records: the report did not pass; no record written")
+        return 2
     for name, clip in report["clips"].items():
         path = os.path.join(CLIPS, f"{name}.json")
         with open(path, encoding="utf-8") as fh:
@@ -817,6 +820,9 @@ def main(argv):
     if args[0] == "--check":
         paths = args[1:] or sorted(os.path.join(CLIPS, f) for f in os.listdir(CLIPS)
                                    if os.path.splitext(f)[1] in check_ink.VIDEO_EXTS)
+        if not paths:
+            print("grade_clips --check: no clip files to check")
+            return 1
         if not have_ffmpeg():
             print(f"grade_clips --check: no ffmpeg here (it runs where CI is set); could not check {len(paths)} clip file(s)")
             return 3
