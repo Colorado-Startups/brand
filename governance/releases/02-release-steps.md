@@ -28,7 +28,7 @@ flowchart LR
 
 | Consumer | How it takes a release | Session that wires it |
 |---|---|---|
-| `coloradostartups-site` | `brand.lock.json` and `scripts/brand_pull.py` | W1 |
+| `website` | `brand.lock.json` and `scripts/brand_pull.py` | W1 |
 | `.github`, `.github-private` (org profiles) | Copies its images and links from a tag | S16 |
 | `photon-mountain`, `space-peak` | Whatever relationship the orchestrator sets for each; the brand has no fixed sub-brand rule (decision 21) | S17 |
 | LinkedIn kit, `Volunteers/Roles`, `AI Initiatives/Pages` (local folders) | A Claude session copies from the tag | S15 |

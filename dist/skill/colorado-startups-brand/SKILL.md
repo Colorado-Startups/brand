@@ -57,6 +57,7 @@ Navy `#001970` (State Blue) is the darkest color anywhere: in code, tokens, imag
 | Diagrams | Mermaid blocks carry a brand init: navy lines and text, mist and glow fills |
 | QR codes, print, merch | Navy modules on white. Navy prints as PMS 2748 C, never black ink alone |
 | Emoji | No black glyphs in brand copy |
+| Social and site avatars | Use opaque light-ground `dist/templates/square-512.png` for LinkedIn, GitHub and Slack; transparent `dist/logo/` PNGs keep white RGB behind zero alpha so no converter flattens to black |
 | The one exception | A partner's own logo, shown as sent on a white plate (decision 75) |
 
 | Test it | How |
@@ -270,11 +271,11 @@ Every keeper says it is an AI agent wherever it appears, in words or in a pictur
 
 ## Images: four tools
 
-Every image comes from FIBO 2.0, LTX-V 2.5, Meshy or Rive, so the style stays one style (decision 73).
+Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy and animation from Rive (decision 73); external contributors may edit stills with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100) or Gemini Image Generation (decision 101).
 
 | Kind | Tool | In this repo |
 |---|---|---|
-| Stills, crests, icons, paintings | FIBO 2.0 | `art/render/fibo_cards.py`; run `python3 tools/fibo_budget.py reserve N` before each batch |
+| Stills, crests, icons, paintings | FIBO 2.0, `Qwen/Qwen-Image-Edit`, or Gemini Image Generation | `art/render/fibo_cards.py` and `art/render/solarpunk-cover-master.png`; run `fibo_budget.py` before FIBO |
 | Video loops | LTX-V 2.5 | `art/render/ltx_clips.py`; `art/motion.md` for the motion rules |
 | 3D models | Meshy | Image to 3D from a FIBO statue (decision 74) |
 | Animation | Rive | Animation only; crest states once the seat is live |

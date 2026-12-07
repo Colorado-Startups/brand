@@ -59,12 +59,12 @@ Install in a session: `/plugin marketplace add Colorado-Startups/brand`, then `/
 
 ## Social cards (`social/`, 1280×640 JPEG)
 
-Every card is AI-made with FIBO 2.0 (decision 37) and shows only its name: no tagline (decision 46). The name is navy on a light plate, white at 85% (decision 82). The AI-made label and photo credit are in its IPTC metadata (decisions 8 and 46). Built by `art/render/fibo_cards.py` (decision 39); photo sources in `art/render/src/SOURCES.md`.
+Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apache-2.0 `Qwen/Qwen-Image-Edit` for external contributors; decisions 37, 100, and 101) and shows only its name: no tagline (decision 46). Names sit on white open mist or the light 85% plate in navy (decision 82). The AI-made label and photo credit are in each card's IPTC metadata (decisions 8 and 46). Photo sources in `art/render/src/SOURCES.md`.
 
 | Card | Image | Credit |
 |---|---|---|
-| `coloradostartups.org.jpg` | Boulder: the Flatirons transformed into an elven city of waterfalls, moon portals and a great tree, with dragons; open sky behind the name (decision 57) | Photo by Jimbo Herndan, [public domain](https://commons.wikimedia.org/wiki/File:Flatirons_2007.jpg) |
-| `brand.jpg` | Golden: Table Mountain transformed into a dwarven kingdom's forge gate, with steam carts and a boulder wyrm | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
+| `coloradostartups.org.jpg` | Boulder: the Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs; open white mist behind the name (decisions 57, 100, and 101) | AI-made (`Gemini Image Generation (Google)`), no photo |
+| `brand.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass (decisions 100 and 101) | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 | `claudius.jpg` | Claudius, a gnome engineer and loyal companion, in the game style (decision 50) | AI-made, no photo |
 | `link.jpg` | Linken, a gnome hero, in the game style | AI-made, no photo |
 | `legallas.jpg` | Legallas, an elf ranger, in the game style | AI-made, no photo |
@@ -73,16 +73,17 @@ Every card is AI-made with FIBO 2.0 (decision 37) and shows only its name: no ta
 | `fusion-canyon.jpg` | The Fort Collins painting, for the fusion-canyon repo | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
 | `startup-credits.jpg` | The Golden painting, for the startup-credits repo | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), edited |
 
-## Logo (`logo/`, decisions 50 and 59)
+## Logo (`logo/`, decisions 50, 59 and 88)
 
-Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banner` and `logo`, then `logo_export`). The emblem, banner and icon are FIBO 2.0 edits of the 2014 shield, labelled AI-made in each PNG's XMP; the wordmark is type. The mark is never enforced (`TRADEMARKS.md`); the files drawn from the shield keep their earlier terms until its maker is confirmed (`LICENSING.md`).
+Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banner` and `icon`, then `logo_export_light`). The emblem, banner and icon are FIBO 2.0 edits of the 2014 shield, labelled AI-made in each PNG's XMP; the wordmark is type. Since decision 88 they sit on light grounds: each file's ground is transparent, so it sits on white or any mist, and app icons come on a white tile. The mark is never enforced (`TRADEMARKS.md`); the files drawn from the shield keep their earlier terms until its maker is confirmed (`LICENSING.md`).
 
 | File | Tier | Use |
 |---|---|---|
-| `emblem-512.png`, `emblem-1024.png` | Emblem: the 2014 shield as a loud winged crest in royal-blue enamel and gold, no text | Avatars (GitHub org, LinkedIn, Slack), the website's cards |
-| `banner-960x1200.png`, `banner-480x600.png` | Banner: the crest on a royal-blue war banner, as a game faction flies its crest | Event roll-ups, covers and the guide |
-| `wordmark-blue.png`, `wordmark-white.png` | Wordmark: Aileron under the State red rule, transparent | Decks, sponsor, State and press pieces, any width |
-| `favicon.ico` (16, 32, 48), `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` | Icon: white shield on State blue | Favicon, app icons, tiny avatars |
+| `emblem-512.png`, `emblem-1024.png` | Emblem: the 2014 shield as a loud winged crest in royal-blue enamel and gold, navy outlines, a transparent ground with white RGB behind zero alpha, no text | Website cards and light overlays; platform avatars (LinkedIn Page/Group, GitHub org, Slack) use opaque `dist/templates/square-512.png` |
+| `banner-960x1200.png`, `banner-480x600.png` | Banner: the crest on a royal-blue war banner, as a game faction flies its crest, on a transparent ground | Event roll-ups, covers and the guide |
+| `wordmark-blue.png` (primary; `wordmark-white.png` kept for compatibility) | Wordmark: Aileron under the State red rule, transparent | Decks, banners, sponsor, State and press pieces on light grounds, any width |
+| `favicon.ico` (16, 32, 48), `icon-192.png`, `icon-512.png` | Icon: the winged shield in navy `#001970` with a white C, on a transparent ground | Favicon, the web manifest, tiny avatars |
+| `apple-touch-icon.png` (180), `icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico` (16, 32, 48) | Icon on a plain white tile, the mark 78% of the width | App icons and home screens. iOS fills a transparent touch icon with black, so it is always a tile |
 | `claudius-icon-1024.png` | Claudius's icon: his head and shoulders from his card art (decision 50), on navy | The Claudius plugin's directory listing |
 
 ## Region crests (`crests/`, decision 60)
@@ -113,20 +114,23 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 The keepers are AI agents: every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
-## Templates (`templates/`, decisions 54 and 96)
+## Templates (`templates/`, decisions 54, 96, 100, 101 and 102)
 
-Built by `templates/build.py` from committed files (no model call), on light grounds with navy type and no pixel under navy. Each template comes statewide and in the three regions, from the region mode roles; region pieces carry the joint line. The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
+Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the three regions, from the region mode roles, and region pieces carry the joint line (decision 102). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
 
 | Files | Size | Where it goes |
 |---|---|---|
+| `square-512.png` | 512 × 512 | Slack workspace icon, LinkedIn Page logo, LinkedIn Group logo, GitHub org avatar (opaque `#FFFFFF` ground so uploaders never turn transparency black) |
+| `linkedin-cover-1128x191.png` | 1128 × 191 | LinkedIn Page cover (Solarpunk Frontier Flatirons, safe-zone mark and wordmark) |
+| `slide-title-1920x1080.png`, `slide-closing-1920x1080.png` | 1920 × 1080 | Light-only deck backgrounds with Solarpunk Frontier art |
+| `email-signature.html` | 600 px wide | Mail client signature; replace NAME and ROLE. Light only: navy text, underlined Bluebird links |
 | `social-square-*`, `social-landscape-*`, `social-story-*` | 1080 × 1080, 1200 × 630, 1080 × 1920 | Posts, link posts and stories |
 | `event-cover-*`, `event-poster-*`, `event-signage-*`, `event-table-card-*` | 1600 × 800; print at 100, 75 and 300 ppi | Event pages, posters, signs and tent cards |
-| `slide-title-*`, `slide-section-*`, `slide-content-*`, `slide-closing-*` | 1920 × 1080 | Deck backgrounds |
+| `slide-section-*`, `slide-content-*`; `slide-title-<region>-*`, `slide-closing-<region>-*` | 1920 × 1080 | Deck backgrounds: section and content slides, and each region's title and closing |
 | `name-badge-*`, `member-badge-*` | 4 × 3 in and 3 in round at 300 ppi | Badges, stickers and profile badges |
 | `swag-sheet-2400x1600.png`, `qr-style-1700x1000.png`, `qr-<site>.png` | | Merch print specs; the QR style and one code per site |
 | `newsletter.html`, `newsletter-crest-192.png` | 600 px wide | The Startupers email, light only |
 | `slots.json` | | Every file's text slots, crest slot and art box |
-| `square-512.png`, `linkedin-cover-1128x191.png`, `email-signature.html` | | The channel kit as it stood, until U22 |
 
 ## Clips (`clips/`, decisions 61, 62, 99)
 
@@ -142,12 +146,12 @@ Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still 
 
 ## Places (`places/`, 1440×720 JPEG)
 
-Each real Colorado place transformed with magic into one bright, hand-painted fantasy-game scene, repainted from a photo (decisions 43 to 46). AI-made with FIBO 2.0, with no text on the image; the AI-made label and photo credit are in its IPTC metadata (decision 46). Built by `art/render/fibo_cards.py` (`painted`, then `places`).
+Each real Colorado landmark in welcoming daylight; Boulder and Golden lead the Solarpunk Frontier shift with Colorado first, technology second, and real-world strategy clarity on top (decisions 43 to 46, 100, and 101). Boulder and Golden (`1440×720`) are rendered in the architectural ink-and-wash Solarpunk Frontier style via `Gemini Image Generation (Google)` under contributor tooling (decision 101), and the remaining stills use FIBO 2.0, with no text on the image; the AI-made label and photo credit are in each file's IPTC metadata (decision 46).
 
 | File | Place | Credit |
 |---|---|---|
-| `boulder.jpg` | Boulder (Photon Mountain): the Flatirons as an elven city of waterfalls, moon portals and a great tree, with dragons | Photo by Jimbo Herndan, [public domain](https://commons.wikimedia.org/wiki/File:Flatirons_2007.jpg) |
-| `golden.jpg` | Golden (Photon Mountain): Table Mountain as a dwarven kingdom's forge gate, with steam carts and a boulder wyrm | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
+| `boulder.jpg` | Boulder (Photon Mountain): the Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs | Photo by Jimbo Herndan, [public domain](https://commons.wikimedia.org/wiki/File:Flatirons_2007.jpg), edited |
+| `golden.jpg` | Golden (Photon Mountain): North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 | `denver.jpg` | Denver (Photon Mountain): the skyline behind a walled castle town, with knights on white horses and white gryphons | Photo by USFWS Mountain-Prairie, [public domain](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg) |
 | `springs.jpg` | Colorado Springs (Space Peak): Pikes Peak's rock spires as tower aeries, with gyrocopters and a gryphon | Photo by Huttarl, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) ([source](https://commons.wikimedia.org/wiki/File:Pikes_Peak_from_CO_Springs.jpg)), edited |
 | `fortcollins.jpg` | Fort Collins (Fusion Canyon): Poudre Canyon as a gnome workshop village of water wheels and round-door burrow homes, with small dragons and mechanical striders | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |

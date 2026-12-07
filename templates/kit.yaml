@@ -1,6 +1,6 @@
 # The application templates templates/build.py makes. tools/build_guide_data.py copies `templates` into
 # dist/brand.json, which the guide's Files section shows. Paths are relative to dist/. build.py fails when a row lists
-# a file it does not make, or makes a file no row lists. Decision 96 adds the land-of-light set to decision 54's four.
+# a file it does not make, or makes a file no row lists. Decision 102 adds the land-of-light set to decision 54's four.
 
 # The crest slot: the file each region's crest is read from, cut from its ground by build.py. U22 replaces these
 # files, or points these lines at its new ones, and reruns build.py. Each output's crest boxes are in
@@ -60,15 +60,16 @@ newsletter:
 
 templates:
   - {id: square, name: Square avatar, size: 512 × 512, use: "Slack workspace icon, LinkedIn Page logo, GitHub org avatar", files: [templates/square-512.png]}
-  - {id: linkedin-cover, name: LinkedIn cover, size: 1128 × 191, use: "LinkedIn Page cover: the Boulder painting and the name", files: [templates/linkedin-cover-1128x191.png]}
-  - id: slides
-    name: Slide backgrounds
+  - {id: linkedin-cover, name: LinkedIn cover, size: 1128 × 191, use: "LinkedIn Page cover: Solarpunk Frontier Flatirons banner with safe-zone mark and wordmark", files: [templates/linkedin-cover-1128x191.png]}
+  - {id: slides, name: Slide backgrounds, size: 1920 × 1080, use: "Light-only title and closing slides on white and Bluebird mist with Solarpunk Frontier art, for any deck tool", files: [templates/slide-title-1920x1080.png, templates/slide-closing-1920x1080.png]}
+  - id: slide-set
+    name: Slide set
     size: 1920 × 1080
-    use: "Title, section, content and closing slides on light grounds, statewide and one set per region, for any deck tool"
-    files: [templates/slide-title-1920x1080.png, templates/slide-title-photon-mountain-1920x1080.png, templates/slide-title-fusion-canyon-1920x1080.png, templates/slide-title-space-peak-1920x1080.png,
-            templates/slide-section-1920x1080.png, templates/slide-section-photon-mountain-1920x1080.png, templates/slide-section-fusion-canyon-1920x1080.png, templates/slide-section-space-peak-1920x1080.png,
+    use: "Section and content slides, statewide and for each region; title and closing slides for a region's deck, with its crest and the joint line. Light grounds, for any deck tool"
+    files: [templates/slide-section-1920x1080.png, templates/slide-section-photon-mountain-1920x1080.png, templates/slide-section-fusion-canyon-1920x1080.png, templates/slide-section-space-peak-1920x1080.png,
             templates/slide-content-1920x1080.png, templates/slide-content-photon-mountain-1920x1080.png, templates/slide-content-fusion-canyon-1920x1080.png, templates/slide-content-space-peak-1920x1080.png,
-            templates/slide-closing-1920x1080.png, templates/slide-closing-photon-mountain-1920x1080.png, templates/slide-closing-fusion-canyon-1920x1080.png, templates/slide-closing-space-peak-1920x1080.png]
+            templates/slide-title-photon-mountain-1920x1080.png, templates/slide-title-fusion-canyon-1920x1080.png, templates/slide-title-space-peak-1920x1080.png,
+            templates/slide-closing-photon-mountain-1920x1080.png, templates/slide-closing-fusion-canyon-1920x1080.png, templates/slide-closing-space-peak-1920x1080.png]
   - {id: email, name: Email signature, size: 600 px wide, use: "Paste into the mail client; replace NAME and ROLE", files: [templates/email-signature.html]}
   - id: social-square
     name: Social square

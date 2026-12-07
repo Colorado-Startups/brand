@@ -11,8 +11,8 @@
 | ☀️ The land of light | Light makes color: no light, no color. Every image is Colorado in light, and black never appears | Decision 77; [Part 12](direction/12-light-and-color.md) |
 | ⬜ Light grounds | Crests, seals, icons and statues sit on white or a mist. No navy ground, no dark mode, no reversed variant | Decisions 69 and 84 |
 | 🔷 The navy floor | Navy `#001970` is the darkest value in any image. The navy point (unit U13) is the last export step, so no shipped pixel goes under it | Decisions 68 and 79; [Part 12](direction/12-light-and-color.md#the-navy-point) |
-| 🎨 Four tools only | Stills from FIBO 2.0, video from LTX-V 2.5 (LTX-2.5), 3D from Meshy, animation only from Rive. Nothing else draws an image | Decision 73; `art/LICENSES.md` |
-| 🏔️ Colorado first, theme second | Every painting starts from a real photo of a real landmark that stays recognisable; the theme sits on top and never makes the headline | Decision 43; plan section 7 |
+| 🎨 Approved still lanes | Maintainers: FIBO 2.0 (stills), LTX-V 2.5 (video), Meshy (3D), Rive (animation only); contributors: Apache-2.0 `Qwen/Qwen-Image-Edit` and Gemini Image Generation | Decisions 73, 100, and 101; `art/LICENSES.md` |
+| 🏔️ Colorado first, tech & strategy on top | Every scene starts from a real photo of a recognizable Colorado landmark in daylight, adds sunlit Solarpunk Frontier sandstone/timber/glass innovation architecture, and layers real-world strategy mechanics (Warcraft III, StarCraft II, Civilization VI) on top while scaling back pure medieval fantasy | Decisions 43 and 100; plan section 7 |
 | 🐉 The crest is the logo | Each region's creature crest is its site's logo: the white dragon, the phoenix, the griffin | Decision 72; [Part 2](direction/02-the-five-places.md#the-three-regions) |
 | 🤝 Partner logos as sent | A partner's own logo is shown as sent, even when black, on a white plate. It is the one exception to the navy floor | Decision 75 |
 | 📷 Real people, real photos | Real people appear only in real photos, with consent. No model ever generates a real person | [Part 13](direction/13-photography.md) |
@@ -32,7 +32,7 @@
 | 7 | [The towns](direction/07-the-towns.md) | 385 |
 | 8 | [Real places; Image inputs](direction/08-real-places.md) | 131 |
 | 9 | [The keepers](direction/09-the-keepers.md) | 292 |
-| 10 | [Prompts: FIBO 2.0 in VGL; Region prompts; Motion](direction/10-prompts-fibo-2-0-in-vgl.md) | 806 |
-| 11 | [Renders and runs; 3D and animation; Texture tiles; Files; Sources](direction/11-renders-and-runs.md) | 823 |
-| 12 | [Light and color: the idea, the Prism palette, steps as values, light and shadow, grounds, the navy point, the slices per region, prompt words](direction/12-light-and-color.md) | 1,449 |
+| 10 | [Prompts: FIBO 2.0 in VGL; Region prompts; Motion](direction/10-prompts-fibo-2-0-in-vgl.md) | 836 |
+| 11 | [Renders and runs; 3D and animation; Texture tiles; Files; Sources](direction/11-renders-and-runs.md) | 841 |
+| 12 | [Light and color: the idea, the Prism palette, steps as values, light and shadow, grounds, the navy point, the slices per region, prompt words](direction/12-light-and-color.md) | 1,469 |
 | 13 | [Photography: rules, the navy point and duotones, people, sacred places, shot list per region, sources and licences](direction/13-photography.md) | 1,768 |

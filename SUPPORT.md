@@ -1,6 +1,6 @@
 # Support
 
-From Colorado-Startups/coloradostartups.org `SUPPORT.md` at b8d3a92 (Git Crafter v7.0.0).
+From Colorado-Startups/website `SUPPORT.md` at b8d3a92 (Bastion v7.0.0).
 
 ```mermaid
 flowchart LR

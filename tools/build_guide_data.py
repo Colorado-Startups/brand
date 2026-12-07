@@ -203,7 +203,7 @@ def theme_api():
     """What tools/build_themes.py uses from this file: the loader and the color math, so both measure alike."""
     import types
     return types.SimpleNamespace(ROOT=ROOT, load=load, ink_tool=ink_tool, rgb_of=rgb_of, contrast_ratio=contrast_ratio,
-                                 seen_as=seen_as, VISIONS=VISIONS)
+                                 seen_as=seen_as, VISIONS=VISIONS, SEPARATION_FLOOR=SEPARATION_FLOOR)
 
 
 def luminance(hx):

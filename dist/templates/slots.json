@@ -1465,28 +1465,6 @@
    "slots": {},
    "template": "qr-style"
   },
-  "slide-closing-1920x1080.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      710,
-      140,
-      1210,
-      640
-     ],
-     "slot": "crest_slot.statewide",
-     "source": "dist/logo/emblem-1024.png"
-    }
-   ],
-   "region": "statewide",
-   "size": [
-    1920,
-    1080
-   ],
-   "slots": {},
-   "template": "slide-closing"
-  },
   "slide-closing-fusion-canyon-1920x1080.png": {
    "art": [],
    "crest": [
@@ -2051,59 +2029,6 @@
     }
    },
    "template": "slide-section"
-  },
-  "slide-title-1920x1080.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      220,
-      220,
-      740,
-      740
-     ],
-     "slot": "crest_slot.statewide",
-     "source": "dist/logo/emblem-1024.png"
-    }
-   ],
-   "region": "statewide",
-   "size": [
-    1920,
-    1080
-   ],
-   "slots": {
-    "detail": {
-     "align": "left",
-     "box": [
-      830,
-      790,
-      1800,
-      920
-     ],
-     "color": "#001970",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{presenter} · {date}",
-     "size": 44,
-     "valign": "top"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      830,
-      380,
-      1800,
-      770
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Deck title",
-     "size": 96,
-     "valign": "middle"
-    }
-   },
-   "template": "slide-title"
   },
   "slide-title-fusion-canyon-1920x1080.png": {
    "art": [],

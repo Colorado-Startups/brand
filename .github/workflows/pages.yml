@@ -1,6 +1,6 @@
 name: pages
 
-# From Colorado-Startups/coloradostartups.org .github/workflows/pages.yml at b8d3a92 (itself Git Crafter
+# From Colorado-Startups/website .github/workflows/pages.yml at b8d3a92 (Bastion
 # templates/ci/pages.yml at v7.0.0). One public Pages site (decision 33): the guide at /, the Quality, Speed and
 # Consumption page at /quality/ and the Process page at /quality/process.html. A pull request builds and scans
 # both; only main publishes. The quality-reader App's token reaches the collect step on main only; unset, the metrics
@@ -48,12 +48,12 @@ jobs:
         with:
           node-version: 26
 
-      # From Colorado-Startups/coloradostartups.org pages.yml at cc02c02: the read-only "Colorado Startups quality
+      # From Colorado-Startups/website pages.yml at cc02c02: the read-only "Colorado Startups quality
       # reader" App's token, main only, one hour, this repo only. It runs once QUALITY_APP_CLIENT_ID is set, which
       # happens in the same sitting QUALITY_APP_KEY arrives; until then the admin metrics read not measured.
       - id: admin-app
         if: github.ref == 'refs/heads/main' && vars.QUALITY_APP_CLIENT_ID != ''
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.QUALITY_APP_CLIENT_ID }}
           private-key: ${{ secrets.QUALITY_APP_KEY }}
@@ -67,7 +67,7 @@ jobs:
           permission-members: read
           permission-organization-projects: read
 
-      - uses: SoulCraft-Org/git-crafter/actions/pages@6ad6259ac745e3ca4ac3be70177bc7a9a2e719ae # v7.2.0
+      - uses: SoulCraft-Org/bastion/actions/pages@feedd40e028a73d4eca485d455bdd20b8fa21a5a # main
         with:
           pages: process quality
           config: quality/process/config.json

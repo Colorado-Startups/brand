@@ -4,6 +4,113 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-alpha.6] - 2026-12-01
+
+Option B (`124%` wing-bleed) white-ground avatar, Brand Guide avatar pointer fix, and maintenance fixes across release configuration, chart gate hardening, and the render queue (`#68`, `#69`, `#105`).
+
+### Consumers must
+- Re-pull `dist/templates/square-512.png` and `dist/brand.json` at `v5.0.0-alpha.6` for the Option B `124%` wing-bleed social avatar (`#FFFFFF`, `~65%` inked fill).
+
+### Changed
+- `templates/build.py` `square()` and `dist/templates/square-512.png`: switched from double-padded `78%` framing (`26.9%` inked area) to Option B `124%` horizontal wing-bleed on `#FFFFFF` optically raised `1.5%` (`65%` inked fill, bold central shield at `32px` and `48px` LinkedIn circle crops).
+- `guide/public/guide.js`: updated the `emblem` tier note to direct social avatars to opaque white-ground `templates/square-512.png`.
+- `.github/release.yml` (`#68`): dropped stale reference to `.github/labels.json`.
+- `art/render-queue.yaml` (`#69`): updated the `clips` row to reflect shipped regraded loops and queued LTX-V 2.5 region loops (decision 73).
+- `tools/build_themes.py` (`#105`): gated `chart_theme.yaml` `minimum` against `SEPARATION_FLOOR` (`0.110`) and `separation_check.minimum` with a lowering self-test case.
+
+## [5.0.0-alpha.5] - 2026-12-01
+
+Full-bleed Solarpunk Frontier LinkedIn cover with full-color crest, white-RGB transparency safety across transparent `dist/logo/` PNGs, and social avatar guidance mandating opaque white-ground `square-512.png`.
+
+### Consumers must
+- Re-pull `dist/logo/`, `dist/templates/linkedin-cover-1128x191.png`, and `dist/brand.json` at `v5.0.0-alpha.5`.
+- Use `dist/templates/square-512.png` (opaque `#FFFFFF`) for social and chat avatars instead of transparent `emblem-512.png`.
+
+### Changed
+- `dist/logo/` (`emblem-512.png`, `emblem-1024.png`, `banner-480x600.png`, `banner-960x1200.png`, `icon-192.png`, `icon-512.png`, `wordmark-blue.png`): replaced hidden `(0, 0, 0)` RGB behind `alpha == 0` pixels with `(255, 255, 255)` while keeping PNG transparency and `XML:com.adobe.xmp` metadata intact, preventing alpha-stripping uploaders from rendering black backgrounds.
+- `logo/README.md`, `dist/README.md`, and `tools/build_skill.py`: documented opaque `dist/templates/square-512.png` for all LinkedIn Page/Group, GitHub, and Slack avatars and transparent `emblem-*.png` for light web overlays.
+- `art/render/linkedin-cover-master.png` and `templates/build.py`: switched `dist/templates/linkedin-cover-1128x191.png` from the white-fade strip and monochrome icon to a full-bleed `1376x768` Solarpunk Frontier Flatirons panorama paired with the full-color `dist/logo/emblem-1024.png` winged crest and safe-zone `Colorado Startups` wordmark.
+- `art/LICENSES.md`: added `art/render/linkedin-cover-master.png` to the Gemini Image Generation contributor lane.
+
+## [5.0.0-alpha.4] - 2026-12-01
+
+Restored the architectural ink-and-wash Solarpunk Frontier cover master across LinkedIn cover, slide templates, social cards, and Boulder/Golden place art (decision 101). Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Re-pull `dist/places/boulder.jpg`, `dist/places/golden.jpg`, and `dist/brand.json` at `v5.0.0-alpha.4` (decision 101).
+- Update LinkedIn Page cover with the rebuilt `dist/templates/linkedin-cover-1128x191.png` (showing full Flatirons peaks and glass halls beside the safe-zone lockup).
+
+### Changed
+- `art/render/solarpunk-cover-master.png` and `templates/build.py`: committed the graded Solarpunk Frontier cover master (`1376x768`) and rebuilt `linkedin-cover-1128x191.png`, `slide-title-1920x1080.png`, and `slide-closing-1920x1080.png` so the peaks, photonic arcs, and curved halls stay framed cleanly.
+- `dist/places/boulder.jpg` and `dist/places/golden.jpg`: replaced the `alpha.3` renders with full-bleed architectural ink-and-wash Flatirons and Table Mountains scenes generated via `Gemini Image Generation (Google)` and graded with `tools/navy_point.py` (decision 101).
+- `dist/social/coloradostartups.org.jpg` and `dist/social/brand.jpg`: rebuilt from `solarpunk-cover-master.png` (open mist wordmark) and `golden.jpg` (light plate).
+- `art/LICENSES.md`, `tools/build_skill.py`, `art/DIRECTION.md`, and `dist/README.md`: documented the contributor `Gemini Image Generation (Google)` lane (decision 101).
+
+## [5.0.0-alpha.3] - 2026-12-01
+
+Solarpunk Frontier place art for Boulder and Golden, updated LinkedIn cover and light-only slides, updated brand guide, and Colorado-first plus real-world strategy hierarchy. Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Re-pull `dist/places/boulder.jpg`, `dist/places/golden.jpg`, and `dist/brand.json` at `v5.0.0-alpha.3` (decision 100).
+- Update LinkedIn Page cover with the rebuilt `dist/templates/linkedin-cover-1128x191.png` (flat navy mark + Aileron wordmark over Solarpunk Frontier Flatirons).
+
+### Changed
+- `dist/places/boulder.jpg` and `dist/places/golden.jpg`: rendered in welcoming morning light with Solarpunk Frontier sandstone, timber, and solar-glass campuses via Apache-2.0 `Qwen/Qwen-Image-Edit` (contributor lane), graded with `tools/navy_point.py` (decision 100).
+- `art/LICENSES.md`, `tools/build_skill.py`, and `art/render/fibo_cards.py`: documented the Apache-2.0 `Qwen/Qwen-Image-Edit` contributor still lane alongside FIBO 2.0 and added `ModelLicense` / `AISystemUsed` XMP support.
+- `dist/social/coloradostartups.org.jpg` and `dist/social/brand.jpg`: rebuilt from the new Boulder and Golden stills on light plates.
+- `templates/build.py` and `dist/templates/`: updated LinkedIn cover (`linkedin-cover-1128x191.png`) and light-only deck slides (`slide-title-1920x1080.png`, `slide-closing-1920x1080.png`) with top Colorado Prism accent bar and flat navy winged mark.
+- `guide/public/`, `data/world.yaml`, `logo/README.md`, and `art/`: aligned brand guide logo tiers, light-only grounds and contrast table, and art direction hierarchy.
+
+## [5.0.0-alpha.2] - 2026-12-01
+
+Light-ground master crest, banner, icons, white tiles and square social avatar. Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Re-pull `dist/logo/` files: `emblem-512.png`, `emblem-1024.png`, `banner-480x600.png`, `banner-960x1200.png`, `icon-192.png`, `icon-512.png` and `favicon.ico` now ship on transparent grounds (#106, decision 88).
+- Use white-tile `apple-touch-icon.png` and optional `-tile` icon files (`icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico`) where platforms fill transparency with black (#106, decision 88).
+- Use the rebuilt `dist/templates/square-512.png` (crest on white) for Slack, LinkedIn and GitHub org avatars (decision 96).
+
+### Added
+- White-tile icon variants in `dist/logo/`: `icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico` (#106, decision 88).
+
+### Changed
+- Master crest, banner, favicon and app icon (`dist/logo/`) moved from dark navy grounds to transparent and white-tile grounds from Paul's picked finals (#106, decision 88).
+- `templates/build.py` and `dist/templates/square-512.png`: composite the transparent emblem onto white instead of reading a dark background pixel (decision 96).
+
+## [5.0.0-alpha.1] - 2026-11-28
+
+The land of light, first pre-release: light only, the Prism palette, a navy floor that no color, text or pixel we design goes under, and every shipped image and clip regraded. The plan is `docs/brand-update-plan.md`; Paul's calls are decisions 67 to 78 and 98. Checksums for every file in `dist/` are in the GitHub release notes.
+
+### Consumers must
+- Drop every dark theme: no `prefers-color-scheme: dark` and no `[data-theme="dark"]` block that reads brand values; set `color-scheme: only light` (decision 69).
+- Expect new values in the seven `--c-night*` roles. They stay one major, deprecated: `night` is now a light band, `on-night` is navy and `gold-on-night` is gold ink. Tests that assert `#000A33` or a dark ground must flip (decision 80).
+- Underline links: `--c-link` moved from State Red to Bluebird ink `#0568A4` (decision 80).
+- Stop using `--co-web-primary-darker` (`#001049`): it is darker than navy and is gone (decision 80).
+- Re-pull every image and clip: the file names stay, the bytes and checksums change (decisions 82 and 99).
+- Run `tools/check_ink.py --dir <your source>` and fix what it finds: nothing you design goes under navy `#001970`. A photo of a real person and an outside logo are kept as they are (decisions 79 and 98).
+
+### Added
+- The Prism spectrum: seven hues in mist, glow, mark and ink steps as `--cs-<hue>-<step>`, plus `--cs-light` and `--cs-navy`, with a role map, region mode under `[data-region]`, a contrast matrix and a color-vision check in the build (#96, decision 80).
+- Exports: Tailwind v4 `dist/tokens.tailwind.css`, the v3 preset `dist/tailwind.preset.js`, one DTCG 2025.10 file per Figma mode in `dist/figma/`, and `dist/quality-tokens.css` for Git Crafter's Quality page (#102, decision 95).
+- The code theme "Colorado Light" for VS Code and Shiki, a chart theme, the map style and Atkinson Hyperlegible Mono (#104, decision 94).
+- `tools/check_ink.py`, the navy floor lint in text and raster modes, blocking on `tokens/` and `dist/`; the raster checks run in CI with Pillow (#56, #99, #103, decisions 79, 82 and 99).
+- The rendered audit, a cloud-test script that walks every computed color on the built guide (#95).
+- `tools/navy_point.py` and `tools/grade_clips.py`, the last step before any picture or clip we design is encoded (#99, #103, decisions 82 and 99).
+- The brand skill for Claude sessions, its `CLAUDE.md` block and its plugin (#94, decision 87).
+- The Quality page's `color` tab and its baseline, on Git Crafter v7.2.0 (#93).
+- The `feature.yml` issue form; `check_dashes.py --dir` (#54).
+
+### Changed
+- The guide is light only (#57, decision 81).
+- Every image in `dist/` and the three clips are regraded by the navy point; no file we designed has a pixel under the floor (#99, #103, decisions 82 and 99).
+- Strategy: the light idea and the six "state of" pillars (#59, decision 83). Regions as Paul wrote them, the joint line and the crest as each region's logo (#66, decision 84). Voice for the land of light and 20 example posts (#61, decision 85).
+- Art direction v6, the land of light (#97, decision 86).
+- The token gates hold fixed floors that a YAML edit cannot lower (#102, issue #100).
+
+### Removed
+- The dark theme and every night value (#96, decision 80).
+- `--co-web-primary-darker` (#96, decision 80).
+
 ## [4.5.0] - 2026-11-20
 
 Linken's repo moved from `Colorado-Startups/link` to `Colorado-Startups/linken`. Checksums for every file in `dist/` are in the GitHub release notes.

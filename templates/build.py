@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""templates/build.py: the application templates, composited from shipped files (decisions 49, 51 and 96).
+"""templates/build.py: the application templates, composited from shipped files (decisions 49, 51, 96, 100, 101, 102).
 
   python3 templates/build.py              write dist/templates/: every template in every region
   python3 templates/build.py --check      rebuild in memory and diff with dist/templates/: 0 same, 1 differs,
@@ -11,34 +11,54 @@
                                           a crest cut from its ground as a transparent PNG, for a print vendor
 
 Inputs are committed files only: dist/tokens.json (the Prism and region mode, decision 80), the crest slot
-(templates/kit.yaml `crest_slot`: dist/logo/emblem-1024.png and dist/crests/), the paintings in dist/places/, the CC0
-Aileron and the OFL Atkinson Hyperlegible in guide/public/fonts/, data/ and research/color/state.yaml for copy and
-print inks. No network and no model call. Needs Pillow and PyYAML (pinned in tools/requirements.txt, decision 99).
+(templates/kit.yaml `crest_slot`: dist/logo/emblem-1024.png and dist/crests/), the paintings in dist/places/,
+art/render/solarpunk-cover-master.png and art/render/linkedin-cover-master.png (decision 101), the CC0 Aileron and the
+OFL Atkinson Hyperlegible in guide/public/fonts/, data/ and research/color/state.yaml for copy and print inks. No
+network and no model call. Needs Pillow and PyYAML (pinned in tools/requirements.txt, decision 99).
+
+The channel kit is Paul's: the square avatar (decision 96, the alpha.5 and alpha.6 avatar rules), the LinkedIn cover
+and the statewide title and closing slides (decisions 100 and 101). square(), linkedin_cover() and slides() run here
+exactly as main has them, graded with tools/navy_point.py by save_png (decision 82). The rest is decision 102.
 
 The land of light (plan section 6): grounds are white or a region mist; bands and cards use a glow under navy text;
 shadows are navy at 16%; nothing is darker than navy. The art in dist/ arrives graded with the navy point (decision
 82); after it is resized here, any pixel failing tools/check_ink.py's test 1, such as resampling's ringing, becomes
-navy. The avatar and LinkedIn cover of the channel kit are kept as shipped (KEPT) until U22 redraws them.
-AI-made art keeps its IPTC label and credit in each output's XMP (decisions 8 and 46).
+navy. AI-made art keeps its IPTC label and credit in each output's XMP (decisions 8 and 46).
 """
 import io
 import json
 import math
 import os
+import pathlib
 import re
 import sys
 import tempfile
 
+sys.dont_write_bytecode = True
+
+try:
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+except ImportError:  # need() reports it and exits 3
+    Image = ImageDraw = ImageFilter = ImageFont = None
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "dist")
-OUT = os.path.join(DIST, "templates")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+OUT = DIST / "templates"
 FONTS = os.path.join(ROOT, "guide", "public", "fonts")
+COVER_ART = ROOT / "art" / "render" / "solarpunk-cover-master.png"
+LINKEDIN_ART = ROOT / "art" / "render" / "linkedin-cover-master.png"
+FONT = ROOT / "guide" / "public" / "fonts" / "Aileron-Regular.otf"
+BLUE, RED, YELLOW, WHITE = (0, 25, 112), (195, 0, 47), (255, 209, 0), (255, 255, 255)
+MIST, LINK = (235, 245, 254), (5, 104, 164)
 GUIDE = "https://colorado-startups.github.io/brand/"
-sys.path.insert(0, os.path.join(ROOT, "tools"))  # check_ink: the navy floor and its color math
+sys.path.insert(0, str(ROOT / "tools"))  # check_ink and navy_point: the navy floor, its color math and its curve
 sys.path.insert(0, HERE)  # qr: the QR encoder; python3 -I leaves both folders off sys.path
 import check_ink  # noqa: E402
+import navy_point  # noqa: E402
 import qr  # noqa: E402
+
+NAVY_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)))
 
 REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak")
 SPECTRUM = ("red-rocks", "alpenglow", "aspen-gold", "meadow", "hanging-lake", "bluebird", "columbine")
@@ -92,7 +112,7 @@ class Brand:
         self.arch = load_yaml("data/architecture.yaml")
         self.voice = load_yaml("data/voice.yaml")
         self.state = load_yaml("research/color/state.yaml")
-        self.floor = check_ink.Floor(check_ink.read_navy(ROOT))
+        self.floor = check_ink.Floor(check_ink.read_navy(str(ROOT)))
         nodes = {n["id"]: n for n in self.arch["nodes"]}
         self.regions = {}
         for rid in REGIONS:
@@ -287,7 +307,7 @@ def cutout(path):
 XMP_ATTR = re.compile(r'([A-Za-z0-9]+:[A-Za-z0-9]+)="([^"]*)"')
 
 
-def xmp_of(path):
+def xmp_text(path):
     raw = open(path, "rb").read()
     m = re.search(rb"<x:xmpmeta.*?</x:xmpmeta>", raw, re.S)
     return m.group(0).decode("utf-8") if m else None
@@ -296,7 +316,7 @@ def xmp_of(path):
 def xmp_merge(paths):
     """The XMP for a composite. One source keeps its packet as is; two or more get one packet that keeps the AI-made
     label (DigitalSourceType) and names every input with its own credit in csart:Source."""
-    packets = [(p, xmp_of(p)) for p in paths]
+    packets = [(p, xmp_text(p)) for p in paths]
     packets = [(p, x) for p, x in packets if x]
     if not packets:
         return None
@@ -787,23 +807,25 @@ def qr_style(c):
         x += 370
 
 
-# Template id: (size, print ppi or None, layout, every region or statewide only)
+# Template id: (size, print ppi or None, layout, the regions it comes in). The statewide title and closing slides are
+# the channel kit's (slides() above), so this kit makes those two for the regions only.
+EVERY, STATE, PLACES = REGIONS, REGIONS[:1], REGIONS[1:]
 TEMPLATES = {
-    "social-square": ((1080, 1080), None, social_square, True),
-    "social-landscape": ((1200, 630), None, social_landscape, True),
-    "social-story": ((1080, 1920), None, social_story, True),
-    "event-cover": ((1600, 800), None, event_cover, True),
-    "event-poster": ((1800, 2400), 100, event_poster, True),
-    "event-signage": ((2700, 1800), 75, event_signage, True),
-    "event-table-card": ((1800, 1200), 300, event_table_card, True),
-    "slide-title": ((1920, 1080), None, slide_title, True),
-    "slide-section": ((1920, 1080), None, slide_section, True),
-    "slide-content": ((1920, 1080), None, slide_content, True),
-    "slide-closing": ((1920, 1080), None, slide_closing, True),
-    "name-badge": ((1200, 900), 300, name_badge, True),
-    "member-badge": ((900, 900), 300, member_badge, True),
-    "swag-sheet": ((2400, 1600), None, swag_sheet, False),
-    "qr-style": ((1700, 1000), None, qr_style, False),
+    "social-square": ((1080, 1080), None, social_square, EVERY),
+    "social-landscape": ((1200, 630), None, social_landscape, EVERY),
+    "social-story": ((1080, 1920), None, social_story, EVERY),
+    "event-cover": ((1600, 800), None, event_cover, EVERY),
+    "event-poster": ((1800, 2400), 100, event_poster, EVERY),
+    "event-signage": ((2700, 1800), 75, event_signage, EVERY),
+    "event-table-card": ((1800, 1200), 300, event_table_card, EVERY),
+    "slide-title": ((1920, 1080), None, slide_title, PLACES),
+    "slide-section": ((1920, 1080), None, slide_section, EVERY),
+    "slide-content": ((1920, 1080), None, slide_content, EVERY),
+    "slide-closing": ((1920, 1080), None, slide_closing, PLACES),
+    "name-badge": ((1200, 900), 300, name_badge, EVERY),
+    "member-badge": ((900, 900), 300, member_badge, EVERY),
+    "swag-sheet": ((2400, 1600), None, swag_sheet, STATE),
+    "qr-style": ((1700, 1000), None, qr_style, STATE),
 }
 
 
@@ -822,20 +844,183 @@ def render(brand, tid, rid):
     return c
 
 
-# ---- The channel kit as it stood (U22 owns it) ----
+# ---- The channel kit: Paul's calls, run exactly as main has them (decisions 96, 100 and 101) ----
+# From xmp_of() to slides(), this is main's code line for line. Change it only by Paul's call; decision 102 builds the
+# rest of the kit around it.
 
-# Kept as shipped, never rebuilt here: U13 graded these two with the navy point after they were drawn (decision 82),
-# and their inputs are graded now too, so no rebuild gives the same pixels. U22 redraws the channel kit.
-KEPT = ("square-512.png", "linkedin-cover-1128x191.png")
+def xmp_of(path):
+    """The XMP packet already in a shipped image, so a composite keeps its AI-made label and credit."""
+    raw = path.read_bytes()
+    m = re.search(rb"<x:xmpmeta.*?</x:xmpmeta>", raw, re.S)
+    return m.group(0) if m else None
 
 
-def email_signature():
-    return f"""<!-- Colorado Startups email signature. Replace NAME and ROLE; paste into the mail client's signature box. -->
-<table cellpadding="0" cellspacing="0" style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:14px;line-height:1.4;color:#001970;max-width:600px">
-  <tr><td style="padding:0 0 6px"><strong>NAME</strong><br>ROLE, Colorado Startups</td></tr>
-  <tr><td style="padding:6px 0"><img src="{GUIDE}dist/logo/wordmark-blue.png" alt="Colorado Startups" width="200" style="display:block;border:0"></td></tr>
-  <tr><td style="padding:4px 0 0"><a href="https://coloradostartups.org" style="color:#c3002f">coloradostartups.org</a></td></tr>
+def save_png(img, name, xmp=None):
+    from PIL.PngImagePlugin import PngInfo
+    graded = NAVY_CURVE.image(img.convert("RGB"))
+    info = PngInfo()
+    if xmp:
+        info.add_itxt("XML:com.adobe.xmp", xmp.decode())
+    graded.save(OUT / name, "PNG", optimize=True, pnginfo=info)
+    print(name, graded.size, (OUT / name).stat().st_size // 1024, "KB")
+
+
+def resize_rgba(img, size):
+    """Resize an RGBA layer with premultiplied alpha so transparent edges never fringe dark or white."""
+    return img.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
+
+
+def name(img, x, y, size, ink=BLUE, shadow=False):
+    """The wordmark in the cards' proportions: a red rule 1.58 x the font size wide, then the name."""
+    font = ImageFont.truetype(str(FONT), size)
+    rule_h, gap = max(2, round(size * 0.08)), round(size * 0.27)
+    if shadow:
+        s = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ImageDraw.Draw(s).text((x, y + rule_h + gap + 3), "Colorado Startups", font=font, fill=BLUE + (200,))
+        img.alpha_composite(s.filter(ImageFilter.GaussianBlur(max(2, size // 12))))
+    d = ImageDraw.Draw(img)
+    d.rectangle((x, y, x + round(size * 1.58), y + rule_h), fill=RED + (255,))
+    d.text((x, y + rule_h + gap - font.getbbox("C")[1]), "Colorado Startups", font=font, fill=ink + (255,))
+
+
+def square():
+    """512 square: 124% wing-bleed crest optically raised on white (Option B, safe for Slack, LinkedIn, GitHub)."""
+    src = DIST / "logo" / "emblem-1024.png"
+    raw = Image.open(src).convert("RGBA")
+    bbox = raw.getchannel("A").point(lambda p: 255 if p > 24 else 0).getbbox()
+    trim = raw.crop(bbox) if bbox else raw
+    w = round(512 * 1.24)
+    h = round(w * trim.height / trim.width)
+    em = resize_rgba(trim, (w, h))
+    layer = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+    layer.paste(em, ((512 - w) // 2, (512 - h) // 2 - round(512 * 0.015)))
+    ground = Image.new("RGBA", (512, 512), WHITE + (255,))
+    ground.alpha_composite(layer)
+    save_png(ground, "square-512.png", xmp_of(src))
+
+
+def fade_art_right(art_rgb, canvas_size, x_start, solid_start, fade_end, y_offset=0):
+    """Composite a right-side art strip onto white, keeping 0..solid_start pure white and fading smoothly to fade_end."""
+    canvas = Image.new("RGBA", canvas_size, WHITE + (255,))
+    art_rgba = art_rgb.convert("RGBA")
+    strip_w, strip_h = art_rgba.size
+    mask = Image.new("L", (strip_w, 1), 255)
+    hold = max(0, solid_start - x_start)
+    span = max(1, fade_end - max(x_start, solid_start))
+    px = mask.load()
+    for i in range(strip_w):
+        t = max(0.0, min(1.0, (i - hold) / span))
+        px[i, 0] = round((t * t * (3 - 2 * t)) * 255)
+    art_rgba.putalpha(mask.resize((strip_w, strip_h), Image.NEAREST))
+    canvas.alpha_composite(art_rgba, (x_start, y_offset))
+    return canvas
+
+
+def linkedin_cover():
+    """1128 x 191: full-bleed Solarpunk Frontier Flatirons banner with full-color crest and Aileron wordmark (LinkedIn Page)."""
+    src = LINKEDIN_ART
+    art = Image.open(src).convert("RGBA")
+    strip_h = round(art.width * 191 / 1128)
+    top = 198
+    img = art.crop((0, top, art.width, top + strip_h)).resize((1128, 191), Image.LANCZOS)
+    crest_src = Image.open(DIST / "logo" / "emblem-1024.png").convert("RGBA")
+    bbox = crest_src.getchannel("A").point(lambda p: 255 if p > 12 else 0).getbbox()
+    crest_trim = crest_src.crop(bbox) if bbox else crest_src
+    crest_h = 98
+    crest_w = round(crest_trim.width * crest_h / crest_trim.height)
+    crest = resize_rgba(crest_trim, (crest_w, crest_h))
+    crest_x = 164
+    img.alpha_composite(crest, (crest_x, (191 - crest_h) // 2))
+    name(img, crest_x + crest_w + 16, 58, 40, ink=BLUE, shadow=False)
+    save_png(img, "linkedin-cover-1128x191.png", xmp_of(src))
+
+
+def slides():
+    """1920 x 1080 light-only backgrounds for a deck: white ground, Solarpunk Frontier right fade, mark and wordmark."""
+    src = COVER_ART
+    raw = Image.open(src).convert("RGB")
+    left = (raw.width - 1365) // 2
+    art = raw.crop((left, 0, left + 1365, raw.height)).resize((1920, 1080), Image.LANCZOS)
+    font = ImageFont.truetype(str(FONT), 40)
+    icon_src = Image.open(DIST / "logo" / "icon-512.png").convert("RGBA")
+    for kind in ("title", "closing"):
+        img = fade_art_right(art, (1920, 1080), x_start=0, solid_start=760, fade_end=1080)
+        d = ImageDraw.Draw(img)
+        # Top Prism accent bar (Red Rocks ink, Aspen Gold glow, State Blue).
+        d.rectangle((0, 0, 220, 10), fill=RED + (255,))
+        d.rectangle((220, 0, 380, 10), fill=YELLOW + (255,))
+        d.rectangle((380, 0, 1920, 10), fill=BLUE + (255,))
+        if kind == "title":
+            img.alpha_composite(resize_rgba(icon_src, (88, 88)), (112, 884))
+            name(img, 220, 890, 52, ink=BLUE, shadow=False)
+        else:
+            img.alpha_composite(resize_rgba(icon_src, (108, 108)), (112, 420))
+            name(img, 240, 416, 86, ink=BLUE, shadow=False)
+            ImageDraw.Draw(img).text((240, 578), "coloradostartups.org", font=font, fill=LINK + (255,))
+        save_png(img, f"slide-{kind}-1920x1080.png", xmp_of(src))
+
+
+CHANNEL_KIT = ("square-512.png", "linkedin-cover-1128x191.png", "slide-title-1920x1080.png",
+               "slide-closing-1920x1080.png")
+_KIT = {}
+
+
+def channel_kit(file):
+    """One channel-kit file as (image, XMP text). square(), linkedin_cover() and slides() run unchanged, once, into a
+    scratch folder, so --check writes nothing; run() then diffs and writes these files like every other."""
+    global OUT
+    if not _KIT:
+        import contextlib
+        keep = OUT
+        with tempfile.TemporaryDirectory() as tmp:
+            OUT = pathlib.Path(tmp)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    square(); linkedin_cover(); slides()  # noqa: E702
+                for n in CHANNEL_KIT:
+                    with Image.open(OUT / n) as im:
+                        im.load()
+                        _KIT[n] = (im.copy(), im.info.get("XML:com.adobe.xmp"))
+            finally:
+                OUT = keep
+    return _KIT[file]
+
+
+# ---- The email signature: light only, every text and link with its own color ----
+
+def email_signature(brand):
+    """A page that previews the signature and holds the table to paste. The table carries inline colors, since a mail
+    client drops the page's head; the head makes the preview light only (decision 102, the rendered audit's rules)."""
+    ink, white, link = (hexof(x) for x in (brand.navy, brand.white, brand.link))
+    font_stack = "'Atkinson Hyperlegible','Trebuchet MS',Arial,sans-serif"
+    tap = "rgba(0, 25, 112, 0.14)"  # navy at 14%: the tap highlight, never the browser's black
+    a_style = f"color:{link};text-decoration:underline;-webkit-tap-highlight-color:{tap};outline-color:{ink}"
+    return f"""<!doctype html>
+<html lang="en" style="color-scheme:only light;background:{white};color:{ink}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="only light">
+<title>Colorado Startups email signature</title>
+<!-- Colorado Startups email signature (templates/build.py, decision 102). Replace NAME and ROLE, then copy the table
+     into the mail client's signature box. Light only: every text and link carries its own color. -->
+<style>
+  :root {{ color-scheme: only light; supported-color-schemes: only light; color: {ink}; background: {white}; }}
+  * {{ -webkit-tap-highlight-color: {tap}; }}
+  body {{ margin: 0; padding: 16px; background: {white}; color: {ink}; }}
+  a {{ color: {link}; text-decoration: underline; }}
+  a:focus, a:focus-visible {{ outline: 2px solid {ink}; outline-offset: 2px; }}
+</style>
+</head>
+<body style="margin:0;padding:16px;background:{white};color:{ink}">
+<table role="presentation" cellpadding="0" cellspacing="0" style="font-family:{font_stack};font-size:14px;line-height:1.4;color:{ink};background:{white};max-width:600px">
+  <tr><td style="padding:0 0 6px;color:{ink}"><strong style="color:{ink}">NAME</strong><br><span style="color:{ink}">ROLE, Colorado Startups</span></td></tr>
+  <tr><td style="padding:6px 0;color:{ink}"><img src="{GUIDE}dist/logo/wordmark-blue.png" alt="Colorado Startups" width="200" style="display:block;border:0;color:{ink}"></td></tr>
+  <tr><td style="padding:4px 0 0;color:{ink}"><a href="https://coloradostartups.org" style="{a_style}">coloradostartups.org</a></td></tr>
 </table>
+</body>
+</html>
 """
 
 
@@ -895,21 +1080,21 @@ def newsletter(brand):
     sender = para(p_style + ";margin-top:28px", "{sender name}")
     crest = f"{GUIDE}dist/templates/newsletter-crest-192.png"
     return f"""<!doctype html>
-<html lang="en" style="color-scheme:light only;background:{white};color:{ink}">
+<html lang="en" style="color-scheme:only light;background:{white};color:{ink}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
-<meta name="supported-color-schemes" content="light only">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="only light">
 <title>Startupers: {{month}} {{year}}</title>
-<!-- The Startupers newsletter template (templates/build.py, decision 96). Light only: no dark-mode styles. Replace
+<!-- The Startupers newsletter template (templates/build.py, decision 102). Light only: no dark-mode styles. Replace
      every {{placeholder}}; images load from the brand guide's site. -->
 <style>
-  :root {{ color-scheme: light only; supported-color-schemes: light only; color: {ink}; background: {white}; }}
+  :root {{ color-scheme: only light; supported-color-schemes: only light; color: {ink}; background: {white}; }}
   * {{ -webkit-tap-highlight-color: rgba(0, 25, 112, 0.14); }}
   body {{ margin: 0; padding: 0; background: {white}; color: {ink}; }}
-  a {{ color: {link}; }}
-  a:focus-visible {{ outline: 2px solid {ink}; outline-offset: 2px; }}
+  a {{ color: {link}; text-decoration: underline; }}
+  a:focus, a:focus-visible {{ outline: 2px solid {ink}; outline-offset: 2px; }}
 </style>
 </head>
 <body style="margin:0;padding:0;background:{white};color:{ink}">
@@ -971,9 +1156,9 @@ def newsletter(brand):
 def outputs(brand):
     """(file name, kind, payload builder). PNG builders return (image, xmp, ppi, record); text builders return str."""
     from PIL import Image
-    items = []
-    for tid, (size, ppi, _, every) in TEMPLATES.items():
-        for rid in (REGIONS if every else ("statewide",)):
+    items = [(n, "png", lambda n=n: channel_kit(n) + (None, None)) for n in CHANNEL_KIT]
+    for tid, (size, ppi, _, regions) in TEMPLATES.items():
+        for rid in regions:
             def build(tid=tid, rid=rid, ppi=ppi):
                 c = render(brand, tid, rid)
                 img = c.img if tid == "member-badge" else c.img.convert("RGB")
@@ -989,11 +1174,11 @@ def outputs(brand):
     def crest_192():
         src = brand.regions["statewide"].crest
         img = cutout(src).convert("RGBa").resize((192, 192), Image.LANCZOS).convert("RGBA")
-        return finish(brand, img, min_alpha=1), xmp_of(src), None, {"template": "newsletter", "crest": [{"box": [0, 0, 192, 192],
+        return finish(brand, img, min_alpha=1), xmp_text(src), None, {"template": "newsletter", "crest": [{"box": [0, 0, 192, 192],
                        "slot": "crest_slot.statewide", "source": "dist/" + os.path.relpath(src, DIST).replace(os.sep, "/")}]}
     items.append(("newsletter-crest-192.png", "png", crest_192))
     items.append(("newsletter.html", "text", lambda: newsletter(brand)))
-    items.append(("email-signature.html", "text", email_signature))
+    items.append(("email-signature.html", "text", lambda: email_signature(brand)))
     return items
 
 
@@ -1048,8 +1233,7 @@ def run(check):
     brand = Brand()
     items = outputs(brand)
     names = [n for n, _, _ in items] + ["slots.json"]
-    errors = check_kit(brand, names + list(KEPT))
-    errors += [f"{n}: kept as shipped, but missing" for n in KEPT if not os.path.exists(os.path.join(OUT, n))]
+    errors = check_kit(brand, names)
     records, changed = {}, []
     os.makedirs(OUT, exist_ok=True)
     for name, kind, build in items:
@@ -1093,13 +1277,12 @@ def run(check):
                 fh.write(slots)
             print("slots.json: written")
     on_disk = {n for n in os.listdir(OUT) if not n.startswith(".")}
-    extra = sorted(on_disk - set(names) - set(KEPT))
+    extra = sorted(on_disk - set(names))
     errors += [f"{n}: in dist/templates/ but not made by build.py" for n in extra]
     for e in errors + changed:
         print("FAIL" if check else "NOTE", e)
     if check:
-        print(f"templates/build.py --check: {len(names)} files built, {len(KEPT)} kept as shipped, "
-              f"{len(changed) + len(errors)} differ")
+        print(f"templates/build.py --check: {len(names)} files built, {len(changed) + len(errors)} differ")
         return 1 if changed or errors else 0
     return 1 if errors else 0
 
@@ -1120,7 +1303,7 @@ def fill_cmd(args):
             out = rest.pop(0)
         else:
             return usage()
-    if tid not in TEMPLATES or rid not in REGIONS or not out:
+    if tid not in TEMPLATES or rid not in TEMPLATES[tid][3] or not out:
         return usage()
     brand = Brand()
     c = render(brand, tid, rid)
@@ -1144,7 +1327,7 @@ def cutout_cmd(args):
     src = brand.regions[args[0]].crest
     img = finish(brand, cutout(src), min_alpha=1)
     with open(args[2], "wb") as fh:
-        fh.write(png_bytes(img, xmp_of(src), 300))
+        fh.write(png_bytes(img, xmp_text(src), 300))
     print(f"{args[2]}: {os.path.relpath(src, ROOT)} cut from its ground, {img.size[0]} x {img.size[1]}")
     return 0
 
@@ -1197,6 +1380,15 @@ def self_test():
     for rid in REGIONS[1:]:
         if brand.regions[rid].joint != "Built jointly by Colorado Startups and Colorado Compute.":
             errors.append(f"joint line for {rid}: {brand.regions[rid].joint!r}")
+    # The HTML is light only, and every link sets its own color and underline (the rendered audit's rules).
+    for label, html in (("email-signature.html", email_signature(brand)), ("newsletter.html", newsletter(brand))):
+        for want in ('<meta name="color-scheme" content="only light">', "color-scheme: only light;",
+                     "-webkit-tap-highlight-color: rgba(0, 25, 112, 0.14)", "outline: 2px solid #001970"):
+            if want not in html:
+                errors.append(f"{label}: no {want!r}")
+        for a in re.findall(r"<a [^>]*>", html):
+            if "color:#" not in a or "text-decoration:underline" not in a:
+                errors.append(f"{label}: a link without its own color and underline: {a[:60]}")
     for e in errors:
         print("templates self-test FAIL:", e)
     print("templates self-test:", "FAIL" if errors else "PASS")

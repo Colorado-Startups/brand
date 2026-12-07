@@ -18,28 +18,28 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | U02 Plumbing: downloads, pages copy, dash `--dir`, feature form | done | [#54](https://github.com/Colorado-Startups/brand/pull/54) `508308a` | None |
 | U03 Quality baseline: `color` tab, pins | done | [#93](https://github.com/Colorado-Startups/brand/pull/93) `c2b5f40` | None |
 | U04 File issues, recolor black labels | done | No PR: 43 issues, label backup brand#58 | None |
-| U05 Project fields, views, workflows, cards | partly done | No PR; see [`units/U05.md`](units/U05.md) | Four board settings need the browser: Paul's queue |
+| U05 Project fields, views, workflows, cards | done | No PR; see [`units/U05.md`](units/U05.md) | The four browser settings were set in Paul's Chrome on 2026-11-28 |
 | U12 Guide goes light | done | [#57](https://github.com/Colorado-Startups/brand/pull/57) `c679b37` | A dark-mode device keeps old night values until U10 |
 | U10 Prism tokens | done | [#96](https://github.com/Colorado-Startups/brand/pull/96) `5e9cb35` | Gate hardening moves to U11: issue [brand#100](https://github.com/Colorado-Startups/brand/issues/100) |
-| U11 Exports and `quality-tokens.css` | doing | | Worker running; then one `quality/` PR for `tokens_css` |
-| U13 Navy-point regrade | doing | [#99](https://github.com/Colorado-Startups/brand/pull/99) | Review, then Paul sees one graded portrait |
+| U11 Exports and `quality-tokens.css` | done | [#102](https://github.com/Colorado-Startups/brand/pull/102) `f281f1a` | One `quality/` PR points `tokens_css` at the file |
+| U13 Navy-point regrade | done | [#99](https://github.com/Colorado-Startups/brand/pull/99) `d7ea22d`; clips and CI in [#103](https://github.com/Colorado-Startups/brand/pull/103) `bba6289` | BT.709 for the clips: brand#107 |
 | U14 Rendered audit | done | [#95](https://github.com/Colorado-Startups/brand/pull/95) `01d6ff2` | None |
 | U15a Strategy data | done | [#59](https://github.com/Colorado-Startups/brand/pull/59) `c4d60ae` | None |
 | U15b Architecture and world data | done | [#66](https://github.com/Colorado-Startups/brand/pull/66) `a08b487` | None |
 | U15c Voice and words data | done | [#61](https://github.com/Colorado-Startups/brand/pull/61) `6ddc05a` | None |
 | U16 Art direction v6 | done | [#97](https://github.com/Colorado-Startups/brand/pull/97) `d62cf44` | None |
 | U17 Brand skill and `CLAUDE.md` block | done | [#94](https://github.com/Colorado-Startups/brand/pull/94) `cb21f2d` | None |
-| U20 Master crest, banner, icon | blocked | | The billing page must be read before each batch; Hugging Face needs Paul's sign-in in the app's browser |
+| U20 Master crest, banner, icon | done | [#106](https://github.com/Colorado-Startups/brand/pull/106) `ca4d577` | None |
 | U21 Region crests | todo | | After U20 and Paul's pick |
 | U22 Seals, favicons, channel kit, icon set | todo | | After U21 and Paul's pick |
 | U23 Region art | todo | | After U21 |
 | U24 3D with Meshy | todo | | After U21 and Paul's Meshy sign-in |
 | U25 Motion | todo | | After U21 |
-| U26 Templates | doing | | Worker running |
+| U26 Templates | done | This PR | LinkedIn cover (`linkedin-cover-1128x191.png`), light slides (`slide-title-1920x1080.png`, `slide-closing-1920x1080.png`), `square-512.png`, `email-signature.html` (decisions 96 and 100) |
 | U27 Co-brand lockups | todo | | After U22 |
-| U28 Code theme, map style, chart theme, mono | doing | | Worker running |
+| U28 Code theme, map style, chart theme, mono | done | [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | Chart gate floor: brand#105 |
 | U29 Photography | todo | | After U13 |
-| U30 Guide sections and interactive pieces | todo | | After U11, U22 |
+| U30 Guide sections and interactive pieces | doing | This PR | Hero, light-only logo tiers open by default, light-only contrast matrix, Solarpunk Frontier copy |
 | U31 Asset library and kits | todo | | After U22 to U30 |
 | U32 Channel uploads | todo | | After U22 |
 | C1 space-peak (canary, live) | todo | | After `v5.0.0-alpha.1` |
@@ -57,8 +57,10 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Tag | Status |
 |---|---|
-| `v5.0.0-alpha.1` | todo |
-| `v5.0.0-alpha.2` | todo |
+| `v5.0.0-alpha.1` | landed on `main` (`8aaefce`) |
+| `v5.0.0-alpha.2` | landed on `main` (`984718f`) |
+| `v5.0.0-alpha.3` | landed on `main` (`3bb9717`) | Solarpunk Frontier Boulder & Golden stills, LinkedIn banner, light slides, and guide updates (decision 100) |
+| `v5.0.0-alpha.4` | this PR, then the tag | Restores the architectural Solarpunk Frontier cover master on LinkedIn, slides, social cards, and Boulder/Golden place art (decision 101) |
 | `v5.0.0-beta.1` | todo |
 | `v5.0.0-rc.1` | todo |
 | `v5.0.0` | todo |
@@ -67,6 +69,8 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 
 | Number | Unit |
 |---|---|
+| 101 | Decision 101: Restore architectural Solarpunk Frontier cover master, templates, and place art |
+| 100 | Decision 100: Solarpunk Frontier place art, light-only LinkedIn cover and slides, guide updates |
 | 79 | U01 navy floor tests |
 | 80 | U10 tokens and role map |
 | 81 | U12 light guide |
@@ -85,13 +89,17 @@ The plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul
 | 94 | U28 code theme, chart theme, map style, mono |
 | 96 | U26 templates |
 | 97 | U27 co-brand lockups |
+| 98 | Paul: photos of real people and outside logos are kept as they are |
+| 99 | U13b graded clips and raster checks in CI |
 | 95 | U11 exports, or a spare |
 
 ## Spend
 
 | Lane | Before | After | Note |
 |---|---|---|---|
-| FIBO calls this month | 136 of 1,950 (`art/fibo-calls.yaml`) | 136 (no render yet) | Standing yes: 120 for this plan |
+| FIBO calls (`2026-12`) | 0 of 1,950 (`art/fibo-calls.yaml`) | 0 of 1,950 (Boulder & Golden rendered via Apache-2.0 contributor lane) | `Qwen/Qwen-Image-Edit` on HF PRO (`Soul-Craft`), `$0` billed |
+| FIBO calls (`2026-11`) | 136 of 1,950 (`art/fibo-calls.yaml`) | 148 after U20 (12 calls) | Standing yes: 120 for this plan; 12 used |
+| Hugging Face billing, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, recharge off, period $0.28 | ZeroGPU 2.9 of 40 min, credit $1.72, period $0.28 | $0 billed |
 | LTX calls | | | Standing yes: 12 |
 | Meshy credits | not subscribed | | Paul's step |
 | Rive | not subscribed | | Paul's step |

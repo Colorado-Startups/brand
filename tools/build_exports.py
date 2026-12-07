@@ -7,7 +7,7 @@ what comes back with dist/tokens.css, so these files can never drift from the to
   dist/tokens.tailwind.css   Tailwind v4: one @theme block, then one [data-region] block per region
   dist/tailwind.preset.js    Tailwind v3: a preset in plain CommonJS, no imports
   dist/figma/*.tokens.json   DTCG 2025.10, one file per Figma mode: base, then the four region modes
-  dist/quality-tokens.css    every name Git Crafter's Quality page draws with, each from a brand role or Prism step
+  dist/quality-tokens.css    every name Bastion's Quality page draws with, each from a brand role or Prism step
 
 Every export carries the Prism (28 steps, light and navy) and the 35 live roles. The 7 deprecated night names and
 the 12 old aliases stay in dist/tokens.css only, for the consumers that still read them; new code never needs them.
@@ -24,7 +24,7 @@ FIGMA_BASE = "Colorado Startups"  # the Figma collection the base file is import
 FIGMA_REGION = "Region"
 REM_PX = 16  # Figma takes px only; rem is read at the browser default
 
-# The names Git Crafter's Quality and Process pages draw with, read from SoulCraft-Org/git-crafter at tag v7.2.0 on
+# The names Bastion's Quality and Process pages draw with, read from SoulCraft-Org/bastion at tag v7.2.0 on
 # 2026-11-28: quality/render/page.css, page-figures.css and icons.mjs; pages/site.css and site-tabs.css. Its
 # quality/render/tokens.css defines these and more; dist/quality-tokens.css defines every one of them.
 QUALITY_DRAWS = (

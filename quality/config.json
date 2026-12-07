@@ -1,5 +1,5 @@
 {
- "comment": "The brand repo's Quality, Speed and Consumption config, copied from Colorado-Startups/coloradostartups.org quality/config.json at b8d3a92 (Git Crafter v7.0.0 templates): all 13 tabs, the brand's own color tab (unit U03: quality/targets/color.json, quality/ideals/color.json, quality/collectors/color.mjs) and the six Claudius tabs, as [id, Name] pairs. Engine Git Crafter v7.2.0 (pages.yml); the pack is Claudius v1.5.0, pinned by full SHA (decision 33). Keys: Git Crafter quality/CONFIG.md.",
+ "comment": "The brand repo's Quality, Speed and Consumption config, copied from Colorado-Startups/website quality/config.json at b8d3a92 (Bastion v7.0.0 templates): all 13 tabs, the brand's own color tab (unit U03: quality/targets/color.json, quality/ideals/color.json, quality/collectors/color.mjs) and the six Tekton tabs, as [id, Name] pairs. Engine Bastion v7.2.0 (pages.yml); the pack is Tekton, pinned by full SHA (decision 33). Keys: Bastion quality/CONFIG.md.",
  "tabs": [
   "code",
   "documentation",
@@ -45,6 +45,6 @@
  ],
  "web": true,
  "packs": [
-  "Colorado-Startups/claudius@a6f07b1b6987e29e37169682fd46f5714b77608a"
+  "SoulCraft-Org/tekton@a6f07b1b6987e29e37169682fd46f5714b77608a"
  ]
 }

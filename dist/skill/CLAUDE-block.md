@@ -9,7 +9,7 @@ The brand has one source, [Colorado-Startups/brand](https://github.com/Colorado-
 | The land of light | Colorado is the land of light. Navy `#001970` is the darkest color anywhere: no black, no near-black, no pure grey, light grounds only, no dark mode |
 | Test colors | From this repo's root, with Colorado-Startups/brand checked out at the tag this repo pins: `python3 -I <brand checkout>/tools/check_ink.py --dir . --block` |
 | Words | No em dashes or spaced en dashes. Humor lands the point and never mocks the brand or a member. No franchise name in a shipped file: `python3 -I <brand checkout>/tools/franchise_gate.py --dir .` |
-| Images | FIBO 2.0 stills, LTX-V 2.5 video, Meshy 3D, Rive animation; nothing else draws an image |
+| Images | FIBO 2.0, Apache-2.0 Qwen-Image-Edit, or Gemini Image Generation stills, LTX-V 2.5 video, Meshy 3D, Rive |
 | Partners | A partner's logo as sent, the one place black may appear. Region sites carry "Built jointly by Colorado Startups and Colorado Compute." |
 | The skill | Every rule with its hex values is the `colorado-startups-brand` skill. Install it with `/plugin marketplace add Colorado-Startups/brand`, then `/plugin install colorado-startups-brand@colorado-startups-brand`; on Claude Code 2.1.275 or later, `/plugin install colorado-startups-brand --marketplace Colorado-Startups/brand` does both. Or commit the settings below |
 

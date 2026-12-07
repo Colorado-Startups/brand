@@ -4,15 +4,15 @@ Part 1 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
 ## The idea
 
-Colorado is the land of light, and light makes color (decision 77). Every image paints a real Colorado place in that light, as a bright, hand-painted video-game world (decision 43). Magic transforms it: the landmark blends two named worlds, and the place's own people fill it (decision 44). Paul's goal: people in Colorado Startups "have fun and feel like they're in a video game" (decision 43).
+Colorado is the land of light, and light makes color (decision 77). Every image paints a real Colorado place in welcoming morning daylight under the **Solarpunk Frontier** look (decision 100): real recognizable Colorado landmarks first, clean sandstone, honey-timber, and solar-glass innovation architecture second, and real-world strategy-game clarity inspired by Warcraft III, StarCraft II, and Civilization VI layered on top while scaling back pure medieval fantasy. Paul's goal: people understand Colorado Startups clearly while feeling real-world strategy game mechanics built on top.
 
 | Order | What | Source |
 |---|---|---|
-| 1 | The real place: epic, still recognisable, in light | Decisions 43 and 44; plan section 7 |
-| 2 | Its community: its people, everywhere in the frame | Decision 44 |
-| 3 | The theme's creatures as accents, and each region's creature as its crest | Decisions 44 and 72 |
+| 1 | The real Colorado landmark: recognizable, welcoming, in morning light | Decisions 43 and 100 |
+| 2 | Colorado technology and founders: sandstone, timber, and solar-glass campuses with builders on paths | Decision 100 |
+| 3 | Real-world strategy mechanics: subtle photonic/energy arcs, territory clarity, and each region's crest as its mark | Decisions 72 and 100 |
 
-Stills are FIBO 2.0, video is LTX-V 2.5, 3D is Meshy and animation is Rive (decision 73). Every card shows only its name, composited after the render in Aileron. There is no tagline and no text chip on the image (decision 46).
+Maintainer stills are FIBO 2.0, video is LTX-V 2.5, 3D is Meshy and animation is Rive (decision 73); external contributor stills use Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100) or Gemini Image Generation (decision 101). Every card shows only its name, composited after the render in Aileron. There is no tagline and no text chip on the image (decision 46).
 
 ## What changed from v5
 

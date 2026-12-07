@@ -52,7 +52,7 @@ run python3 -I tools/build_guide_data.py --check
 # The brand skill, its CLAUDE.md block and its plugin (decision 87) match data/ and dist/. Also needs PyYAML: exit 3 is a note.
 run python3 -I tools/build_skill.py --self-test
 run python3 -I tools/build_skill.py --check
-# The templates (decision 96). The QR encoder's self-test needs nothing; build.py's needs Pillow and PyYAML, and
+# The templates (decision 102). The QR encoder's self-test needs nothing; build.py's needs Pillow and PyYAML, and
 # without them exits 3, a note. The rebuild-and-diff of dist/templates/ runs in the cloud:
 # gh workflow run cloud-test.yml --ref <branch> -f script=templates
 run python3 -I templates/qr.py --self-test

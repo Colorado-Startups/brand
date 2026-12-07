@@ -1,5 +1,5 @@
 {
- "comment": "Vendored from Colorado-Startups/coloradostartups.org 04_tools/cs_site_rules.json rule franchise-name at b8d3a92d991f0a0011611021784963281492d8db (decision 33). tools/franchise_gate.py runs it over files that ship. Edit there, then recopy.",
+ "comment": "Vendored from Colorado-Startups/website 04_tools/cs_site_rules.json rule franchise-name at b8d3a92d991f0a0011611021784963281492d8db (decision 33). tools/franchise_gate.py runs it over files that ship. Edit there, then recopy.",
  "rule": {
   "id": "franchise-name",
   "severity": "FAIL",

@@ -5,6 +5,7 @@
     "rendered-audit": {
       "$comment": "Unit U14: the built site's computed colors and screenshots, judged by tools/check_ink.py. Self-test first",
       "cwd": "tools/render-audit",
+      "pip": ["tools/requirements.txt"],
       "before": [
         ["npm", "ci", "--no-audit", "--no-fund"],
         ["npx", "playwright", "install", "--with-deps", "chromium"],
@@ -43,7 +44,7 @@
       "timeout": 5
     },
     "templates": {
-      "$comment": "Unit U26 (decision 96): rebuild dist/templates/ in memory with templates/build.py and diff it with the committed files: pixels, XMP, density and text. Self-tests first",
+      "$comment": "Unit U26 (decision 102): rebuild dist/templates/ in memory with templates/build.py and diff it with the committed files: pixels, XMP, density and text. Self-tests first",
       "pip": ["tools/requirements.txt"],
       "before": [
         ["python3", "-I", "templates/qr.py", "--self-test"],

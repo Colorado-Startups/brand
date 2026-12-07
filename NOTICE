@@ -8,12 +8,12 @@ LICENSING.md lists the exceptions: third-party files under their owners' licence
 the 2014 shield and the logo and crest files drawn from it, which keep their earlier terms.
 
 The ai_tells and hedges patterns in data/words.yaml, and the workflow, quality and
-process templates in .github/ and quality/, come from Git Crafter
-(https://github.com/SoulCraft-Org/git-crafter), licensed under the Apache License,
+process templates in .github/ and quality/, come from Bastion
+(https://github.com/SoulCraft-Org/bastion), licensed under the Apache License,
 Version 2.0. Each copied file names its source commit in its header.
-Git Crafter: Copyright 2026 The Git Crafter Authors. Published by SoulCraft.
+Bastion: Copyright 2026 The Bastion Authors. Published by SoulCraft.
 
-Files in tools/vendor/ come from Colorado-Startups/coloradostartups.org at the
+Files in tools/vendor/ come from Colorado-Startups/website at the
 commit named in each file's header.
 
 The influences named in art/ and data/ (World of Warcraft, The Lord of the Rings,

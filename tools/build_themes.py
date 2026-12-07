@@ -190,6 +190,9 @@ def chart_theme(cx, doc):
     n, ring = len(series), doc["ring_max"]
     if not 2 <= ring <= n:
         raise SystemExit(f"build_themes: chart_theme ring_max {ring} must be 2 to {n}")
+    sep_floor = max(cx.B.SEPARATION_FLOOR, cx.m["doc"]["separation_check"]["minimum"])
+    if doc["minimum"] < sep_floor:
+        raise SystemExit(f"build_themes: chart_theme minimum {doc['minimum']} is under the brand floor {sep_floor:.3f}")
     want = {f"{i}/{i + 1}" for i in range(1, n)} | {f"{ring}/1"}
     if set(doc["neighbors"]) != want:
         raise SystemExit(f"build_themes: chart_theme neighbors must record each pair once: {sorted(want)}")
@@ -392,6 +395,7 @@ def self_test(m, B):
         ("a chart hue twice", lambda d: chart(d)["series"][2].update(step="aspen-gold.mark"), "repeats"),
         ("a chart pattern twice", lambda d: chart(d)["series"][2].update(pattern="solid"), "repeats"),
         ("chart neighbors too close", lambda d: chart(d).update(minimum=0.2), "is under 0.2"),
+        ("chart minimum lowered under floor", lambda d: chart(d).update(minimum=0.05), "under the brand floor"),
         ("a chart record that drifted", lambda d: chart(d)["neighbors"]["1/2"].update(grayscale=0.5), "recorded"),
         ("a missing ring pair", lambda d: chart(d)["neighbors"].pop(f"{chart(d)['ring_max']}/1"), "each pair once"),
         ("a chart series out of the band", lambda d: (chart(d)["series"][1].update(step="hanging-lake.ink"),
