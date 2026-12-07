@@ -49,7 +49,7 @@ done:
   - {id: place-boulder, what: "Boulder: the Flatirons as an elven city with a great tree, dragons and hippogryphs", entry: painted, seed: 51, output: dist/places/boulder.jpg, decision: 45}
   - {id: place-golden, what: "Golden: Table Mountain as a dwarven kingdom's gate, with a stone wyrm and steam tank drills", entry: painted, seed: 51, output: dist/places/golden.jpg, decision: 45}
   - {id: place-denver, what: "Denver, Solarpunk Frontier: the skyline under the Front Range behind a sandstone and solar-glass campus with a light rail; seeds 7 and 13, A is 13", entry: solarpunk_fibo, calls: 2, output: dist/places/denver.jpg, decision: 110}
-  - {id: place-springs, what: "Colorado Springs: Pikes Peak with a dwarven aerie, gryphons and gyrocopters", entry: painted, seed: 51, output: dist/places/springs.jpg, decision: 45}
+  - {id: place-springs, what: "Colorado Springs, Solarpunk Frontier: Cheyenne Mountain above an aerospace and space-science campus; seeds 7 and 13, A is 7", entry: solarpunk_fibo, calls: 2, output: dist/places/springs.jpg, decision: 110}
   - {id: place-fortcollins, what: "Fort Collins, Solarpunk Frontier: Poudre Canyon above a riverside clean-energy campus; seeds 7 and 13, A is 7", entry: solarpunk_fibo, calls: 2, output: dist/places/fortcollins.jpg, decision: 110}
   - {id: place-denver-styleref, what: "Denver with the Golden painting as a style reference (<image_2>): rejected, it copied Golden's mesas", entry: solarpunk_fibo --ref golden, calls: 1, output: none, decision: 110}
   # Social cards: the art with the name composited after (decisions 37 and 46).

@@ -697,11 +697,10 @@ place_art:
   - file: places/springs.jpg
     town: Colorado Springs
     region: Space Peak
-    caption: Pikes Peak's rock spires as tower aeries, with gyrocopters and a griffin
-    credit: Photo by Huttarl, CC BY 2.5, edited
-    people: wild, tattooed dwarves of the high aeries
-    creature: griffins with golden-eagle heads
-    mount: dwarven gyrocopters
+    caption: Cheyenne Mountain above a sunlit aerospace and space-science campus in sandstone and solar glass, with an observatory dome, satellite dishes, an electric glider and photonic energy arcs
+    credit: CC0 photo by Thomson200, edited
+    people: aerospace founders, engineers and builders
+    mount: electric glider
   - file: places/fortcollins.jpg
     town: Fort Collins
     region: Fusion Canyon

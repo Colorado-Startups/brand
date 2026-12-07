@@ -65,7 +65,7 @@ Pikes Peak is Tava, Tavá Kaa-vi to the Ute: the first peak the dawn reaches (`d
 | Shown only as the subject | A sacred place appears when the page or post is about that place, named by its Ute name beside its English one: "Tava (Pikes Peak)" |
 | Never a backdrop | Not behind text, not a texture, not a crop inside a layout, not a hero image for something else |
 | Never in a mark | No peak in the griffin crest (decision 84); no sacred place in any crest, seal, icon or lockup |
-| Never repainted | New art never builds on, carves into, perches on or lights a sacred place with magic. The five city paintings keep their designs (decision 71); their redesign pass takes up this rule |
+| Never repainted | New art never builds on, carves into, perches on or lights a sacred place with magic. The Solarpunk pass took up this rule: Colorado Springs now shows Cheyenne Mountain, never Tava (decision 110) |
 | Exact as photographed | If a sacred place falls in frame of another subject's photo, it stays exactly as taken |
 
 ## Shot list per region

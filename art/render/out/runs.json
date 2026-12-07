@@ -152,5 +152,7 @@
 {"card": "denver", "seed": 7, "mode": "city-solar", "photo": "denver-skyline-usfws-pd.jpg", "attribution_status": 200, "attribution": "d4982c81a78c4f3597d76c634fbc861b", "seconds": {"vgl": 6.8, "space": 27.0}},
 {"card": "denver", "seed": 13, "mode": "city-solar", "photo": "denver-skyline-usfws-pd.jpg", "attribution_status": 200, "attribution": "622064628ad04d6a83ca098c97bd85c2", "seconds": {"vgl": 7.6, "space": 11.4}},
 {"card": "fortcollins", "seed": 7, "mode": "city-solar", "photo": "poudre-canyon-greyrock-ccby.jpg", "attribution_status": 200, "attribution": "e3d5c5d2a50f439d83951004d6870bba", "seconds": {"vgl": 7.2, "space": 28.5}},
-{"card": "fortcollins", "seed": 13, "mode": "city-solar", "photo": "poudre-canyon-greyrock-ccby.jpg", "attribution_status": 200, "attribution": "8f0869c3f3c74fc68f9c05dfa9fcec9d", "seconds": {"vgl": 7.4, "space": 12.6}}
+{"card": "fortcollins", "seed": 13, "mode": "city-solar", "photo": "poudre-canyon-greyrock-ccby.jpg", "attribution_status": 200, "attribution": "8f0869c3f3c74fc68f9c05dfa9fcec9d", "seconds": {"vgl": 7.4, "space": 12.6}},
+{"card": "springs", "seed": 7, "mode": "city-solar", "photo": "cheyenne-mountain-cc0.jpg", "attribution_status": 200, "attribution": "7ca7f450609645e08b5644ca83c92c4e", "seconds": {"vgl": 7.3, "space": 11.7}},
+{"card": "springs", "seed": 13, "mode": "city-solar", "photo": "cheyenne-mountain-cc0.jpg", "attribution_status": 200, "attribution": "acd71bacca0b4992915f9ad78b057277", "seconds": {"vgl": 5.7, "space": 12.6}}
 ]

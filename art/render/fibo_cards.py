@@ -981,7 +981,7 @@ SOLARPUNK_CITIES = {  # photo in art/render/src/, crop as fractions, then the pl
                "modern Colorado innovation campus: low glass-and-sandstone halls with curved solar-glass roofs and green "
                "rooftop gardens, honey-timber pergolas, a sleek electric light-rail train on a slender arched viaduct, "
                "prairie grass, wildflowers and a clear canal."),
-    "springs": ("cheyenne-mountain-cc0.jpg", (0.0, 0.08, 1.0, 0.75),
+    "springs": ("cheyenne-mountain-cc0.jpg", (0.0, 0.1, 1.0, 0.85),
                 "Keep Cheyenne Mountain's broad forested summit ridge exactly in its shape and place across the "
                 "background, with its top clear under a few soft white clouds, and add no other peak. Remove the street, "
                 "traffic lights, power lines, poles, cars and every sign. In their place build a welcoming modern "
@@ -1079,7 +1079,7 @@ PHOTO_CREDIT = {  # rides in csart:Source; CC BY 2.0 and 2.5 4(b) allow credit "
     "boulder": "public-domain photo by Jimbo Herndan",
     "golden": "photo by James St. John, CC BY 2.0",
     "denver": "photo by Rich Keen / DPRA for USFWS Mountain-Prairie, CC BY 2.0",
-    "springs": "photo by Huttarl, CC BY 2.5",
+    "springs": "CC0 photo by Thomson200",  # Cheyenne Mountain (decision 110); the Pikes Peak photo by Huttarl, CC BY 2.5, is no longer used
     "fortcollins": "photo by Charles Willgren, CC BY 2.0",
 }
 
