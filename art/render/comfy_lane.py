@@ -60,12 +60,13 @@ def _comfy(*args, timeout=120):
 
 
 def go():
-    """SystemExit unless the guard answers go (exit 1). Paused (0), unknown (2) and no answer all stop the lane."""
+    """SystemExit unless the guard answers go: exit 1 and its go line. Paused (0), unknown (2), no answer, and an
+    exit 1 without the go line (Python's own crash code, from a broken copy) all stop the lane."""
     try:
         p = subprocess.run([GUARD, "check", "comfy-cloud"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=75)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise SystemExit(f"comfy lane: no answer from {GUARD} ({type(e).__name__}); the lane stays shut")
-    if p.returncode != 1:
+    if p.returncode != 1 or not p.stdout.startswith("usage-guard: comfy-cloud go:"):
         raise SystemExit(f"comfy lane: stopped by the guard, exit {p.returncode}: {(p.stdout + p.stderr).strip()[-300:]}")
 
 
@@ -76,8 +77,18 @@ def balance():
     return credits
 
 
+def _cancel(pid):
+    """Stop a cloud job this lane no longer waits for, so it spends nothing more. Says what happened."""
+    try:
+        _comfy("jobs", "cancel", pid, "--where", "cloud", timeout=60)
+        return "cancelled"
+    except SystemExit as e:
+        return f"cancel failed, run `comfy jobs cancel {pid} --where cloud` ({e})"
+
+
 def run(graph, uploads=None):
-    """Run graph on Comfy Cloud. uploads maps a LoadImage node id to a local file. Returns ([(name, bytes)], info)."""
+    """Run graph on Comfy Cloud. uploads maps a LoadImage node id to a local file. Returns ([(name, bytes)], info).
+    It submits, keeps the prompt_id, then waits; a wait that times out, fails or is interrupted cancels the job."""
     check(graph)
     go()
     before = balance()
@@ -88,18 +99,32 @@ def run(graph, uploads=None):
         wf = pathlib.Path(tmp) / "graph.json"
         wf.write_text(json.dumps(graph))
         t0 = time.monotonic()
+        pid, status = None, "not submitted"
         try:
-            data = _comfy("run", "--where", "cloud", "--workflow", str(wf), "--wait", "--no-notify", "--timeout", "900", timeout=1800)
-        finally:
+            pid = _comfy("run", "--where", "cloud", "--workflow", str(wf), "--no-notify", "--no-watch", timeout=300).get("prompt_id")
+            if not isinstance(pid, str) or not pid:
+                raise SystemExit("comfy lane: comfy run gave no prompt_id; check `comfy jobs ls --where cloud`")
+            status = "not confirmed done"
+            print(f"comfy lane: queued {pid}")
+            rows = _comfy("jobs", "wait", pid, "--where", "cloud", "--poll-interval", "10", "--timeout", "1500", timeout=1600).get("jobs")
+            status = (rows or [{}])[0].get("status", "unknown")
+        finally:  # runs on success, failure, timeout and Ctrl-C alike
             secs = round(time.monotonic() - t0, 1)
-            after = balance()  # read even when the run fails
-            print(f"comfy lane: credits {before} -> {after} ({before - after} used), {secs} s")
-        if data.get("status") != "completed":
-            raise SystemExit(f"comfy lane: run ended {data.get('status')}")
-        got = _comfy("download", data["prompt_id"], "--where", "cloud", "-o", tmp + "/out", timeout=600)["files"]
+            if pid and status != "completed":
+                print(f"comfy lane: {pid} ended {status}: {_cancel(pid)}")
+            try:
+                after = balance()
+            except SystemExit as e:
+                after = None
+                print(f"comfy lane: no balance after the run ({e}); read `comfy cloud status` by hand")
+            used = before - after if after is not None else None
+            print(f"comfy lane: credits {before} -> {after} ({used} used), {secs} s, prompt {pid}")
+        if status != "completed":
+            raise SystemExit(f"comfy lane: run {pid} ended {status}")
+        got = _comfy("download", pid, "--where", "cloud", "-o", tmp + "/out", timeout=600)["files"]
         files = [(pathlib.Path(f["path"]).name, pathlib.Path(f["path"]).read_bytes()) for f in got]
-    return files, {"lane": "comfy", "prompt_id": data["prompt_id"], "credits_before": before, "credits_after": after,
-                   "credits_used": before - after, "seconds": secs}
+    return files, {"lane": "comfy", "prompt_id": pid, "credits_before": before, "credits_after": after,
+                   "credits_used": used, "seconds": secs}
 
 
 def fibo_graph(prompt, negative, seed, size, steps, cfg, images=()):
@@ -122,15 +147,22 @@ def fibo_graph(prompt, negative, seed, size, steps, cfg, images=()):
 
 
 def fibo(space, prompt, negative, seed, size, steps, cfg, images=()):
-    """One FIBO 2.0 image on Comfy, attributed on our Space. Returns (png bytes, attribution status, attribution, info)."""
+    """One FIBO 2.0 image on Comfy, attributed on our Space. Returns (png bytes, attribution status, attribution, info).
+    The Space must offer /attribute before any spend, and the paid PNG is saved to out/ before attribution runs."""
     from gradio_client import handle_file
+    if "/attribute" not in space.view_api(print_info=False, return_format="dict").get("named_endpoints", {}):
+        raise SystemExit("comfy lane: refused before any spend: the Space has no /attribute; redeploy it from main")
     files, info = run(fibo_graph(prompt, negative, seed, size, steps, cfg, images), {f"1{i}": p for i, p in enumerate(images, 1)})
     pngs = [b for n, b in files if n.endswith(".png")]
     if not pngs:
-        raise SystemExit(f"comfy lane: no PNG among {[n for n, _ in files]}")
-    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as f:
-        f.write(pngs[0])
-    png, status, attribution = space.predict(handle_file(f.name), api_name="/attribute")  # CPU on our Space: no quota
+        raise SystemExit(f"comfy lane: run {info['prompt_id']} gave no PNG among {[n for n, _ in files]}")
+    kept = HERE / "out" / f"comfy-{info['prompt_id']}.png"  # out/ is gitignored
+    kept.parent.mkdir(exist_ok=True)
+    kept.write_bytes(pngs[0])
+    try:
+        png, status, attribution = space.predict(handle_file(str(kept)), api_name="/attribute")  # CPU on our Space
+    except Exception as e:
+        raise SystemExit(f"comfy lane: attribution failed ({type(e).__name__}: {e}); the paid image is kept at {kept}")
     return pathlib.Path(png).read_bytes(), int(status), attribution, info
 
 
@@ -143,22 +175,59 @@ def ltx_graph(prompt, seed, width, height, seconds, fps):
     return g
 
 
+FAKE_COMFY = """case "$2 $3" in
+  "cloud status") echo '{"type":"envelope","ok":true,"data":{"credit_balance_credits":4188}}';;
+  "run --where") echo '{"type":"envelope","ok":true,"data":{"status":"queued","prompt_id":"p1"}}';;
+  "jobs wait") echo '{"type":"envelope","ok":false,"error":{"message":"0/1 completed, 1 timed out"}}'; exit 1;;
+  "jobs cancel") touch 'MARK'; echo '{"type":"envelope","ok":true,"data":{}}';;
+esac
+"""
+
+
 def self_test():
-    cases = [("fibo text to image", fibo_graph("p", "n", 1, (1440, 720), 50, 5.0), True),
-             ("fibo edit with a reference", fibo_graph("p", "", 1, (1024, 1024), 4, 1.0, ["a", "b"]), True),
-             ("ltx pinned graph", ltx_graph("p", 1, 1280, 640, 5, 24), True),
-             ("partner node", {"1": {"class_type": "BriaImageEditNode", "inputs": {}}}, False),
-             ("int8 weights", {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "fibo2_dev_int8_convrot.safetensors"}}}, False)]
+    """The allowlist, the guard's go test and the cancel on a lost wait, against fake comfy and guard scripts."""
+    global COMFY, GUARD
     failed = 0
-    for name, graph, want in cases:
+
+    def case(name, fn, want):
+        nonlocal failed
         try:
-            check(graph); ok = want
+            fn(); ok = want
         except SystemExit:
             ok = not want
         failed += not ok
         print("ok  " if ok else "FAIL", name)
-    edit = cases[1][1]["4"]["inputs"]
+
+    graphs = [("fibo text to image", fibo_graph("p", "n", 1, (1440, 720), 50, 5.0), True),
+              ("fibo edit with a reference", fibo_graph("p", "", 1, (1024, 1024), 4, 1.0, ["a", "b"]), True),
+              ("ltx pinned graph", ltx_graph("p", 1, 1280, 640, 5, 24), True),
+              ("partner node", {"1": {"class_type": "BriaImageEditNode", "inputs": {}}}, False),
+              ("int8 weights", {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "fibo2_dev_int8_convrot.safetensors"}}}, False)]
+    for name, graph, want in graphs:
+        case(name, lambda: check(graph), want)
+    edit = graphs[1][1]["4"]["inputs"]
     failed += not (edit["images.image_2"] == ["12", 0] and edit["vae"] == ["3", 0])
+    saved = COMFY, GUARD
+    with tempfile.TemporaryDirectory() as tmp:
+        def sh(name, body):
+            p = pathlib.Path(tmp) / name
+            p.write_text("#!/bin/sh\n" + body + "\n")
+            p.chmod(0o755)
+            return str(p)
+        mark = pathlib.Path(tmp) / "cancelled"
+        go_line = "echo 'usage-guard: comfy-cloud go: 4188 credits, stop 210'; exit 1"
+        try:
+            COMFY = sh("comfy", FAKE_COMFY.replace("MARK", str(mark)))
+            for name, body, want in (("guard go", go_line, True), ("guard crash, exit 1", "echo Traceback >&2; exit 1", False),
+                                     ("guard paused", "echo 'usage-guard: comfy-cloud paused'; exit 0", False)):
+                GUARD = sh(name.replace(" ", "-").replace(",", ""), body)
+                case(name, go, want)
+            GUARD = sh("guard-go", go_line)
+            case("lost wait stops the run", lambda: run(fibo_graph("p", "", 1, (64, 64), 1, 1.0)), False)
+            failed += not mark.exists()
+            print("ok  " if mark.exists() else "FAIL", "lost wait cancels the job")
+        finally:
+            COMFY, GUARD = saved
     print("comfy_lane self-test:", "all passed" if not failed else f"{failed} failed")
     return 1 if failed else 0
 
