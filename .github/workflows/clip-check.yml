@@ -1,0 +1,36 @@
+name: clip-check
+
+# The frame check on every pull request that changes a clip or the tools that test one (decision 93, issue #107). It
+# runs the `clip-check` entry of .github/cloud-test.json, `python3 -I tools/grade_clips.py --check`, on a hosted runner
+# through the shared cloud-test workflow: every frame of every file in dist/clips/, decoded as BT.709 and as BT.601,
+# and a file not tagged BT.709 fails. ffmpeg runs only there, never on the Mac (rules/compute.md, decision 61).
+#
+# On a pull request the shared workflow reads the allowlist from the merge commit and tests that commit. ADVISORY in
+# the ruleset, which requires only `ci / ci-ok`: a path-filtered check reports nothing on other pull requests, so it
+# cannot be required. The merging skill waits for every check on the head commit, so a red run still stops the merge.
+# To run it on any branch: gh workflow run cloud-test.yml --ref <branch> -f script=clip-check
+on:
+  pull_request:
+    paths:
+      - dist/clips/**
+      - tools/grade_clips.py
+      - tools/check_ink.py
+      - tools/navy_point.py
+      - tools/requirements.txt
+      - .github/workflows/clip-check.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clip-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clip-check:
+    uses: Colorado-Startups/.github/.github/workflows/cloud-test.yml@3237ce8e8c0ec337123fd2d4a0d17476caf887b1 # Colorado-Startups/.github main, PR #4's squash merge (2026-11-02), as cloud-test.yml pins it
+    with:
+      script: clip-check
+      # The entry installs tools/requirements.txt, so the shared workflow needs a python; pinned to the patch, as in
+      # ci.yml and cloud-test.yml (issue #107).
+      python: "3.15.2"

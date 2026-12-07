@@ -8,12 +8,15 @@ R is uv run --no-project --with gradio_client==2.7.2 python3:
   R art/render/ltx_clips.py cinemagraph fusion --seed 11     one GPU call on our own Space with the Cinemagraph LoRA (decision 62)
   R art/render/ltx_clips.py frames photonics --seed 11        contact sheet, picked frames, brightness and change
   R art/render/ltx_clips.py export photonics --seed 11        loop, WebM and MP4 with no audio -> dist/clips/
+The seven crest loops (decision 93) take the cinemagraph step on a still made here, the crest on its white ground,
+so R also needs --with Pillow==13.0.0 for them; their frames step ends with the frame check that decides a retry.
 frames and export run ffmpeg on the clip Space paul-co-startups/brand-clips (art/render/clip-space/, free CPU tier),
-because the deny rules keep ffmpeg off the Mac (rules/compute.md).
+because the deny rules keep ffmpeg off the Mac (rules/compute.md). export writes each file's bytes and sha256 only;
+tools/grade_clips.py --records fills in the rest from the graded files, which are the ones that ship (decision 99).
 The Space has no first-and-last-frame mode and stops at 5 s (121 frames), so export makes the loop: it dissolves the
 clip's last second into its first. The loop opens 1 s after the painting, so the painting still works as the poster.
 """
-import argparse, datetime, hashlib, json, pathlib, shutil, subprocess
+import argparse, datetime, hashlib, json, pathlib, shutil
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -30,6 +33,7 @@ FRAMES = int(SECONDS * FPS) // 8 * 8 + 1  # 121, the Space's own snap to the 8k+
 FADE = 24  # frames crossfaded at the seam: 1 s
 CINE_STRENGTH = 1.1  # the LoRA card's sweet spot is 1.0 to 1.2
 LABEL = "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)"
+CREST_LABEL = "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)"
 
 # One present-tense paragraph each (art/motion.md rule 8): what moves, how, and what the camera does. Places are named
 # in the generic words of dist/README.md; the painting already carries the look.
@@ -78,6 +82,88 @@ CINE = {
              "everything else stays perfectly still, seamless natural loop",
 }
 
+# The seven crest loops (decision 93): one Cinemagraph call each on our own Space, the camera locked and the crest frozen,
+# with only light, a star, a cloud, flames or a mane alive. The still is the shipped crest on white, the ground it was
+# rendered and keyed on (decisions 88, 89, 107), at 768 x 768: square like the crest, sides divisible by 64, and fewer
+# pixels than the 1280 x 640 painting loops, so the call stays inside the Space's 150 s GPU slot. Seed 12 at strength 1.4
+# is the setting that held the camera and the creatures in decision 62; 1.1 pushed the camera in. One render a crest,
+# no second seed (Paul, 2026-12-07); a retry only when the frame check below fails.
+CREST_SIDE, CREST_GROUND, CREST_SEED, CREST_STRENGTH = 768, (255, 255, 255), 12, 1.4
+CREST_FRAME = ("CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, the whole picture is a "
+               "frozen still image of {what}{ref}, centered on a plain white background. The shield, its thick gold rim and "
+               "the two great gold wings stay completely still. {moves} Everything else stays perfectly still, seamless "
+               "natural loop")
+GLEAM = "a soft, slow gleam of light slides along the gold rim, never flashing"
+# Each names its references (decision 70) in `ref`, which goes to the model only: dist/ carries no franchise name
+# (tools/franchise_gate.py), so a record keeps the prompt without it and points here.
+CRESTS = {
+    "crest-master": {
+        "still": "dist/logo/emblem-1024.png", "name": "Colorado Startups, the master crest (decision 88)",
+        "what": "a winged gold crest: a deep blue shield with a round purple C and small snowy blue peaks",
+        "ref": "World of Warcraft's faction crests, like the Crest of the Alliance",
+        "moves": f"Only {GLEAM}, and the snow on the small peaks glints gently."},
+    "crest-photon-mountain": {
+        "still": "dist/crests/photon-mountain-1024.png", "name": "Photon Mountain's crest, the white dragon (decision 89)",
+        "what": "a winged gold crest: the head of a white dragon with curled ram horns on a gold field with rays of light",
+        "ref": "the Light Fury of How to Train Your Dragon: The Hidden World, painted like World of Warcraft's dragons",
+        "moves": f"The dragon's head does not move. Only the rays of light behind it slowly brighten and soften, and {GLEAM}."},
+    "crest-fusion-canyon": {
+        "still": "dist/crests/fusion-canyon-1024.png", "name": "Fusion Canyon's crest, the phoenix (decision 89)",
+        "what": "a winged gold crest: an orange and gold phoenix with spread wings on a pale peach field",
+        "ref": "Al'ar, the phoenix of World of Warcraft's Tempest Keep",
+        "moves": "The phoenix keeps its pose and its wings stay spread. Only the flame feathers of its wings and tail "
+                 "flicker gently like fire, and the white-gold star in its chest glows softly."},
+    "crest-space-peak": {
+        "still": "dist/crests/space-peak-1024.png", "name": "Space Peak's crest, the griffin (decision 89)",
+        "what": "a winged gold crest: a golden griffin rampant under one white star on a sky-blue field",
+        "ref": "the Wildhammer gryphons of World of Warcraft's Aerie Peak",
+        "moves": f"The griffin does not move. Only the small white star above it twinkles softly, and {GLEAM}."},
+    "crest-outdoor-mesa": {
+        "still": "dist/crests/outdoor-mesa-1024.png", "name": "Outdoor Mesa's crest, the sky brachiosaur (decision 107)",
+        "what": "a winged gold crest: a long-necked brachiosaur on a green field, a small white cloud beside its head",
+        "ref": "the Brachiosaurus of Jurassic Park, painted like the dinosaurs of World of Warcraft's Un'Goro Crater",
+        "moves": f"The dinosaur does not move. Only the small white cloud billows gently in place, and {GLEAM}."},
+    "crest-aerospace-ridge": {
+        "still": "dist/crests/aerospace-ridge-1024.png", "name": "Aerospace Ridge's crest, the pegasus (decision 107)",
+        "what": "a winged gold crest: a white winged horse leaping on a coral field",
+        "ref": "Pegasus of Disney's Hercules, painted like World of Warcraft's winged mounts",
+        "moves": "The horse holds its leap and its wings stay still. Only its golden mane and tail stir gently in a light "
+                 f"breeze, and {GLEAM}."},
+    "crest-bioscience-basin": {
+        "still": "dist/crests/bioscience-basin-1024.png", "name": "Bioscience Basin's crest, the dawn unicorn (decision 107)",
+        "what": "a winged gold crest: a rearing white unicorn with a pink mane on a deep teal field",
+        "ref": "the Last Unicorn of the 1982 film, painted like World of Warcraft's creatures",
+        "moves": "The unicorn keeps its pose. Only its pink mane and tail stir gently in a light breeze, and its golden "
+                 "horn glints softly, never flashing."},
+}
+# The frame check (decision 93), read from the clip Space's sheet of every 8th frame: the camera holds when the crest's
+# box moves no edge more than CAMERA_PX (in the 768 px frame), and nothing flashes when no step in mean luma between
+# neighbouring frames passes FLASH_STEP. The painting loops shipped with steps of 0.32 to 0.74 (decisions 61, 62).
+CAMERA_PX, FLASH_STEP = 4, 2.0
+
+
+def crest_prompt(c, sent):
+    return CREST_FRAME.format(what=c["what"], ref=f", painted like {c['ref']}" if sent else "", moves=c["moves"])
+
+
+def crest_still(clip):
+    """The crest on its white ground at CREST_SIDE: composited at full size first, so no keyed edge picks up a halo."""
+    from PIL import Image
+    with Image.open(ROOT / CRESTS[clip]["still"]) as im:
+        ground = Image.new("RGBA", im.size, CREST_GROUND + (255,))
+        ground.alpha_composite(im.convert("RGBA"))
+    path = OUT / f"{clip}-still.png"
+    ground.convert("RGB").resize((CREST_SIDE, CREST_SIDE), Image.LANCZOS).save(path)
+    return path
+
+
+def job(clip):
+    """(still sent, prompt sent, prompt for the record, width, height) for a Cinemagraph call."""
+    if clip in CRESTS:
+        c = CRESTS[clip]
+        return crest_still(clip), crest_prompt(c, True), crest_prompt(c, False), CREST_SIDE, CREST_SIDE
+    return ROOT / CLIPS[clip]["still"], CINE[clip], CINE[clip], WIDTH, HEIGHT
+
 
 def sha(path):
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
@@ -116,64 +202,105 @@ def cinemagraph(clip, seed, strength=CINE_STRENGTH):
     """One GPU call on our own Space: the distilled model with the Cinemagraph LoRA, camera still, only the named parts move."""
     from gradio_client import Client, handle_file
     OUT.mkdir(parents=True, exist_ok=True)
-    c, started = CLIPS[clip], datetime.datetime.now(datetime.timezone.utc)
-    video = Client(CINE_SPACE).predict(handle_file(str(ROOT / c["still"])), CINE[clip], CINE_NEGATIVE, seed, HEIGHT, WIDTH, FRAMES,
+    c, started = {**CLIPS, **CRESTS}[clip], datetime.datetime.now(datetime.timezone.utc)
+    still, prompt, public, width, height = job(clip)
+    video = Client(CINE_SPACE).predict(handle_file(str(still)), prompt, CINE_NEGATIVE, seed, height, width, FRAMES,
                                        strength, api_name="/cinemagraph")
     path = video["video"] if isinstance(video, dict) else video
     shutil.copyfile(path, raw(clip, seed))
     secs = (datetime.datetime.now(datetime.timezone.utc) - started).total_seconds()
-    log({"clip": clip, "seed": seed, "prompt": CINE[clip], "negative": CINE_NEGATIVE, "still": c["still"],
-         "still_sha256": sha(ROOT / c["still"]), "space": CINE_SPACE, "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph",
-         "lora_strength": strength, "width": WIDTH, "height": HEIGHT, "frames": FRAMES, "wall_seconds": round(secs, 1),
-         "at": started.isoformat(timespec="seconds"), "sha256": sha(raw(clip, seed))})
+    log({"clip": clip, "seed": seed, "prompt": public, "prompt_sent": prompt, "negative": CINE_NEGATIVE, "still": c["still"],
+         "still_sha256": sha(ROOT / c["still"]), "sent_sha256": sha(still), "space": CINE_SPACE,
+         "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph", "lora_strength": strength, "width": width, "height": height,
+         "frames": FRAMES, "wall_seconds": round(secs, 1), "at": started.isoformat(timespec="seconds"),
+         "sha256": sha(raw(clip, seed))})
     print(clip, seed, f"{secs:.0f} s wall", raw(clip, seed))
 
 
-def ffprobe(path, entries):
-    return json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", entries, "-of", "json", str(path)],
-                                     check=True, capture_output=True, text=True).stdout)
+def crest_box(tile, threshold=235, min_px=3):
+    """The crest's box in one sheet tile: rows and columns holding more than min_px pixels darker than the white ground."""
+    import numpy as np
+    dark = (np.asarray(tile.convert("RGB")).min(axis=-1) < threshold)
+    rows, cols = np.nonzero(dark.sum(axis=1) > min_px)[0], np.nonzero(dark.sum(axis=0) > min_px)[0]
+    return (int(cols[0]), int(rows[0]), int(cols[-1]), int(rows[-1])) if len(rows) and len(cols) else None
+
+
+def frame_check(sheet_path, stats, side=CREST_SIDE):
+    """The retry test for a crest loop (decision 93): the camera holds and nothing flashes. The sheet tiles every 8th
+    frame (0, 8 ... 120) at 640 px wide, 4 x 4; each tile's crest box is compared with frame 0's, in the frame's pixels."""
+    from PIL import Image
+    with Image.open(sheet_path) as sheet:
+        w = sheet.width // 4
+        tiles = [sheet.crop((i % 4 * w, i // 4 * w, i % 4 * w + w, i // 4 * w + w)) for i in range(16)]
+        boxes = [crest_box(t) for t in tiles]
+    scale = side / w
+    first = boxes[0]
+    moved = [max(abs(a - b) for a, b in zip(box, first)) * scale if box and first else float("inf") for box in boxes]
+    step = stats["largest_luma_step"]
+    result = {"boxes_at_640": boxes, "edge_moved_px": round(max(moved), 1), "camera_limit_px": CAMERA_PX,
+              "largest_luma_step": step, "flash_limit": FLASH_STEP,
+              "camera_holds": max(moved) <= CAMERA_PX, "no_flash": step <= FLASH_STEP}
+    result["pass"] = result["camera_holds"] and result["no_flash"]
+    return result
 
 
 def frames(clip, seed, picks="0,60,96,120"):
     """A contact sheet of every 8th frame, picked frames at 960 px, and per-frame brightness and change (for flashes),
-    made on the clip Space."""
+    made on the clip Space. A crest loop then gets the frame check, logged in runs.json beside its render."""
     from gradio_client import Client, handle_file
     grid, four, stats = Client(ENCODER).predict(handle_file(str(raw(clip, seed))), picks, api_name="/sheet")
     for got, name in ((grid, "sheet"), (four, "picks")):
         shutil.copyfile(got, OUT / f"{clip}-{seed}-{name}.jpg")
     print(stats, OUT / f"{clip}-{seed}-sheet.jpg", OUT / f"{clip}-{seed}-picks.jpg")
+    if clip in CRESTS:
+        check = frame_check(OUT / f"{clip}-{seed}-sheet.jpg", json.loads(stats))
+        rows = json.loads((OUT / "runs.json").read_text())
+        for r in rows:
+            if r["clip"] == clip and r["seed"] == seed:
+                r["stats"], r["frame_check"] = json.loads(stats), check
+        (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
+        print("frame check:", "pass" if check["pass"] else "FAIL", json.dumps(check))
 
 
 def export(clip, seed, webm_crf, mp4_crf, approved, spend):
-    """Loop and encode on the clip Space, then write dist/clips/<clip>.webm, .mp4 and the provenance record."""
+    """Loop and encode on the clip Space, then write dist/clips/<clip>.webm, .mp4 and the provenance record. Each file's
+    bytes and sha256 only: no ffprobe on the Mac, and grade_clips.py --records writes the graded files' details."""
     from gradio_client import Client, handle_file
-    c, src = CLIPS[clip], raw(clip, seed)
+    crest = clip in CRESTS
+    c, src = {**CLIPS, **CRESTS}[clip], raw(clip, seed)
     run = [r for r in json.loads((OUT / "runs.json").read_text()) if r["clip"] == clip and r["seed"] == seed][-1]
+    if crest and not run.get("frame_check", {}).get("pass"):
+        raise SystemExit(f"{clip} seed {seed}: no passing frame check in runs.json; run the frames step first")
     DIST.mkdir(parents=True, exist_ok=True)
-    description = f"{c['place']}, animated from the painting in dist/places. Source photo: {c['source_photo']}."
+    if crest:
+        description = (f"{c['name']}, animated from {c['still']} on a white ground. Image-to-video of a FIBO 2.0 crest; "
+                       "no source photo.")
+    else:
+        description = f"{c['place']}, animated from the painting in dist/places. Source photo: {c['source_photo']}."
     got_webm, got_mp4, got_seam, seam = Client(ENCODER).predict(
-        handle_file(str(src)), FRAMES, FADE, FPS, webm_crf, mp4_crf, f"Colorado Startups: {clip}", LABEL, description,
-        api_name="/export")
+        handle_file(str(src)), FRAMES, FADE, FPS, webm_crf, mp4_crf, f"Colorado Startups: {clip}",
+        CREST_LABEL if crest else LABEL, description, api_name="/export")
     webm, mp4 = DIST / f"{clip}.webm", DIST / f"{clip}.mp4"
     shutil.copyfile(got_webm, webm); shutil.copyfile(got_mp4, mp4); shutil.copyfile(got_seam, OUT / f"{clip}-{seed}-seam.jpg")
-    files = {}
-    for f in (webm, mp4):
-        info = ffprobe(f, "format=duration:format_tags:stream=codec_type,width,height")
-        tags = {k.lower(): v for k, v in info["format"].get("tags", {}).items()}
-        v = next(s for s in info["streams"] if s["codec_type"] == "video")
-        files[f.name] = {"bytes": f.stat().st_size, "seconds": round(float(info["format"]["duration"]), 2),
-                         "size": f"{v['width']}x{v['height']}", "streams": [s["codec_type"] for s in info["streams"]],
-                         "comment": tags.get("comment"), "sha256": sha(f)}
-    record = {"clip": clip, "still": c["still"], "still_sha256": sha(ROOT / c["still"]), "place": c["place"],
-              "source_photo": c["source_photo"], "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
+    files = {f.name: {"bytes": f.stat().st_size, "sha256": sha(f)} for f in (webm, mp4)}
+    width, height = run.get("width", WIDTH), run.get("height", HEIGHT)
+    head = ({"clip": clip, "crest": c["name"], "still": c["still"], "still_sha256": sha(ROOT / c["still"]),
+             "ground": "#%02X%02X%02X" % CREST_GROUND, "poster": f"{c['still']} on the ground",
+             "references": "named in the prompt sent to the model and kept in art/render/ltx_clips.py CRESTS (decision 70); "
+                           "the prompt here leaves them out, as dist/ carries no franchise name"} if crest else
+            {"clip": clip, "still": c["still"], "still_sha256": sha(ROOT / c["still"]), "place": c["place"],
+             "source_photo": c["source_photo"]})
+    record = {**head, "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
               "lane": f"huggingface.co/spaces/{run['space']}, ZeroGPU on the HF PRO quota; encoded on {ENCODER} (free CPU)",
               "mode": "image-to-video" + (" with the Cinemagraph LoRA" if "lora" in run else ""), "prompt": run["prompt"],
               **({"negative": run["negative"], "lora": f"{run['lora']} at strength {run['lora_strength']}"} if "lora" in run else {}),
               "prompt_enhancer": False, "seed": seed,
-              "render": f"{WIDTH}x{HEIGHT}, {FRAMES} frames, {FPS} fps", "guidance": "1.0 (distilled, unguided)",
-              "decoder": DECODER, "loop": f"last {FADE} frames dissolved frame by frame into the first {FADE}; {FRAMES - FADE} frames",
-              "seam": json.loads(seam), "audio": "dropped", "label": LABEL, "raw_sha256": sha(src),
-              "approved": approved, "spend": spend, "files": files}
+              "render": f"{width}x{height}, {FRAMES} frames, {FPS} fps", "guidance": "1.0 (distilled, unguided)",
+              **({} if "lora" in run else {"decoder": DECODER}),
+              "loop": f"last {FADE} frames dissolved frame by frame into the first {FADE}; {FRAMES - FADE} frames",
+              "seam": json.loads(seam), **({"frame_check": run["frame_check"]} if crest else {}), "audio": "dropped",
+              "label": CREST_LABEL if crest else LABEL, "raw_sha256": sha(src), "approved": approved, "spend": spend,
+              "files": files}
     (DIST / f"{clip}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"seam": json.loads(seam), "files": files}, indent=1))
 
@@ -181,14 +308,21 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=["render", "cinemagraph", "frames", "export"])
-    p.add_argument("clip", choices=sorted(CLIPS))
-    p.add_argument("--seed", type=int, required=True)
+    p.add_argument("clip", choices=sorted(CLIPS) + sorted(CRESTS))
+    p.add_argument("--seed", type=int, default=None, help=f"required for the painting clips; a crest's is {CREST_SEED}")
     p.add_argument("--webm-crf", type=int, default=40)
     p.add_argument("--mp4-crf", type=int, default=28)
-    p.add_argument("--strength", type=float, default=CINE_STRENGTH)
+    p.add_argument("--strength", type=float, default=None, help=f"{CINE_STRENGTH}, or {CREST_STRENGTH} for a crest")
     p.add_argument("--approved", default="")
     p.add_argument("--spend", default="")
     a = p.parse_args()
+    crest = a.clip in CRESTS
+    if a.seed is None and not crest:
+        p.error("--seed is required for a painting clip")
+    a.seed = CREST_SEED if a.seed is None else a.seed
+    a.strength = (CREST_STRENGTH if crest else CINE_STRENGTH) if a.strength is None else a.strength
+    if crest and a.step == "render":
+        p.error("a crest loop takes the cinemagraph step (decision 93)")
     if a.step == "render":
         render(a.clip, a.seed)
     elif a.step == "cinemagraph":

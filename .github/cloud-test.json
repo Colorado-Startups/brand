@@ -16,7 +16,7 @@
       "timeout": 15
     },
     "grade-clips": {
-      "$comment": "Unit U13b (decision 99): the navy point on every frame of dist/clips, encoded as the export did, settled, every frame tested as shipped. ffmpeg from apt when the runner has none. The graded files and report.json come back as the artifact. Refuses a clip its record marks as graded",
+      "$comment": "Units U13b and U25 (decisions 99, 93): the navy point on every frame of a new clip, encoded as the export did but converted and tagged BT.709, settled until every frame passes decoded as BT.709 and as BT.601. A clip graded in BT.601 is converted with no second curve; one graded in BT.709 is skipped. ffmpeg from apt when the runner has none. The graded files and report.json come back as the artifact",
       "pip": ["tools/requirements.txt"],
       "before": [
         ["bash", "-c", "command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; }; ffmpeg -version | head -1"],
@@ -27,7 +27,7 @@
       "timeout": 45
     },
     "clip-check": {
-      "$comment": "The raster test on every frame of dist/clips as shipped (decision 99)",
+      "$comment": "The raster test on every frame of dist/clips as shipped, decoded as BT.709 and as BT.601; a file not tagged BT.709 fails (decisions 99, 93). Also fires on every pull request that changes a clip, through .github/workflows/clip-check.yml",
       "pip": ["tools/requirements.txt"],
       "before": [
         ["bash", "-c", "command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg; }; ffmpeg -version | head -1"]
