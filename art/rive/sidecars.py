@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The sidecar beside each Rive file (decision 117): dist/rive/<name>.json, read from what was built and measured.
 
-    python3 -I art/rive/sidecars.py <frame-check.json>
+    python3 -I art/rive/sidecars.py art/rive/frame-check.json
 
 For each art/rive/<name> project with a dist/rive/<name>.riv, it reads the scene (artboard, state machine, view model,
 provenance), the source still and its XMP label, the textures, the .riv's bytes and sha256, and that scene's results
@@ -102,7 +102,9 @@ def main(argv):
                         f"`rive art/rive/{name} --publish=local --output-dir=../../../dist/rive`",
             "frame_check": {
                 "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive "
-                       "CLI over white",
+                       "CLI over white, from the project this file is compiled from (the CLI previews projects, not "
+                       ".riv files)",
+                "results": "art/rive/frame-check.json",
                 **results[name],
             },
             "plan": "Rive Cadet, one seat at $17 a month flat (decision 64); local publishing spends no agent credits",

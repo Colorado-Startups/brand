@@ -23,6 +23,6 @@ Read 2026-11-02.
 | Autoplay | Stops within 5 s, or has a pause control; nothing flashes more than 3 times a second |
 | Reduced motion | `prefers-reduced-motion: reduce` shows the still first frame |
 | Build | Scenes live in `art/rive/<name>/`, written from shipped art by `art/rive/build.py`; `rive <dir> --verify` checks one locally in seconds; `art/rive/frame_check.py` renders every frame headless (decision 117) |
-| Account | `rive <dir> --publish=local` writes the signed `.riv` and needs Paul's `rive login`; nothing is pushed to a Rive account (decision 117) |
+| Account | `rive <dir> --publish=local` writes the `.riv` and needs Paul's `rive login`; nothing is pushed to a Rive account (decision 117) |
 | Licence | The Rive row in `art/LICENSES.md` (decision 64): Cadet plan, runtimes MIT, files kept Private |
 | Order | Keepers are restyled before any rigging (decision 64): decision 53's game-look renders are the restyle, and decision 117 rigs them |

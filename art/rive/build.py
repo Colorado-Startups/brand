@@ -7,8 +7,8 @@ bands), scales it, and writes the mesh, bones, timelines and state machine that 
 
     uv run --no-project --with pillow==13.0.0 --with numpy==2.5.5 --with scipy==1.18.1 python art/rive/build.py [name ...]
     rive art/rive/<name> --verify        # compile, no file written
-    rive art/rive/<name> --publish=local --output-dir=../../../dist/rive   # a signed .riv; needs `rive login`
-    python3 -I art/rive/sidecars.py <frame_check.py --json output>      # dist/rive/<name>.json beside each .riv
+    rive art/rive/<name> --publish=local --output-dir=../../../dist/rive   # the .riv; needs `rive login`
+    python3 -I art/rive/sidecars.py art/rive/frame-check.json            # dist/rive/<name>.json beside each .riv
 
 Each project folder holds rive.yaml, scene.rml and its texture layers. The RML is written by this script on purpose:
 its mesh, weights and keys are computed from the art, and nothing in this repo pushes to a Rive file, so no editor id
