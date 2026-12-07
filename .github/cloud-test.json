@@ -1,7 +1,7 @@
 {
   "version": 1,
   "scripts": {
-    "verify": { "run": ["bash", "tools/verify.sh"], "timeout": 5 },
+    "verify": { "$comment": "Every check. Pillow and numpy so the raster self-tests run here as in ci.yml (#177)", "pip": ["tools/requirements.txt"], "run": ["bash", "tools/verify.sh"], "timeout": 5 },
     "rendered-audit": {
       "$comment": "Unit U14: the built site's computed colors and screenshots, judged by tools/check_ink.py. Self-test first",
       "cwd": "tools/render-audit",
