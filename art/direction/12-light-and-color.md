@@ -12,7 +12,7 @@ Colorado is the land of light. Light makes color: no light, no color (decision 7
 | An object's color is the light it reflects; with no light to reflect, it looks black | A shadow is still lit, by the sky and by light bounced off its neighbors, so it keeps a color | [College Physics 26.3](https://courses.lumenlearning.com/suny-physics/chapter/26-3-color-and-color-vision/) |
 | A prism spreads white light into its spectrum; violet bends most, red least | The seven hues run in spectral order; white is the source, never one color among the others | [College Physics 25.5](https://courses.lumenlearning.com/suny-physics/chapter/25-5-dispersion-the-rainbow-and-prisms/) |
 
-Sources read 2026-11-28 for the plan (`docs/brand-update-plan.md` section 4).
+Sources read 2026-11-28 for the plan (`docs/brand-update/plan-r4.md` section 4).
 
 ## The Prism palette by hue and step
 

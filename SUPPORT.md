@@ -3,6 +3,7 @@
 From Colorado-Startups/website `SUPPORT.md` at b8d3a92 (Bastion v7.0.0).
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   Q{"What do you need?"} -->|Something breaks| B[Issues: Bug form]
   Q -->|An idea| D[Discussions: Ideas]

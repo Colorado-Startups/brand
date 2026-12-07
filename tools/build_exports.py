@@ -218,9 +218,11 @@ def figma_files(m, h):
                         else {"$type": "number", "$value": int(v[:-2]), "$description": f"Characters per line (CSS {v})"})
                     for n, v in m["type"].items()}
     out = {"figma/base.tokens.json": base}
+    n = len(doc["region_mode"])
+    count = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}.get(n, str(n))
     for region, mode in doc["region_mode"].items():
-        f = {"$description": f"Region mode {region} for Figma, DTCG 2025.10: one of four files that make the \"{FIGMA_REGION}\" "
-                             f"collection's four modes. {GENERATED}",
+        f = {"$description": f"Region mode {region} for Figma, DTCG 2025.10: one of {count} files that make the \"{FIGMA_REGION}\" "
+                             f"collection's {count} modes. {GENERATED}",
              "$extensions": {EXT: {"figma": {"collection": FIGMA_REGION, "mode": region}}}}
         for k in REGION_VARS:
             step = mode[k]
