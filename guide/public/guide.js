@@ -262,13 +262,198 @@ function words(d) {
   show();
 }
 
+// ---- Crests, regions, cities, photos, templates (unit U30, decision 115) ----
+// Every image here is found in dist/brand.json's downloads by its path, so a file that lands in dist/ shows with no
+// edit to the guide. A file not there yet shows as a dashed slot naming the unit making it.
+const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const IMG = /\.(png|jpe?g|webp)$/i;
+function shelf(d) {
+  const list = (d.downloads || []).map((f) => f.file), have = new Set(list);
+  return { has: (f) => have.has(f), first: (...c) => c.find((f) => have.has(f)) || null, find: (re) => list.filter((f) => re.test(f)) };
+}
+// The regions: an optional `regions` key wins when the builder adds one (rows with id, name, plain_label, symbol,
+// craft); until then the brand tree's region-* nodes, in their order.
+function regionsOf(d) {
+  const keyed = rowsOf(d.regions, ["list", "items"]).filter((r) => r.id && r.name)
+    .map((r) => ({ id: String(r.id).replace(/^region-/, ""), name: r.name, plain: r.plain || r.plain_label || "", symbol: r.symbol, craft: r.craft }));
+  if (keyed.length) return keyed;
+  return d.architecture.nodes.filter((n) => n.parent === "regions" && /^region-/.test(n.id))
+    .map((n) => ({ id: n.id.replace(/^region-/, ""), name: n.name, plain: n.plain }));
+}
+// The region's hues as tokens.css sets them on [data-region]; custom properties compute with var() resolved.
+function huesOf(node) {
+  const cs = getComputedStyle(node), v = (k) => cs.getPropertyValue(k).trim().toUpperCase();
+  return { fill: v("--cs-region-fill"), ink: v("--cs-region-ink"), mist: v("--cs-region-ground") };
+}
+const isHex = (h) => /^#[0-9A-F]{6}$/.test(h);
+// A dashed placeholder for a file still in work: what it is and which unit makes it.
+const slot = (what, unit, extra) => el("div", { class: "slot", "data-unit": unit }, el("b", { text: what }), el("span", { text: `In work: ${unit}` }), extra || null);
+const pic = (f, alt, w, h, cls) => el("img", { src: href(f), alt, width: w || null, height: h || null, loading: "lazy", decoding: "async", class: cls || null });
+
+// The crest family: the master crest and each region's, read at the size picked, on white or its own mist.
+const SLOTS = [
+  { what: "Seals", unit: "U22", re: /^(logo|crests|seals)\/[^/]*seal[^/]*\.(png|webp)$/i, show: "img" },
+  { what: "Icons", unit: "U22", re: /^icons\/[^/]+\.(png|webp)$/i, show: "icon" },
+  { what: "Town bands", unit: "U22", re: /^(crests|bands|towns)\/(boulder|denver|golden|fort-collins|colorado-springs)[-.][^/]*\.(png|webp)$/i, show: "img" },
+  { what: "Crest loops", unit: "U25", re: /^clips\/[^/]*crest[^/]*\.(webm|mp4)$/i, show: "video" },
+  { what: "3D crests", unit: "U24", re: /^3d\/[^/]+\.glb$/i, show: "link" },
+];
+function crestFamily(d) {
+  const s = shelf(d);
+  const master = { id: "", name: d.name, files: ["logo/emblem-512.png", "logo/emblem-1024.png"].filter(s.has) };
+  return [master, ...regionsOf(d).map((r) => ({ ...r, files: [`crests/${r.id}-512.png`, `crests/${r.id}-1024.png`].filter(s.has) }))];
+}
+function loops(files) {
+  // One player per clip name, its WebM and MP4 as sources. No autoplay: the reader starts it (decision 14).
+  const stems = [...new Set(files.map((f) => f.replace(/\.(webm|mp4)$/i, "")))];
+  return stems.map((st) => el("video", { controls: true, muted: true, loop: true, playsinline: true, preload: "metadata", width: 240, height: 240,
+    "aria-label": st.split("/").pop() }, files.filter((f) => f.startsWith(st + ".")).map((f) => el("source", { src: href(f), type: `video/${f.split(".").pop()}` }))));
+}
+function crests(d) {
+  const row = $("#crest-row"), detail = $("#crest-detail"), s = shelf(d), fam = crestFamily(d);
+  let size = 128, ground = "white";
+  row.replaceChildren(...fam.map((c) => {
+    const body = c.files.length ? el("img", { src: href(c.files[0]), alt: "", width: 512, height: 512, loading: "lazy", decoding: "async" })
+      : slot("Crest", "U21b");
+    return el("button", { type: "button", class: "crest", "data-region": c.id || null, "aria-pressed": "false", "aria-label": `${c.name} crest`,
+      on: { click: (e) => { press(row, e.currentTarget);
+        detail.replaceChildren(`${c.name} crest. `, ...c.files.flatMap((f, i) => [i ? ", " : "", el("a", { href: href(f), download: "", text: `${f.match(/(\d+)\.png$/)[1]} px` })]),
+          c.files.length ? "." : "In work."); } } }, body, el("span", { text: c.name }));
+  }));
+  const draw = () => { row.style.setProperty("--crest", `${size}px`); row.classList.toggle("on-mist", ground === "mist"); };
+  chips($("#crest-sizes"), [256, 128, 48, 32], (n) => `${n} px`, (n) => { size = n; draw(); }, "aria-pressed", false);
+  $("#crest-sizes").children[1].click();
+  chips($("#crest-grounds"), ["white", "mist"], (g) => (g === "white" ? "White" : "Own mist"), (g) => { ground = g; draw(); });
+  // What the next units add. Each slot fills itself once its files are in dist/.
+  $("#crest-slots").replaceChildren(...SLOTS.map((k) => {
+    const files = s.find(k.re);
+    if (!files.length) return slot(k.what, k.unit);
+    const shown = k.show === "video" ? loops(files)
+      : k.show === "link" ? files.map((f) => el("a", { href: href(f), download: "", text: f.split("/").pop() }))
+        : files.slice(0, 24).map((f) => pic(f, "", k.show === "icon" ? 48 : 96, k.show === "icon" ? 48 : 96));
+    return el("div", { class: `filled ${k.show}` }, el("b", { text: k.what }), el("div", {}, shown));
+  }));
+}
+
+// The region atlas: pick a crest; the panel takes that region's mist, fill and ink from tokens.css, with its
+// painting, crest and hues. A pick copies a hue.
+function regions(d) {
+  const s = shelf(d), picks = $("#region-picks"), panel = $("#region-panel"), list = regionsOf(d);
+  const show = (r) => {
+    panel.dataset.region = r.id;
+    const crest = s.first(`crests/${r.id}-512.png`), art = s.first(`regions/${r.id}.jpg`, `regions/${r.id}.png`, `regions/${r.id}.webp`);
+    const h = huesOf(panel), navy = "#001970";
+    const hue = (label, hex, note) => isHex(hex) ? el("button", { type: "button", class: "hue", "aria-label": `Copy ${r.name} ${label} ${hex}`,
+      on: { click: () => copy(hex, `${r.name} ${label} ${hex}`) } }, el("i", { style: `background:${hex}` }), el("span", {}, el("b", { text: label }), el("br"), hex, note ? el("small", { text: ` ${note}` }) : null)) : null;
+    panel.replaceChildren(
+      el("figure", { class: "atlas-art" }, art ? pic(art, `${r.name}: the region's painting, AI-made.`, 1440, 720) : slot("Painting", "U23")),
+      el("div", { class: "atlas-id" },
+        crest ? pic(crest, `The ${r.name} crest`, 512, 512, "atlas-crest") : slot("Crest", "U21b"),
+        el("div", {}, el("h3", { text: r.name }), el("p", { text: end(cap1(r.plain || "")) }),
+          r.symbol || r.craft ? el("p", { class: "cap", text: [r.symbol && cap1(r.symbol), r.craft && `Craft: ${r.craft}`].filter(Boolean).map(end).join(" ") }) : null,
+          el("div", { class: "hues" }, hue("Fill", h.fill, isHex(h.fill) ? `navy ${ratio(navy, h.fill).toFixed(1)}:1` : ""),
+            hue("Ink", h.ink, isHex(h.ink) ? `on white ${ratio(h.ink, "#FFFFFF").toFixed(1)}:1` : ""), hue("Mist", h.mist)))));
+  };
+  picks.replaceChildren(...list.map((r) => el("button", { type: "button", class: "crest-pick", "data-region": r.id, "aria-pressed": "false",
+    on: { click: (e) => { press(picks, e.currentTarget); show(r); } } },
+    s.has(`crests/${r.id}-512.png`) ? el("img", { src: href(`crests/${r.id}-512.png`), alt: "", width: 512, height: 512, decoding: "async" }) : el("span", { class: "crest-gap" }),
+    el("span", { text: r.name }))));
+  if (picks.firstChild) picks.firstChild.click();
+}
+
+// The photo rows, from dist/photos/credits.json when brand.json lists it. One fetch, shared by Cities and Photos.
+let photoRows = null;
+function photosOf(d) {
+  if (!photoRows) photoRows = shelf(d).has("photos/credits.json")
+    ? fetch(href("photos/credits.json")).then((r) => (r.ok ? r.json() : {})).then((c) => rowsOf(c, ["photos"]).filter((p) => p.file && p.credit_line)).catch(() => [])
+    : Promise.resolve([]);
+  return photoRows;
+}
+const photoSrc = (p) => (p.file.includes("/") ? p.file : `photos/${p.file}`);
+function credit(p) {
+  return el("span", {}, p.credit_line, ". ", p.licence_url ? el("a", { href: p.licence_url, text: "Licence" }) : null,
+    p.licence_url && p.source_page ? ", " : "", p.source_page ? el("a", { href: p.source_page, text: "Source" }) : null);
+}
+
+// Each city: its Solarpunk painting beside its real photos (same region, the town named in the photo's place),
+// and its town band once U22 ships it.
+function places(d) {
+  const box = $("#city"), s = shelf(d);
+  const pics = photosOf(d);
+  let picked = null;
+  chips($("#place-picks"), d.places, (p) => p.town, (p) => {
+    picked = p;
+    const town = slug(p.town), region = slug(p.region || "");
+    const band = s.find(new RegExp(`^(crests|bands|towns)/${town}[-.][^/]*\\.(png|webp)$`, "i"))[0];
+    const side = el("div", { class: "city-side" });
+    box.replaceChildren(
+      el("figure", { class: "city-art", "data-region": region || null }, pic(p.file, `${p.town}: ${p.caption}. AI-made painting.`, 1440, 720),
+        el("figcaption", {}, el("b", { text: "AI-made painting. " }), end(p.credit),
+          el("dl", { class: "kin" }, [["People", p.people], ["Mount", p.mount]].filter(([, x]) => x)
+            .map(([k, x]) => el("div", {}, el("dt", { text: k }), el("dd", { text: cap1(x) })))))),
+      side);
+    const word = new RegExp(`\\b${p.town.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`);
+    pics.then((rows) => {
+      if (picked !== p) return; // another city was picked while the credits loaded
+      const mine = rows.filter((r) => slug(r.region || "") === region && word.test(r.place || ""));
+      side.replaceChildren(...(mine.length ? mine.map((r) => el("figure", { class: "city-photo" }, pic(photoSrc(r), `${r.place}. Photo.`, r.width, r.height),
+        el("figcaption", {}, credit(r)))) : [slot("Photo", "U29")]),
+        band ? el("figure", { class: "city-band" }, pic(band, `The ${p.town} town band`, 256, 256), el("figcaption", { text: "Town band" })) : slot("Town band", "U22"));
+    });
+  });
+}
+
+// The photo set: filter by region, pick one to see it large with its credit.
+function photos(d) {
+  const picks = $("#photo-picks"), big = $("#photo-big"), grid = $("#photo-grid"), names = Object.fromEntries(regionsOf(d).map((r) => [r.id, r.name]));
+  photosOf(d).then((rows) => {
+    if (!rows.length) { big.replaceChildren(slot("Photos", "U29")); return; }
+    const feature = (p, btn) => { press(grid, btn);
+      big.replaceChildren(el("img", { src: href(photoSrc(p)), alt: `${p.place}. Photo.`, width: p.width, height: p.height, decoding: "async" }),
+        el("figcaption", {}, el("b", { text: `${p.place}. ` }), credit(p))); };
+    const groups = ["", ...new Set(rows.map((p) => p.region || "statewide"))];
+    chips(picks, groups, (g) => (g ? names[g] || cap1(g.replace(/-/g, " ")) : "All"), (g) => {
+      const mine = rows.filter((p) => !g || (p.region || "statewide") === g);
+      grid.replaceChildren(...mine.map((p) => el("button", { type: "button", class: "thumb", "aria-pressed": "false", "aria-label": p.place,
+        on: { click: (e) => feature(p, e.currentTarget) } }, pic(photoSrc(p), "", p.width, p.height))));
+      grid.firstChild.click();
+    });
+  });
+}
+
+// Templates: each kit row, statewide or a region's version. A region's file is the statewide name with the
+// region's id before the size, so a version that lands in dist/ shows here even before kit.yaml lists it.
+function templates(d) {
+  const s = shelf(d), regs = regionsOf(d), stage = $("#tpl-stage"), detail = $("#tpl-detail"), rbox = $("#tpl-regions");
+  const regionOf = (f) => (regs.find((r) => f.includes(`-${r.id}-`) || f.includes(`-${r.id}.`)) || {}).id || "";
+  const rows = templateRows(d.templates).map((t) => {
+    const imgs = t.files.filter((f) => IMG.test(f) && s.has(f)), extra = [];
+    imgs.filter((f) => !regionOf(f)).forEach((f) => { const m = f.match(/^(.*)-(\d+x\d+|\d+)\.(png|jpe?g|webp)$/i);
+      if (m) regs.forEach((r) => { const v = `${m[1]}-${r.id}-${m[2]}.${m[3]}`; if (s.has(v) && !imgs.includes(v)) extra.push(v); }); });
+    return { ...t, imgs: [...imgs, ...extra] };
+  }).filter((t) => t.imgs.length);
+  let tpl = null, region = "";
+  const draw = () => {
+    const mine = tpl.imgs.filter((f) => regionOf(f) === region), name = region ? regs.find((r) => r.id === region).name : "Statewide";
+    stage.dataset.region = region;
+    stage.replaceChildren(...(mine.length ? mine.map((f) => el("a", { href: href(f), class: "tpl" }, el("img", { src: href(f),
+      alt: `${tpl.name}, ${name}${mine.length > 1 ? `: ${f.split("/").pop()}` : ""}`, decoding: "async" }))) : [slot(`${name} ${tpl.name.toLowerCase()}`, "U26b")]));
+    stage.classList.toggle("many", mine.length > 1);
+    detail.textContent = [tpl.size, tpl.use && cap1(String(tpl.use))].filter(Boolean).map(end).join(" ");
+  };
+  chips($("#tpl-picks"), rows, (t) => t.name, (t) => {
+    tpl = t;
+    // The region row shows when the template has a region version; a region without one shows its slot.
+    const has = new Set(t.imgs.map(regionOf)), all = [{ id: "", name: "Statewide" }, ...regs];
+    rbox.hidden = ![...has].some(Boolean);
+    if (!has.has(region)) region = has.has("") ? "" : [...has][0];
+    chips(rbox, all, (r) => r.name, (r) => { region = r.id; draw(); }, "aria-pressed", false);
+    press(rbox, rbox.children[all.findIndex((r) => r.id === region)]);
+    draw();
+  });
+}
+
 function world(d) {
-  const img = $("#place-img"), cap = $("#place-cap"), kin = $("#place-kin");
-  // Each place's one blended people, its wild creature and its mount (decision 44), in generic words.
-  chips($("#place-picks"), d.places, (p) => p.town, (p) => { img.src = `dist/${p.file}`; img.alt = `${p.caption}. AI-made image.`;
-    cap.textContent = `${p.town}, ${p.region}. ${p.caption}. ${p.credit}.`;
-    kin.replaceChildren(...[["People", p.people], ["Creature", p.creature], ["Mount", p.mount]].filter(([, x]) => x)
-      .map(([k, x]) => el("div", {}, el("dt", { text: k }), el("dd", { text: cap1(x) })))); });
   const reg = d.architecture.registers, demo = $("#register-demo");
   chips($("#registers"), ["core", "community"], (k) => (k === "core" ? "Plain" : "Community"), (k) => {
     demo.className = `register ${k}`;
@@ -322,30 +507,21 @@ function use(d) {
   tabs($("#use-tabs"));
 }
 
-// Files by folder. When dist/brand.json has a `templates` key (a later package adds it), Applications comes first:
-// each template's name, size and use, linked to its files.
-const FOLDERS = { social: "Cards", places: "Places", templates: "Templates" };
+// Files by folder. The `templates` key's rows (name, size, use, files) feed the Templates section above.
+const FOLDERS = { social: "Cards", places: "Cities", templates: "Templates", regions: "Region art", "3d": "3D" };
 function templateRows(t) {
   return rowsOf(t, ["items", "list", "templates"]).map((r) => ({ name: r.name || r.label || r.title || r.id, use: r.use, size: sizeOf(r), files: filesOf(r) }))
     .filter((r) => r.name);
 }
 
 function files(d) {
-  const body = $("#files tbody"), table = $("#files-box"), apps = $("#apps");
+  const body = $("#files tbody");
   const folder = (f) => (f.includes("/") ? f.split("/")[0] : "");
   const rows = d.downloads.map((f) => [folder(f.file), el("tr", {}, el("td", {}, el("a", { href: `dist/${f.file}`, download: "", text: f.file })),
     el("td", { text: `${Math.round(f.bytes / 1024)} KB` }),
     el("td", {}, el("button", { type: "button", title: f.sha256, "aria-label": `Copy the sha256 of ${f.file}`, on: { click: () => copy(f.sha256, "the sha256") } }, el("code", { text: f.sha256.slice(0, 16) + "…" }))))]);
   const groups = [...new Set(rows.map(([g]) => g))].map((g) => ({ id: g, label: FOLDERS[g] || (g ? cap1(g) : "Data") }));
-  const tpl = templateRows(d.templates);
-  if (tpl.length) {
-    apps.replaceChildren(...tpl.map((t) => el("li", {}, t.files.length === 1 ? el("a", { href: href(t.files[0]), text: t.name }) : el("b", { text: t.name }),
-      t.size ? el("span", { class: "cap", text: ` ${t.size}` }) : null, t.use ? el("span", { class: "cap", text: ` · ${cap1(String(t.use))}` }) : null,
-      t.files.length > 1 ? t.files.flatMap((f) => [" ", el("a", { href: href(f), text: f.split("/").pop() })]) : null)));
-    groups.unshift({ id: null, label: "Applications" });
-  }
-  chips($("#file-picks"), groups, (g) => g.label, (g) => { apps.hidden = g.id !== null; table.hidden = g.id === null;
-    body.replaceChildren(...rows.filter(([id]) => id === g.id).map(([, tr]) => tr)); });
+  chips($("#file-picks"), groups, (g) => g.label, (g) => body.replaceChildren(...rows.filter(([id]) => id === g.id).map(([, tr]) => tr)));
 }
 
 function sources(d) {
@@ -353,7 +529,7 @@ function sources(d) {
 }
 
 fetch("dist/brand.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
-  [sources, why, who, where, name, color, type, voice, words, world, characters, family, use, files].forEach((fn) => {
+  [sources, why, who, where, name, crests, color, type, voice, words, regions, places, photos, world, characters, family, templates, use, files].forEach((fn) => {
     try { fn(d); } catch (e) { console.error(fn.name, e); }
   });
   const target = location.hash && document.querySelector(location.hash);
