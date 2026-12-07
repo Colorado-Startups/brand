@@ -487,6 +487,13 @@ lockups:
       data/strategy.yaml (S1).
     rule: The mark and wordmark come from the logo tiers in dist/logo/ (emblem, wordmark and icon), all raster and none SVG. Every other lockup here builds on them.
     source: decisions 37, 48 and 50
+    # Numbers in x, the crest's drawn height (its faint gold glow left out). templates/lockups.py reads them.
+    sizes:
+      crest_height: 1
+      wordmark_height: 0.5   # the red rule's top to the descender's foot, centered on the crest
+      gap: 0.25              # crest to wordmark
+      clear_space: 0.5       # on every side of any lockup built on this one; the lockup files carry it as a clear margin
+      source: Spec set here (decision 97, unit U27); reverse by editing this file.
 
   startupers:
     use: the newsletter header, the newsletter's social cards, Slack posts that open with "Hi Startupers,"
@@ -566,33 +573,48 @@ lockups:
     order: >-
       The Colorado Startups lockup comes first (left, or top when stacked), then a
       divider rule, then the sponsor's logo. The sponsor is always smaller and second.
+      Everything sits on one center line; stacked, everything is centered on one axis.
+    # Numbers in x (meta: the crest's height); templates/lockups.py reads them (decision 97).
     divider:
-      stroke: x divided by 32, never thinner than 1 px
-      height: x
-      gap_each_side: half of x
+      stroke: 0.03125        # x divided by 32, never thinner than 1 px
+      length: 1              # upright between side-by-side parts; level when stacked
+      gap_each_side: 0.5
       color: the rule role in tokens/brand_tokens.yaml
-      source: Spec set here (S2, 2026-11-02); reverse by editing this file.
+      source: Spec set here (S2, 2026-11-02); numbers since decision 97; reverse by editing this file.
     label: >-
       A short sentence-case label sits above the sponsor logo, in Core type: "Presented
       by", "Supported by" or "With thanks to".
+    label_type:
+      family: Atkinson Hyperlegible   # Core type: tokens/type.yaml body
+      size: 0.16                      # the font size, in x
+      gap: 0.08                       # the label's line to the top of the logo box, in x
+      color: the text-dim role in tokens/brand_tokens.yaml
+      source: Spec set here (decision 97); reverse by editing this file.
+    group_row_gap: 0.5   # between two logo boxes in a group row, in x
+    # A sponsor's logo fits a box no taller than max_logo_height and no wider than max_logo_width, both in x
+    # (lockups.partner-logo fit). The box is always smaller than the Colorado Startups lockup beside it.
     tiers:
       - id: presenting
         label: Presented by
-        max_logo_height: three quarters of x
+        max_logo_height: 0.75
+        max_logo_width: 2.25
         limit: one presenting sponsor per event
       - id: supporting
         label: Supported by
-        max_logo_height: 0.6 x
+        max_logo_height: 0.6
+        max_logo_width: 1.8
         limit: none
       - id: community
         label: With thanks to
-        max_logo_height: half of x
+        max_logo_height: 0.5
+        max_logo_width: 1.5
         limit: shown only in a group row, never one to one
     tiers_source: >-
-      Spec set here (S2, 2026-11-02). Precedent for "smaller": the Techstars Startup
-      Week license says a sponsor's logo must be smaller than the event's Techstars
-      logo, https://www.techstars.com/communities/startup-week/license-agreement
-      (read 2026-11-02).
+      Spec set here (S2, 2026-11-02; widths added by decision 97, three times each height,
+      so a wide wordmark and a square mark carry about the same weight). Precedent for
+      "smaller": the Techstars Startup Week license says a sponsor's logo must be smaller
+      than the event's Techstars logo,
+      https://www.techstars.com/communities/startup-week/license-agreement (read 2026-11-02).
     color: >-
       A sponsor's or partner's logo is shown as sent, in its own colors, one to one and in
       a group row, even when it is black. It is the one place black may appear (decision 75,
@@ -605,6 +627,7 @@ lockups:
       - Put a sponsor logo inside a crest, on keeper art or beside a keeper.
       - Recolor a sponsor's logo into the Colorado Startups palette.
       - Let a page read as a vendor directory (baseline/v2/voice.md).
+      - Show a sponsor's logo without its owner's permission, off its white plate, or inside the clear space.
 
   co-host:
     use: a gathering two organizations run together
@@ -612,8 +635,10 @@ lockups:
     order: The host of the piece comes first. On a Colorado Startups piece, Colorado Startups comes first.
     sizes:
       logo_height: equal optical height for both logos, x each
+      max_logo_height: 1     # in x: the partner's logo meets the crest's height
+      max_logo_width: 4.5    # in x: about as wide as the Colorado Startups lockup, so neither outweighs the other
       divider: same as the sponsor divider
-      source: Spec set here (S2, 2026-11-02); reverse by editing this file.
+      source: Spec set here (S2, 2026-11-02; the box in numbers since decision 97); reverse by editing this file.
     rules:
       - Each logo keeps its own look; the partner's own guidelines govern its mark.
       - The partner's logo is shown as sent, even when black (decision 75).
@@ -687,6 +712,52 @@ lockups:
         Never put the Colorado Startups mark on political material of any kind
         (baseline/v2/voice.md, Never).
       - Colorado Compute stays off the Colorado Startups website at launch (website decision 50).
+
+  partner-logo:
+    status: >-
+      Built (decision 97). Lockup templates with an empty partner slot in dist/lockups/, made by
+      templates/lockups.py from the shipped crest and wordmark; `fill` puts a partner's file in the slot.
+      No partner's or sponsor's logo ships from this repo.
+    applies_to: [sponsor, co-host, state, colorado-compute]
+    permission: >-
+      Another organization's logo goes on a piece only with its owner's permission, from a file the
+      owner sent for that use or publishes for press use. The owner's own guidelines govern its mark.
+      Trademark law binds: no logo of an organization that has not agreed, and no wording that says it
+      backs Colorado Startups unless a signed agreement does.
+    as_sent: >-
+      Shown as sent: its own colors, shapes and proportions, even when black (decisions 75 and 98). It
+      is scaled and nothing else: never recolored, redrawn, cropped, outlined, shadowed or put through
+      the navy point.
+    plate:
+      color: "#FFFFFF"
+      pad: 0.125       # in x, round the logo box on every side
+      radius: 0.0625   # in x, the plate's corners
+      why: >-
+        On white the plate disappears; on a mist it keeps the partner's logo on white, as plan
+        section 6 sets ("A partner's own logo, shown as sent on a white plate").
+    fit: >-
+      The logo is scaled to fit its box (sponsor.tiers or co-host.sizes), centered, its proportions
+      kept: a tall logo meets the box's height and a wide one its width. Only fully clear margins in
+      the file are trimmed first. A logo smaller than its box is scaled up and flagged: ask the owner
+      for a larger file.
+    clear_space: >-
+      primary.sizes.clear_space, half of x, on every side of the whole lockup, measured from the crest's
+      drawn edge, the wordmark, the label and the plates. Nothing else enters it. The files in
+      dist/lockups/ carry it as a clear margin, so a file placed edge to edge keeps it.
+    shipping: >-
+      A repo or site that ships a file holding a partner's logo adds a row for that exact file, kind
+      third-party-logo, to its copy of tools/check_ink_exempt.json (decisions 75 and 98), and keeps the
+      owner's permission on record beside it.
+    source: >-
+      Spec set here (decision 97). Research in docs/brand-update/plan-r4.md section 4, "Partner and
+      sponsor co-branding": Red Hat co-branding, https://www.redhat.com/en/about/brand/standards/co-branding/red-hat-led,
+      and IFRC co-branding, https://brand.ifrc.org/ifrc-brand-system/basics/logo/co-branding (read 2026-11-28).
+    never:
+      - Ship or show a partner's logo without its owner's permission.
+      - Recolor, redraw, crop, outline, shadow or regrade a partner's logo.
+      - Merge a partner's logo with a crest, the wordmark or another logo.
+      - Set a partner's logo on art, a glow or a color band; it sits on its white plate.
+      - Scale a logo past its box, or let anything into the clear space.
 
 naming:
   - id: project-names
