@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colorado Startups brand guide</title>
-<meta name="description" content="How to use the Colorado Startups brand: purpose, voice, color, type, art, characters and files.">
+<meta name="description" content="How to use the Colorado Startups brand: purpose, voice, color, type, crests, regions, cities, photos, templates and files.">
 <meta property="og:title" content="Colorado Startups brand guide">
 <meta property="og:image" content="https://colorado-startups.github.io/brand/dist/social/brand.jpg">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -22,9 +22,10 @@
   <a class="brand" href="#top"><img src="dist/logo/emblem-512.png" alt="" width="36" height="36"><span class="brand-name"><span class="rule" aria-hidden="true"></span>Colorado Startups</span></a>
   <nav aria-label="Sections">
     <a href="#start">Start</a><a href="#why">Why</a><a href="#who">Who</a><a href="#where">Where</a>
-    <a href="#name">Name</a><a href="#color">Color</a><a href="#type">Type</a><a href="#voice">Voice</a>
-    <a href="#words">Words</a><a href="#world">World</a><a href="#characters">Characters</a>
-    <a href="#family">Family</a><a href="#use">Use</a><a href="#downloads">Files</a>
+    <a href="#name">Name</a><a href="#crests">Crests</a><a href="#color">Color</a><a href="#type">Type</a><a href="#voice">Voice</a>
+    <a href="#words">Words</a><a href="#regions">Regions</a><a href="#places">Cities</a><a href="#photos">Photos</a>
+    <a href="#world">World</a><a href="#characters">Characters</a>
+    <a href="#family">Family</a><a href="#templates">Templates</a><a href="#use">Use</a><a href="#downloads">Files</a>
   </nav>
 </header>
 
@@ -37,7 +38,8 @@
   <section id="start">
     <h2>Start here</h2>
     <div class="tiles">
-      <a class="tile" href="#downloads"><b>Get the files</b><span>Cards, place art, data</span></a>
+      <a class="tile" href="#regions"><b>Meet the regions</b><span>Six crests, six hues</span></a>
+      <a class="tile" href="#downloads"><b>Get the files</b><span>Crests, art, templates, data</span></a>
       <a class="tile" href="#color"><b>Copy a color</b><span>The State palette</span></a>
       <a class="tile" href="#voice"><b>Write like us</b><span>Four traits, eight channels</span></a>
       <a class="tile" href="#use"><b>Use the name</b><span>What needs a yes</span></a>
@@ -73,6 +75,20 @@
     <div id="specimen" class="specimen"><span class="rule" aria-hidden="true"></span><span>Colorado Startups</span></div>
     <p id="tier-detail" class="cap" aria-live="polite"></p>
     <details><summary>Writing the name</summary><ul id="name-rules" class="list"></ul></details>
+  </section>
+
+  <!-- Crests, regions, cities, photos and templates (unit U30, decision 115): every image comes from dist/brand.json's
+       downloads, so a file that lands in dist/ shows here with no edit. A dashed slot names the unit still making it. -->
+  <section id="crests">
+    <h2>Crests</h2>
+    <p class="cap">One frame, seven crests. Check them small.</p>
+    <div class="row"><div id="crest-sizes" class="chips" role="group" aria-label="Crest size"></div>
+      <div id="crest-grounds" class="chips" role="group" aria-label="Background"></div></div>
+    <div id="crest-row" class="crest-row"></div>
+    <p id="crest-detail" class="cap" aria-live="polite"></p>
+    <h3>In work</h3>
+    <div id="crest-slots" class="slots"></div>
+    <a class="src" data-src="data/world.yaml">Source</a>
   </section>
 
   <section id="color">
@@ -122,11 +138,34 @@
     <a class="src" data-src="data/voice.yaml">Source</a>
   </section>
 
+  <section id="regions">
+    <h2>Regions</h2>
+    <p class="cap">Six regions, one hue each. Pick a crest.</p>
+    <div id="region-picks" class="crest-picks" role="group" aria-label="Regions"></div>
+    <div id="region-panel" class="atlas" aria-live="polite"></div>
+    <a class="src" data-src="data/world.yaml">Source</a> <a class="src" data-src="tokens/brand_tokens.yaml">Hues</a>
+  </section>
+
+  <section id="places">
+    <h2>Cities</h2>
+    <p class="cap">Five cities: a sunlit Solarpunk painting and a real photo of each. Creatures live in region art only.</p>
+    <div id="place-picks" class="chips" role="group" aria-label="Cities"></div>
+    <div id="city" class="city"></div>
+    <a class="src" data-src="data/world.yaml">Source</a> <a class="src" data-src="dist/photos/credits.json">Photo credits</a>
+  </section>
+
+  <section id="photos">
+    <h2>Photos</h2>
+    <p class="cap">Real Colorado, graded and credited. Pick one.</p>
+    <div id="photo-picks" class="chips" role="group" aria-label="Photos by region"></div>
+    <figure id="photo-big" class="photo-big"></figure>
+    <div id="photo-grid" class="photo-grid" role="group" aria-label="Photos"></div>
+    <a class="src" data-src="art/direction/13-photography.md">Rules</a>
+  </section>
+
   <section id="world">
     <h2>The world</h2>
     <p class="cap">Colorado first, technology second, with real-world strategy-game mechanics on top. Bright, sunlit, AI-made with open weights.</p>
-    <figure class="gallery"><img id="place-img" alt="" width="1440" height="720"><figcaption><span id="place-cap"></span><dl id="place-kin" class="kin"></dl></figcaption></figure>
-    <div id="place-picks" class="chips" role="group" aria-label="Places"></div>
     <h3>Two registers</h3>
     <div id="registers" class="chips" role="group" aria-label="Register"></div>
     <div id="register-demo" class="register" aria-live="polite"></div>
@@ -151,6 +190,16 @@
         <figure><figcaption class="cap">Endorsement</figcaption><div id="lockup-endorse" class="lockup endorse"></div></figure>
       </div></div></div>
     <a class="src" data-src="data/architecture.yaml">Source</a>
+  </section>
+
+  <section id="templates">
+    <h2>Templates</h2>
+    <p class="cap">Pick a template, then a region.</p>
+    <div id="tpl-picks" class="chips" role="group" aria-label="Template"></div>
+    <div id="tpl-regions" class="chips" role="group" aria-label="Region" hidden></div>
+    <div id="tpl-stage" class="tpl-stage" aria-live="polite"></div>
+    <p id="tpl-detail" class="cap"></p>
+    <a class="src" data-src="templates/kit.yaml">Source</a>
   </section>
 
   <section id="use">
@@ -178,7 +227,6 @@
     <h2>Files</h2>
     <p class="cap">Pin a <a id="releases" href="https://github.com/Colorado-Startups/brand/releases">release</a> and check each file's sha256.</p>
     <div id="file-picks" class="chips" role="group" aria-label="Folder"></div>
-    <ul id="apps" class="apps" hidden></ul>
     <div id="files-box" class="scroll"><table id="files" class="files"><thead><tr><th>File</th><th>Size</th><th>sha256</th></tr></thead><tbody></tbody></table></div>
   </section>
 </main>
