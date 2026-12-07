@@ -752,6 +752,6 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | The skill names six regions and shows "none yet" for a region with no site | `tools/build_skill.py` | Its region table read a site for every region | Restore the line |
     | Red means Aerospace Ridge or danger, never a link | `color.link`, `fire`, `danger`, `tokens/role-map.md` | Fusion Canyon is no longer red | Edit the reasons |
 
-    - Measured: `build_guide_data.py --self-test` passes, 31 token cases (3 new: a missing neighbor pair, a pair that is not neighbors, a new neighbor pair with no record) and 3 neighbor cases on `data/world.yaml` (not symmetric, not a region, no record). Two old cases moved from Red Rocks glow to Columbine glow, which no role uses, so only the gate under test fires.
+    - Measured: `build_guide_data.py --self-test` passes 31 bad cases: 28 on the tokens and 3 on `data/world.yaml`'s neighbors (not symmetric, not a region, a new pair with no record). New on the tokens: a pair that is not neighbors; the missing-pair case now drops a neighbor pair. Two old cases moved from Red Rocks glow to Columbine glow, which no role uses, so only the gate under test fires.
     - Not here: the 13 Fusion Canyon templates in `dist/templates/` still draw detail text in the old Red Rocks ink until `templates/build.py` reruns (a `REQUEST:` in the PR). New-region templates, crests and paintings are units U21b, U23 and U26's.
     - Reverse: revert this decision's PR.
