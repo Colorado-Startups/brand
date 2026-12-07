@@ -64,6 +64,7 @@ pie showData title 46 units on 2026-12-07
 | [#193](https://github.com/Colorado-Startups/brand/pull/193), [#200](https://github.com/Colorado-Startups/brand/pull/200) | `62793a8`, `8c26962` | Cloud-test lockups entry; the rendered audit walks the Quality and Process pages (decision 114) |
 | [#208](https://github.com/Colorado-Startups/brand/pull/208) | `163b838` | `verify` runs one raster scan over every shipped folder (#206) |
 | [#171](https://github.com/Colorado-Startups/brand/pull/171) | `2d4505e` | Actions group bump |
+| [#209](https://github.com/Colorado-Startups/brand/pull/209) | `f21681e` | Fix sweep 2: the Process page in the brand's tokens, the rendered audit blocks, the dial fallback; fixes #196, #197 |
 
 ## Tags
 

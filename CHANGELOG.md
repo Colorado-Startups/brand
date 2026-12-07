@@ -46,6 +46,7 @@ Gate B1 passes: Paul's picks are in (decisions 88, 105 and 111), the symbols pas
 | #179 (decisions 105 and 106), #191 (decision 111) | `decisions.md`, docs | Paul's calls: six regions, crest finals, the asset matrix; no A/B testing |
 | #192 (decision 113) | `data/`, `art/`, `dist/figma/`, `governance/releases/` | Six regions in the live files, plan-r4 citations, signed tags from `alpha.7` on |
 | #200 (decision 114), #193 | `.github/`, `tools/`, `quality/` | The rendered audit walks the Quality and Process pages and every iframe; a cloud-test entry for lockups |
+| #209 (decision 114's reversal row) | `.github/workflows/pages.yml`, `.github/cloud-test.json`, `guide/public/guide.css`, `tools/build_exports.py`, `dist/quality-tokens.css` | The Process page wears the brand's tokens, the rendered audit blocks, and the Voice dial keeps above navy. Fixes #196 and #197 |
 | #208 (#206), #178 | `tools/verify.sh`, `.github/cloud-test.json` | One raster scan over every shipped folder; the hosted `verify` installs `tools/requirements.txt` |
 | #171 | `.github/` | Actions group bump |
 | This release's PR (decision 118) | `decisions.md`, `art/LICENSES.md`, `governance/owners/`, docs | Meshy Pro and Rive Cadet stay on; Meshy's training opt-out sent; one board per repo; progress at `beta.1` |
