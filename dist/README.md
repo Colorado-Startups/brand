@@ -6,7 +6,7 @@
 | Rebuilt | In every PR that changes a source |
 | Guard | The drift check blocks a stale `dist/` (decision 21) |
 | Pulled by | Consumers, at a release tag (decision 10) |
-| Pictures | Graded with the navy point as the last step before encoding, and tested as shipped by `tools/check_ink.py --raster` (decision 82). Clips wait for unit U25 |
+| Pictures | Graded with the navy point as the last step before encoding, and tested as shipped by `tools/check_ink.py --raster` (decision 82). Clips get the same grade in `tools/grade_clips.py`, tagged BT.709 and tested as BT.709 and BT.601 (decisions 99 and 93) |
 
 ## Guide data (`brand.json`)
 

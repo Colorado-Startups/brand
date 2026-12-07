@@ -586,9 +586,9 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Seen on the sheet: Photon Mountain keeps the great third Flatiron and the ridge but turns the first two slabs into separate spires. Fusion Canyon's walls become taller and sheerer than the real slopes; seed 7 turns the brick building into the brass workshop. Space Peak 7 keeps the summit masts and the ski runs but has no violet zenith and no star; seed 11 has both and adds a large bluebird nobody asked for. Outdoor Mesa adds a snowy Grand Mesa on the right; its brachiosaurs stand on the rim, not head-high in the clouds; its giants read as ogres (7) or carry tails (11). Bioscience Basin loses the photo's light streak and gains a spiral glyph above the horn in both seeds. No letters in any render.
     - Reverse: revert this decision's PR; `dist/regions/` and its `brand.json` rows go with it.
 
-93. **2026-12-07, Claude (unit U25), under decision 4, applying decisions 62, 70, 99 and 105. Seven crest loops, every clip tagged BT.709 and tested under both matrices, and the frame check on every pull request.** Evidence: `docs/brand-update/units/U25.md`. Fixes #107; part of #83.
+93. **2026-12-07, Claude (unit U25), under decision 4, applying decisions 62, 70, 99, 105 and 111. Seven crest loops, every clip tagged BT.709 and tested under both matrices, and the frame check on every pull request.** Evidence: `docs/brand-update/units/U25.md`. Fixes #107; part of #83.
 
-    - Paul's yes: decision 105, "Yes, run all of it (Recommended)", covers 7 LTX-V 2.5 crest loops. The orchestrator's brief capped them at 12 calls, retries only when the frame check fails. Paul's rule of 2026-12-07 (decision 107) holds: one render per crest, no A/B.
+    - Paul's yes: decision 105, "Yes, run all of it (Recommended)", covers 7 LTX-V 2.5 crest loops. The orchestrator's brief capped them at 12 calls, retries only when the frame check fails. Paul's rule of 2026-12-07 (decision 111) holds: one render per crest, no A/B.
 
     | Call | Where | Why | Reverse |
     |---|---|---|---|
