@@ -6,12 +6,12 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [5.0.0-alpha.7] - 2026-12-07
 
-Gate A1 passes: the guide clears the rendered audit. 59 new light-only templates, the Denver photo credited as CC BY 2.0, and the first pass at photos of real Colorado.
+Gate A1 passes: the guide clears the rendered audit (decision 103). `dist/templates/` gains 59 light-only files (decision 102). The Denver photo is credited as CC BY 2.0. Photos of real Colorado get a first pass (decision 104).
 
 | Measure | `alpha.6` | `alpha.7` |
 |---|---|---|
 | Files in `dist/` | 76 | 137 |
-| Rendered audit findings | 68 text, 2 raster | 0 ([run 47871273107](https://github.com/Colorado-Startups/brand/actions/runs/47871273107)) |
+| Rendered audit findings | 68 text, 2 raster | 0 at `b20eae5` ([run 47871273107](https://github.com/Colorado-Startups/brand/actions/runs/47871273107)) |
 | Photos shipped · candidates | 0 · 0 | 0 · 11, waiting for download approval |
 
 ### Consumers must

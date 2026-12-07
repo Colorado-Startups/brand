@@ -1,6 +1,6 @@
 # Brand update: progress
 
-Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-r4.md`](plan-r4.md). Orchestrator-written, after merges. Each unit's evidence: [`units/`](units/).
+Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-r4.md`](plan-r4.md). Only the orchestrator writes this index, after merges. Each unit's evidence: [`units/`](units/).
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
@@ -88,7 +88,8 @@ $0 billed on every lane.
 | Lane | Before | After | Note |
 |---|---|---|---|
 | FIBO calls, `2026-11` (`art/fibo-calls.yaml`) | 136 of 1,950 | 148 after U20 | Standing yes: 12 of 120 used |
-| FIBO calls, `2026-12` | 0 of 1,950 | 15 after U21 (#169) | Boulder and Golden: Apache-2.0 `Qwen/Qwen-Image-Edit` on HF PRO (`Soul-Craft`) |
-| Hugging Face ZeroGPU, U20 · U21 | 0 of 40 min · 0 of 40 min | 2.9 · 3.4 min | Credit $1.72 · $2.00 and period $0.28 · $0.00, unchanged; recharge off |
+| FIBO calls, `2026-12` | 0 of 1,950 | 15 used by U21; the ledger lands with open #169 | Boulder and Golden: Apache-2.0 `Qwen/Qwen-Image-Edit` on HF PRO (`Soul-Craft`) |
+| Hugging Face, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, period $0.28 | ZeroGPU 2.9 of 40 min, rest unchanged | Recharge off |
+| Hugging Face, U21 batch, 2026-12-07 | 09:11 MT: ZeroGPU 0 of 40 min, credit $2.00, period $0.00 | ZeroGPU 3.4 of 40 min, rest unchanged | Recharge off |
 | LTX calls | | | Standing yes: 12 |
 | Meshy · Rive | not subscribed | | Paul's steps |
