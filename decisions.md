@@ -691,7 +691,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Peoples | "Gentle giants (Recommended)", "Valkyries", "Elf healers (Recommended)" | Same order |
     | What "finalized" means | "That set (Recommended)" | The asset matrix in `docs/brand-update-plan.md`: per region a crest, hue, painting, templates, crest loop and 3D crest; per city a painting, a photo and its town band |
     | Region crest finals (#169) | "A, A, A (Recommended)" | Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` |
-    | City painting style | "All Solarpunk (Recommended)" | Denver, Colorado Springs and Fort Collins get the Solarpunk Frontier pass that Boulder and Golden had (decision 101). Ends decision 71 ("City designs stay for now"). Creatures and peoples live in the region paintings, never in city paintings |
+    | City painting style | "All Solarpunk (Recommended)" | Denver, Colorado Springs and Fort Collins get the Solarpunk Frontier pass that Boulder and Golden had (decision 101). Ends decision 71 ("City designs stay for now; the work is the regions."). Creatures and peoples live in the region paintings, never in city paintings |
     | Photo downloads, 11 files, 55.6 MB by the `bytes` fields of `art/photos/starter-set.json`, Wikimedia Commons | "Download all 11 (Recommended)" | U29 downloads, grades and credits them |
     | Renders on the free lanes | "Yes, run all of it (Recommended)" | Up to 42 FIBO 2.0 calls, retries included: 15 for 3 crests, 18 for 6 region paintings, 9 for 3 city repaints. Then 7 LTX-V 2.5 crest loops. Paul picks every final |
 
