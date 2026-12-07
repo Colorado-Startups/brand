@@ -305,6 +305,7 @@ Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy 
 - Never put a sponsor logo inside a crest, on keeper art or beside a keeper.
 - Never recolor a sponsor's logo into the Colorado Startups palette.
 - Never let a page read as a vendor directory (baseline/v2/voice.md).
+- Never show a sponsor's logo without its owner's permission, off its white plate, or inside the clear space.
 - Region lockup: "Colorado Startups · {Place}", as in "Colorado Startups · Golden". The master name always comes first.
 - A project's endorsement line reads "a Colorado Startups project", word for word.
 - On State pages, never: the State "C" logo (a DPA mark); the State Seal (C.R.S. 24-80-902); anything that implies State endorsement or partnership.
