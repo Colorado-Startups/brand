@@ -1,0 +1,316 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:9" viewModelId="0:4" viewModelInstanceId="0:5" styleId="0:3" width="1440" height="720" name="Golden" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:3"/>
+        <CustomPropertyGroup name="Provenance">
+            <CustomPropertyString propertyValue="AI-made: Gemini Image Generation (Google) art, cut into depth layers and animated in Rive (Colorado Startups brand, decision 117)" name="label"/>
+            <CustomPropertyString propertyValue="dist/places/golden.jpg" name="source"/>
+        </CustomPropertyGroup>
+        <Node x="720" y="360" name="Look handle" id="0:29"/>
+        <Joystick posX="720" posY="360" width="1440" height="720" originX="0.5" originY="0.5" xId="0:35" yId="0:36" handleSourceId="0:29" name="Parallax" id="0:30"/>
+        <Node x="720" y="360" name="Near" id="0:12">
+            <Node name="Near look" id="0:16">
+                <Image assetId="0:24" name="Near layer" id="0:20"/>
+            </Node>
+        </Node>
+        <Node x="720" y="360" name="Town" id="0:13">
+            <Node name="Town look" id="0:17">
+                <Image assetId="0:25" name="Town layer" id="0:21"/>
+            </Node>
+        </Node>
+        <Node x="720" y="360" name="Far" id="0:14">
+            <Node name="Far look" id="0:18">
+                <Image assetId="0:26" name="Far layer" id="0:22"/>
+            </Node>
+        </Node>
+        <Node x="720" y="360" name="Sky" id="0:15">
+            <Node name="Sky look" id="0:19">
+                <Image assetId="0:27" name="Sky layer" id="0:23"/>
+            </Node>
+        </Node>
+        <Shape x="720" y="360" name="Hit area" id="0:28">
+            <Rectangle width="1440" height="720" originX="0.5" originY="0.5" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="00FFFFFF" name="Clear"/></Fill>
+        </Shape>
+        <StateMachine name="Hero" id="0:9">
+            <StateMachineLayer name="Drift" id="0:10">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="480" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:37"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:31" reset="true" id="0:37">
+                    <StateTransition stateToId="0:38" duration="300" interpolationType="cubic" enableEarlyExit="true">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:6" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="320" y="0" animationId="0:32" id="0:38">
+                    <StateTransition stateToId="0:37">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:4-0:7" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator value="0"/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:6" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Parallax" id="0:11">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="480" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:39"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:33" id="0:39">
+                    <StateTransition stateToId="0:40" duration="600" interpolationType="cubic" enableEarlyExit="true">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:8" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:6" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="320" y="0" animationId="0:34" id="0:40">
+                    <StateTransition stateToId="0:39" duration="700" interpolationType="cubic" enableEarlyExit="true">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:8" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:39" duration="300" interpolationType="cubic" enableEarlyExit="true">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:6" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineListenerSingle targetId="0:28" listenerTypeValue="enter" name="Pointer in" id="0:41">
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="true">
+                        <DataBindContext sourcePathIds="0:4-0:8" propertyKey="634" direction="true"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:28" listenerTypeValue="exit" name="Pointer out" id="0:42">
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="false">
+                        <DataBindContext sourcePathIds="0:4-0:8" propertyKey="634" direction="true"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:28" listenerTypeValue="move" name="Follow pointer" id="0:43">
+                <ListenerAlignTarget targetId="0:29" preserveOffset="false"/>
+            </StateMachineListenerSingle>
+        </StateMachine>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="240" name="Drift" id="0:31">
+            <KeyedObject objectId="0:12">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="714.5" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:13">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="717" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:14">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="718.5" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:15">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="719.5" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Still" id="0:32">
+            <KeyedObject objectId="0:12">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:13">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:14">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:15">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Pointer home" id="0:33">
+            <KeyedObject objectId="0:29">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="720" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="360" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Pointer free" id="0:34">
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Look X" id="0:35">
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="16" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-16" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:17">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="9" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-9" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:18">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="4" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-4" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:19">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="2" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-2" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Look Y" id="0:36">
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="7" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-7" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:17">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="4" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-4" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:18">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="2" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-2" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:19">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="linear"/>
+                    <KeyFrameDouble frame="30" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="60" value="-1" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ImageAsset file="near.webp" name="near" id="0:24"/>
+    <ImageAsset file="town.webp" name="town" id="0:25"/>
+    <ImageAsset file="far.webp" name="far" id="0:26"/>
+    <ImageAsset file="sky.webp" name="sky" id="0:27"/>
+    <ViewModel defaultInstanceId="0:5" name="Hero" id="0:4">
+        <ViewModelPropertyBoolean name="paused" id="0:6"/>
+        <ViewModelPropertyTrigger name="replay" id="0:7"/>
+        <ViewModelPropertyBoolean name="pointer" id="0:8"/>
+        <ViewModelInstance exports="true" name="Default" id="0:5">
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:6"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:7"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:8"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>
