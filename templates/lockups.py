@@ -189,6 +189,11 @@ def rounded(img, box, radius, color, ss=4):
     img.alpha_composite(layer, (x0, y0))
 
 
+def border(brand):
+    """The border role (tokens/brand_tokens.yaml), dark enough for 3:1 on every ground: the empty slot's dashes."""
+    return brand.ref("{color.border}") + (255,)
+
+
 def dashed(draw, box, color, width, dash):
     """A dashed rectangle outline: the empty slot, and the clear space in the example."""
     x0, y0, x1, y1 = box
@@ -247,7 +252,7 @@ def draw(brand, rule, lay, logos=None):
         if logos is None:  # the empty slot: a surface tint, a dashed border, its word
             b = s["box"]
             rounded(img, b, rule.radius * x / 2, brand.surface)
-            dashed(d, b, brand.border + (255,), max(1, round(x / 100)), max(4, round(x / 20)))
+            dashed(d, b, border(brand), max(1, round(x / 100)), max(4, round(x / 20)))
             size = round(0.14 * x)
             f = build.font("atkinson", size)
             while f.getlength(word) > (b[2] - b[0]) * 0.8 and size > 8:
@@ -299,7 +304,7 @@ def example(brand, rule):
     ox, oy = (W - lw) // 2, 230
     m, c = lay["clear_space"], lay["content"]
     d.rectangle((ox, oy, ox + lw - 1, oy + lh - 1), fill=mist)
-    dashed(d, (ox, oy, ox + lw, oy + lh), brand.border + (255,), 2, 10)
+    dashed(d, (ox, oy, ox + lw, oy + lh), border(brand), 2, 10)
     d.rectangle((ox + c[0], oy + c[1], ox + c[2] - 1, oy + c[3] - 1), fill=brand.white + (255,))
     art, _ = draw(brand, rule, lay)
     img.alpha_composite(art, (ox, oy))
@@ -354,7 +359,7 @@ def example(brand, rule):
         box = (bx, base - bh, bx + bw, base)
         rounded(img, box, xs / 32, brand.surface)
         d = ImageDraw.Draw(img)
-        dashed(d, [round(v) for v in box], brand.border + (255,), 2, 8)
+        dashed(d, [round(v) for v in box], border(brand), 2, 8)
         t((bx + bw / 2, base + 14), name, 24, anchor="ma")
         t((bx + bw / 2, base + 44), f"{fmt(tier['max_logo_height'])} by {fmt(tier['max_logo_width'])}", 22, fill=dim, anchor="ma")
         bx += bw + 56
