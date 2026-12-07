@@ -133,7 +133,7 @@ Six regions, each "Industry" + "Type of Geography" (decision 105). One Prism hue
 | People | Angels | Gnomes and halflings | Dwarves | Gentle giants | Valkyries | Elf healers |
 | Craft | Light | Fire and energy | Flight and stars | Trails and the open land | Wings and launch | Healing and growth |
 | Hue | Aspen Gold | Alpenglow | Bluebird, Columbine | Meadow | Red Rocks | Hanging Lake |
-| Fill · ink | `#FFD100` · `#786101` | `#FF9B5A` · `#9A4901` | `#71BFFF` · `#6D47B8` | `#75E07C` · `#03791F` | `#FD7276` · `#C3002F` | `#14DFE0` · `#067272` |
+| Fill · ink | `#FFD100` · `#786101` | `#FF9B5A` · `#9A4901` | `#71BFFF` · `#6D47B8` | `#75E07C` · `#03791F` | `#FD7276` · State Red `@Red` | `#14DFE0` · `#067272` |
 | Site | photonmountain.co | fusioncanyon.co | spacepeak.co | none yet | none yet | none yet |
 
 Fusion Canyon's ink moves from Red Rocks to Alpenglow in U33, so Aerospace Ridge alone is red (decision 106).

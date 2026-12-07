@@ -691,9 +691,9 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Peoples | "Gentle giants (Recommended)", "Valkyries", "Elf healers (Recommended)" | Same order |
     | What "finalized" means | "That set (Recommended)" | The asset matrix in `docs/brand-update-plan.md`: per region a crest, hue, painting, templates, crest loop and 3D crest; per city a painting, a photo and its town band |
     | Region crest finals (#169) | "A, A, A (Recommended)" | Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` |
-    | City painting style | "All Solarpunk (Recommended)" | Denver, Colorado Springs and Fort Collins get the Solarpunk Frontier pass that Boulder and Golden had (decision 101). Ends decision 71's "stay as they are". Creatures and peoples live in the region paintings, never in city paintings |
-    | Photo downloads, 11 files, 55.6 MB, Wikimedia Commons | "Download all 11 (Recommended)" | U29 downloads, grades and credits them |
-    | Renders on the free lanes | "Yes, run all of it (Recommended)" | Up to 42 FIBO 2.0 calls (3 crests, 6 region paintings, 3 city repaints) and 7 LTX-V 2.5 crest loops. Paul picks every final |
+    | City painting style | "All Solarpunk (Recommended)" | Denver, Colorado Springs and Fort Collins get the Solarpunk Frontier pass that Boulder and Golden had (decision 101). Ends decision 71 ("City designs stay for now"). Creatures and peoples live in the region paintings, never in city paintings |
+    | Photo downloads, 11 files, 55.6 MB by the `bytes` fields of `art/photos/starter-set.json`, Wikimedia Commons | "Download all 11 (Recommended)" | U29 downloads, grades and credits them |
+    | Renders on the free lanes | "Yes, run all of it (Recommended)" | Up to 42 FIBO 2.0 calls, retries included: 15 for 3 crests, 18 for 6 region paintings, 9 for 3 city repaints. Then 7 LTX-V 2.5 crest loops. Paul picks every final |
 
     - Correction, owned: the first city question offered fantasy "places-v2" for all five and did not say Boulder and Golden were already Solarpunk. The second question fixed it before any render.
     - Reverse: Paul's word in chat.
@@ -702,8 +702,8 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     | Call | Where | Why | Reverse |
     |---|---|---|---|
-    | Outdoor Mesa takes Meadow, Bioscience Basin takes Hanging Lake, Aerospace Ridge takes Red Rocks | `tokens/brand_tokens.yaml` regions (U33) | One Prism hue marks one region's map. Red Rocks for the red sandstone fins of Roxborough beside the Waterton aerospace campus, and for rocket fire. Neighbors on the metro map (gold, red, teal, blue) stay far apart in hue | Swap hues |
-    | Fusion Canyon becomes Alpenglow alone: its ink and map mark move from Red Rocks to Alpenglow (`#9A4901` ink, `#D26600` mark) | same | Otherwise two regions share a red map mark. Its crest field is already Alpenglow (decision 105) | Restore `red-rocks.ink` and `red-rocks.mark` |
+    | Outdoor Mesa takes Meadow, Bioscience Basin takes Hanging Lake, Aerospace Ridge takes Red Rocks | `tokens/brand_tokens.yaml` regions (U33) | One Prism hue marks one region's map. Red Rocks for the tilted red Fountain Formation sandstone of Roxborough State Park near Littleton (en.wikipedia.org/wiki/Roxborough_State_Park, read 2026-12-07), and for rocket fire. Neighbors on the metro map (gold, red, teal, blue) stay far apart in hue | Swap hues |
+    | Fusion Canyon becomes Alpenglow alone: its ink and map mark move from Red Rocks to Alpenglow (`#9A4901` ink, `#D26600` mark) | same | Otherwise two regions share a red map mark. Its crest finalist A has an Alpenglow peach field, `#FDD8B2` (#169) | Restore `red-rocks.ink` and `red-rocks.mark` |
     | Space Peak keeps Bluebird and Columbine | same | No conflict | None |
     | Crafts: Outdoor Mesa "trails and the open land", Aerospace Ridge "wings and launch", Bioscience Basin "healing and growth" | `data/world.yaml` regions (U33) | Each region's people are painted at work on its craft (craft_rule) | Edit `craft` |
     | Sacred subjects stay out: no Grand Mesa thunderbird, no Ute story in any new crest or painting | U21b, U23 briefs | The Tava rule (decision 84) applied to the Western Slope | None |
