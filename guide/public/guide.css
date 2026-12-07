@@ -6,7 +6,7 @@
 :root {
   color-scheme: only light;
   --ground: var(--c-ground, #fff); --ink: var(--c-text, #001970); --link: var(--c-link);
-  --panel: var(--c-surface); --line: var(--c-rule); --edge: var(--c-border); --muted: var(--c-text-dim); --accent: var(--co-red); --hi: var(--co-yellow); --focus: var(--co-blue);
+  --panel: var(--c-surface); --line: var(--c-rule); --edge: var(--c-border); --muted: var(--c-text-dim); --accent: var(--co-red); --hi: var(--co-yellow); --focus: var(--c-focus, #001970);
   --name: "Aileron", "Helvetica Neue", Arial, sans-serif;
   --text: "Atkinson Hyperlegible", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   --plate: rgba(255, 255, 255, .86); /* the light plate behind navy type on art */
@@ -18,10 +18,12 @@
 html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html { color: var(--ink); fill: var(--ink); background: var(--ground); } /* fill inherits into every SVG; stroke defaults to none */
+html { -webkit-tap-highlight-color: var(--glow); } /* inherited by every control; the browser's own tap flash is not navy (decision 103) */
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 var(--text); }
 button { color: inherit; } /* the browser's ButtonText is black */
 a { color: var(--link); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } /* replaces the browser's near-black ring */
+::placeholder { color: var(--muted); opacity: 1; } /* replaces the browser's grey; text-dim is 7.34:1 on surface */
 .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--ground); padding: .5rem; }
 
 .top { position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem; align-items: center; padding: .6rem clamp(1rem, 3vw, 2rem);
@@ -102,7 +104,9 @@ input[type="text"], input[type="search"] { width: 100%; max-width: 32rem; }
 .pairs td:first-child { border-left: .25rem solid var(--co-tree-green); } .pairs td:last-child { border-left: .25rem solid var(--accent); color: var(--muted); }
 .dials { display: grid; gap: .5rem; max-width: 34rem; }
 .dial { display: grid; grid-template-columns: 5.5rem 1fr 2.5rem; gap: .6rem; align-items: center; font-size: .9rem; }
-.dial i { display: block; height: .7rem; border-radius: 99rem; background: linear-gradient(90deg, var(--co-blue), var(--accent)); }
+.dial i { display: block; height: .7rem; border-radius: 99rem; background: linear-gradient(90deg in oklab, var(--co-blue) -4%, var(--accent)); }
+/* In sRGB, navy to red dips under navy for the bar's first quarter; OKLab keeps lightness rising, and the -4% stop
+   keeps the browser's gradient dithering off the floor (decision 103) */
 .dial b { display: block; height: .7rem; border-radius: 99rem; background: var(--line); }
 
 .gloss { margin: .6rem 0; } .gloss dt { font-weight: 700; margin-top: .5rem; } .gloss dd { margin: 0 0 .3rem; color: var(--muted); }
