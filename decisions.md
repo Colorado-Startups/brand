@@ -970,3 +970,22 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: words on load fell from 1,401 on `main` to 1,197 at 375 px and 1,024 px (`document.body.innerText`), still over decision 15's 900 goal. Every control in the five sections (95) clicked at 1,024 px with 0 console errors and 0 broken images, in the Browser pane against a local copy of the site.
     - `REQUEST:` S10, a `regions` key in `dist/brand.json` from `data/world.yaml` (id, name, plain_label, symbol, craft, towns), so the region panel can name each creature. U29 or S10, 480 px photo thumbnails: the Photos grid lazy-loads the 2,400 px files, 11.1 MB for all 11.
     - Reverse: revert this decision's PR.
+
+116. **2026-12-07, Claude (unit U31), under decision 4. Three kits on every release, built from `dist/` by one tool.** Carries out plan-r4 deliverables 23 and 27 (#89).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | `brand-kit.zip`, `organizer-kit.zip` and `press-kit.zip` attach to every published release, prereleases too, with a `SHA256SUMS` beside them | `.github/workflows/release.yml` | Deliverables 23 and 27. No release workflow existed, so this one has one job: check out the tag, then one step builds and uploads | Delete the workflow |
+    | Every kit fills from the `downloads` rows of `dist/brand.json`, by folder | `tools/build_kits.py` `KITS` | Loops (`clips/`) and 3D (`3d/`) join the brand kit, and seals join all three through `logo/`, with no edit. `lockups/` and `regions/` are named now, the plan's homes for files still to land | List files one by one |
+    | Brand kit: every row and `brand.json`. Organizer kit: logos and crests, every template, photos, the painted place and region art. Press kit: logos and crests, the slide templates, photos | `KITS` | Deliverable 23 gives both kits logos, templates, boilerplate, photos and a fact sheet. The glossary gives press and decks the core register (logo, palette, type, plain layout), so the press kit takes the slides and no lore art. Developer exports (tokens, Figma, code theme) and the sites' own art and cards stay in the brand kit | Edit the prefixes |
+    | Each file is checked against its row's size and sha256 before it goes in. One mismatch stops the build, and nothing attaches | `read_rows` | The check `brand_pull.py` makes on a pin (decision 10), so a kit never ships bytes `brand.json` does not record | None |
+    | `boilerplate.md` and `fact-sheet.md` are written from `brand.json`: descriptor, pyramid, regions, the State colors with Pantone and CMYK, type, brand use, contact, and the credit of each picture in that kit | `boilerplate`, `fact_sheet` | The plan's boilerplate and fact sheet, with no fact typed twice | Drop the two files |
+    | Each zip holds a `SHA256SUMS` of its own files, and the release one of the zips, in the format `sha256sum -c` reads | `sums` | Checksums beside the kits. The inner hashes equal `brand.json`'s rows | Drop either file |
+    | Zips are stored, not deflated, with fixed dates and modes | `zip_bytes` | Images and clips are compressed already. One `dist/` makes the same bytes on any machine, so a re-run attaches identical files | Deflate |
+    | Asset names carry no version | `KITS` | `releases/latest/download/brand-kit.zip` then always serves the newest full release, a link the guide can keep | Add the tag to each name |
+    | The self-test runs in `verify.sh`: a made-up `dist/` with exact file lists and 4 refusals, then the three kits from today's `dist/` against the plan's list | `--self-test` | The shared cloud-test reads its allowlist from `main`, so a new entry cannot run on a branch. `verify` builds the kits there instead | Add a `kits` entry to `.github/cloud-test.json` |
+    | The `actions.lock` row for the workflow is added by hand, as a SHA ref | `.github/workflows/actions.lock` | `gh actions-lock` rewrites every workflow's SHA pin into a tag ref. The lock holds SHA refs as the workflows pin them (#4). `gh actions-lock --no-fix` passes all 6 workflows | Run `gh actions-lock` |
+
+    - Measured: the self-test takes 0.4 s on this Mac. It fails on a wrong press list, on a zip whose bytes change between builds, and on a skipped hash check, each tried once by hand.
+    - Not here: the guide's Files section does not link the kits yet (`guide/`, U30).
+    - Reverse: revert this decision's PR.
