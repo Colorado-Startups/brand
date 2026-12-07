@@ -1850,7 +1850,7 @@ ICON_SHEETS = {  # name: (what it means, what to draw); the meanings follow data
                ("ticket", "Registration is open", "an admission ticket, a rectangle with a round notch cut from each short side"),
                ("megaphone", "An announcement", "a megaphone pointing right, with three short sound lines in front of it"),
                ("people", "Members of the community", "two people side by side, each a round head over rounded shoulders"),
-               ("chat", "A question or a discussion", "a rounded speech bubble with a small tail at the lower left")],
+               ("chat", "A discussion or a thread", "a rounded speech bubble with a small tail at the lower left")],
     "startups": [("rocket", "A launch", "a rocket pointing up and to the right, with a round window and two fins"),
                  ("sprout", "Early stage", "a sprout: one short stem with two round leaves"),
                  ("briefcase", "A job opening", "a briefcase with a handle on top and a band across its middle"),
@@ -1930,7 +1930,11 @@ def symbols_export(seal_seed: int = SYMBOL_PICKS["seal"], icon_seed: int = SYMBO
         cw, ch = sheet_img.width // ICON_GRID[0], sheet_img.height // ICON_GRID[1]
         for i, (name, meaning, _) in enumerate(icons):
             x, y = (i % ICON_GRID[0]) * cw, (i // ICON_GRID[0]) * ch
-            mark = _square(key_icon(sheet_img.crop((x, y, x + cw, y + ch))), ICON_MARGIN)
+            keyed = key_icon(sheet_img.crop((x, y, x + cw, y + ch)))
+            box = keyed.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+            if not box or box[0] == 0 or box[1] == 0 or box[2] == cw or box[3] == ch:
+                raise SystemExit(f"symbols_export: {n} cell {i + 1} ({name}) is empty or runs past its cell: {box}")
+            mark = _square(keyed, ICON_MARGIN)
             prov = {"type": "trainedAlgorithmicMedia", "seed": icon_seed,
                     "source": f"cell {i + 1} of the FIBO 2.0 icon sheet {n!r}; recolored to navy #001970 and white"}
             for s in (256, 64):

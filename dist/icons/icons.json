@@ -43,7 +43,7 @@
   },
   {
    "id": "chat",
-   "meaning": "A question or a discussion",
+   "meaning": "A discussion or a thread",
    "files": [
     "icons/chat-256.png",
     "icons/chat-64.png"

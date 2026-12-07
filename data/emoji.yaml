@@ -40,6 +40,8 @@ use:
   - {emoji: "🎉", meaning: "A win to celebrate"}
   - {emoji: "🙌", meaning: "Thanks to a person or a team"}
   - {emoji: "👋", meaning: "Welcome to a new member"}
+  - {emoji: "👥", meaning: "Members of the community"}
+  - {emoji: "💬", meaning: "A discussion or a thread"}
   - {emoji: "❓", meaning: "A question for the community"}
   - {emoji: "✅", meaning: "Done or confirmed"}
 
