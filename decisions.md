@@ -912,6 +912,23 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Built on the Mac in 22 s: the cloud-test allowlist is read from main, and its `templates` entry diffs but returns no files. The cloud `templates` diff proves the committed files.
 
+113. **2026-12-07, Claude (bug fixes), under decision 4. Six regions in the live files, the last Mermaid init, plan citations at `plan-r4.md`, and the lightweight tags stay.** Fixes #186, #158, #173 and #129. The orchestrator sanctioned this one PR to cross the S1, S2, S3, S7, S10, S11 and orchestrator rows.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | "Three regions" becomes decision 105's six in every live file | `data/strategy.yaml`, `data/voice.yaml`, `data/world.yaml`, `data/architecture.yaml`, `data/map-style.yaml`, `art/DIRECTION.md`, `art/direction/02-the-five-places.md`, `art/prompts/scene.vgl.json` | Decision 105 set six regions (#186) | Restore the lines |
+    | The seat proof point keeps its claim for the first three regions, on its own line with its 2026-11-02 source | `data/strategy.yaml` `meet` | That page names seats for those three; no source names seats for the new ones | Merge the lines |
+    | The long boilerplate says "Six regions connect founders from Fort Collins to Colorado Springs and Grand Junction." without the names | `data/voice.yaml` `long` | Six names take it from 100 words to 108, past its goal. The names stay in `facts_used` and the `region` glossary entry, which now lists all six | Name the six |
+    | New source `d105` beside `web-d45` | `data/voice.yaml` sources | The six-region facts cite Paul's call | Delete it |
+    | `crests.status` says all six crests ship on light grounds; the navy-ground text and its alpha.1 and beta.1 plan drop, because both are done | `data/world.yaml` | #169 and #184 shipped them (decisions 89, 105 and 107) | Restore the text |
+    | Part 2 adds a table for the three new regions; its heading and two anchors become "the six regions" | `art/direction/02`, `01`, `art/DIRECTION.md` | Part 2 named three | Delete the table |
+    | `SUPPORT.md`'s Mermaid block takes the house init line | `SUPPORT.md` | The last of #158's eight; #160, #165 and #166 fixed the other seven | Drop the line |
+    | Eight citations of `docs/brand-update-plan.md` now name `docs/brand-update/plan-r4.md` | `art/DIRECTION.md`, `art/direction/12`, `data/map-style.yaml`, `data/voice.yaml`, `data/words.yaml`, three `tokens/` files | #163 moved the plan's numbered sections (#173). Bare "plan section N" stays: the one-screen plan says its full text holds those sections | Swap back |
+    | Earlier lightweight tags stay; from `v5.0.0-alpha.7` on, every tag is signed | `governance/releases/02-release-steps.md` | Moving a published tag breaks pins (#129). `alpha.7` is signed and GitHub reports it verified | Delete the line |
+    | The Figma region files and both READMEs say seven modes; `build_exports.py` counts the modes instead of writing "four" | `tools/build_exports.py`, `dist/figma/`, `dist/README.md`, `tokens/README.md` | The review of #192: U33 added three region files, and the text still said four | Restore "four" |
+
+    - Measured: outside `decisions.md`, `CHANGELOG.md`, `plan-r4.md`, `docs/brand-update-plan.md` and `progress.md`, a search for "three regions" finds only two unit evidence files, U15b and U16 (history). U26b (#198, decision 112) rewrote `templates/README.md` and the templates paragraph in `dist/README.md`. Every Mermaid block outside the two orchestrator files has the init line.
+
 114. **2026-12-07, Claude (S10, Tooling and gates), under decision 4. The rendered audit builds and walks the Quality and Process pages and reads every iframe; blocking waits for the Process page.** Issues #130, #98, #170 and #172; reserved by decision 111.
 
     | Call | Where | Why | Reverse |
