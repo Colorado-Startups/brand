@@ -874,7 +874,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Every region piece shows its own painting from `dist/regions/` (decision 91), cropped so its creature stays in view. Statewide keeps Golden (decision 101) | `kit.yaml` `art` | One rule for six regions. The city paintings (Denver, Fort Collins) belong to the cities now (decision 110) | Point `art` back at `places/` |
     | Space Peak shows its painting too. It is Cheyenne Mountain; Tava never appears | same | Decision 102 showed its crest only because the old painting repainted Pikes Peak | Set its `file` to null |
     | A region with no site yet (the three new ones) points to coloradostartups.org, with no joint line and no QR code | `Region`, `Brand.sites` | Decision 76 puts the joint line on region sites; decision 109 gives these none yet | A site in `data/architecture.yaml` and a rebuild adds both |
-    | The swag sheet's stickers: two columns of seven, each crest in an 8 px clear margin | `swag_sheet()` | One column held four. The die-cut edge stopped square at the wing tips | Restore one column |
+    | The swag sheet's stickers: two columns, seven crests, each in an 8 px clear margin | `swag_sheet()` | One column held four. The die-cut edge stopped square at the wing tips | Restore one column |
     | The diff runs every test and reports each: XMP, density, then pixels. A self-test case holds it | `same_png()` | brand#185: it returned at "XMP differs", so run 47894452457 never compared the 40 files' pixels | Revert the hunk |
 
     | Measured | Result |
