@@ -1016,7 +1016,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Not here: the guide's Files section does not link the kits yet (`guide/`, U30).
     - Reverse: revert this decision's PR.
 
-117. **2026-12-07, Claude (unit U25, its Rive part), under decision 4. The crests, the keepers and the Golden hero move in Rive: eleven files in `dist/rive/`.** Applies decisions 64 and 73, and plan-r4 §7 step 8 (deliverable 13), on the Rive Cadet seat Paul confirmed active on 2026-12-07 (decision 78 records it). Board 5's B1, B2 and B3. Part of #83.
+117. **2026-12-07, Claude (unit U25, its Rive part), under decision 4. The crests, the keepers and the Golden hero move in Rive: eleven files in `dist/rive/`.** Applies decisions 64 and 73, and plan-r4 §7 step 8 (deliverable 13), on the Rive Cadet seat Paul confirmed active on 2026-12-07 (decision 78 records it). Board 5's B1, B2 and B3. With U25's crest loops (#204), it closes #83.
 
     | Call | Where | Why | Reverse |
     |---|---|---|---|
@@ -1033,5 +1033,5 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: `art/rive/frame_check.py --json art/rive/frame-check.json`: 11 of 11 scenes pass, 32 states, 7,032 frames. Worst cases: flash swing 0.087 of 0.1 and edge drift 0.0125 of 0.02, both Communitas celebrating; under navy 0.031% of 0.1% (Golden) and a largest patch of 4 px of 16 (Photon Mountain, hover). Every autoplay is still from 5 s to 6 s, and Golden's ground shows through 10 px at most. `rive --verify` passes on all 11, and `build.py --check` rebuilds them byte for byte.
     - Files: eleven `.riv` files, 2.48 MB in all: crests 189 to 247 KB, keepers 197 to 235 KB, Golden 257 KB. Each embeds its WebP textures with their XMP. Publishing the master crest twice gave the same sha256.
     - Spend: 0 FIBO calls. Rive Cadet's flat seat; `--publish=local` spends no agent credits.
-    - Not here: the LTX crest loops are U25's other worker.
+    - Not here: the LTX crest loops, which shipped in #204 (decision 93).
     - Reverse: revert this decision's PR.
