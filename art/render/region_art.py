@@ -11,6 +11,7 @@ Reserve the calls first: python3 tools/fibo_budget.py reserve N. R is fibo_cards
 modal==1.6.3 --with gradio_client==2.7.2 --with pillow python3):
   R art/render/region_art.py paint --regions photon-mountain,fusion-canyon --seeds 7,11   out/region-<region>-<seed>.png
   R art/render/region_art.py sheet --picks photon-mountain=7:11,...   docs/brand-update/units/U23-sheets/pick.jpg (A:B)
+  R art/render/region_art.py ship                                       dist/regions/<region>.jpg from PICKS, no model call
 """
 import io, json, pathlib, sys
 
@@ -237,7 +238,32 @@ def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
     print("pick.jpg", im.size, len(data) // 1024, "KB,", len(rows), "regions")
 
 
-ENTRIES = {"paint": paint, "sheet": sheet}
+# Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
+# stay in the gitignored out/, and the sheet is their record.
+PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "outdoor-mesa": 11, "aerospace-ridge": 7,
+         "bioscience-basin": 7}
+
+
+def ship(dest: str = "dist/regions"):
+    """dist/regions/<region>.jpg: each region's picked painting, 1440 x 720 JPEG with no text on it, graded with the
+    navy point before and after encoding; the AI-made label, seed and photo credit ride in its XMP. Pillow only."""
+    from PIL import Image
+    sys.path.insert(0, str(ROOT / "tools"))
+    import check_ink, navy_point
+    point = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)), flat=False)
+    out = ROOT / dest; out.mkdir(parents=True, exist_ok=True)
+    for r, s in PICKS.items():
+        spec = REGIONS[r]
+        img = Image.open(HERE / "out" / f"region-{r}-{s}.png").convert("RGB").resize((1440, 720), Image.LANCZOS)
+        buf = io.BytesIO(); point.image(img).save(buf, "JPEG", quality=86, optimize=True, progressive=True)
+        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": s,
+                "source": f"FIBO 2.0 edit of a photo: {spec['credit']} (art/render/src/{spec['photo']})"}
+        data = navy_point.grade_bytes(fc.with_provenance(buf.getvalue(), prov), point)[0]
+        (out / f"{r}.jpg").write_bytes(data)
+        print(f"{r}.jpg", "seed", s, len(data) // 1024, "KB")
+
+
+ENTRIES = {"paint": paint, "sheet": sheet, "ship": ship}
 
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # the Space lane, as fibo_cards.py's own
     fc.LANE = "space"

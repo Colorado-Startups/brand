@@ -553,7 +553,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - `data/world.yaml` crests (S2's file) still says the shipped crests sit on navy: a `REQUEST:` to U33, which edits that file next.
     - Reverse: revert this decision's PR. `dist/crests/` returns to decision 60's navy-ground crests.
 
-91. **2026-12-07, Claude (U23), under decision 4, applying decisions 43, 44, 70, 86 and 106. One hero painting per region, six in all, rendered as FIBO 2.0 edits of credited real photos; finalists A and B wait for Paul's pick.** Plan section 12, row U23. Evidence: `docs/brand-update/units/U23.md`; sheet `docs/brand-update/units/U23-sheets/pick.jpg`.
+91. **2026-12-07, Claude (U23), under decision 4, applying decisions 43, 44, 70, 86 and 106. One hero painting per region, six in all, rendered as FIBO 2.0 edits of credited real photos; Paul picked all six A's, which ship in `dist/regions/`.** Plan section 12, row U23. Evidence: `docs/brand-update/units/U23.md`; sheet `docs/brand-update/units/U23-sheets/pick.jpg`.
 
     - Paul's yes to the source photos, in the orchestrator chat on 2026-12-07, relayed by the orchestrator: "Yes, download 6 (Recommended)". Six files from Wikimedia Commons, each checked against the Commons API (licence, author, aspect) and viewed at full size: no identifiable person; one event logo, cropped away before the copy was stored. Credits: `art/render/src/SOURCES.md`.
 
@@ -569,8 +569,16 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | The new module writes `out/region-<region>-<seed>.png` one call at a time and stops on any attribution but 200 | `paint` | Other sessions render today; one call at a time leaves the quota check between calls | None needed |
     | A pick sheet: per region, A (recommended) and B at 960 x 480, each graded with the navy point, the sheet graded last, JPEG at quality 92 with the AI-made label | `sheet` | Under 4 MB, so `export_scan.py` reads it | Use `fibo_cards.sheet` |
     | The REGION ART prompts in `art/prompts/region-*.txt` point to the module, which wins | the three files | One home per fact | Copy the words back |
+    | Ship the six A's as 1440 x 720 JPEGs at quality 86, graded before and after encoding, with the AI-made label, seed and credit in the XMP; no text on the image | `ship` and `PICKS`, `dist/regions/`, `dist/README.md` | The same shape and label as `dist/places/` (decisions 43 and 46) | Delete `dist/regions/` |
+    | The B renders never enter the tree: `out/` is gitignored, and the sheet is their record | `art/render/.gitignore` | Paul: get everything up, then change from there | Ship a B by changing `PICKS` |
+    | Space Peak A ships as rendered, with no violet zenith and no star; no re-render | `dist/regions/space-peak.jpg` | Paul's second answer below | One call for a stronger zenith |
+    | Prompt files for the three new regions, generated from `REGIONS` with their data and token lines | `art/prompts/region-{outdoor-mesa,aerospace-ridge,bioscience-basin}.txt` | Every region has its prompt file; the module still wins | Delete the files |
+    | Fusion Canyon's slice line and statue move from Red Rocks ink `#C3002F` to Alpenglow ink `#9A4901`, and the statue's red tips to deep amber; the U21 crest section stays as rendered | `art/prompts/region-fusion-canyon.txt` | Decision 106 makes Fusion Canyon Alpenglow alone | Restore the Red Rocks lines |
 
-    - Recommended A picks: Photon Mountain 7, Fusion Canyon 7, Space Peak 7, Outdoor Mesa 11, Aerospace Ridge 7, Bioscience Basin 7. Paul picks every final; the orchestrator asks.
+    - Recommended A picks: Photon Mountain 7, Fusion Canyon 7, Space Peak 7, Outdoor Mesa 11, Aerospace Ridge 7, Bioscience Basin 7.
+    - Paul's pick, in the orchestrator chat on 2026-12-07, relayed by the orchestrator: "All A (Recommended)".
+    - Paul on the Space Peak re-render, same chat and day: "Stop doing A/B testing just pick the one and go. You're wasting credits by A/B testing. Get everything up then we will cahnge from there."
+    - Known in the shipped files: Space Peak has no violet zenith or star; Bioscience Basin has a spiral glyph above the horn. Each is a one-call fix when Paul asks.
     - Calls: 12 reserved, 12 rendered, no retries; Bria attribution 200 on all 12. Ledger: `art/fibo-calls.yaml` 2026-12 at 27 of 1,950, with U21's 15 (decision 89).
     - Time, measured per call: 161.5 s of wall time in all (11.4 to 18.7 s a call): 80.8 s in Bria's VGL step, 80.7 s in our Space.
     - Billing, read at huggingface.co/settings/billing: before, ZeroGPU 7.4 of 40 minutes, credit $2.00, recharge off, period $0.00; after, ZeroGPU 10.8 of 40, credit $2.00, recharge off, period $0.00. Other sessions shared the quota in that window. Bria's own usage page was not readable: platform.bria.ai is not signed in.
