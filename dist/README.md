@@ -114,9 +114,9 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 The keepers are AI agents: every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
-## Templates (`templates/`, decisions 54, 96, 100, 101 and 102)
+## Templates (`templates/`, decisions 54, 96, 100, 101, 102 and 112)
 
-Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the three regions, from the region mode roles, and region pieces carry the joint line (decision 102). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
+Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/regions/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the six regions, from the region mode roles, each region with its crest and its painting from `dist/regions/`; a region with a site carries the joint line (decisions 102 and 112). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
 
 | Files | Size | Where it goes |
 |---|---|---|

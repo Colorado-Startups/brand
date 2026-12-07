@@ -886,3 +886,26 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Numbers reserved: 112 U26b, 113 fix sweep, 114 CI gates, 115 U30, 116 U31 | `docs/brand-update/progress.md` | Workers run in parallel | |
 
     - Measured: units 29 done, 8 doing, 9 to do of 46, read from the plan's unit table on 2026-12-07.
+
+112. **2026-12-07, Claude (unit U26b), under decision 4, applying decisions 91, 105, 106, 107 and 109. The templates in all six regions, each with its crest and its painting, rebuilt for Alpenglow.** Extends decision 102. Fixes brand#185 and the templates line of brand#186.
+
+    ![Each region's social landscape, event poster and member badge](docs/brand-update/units/U26b-sheet.png)
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Outdoor Mesa, Aerospace Ridge and Bioscience Basin get the full region set: 11 templates each, plus a title and closing slide. 39 new files; 103 in `dist/templates/` | `build.py` `REGIONS`, `kit.yaml` `crest_slot`, `templates` | Decision 105: six regions, each with its templates | Drop the three from `REGIONS` and `kit.yaml` |
+    | Every region piece shows its own painting from `dist/regions/` (decision 91), cropped so its creature stays in view. Statewide keeps Golden (decision 101) | `kit.yaml` `art` | One rule for six regions. The city paintings (Denver, Fort Collins) belong to the cities now (decision 110) | Point `art` back at `places/` |
+    | Space Peak shows its painting too. It is Cheyenne Mountain; Tava never appears | same | Decision 102 showed its crest only because the old painting repainted Pikes Peak | Set its `file` to null |
+    | A region with no site yet (the three new ones) points to coloradostartups.org, with no joint line and no QR code | `Region`, `Brand.sites` | Decision 76 puts the joint line on region sites; decision 109 gives these none yet | A site in `data/architecture.yaml` and a rebuild adds both |
+    | The swag sheet's stickers: two columns, seven crests, each in an 8 px clear margin | `swag_sheet()` | One column held four. The die-cut edge stopped square at the wing tips | Restore one column |
+    | The diff runs every test and reports each: XMP, density, then pixels. A self-test case holds it | `same_png()` | brand#185: it returned at "XMP differs", so run 47894452457 never compared the 40 files' pixels | Revert the hunk |
+
+    | Measured | Result |
+    |---|---|
+    | Why the diff stopped | The crests (#169, #184) and the region inks (#181) changed the inputs; `same_png()` returned on the first test that failed. With the fix, the old files show 2,601 to 489,596 px moved each |
+    | Fusion Canyon's slot ink in `slots.json` | `#9A4901` in 10 entries; `#C3002F` now marks Aerospace Ridge only (its Red Rocks ink) |
+    | `templates/build.py --self-test`; `--check` on the Mac (Pillow 13.0.0 under `uv run --with-requirements tools/requirements.txt`) | PASS; 103 files, 0 differ |
+    | `check_ink.py --raster --block` on `dist/templates/` and the sheet | 0 findings |
+
+    - Built on the Mac in 22 s: the cloud-test allowlist is read from main, and its `templates` entry diffs but returns no files. The cloud `templates` diff proves the committed files.
+    - Reverse: revert this decision's PR.

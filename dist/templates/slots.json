@@ -64,7 +64,7 @@
    },
    "template": "event-cover"
   },
-  "event-cover-fusion-canyon-1600x800.png": {
+  "event-cover-aerospace-ridge-1600x800.png": {
    "art": [
     {
      "box": [
@@ -73,7 +73,7 @@
       1600,
       720
      ],
-     "source": "dist/places/fortcollins.jpg"
+     "source": "dist/regions/aerospace-ridge.jpg"
     }
    ],
    "crest": [
@@ -84,20 +84,16 @@
       230,
       220
      ],
-     "slot": "crest_slot.fusion-canyon",
-     "source": "dist/crests/fusion-canyon-1024.png"
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
     }
    ],
-   "region": "fusion-canyon",
+   "region": "aerospace-ridge",
    "size": [
     1600,
     800
    ],
    "slots": {
-    "_joint_line": {
-     "fixed": true,
-     "text": "Built jointly by Colorado Startups and Colorado Compute."
-    },
     "detail": {
      "align": "left",
      "box": [
@@ -131,6 +127,199 @@
    },
    "template": "event-cover"
   },
+  "event-cover-bioscience-basin-1600x800.png": {
+   "art": [
+    {
+     "box": [
+      940,
+      0,
+      1600,
+      720
+     ],
+     "source": "dist/regions/bioscience-basin.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      60,
+      50,
+      230,
+      220
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1600,
+    800
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      70,
+      550,
+      800,
+      680
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 36,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      70,
+      280,
+      800,
+      530
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 70,
+     "valign": "top"
+    }
+   },
+   "template": "event-cover"
+  },
+  "event-cover-fusion-canyon-1600x800.png": {
+   "art": [
+    {
+     "box": [
+      940,
+      0,
+      1600,
+      720
+     ],
+     "source": "dist/regions/fusion-canyon.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      60,
+      50,
+      230,
+      220
+     ],
+     "slot": "crest_slot.fusion-canyon",
+     "source": "dist/crests/fusion-canyon-1024.png"
+    }
+   ],
+   "region": "fusion-canyon",
+   "size": [
+    1600,
+    800
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      70,
+      550,
+      800,
+      680
+     ],
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 36,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      70,
+      280,
+      800,
+      530
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 70,
+     "valign": "top"
+    }
+   },
+   "template": "event-cover"
+  },
+  "event-cover-outdoor-mesa-1600x800.png": {
+   "art": [
+    {
+     "box": [
+      940,
+      0,
+      1600,
+      720
+     ],
+     "source": "dist/regions/outdoor-mesa.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      60,
+      50,
+      230,
+      220
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
+   "size": [
+    1600,
+    800
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      70,
+      550,
+      800,
+      680
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 36,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      70,
+      280,
+      800,
+      530
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 70,
+     "valign": "top"
+    }
+   },
+   "template": "event-cover"
+  },
   "event-cover-photon-mountain-1600x800.png": {
    "art": [
     {
@@ -140,7 +329,7 @@
       1600,
       720
      ],
-     "source": "dist/places/denver.jpg"
+     "source": "dist/regions/photon-mountain.jpg"
     }
    ],
    "crest": [
@@ -199,14 +388,24 @@
    "template": "event-cover"
   },
   "event-cover-space-peak-1600x800.png": {
-   "art": [],
+   "art": [
+    {
+     "box": [
+      940,
+      0,
+      1600,
+      720
+     ],
+     "source": "dist/regions/space-peak.jpg"
+    }
+   ],
    "crest": [
     {
      "box": [
-      1030,
-      120,
-      1510,
-      600
+      60,
+      50,
+      230,
+      220
      ],
      "slot": "crest_slot.space-peak",
      "source": "dist/crests/space-peak-1024.png"
@@ -334,6 +533,164 @@
    },
    "template": "event-poster"
   },
+  "event-poster-aerospace-ridge-1800x2400.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      600,
+      220,
+      1200,
+      820
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "ppi": 100,
+   "region": "aerospace-ridge",
+   "size": [
+    1800,
+    2400
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      180,
+      1670,
+      1620,
+      1920
+     ],
+     "color": "#C3002F",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{date} · {venue}",
+     "size": 60,
+     "valign": "top"
+    },
+    "qr": {
+     "box": [
+      1410,
+      2020,
+      1650,
+      2260
+     ],
+     "kind": "image",
+     "use": "a QR code in the QR style (qr-style sheet)"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      180,
+      1290,
+      1620,
+      1650
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 120,
+     "valign": "middle"
+    },
+    "url": {
+     "align": "left",
+     "box": [
+      120,
+      2030,
+      1300,
+      2260
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Register at {link}",
+     "size": 56,
+     "valign": "middle"
+    }
+   },
+   "template": "event-poster"
+  },
+  "event-poster-bioscience-basin-1800x2400.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      600,
+      220,
+      1200,
+      820
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "ppi": 100,
+   "region": "bioscience-basin",
+   "size": [
+    1800,
+    2400
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      180,
+      1670,
+      1620,
+      1920
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{date} · {venue}",
+     "size": 60,
+     "valign": "top"
+    },
+    "qr": {
+     "box": [
+      1410,
+      2020,
+      1650,
+      2260
+     ],
+     "kind": "image",
+     "use": "a QR code in the QR style (qr-style sheet)"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      180,
+      1290,
+      1620,
+      1650
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 120,
+     "valign": "middle"
+    },
+    "url": {
+     "align": "left",
+     "box": [
+      120,
+      2030,
+      1300,
+      2260
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Register at {link}",
+     "size": 56,
+     "valign": "middle"
+    }
+   },
+   "template": "event-poster"
+  },
   "event-poster-fusion-canyon-1800x2400.png": {
    "art": [],
    "crest": [
@@ -367,7 +724,86 @@
       1620,
       1920
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{date} · {venue}",
+     "size": 60,
+     "valign": "top"
+    },
+    "qr": {
+     "box": [
+      1410,
+      2020,
+      1650,
+      2260
+     ],
+     "kind": "image",
+     "use": "a QR code in the QR style (qr-style sheet)"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      180,
+      1290,
+      1620,
+      1650
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 120,
+     "valign": "middle"
+    },
+    "url": {
+     "align": "left",
+     "box": [
+      120,
+      2030,
+      1300,
+      2260
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Register at {link}",
+     "size": 56,
+     "valign": "middle"
+    }
+   },
+   "template": "event-poster"
+  },
+  "event-poster-outdoor-mesa-1800x2400.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      600,
+      220,
+      1200,
+      820
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "ppi": 100,
+   "region": "outdoor-mesa",
+   "size": [
+    1800,
+    2400
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      180,
+      1670,
+      1620,
+      1920
+     ],
+     "color": "#03791F",
      "family": "atkinson",
      "lines": 3,
      "sample": "{date} · {venue}",
@@ -637,6 +1073,114 @@
    },
    "template": "event-signage"
   },
+  "event-signage-aerospace-ridge-2700x1800.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      260,
+      320,
+      980,
+      1040
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "ppi": 75,
+   "region": "aerospace-ridge",
+   "size": [
+    2700,
+    1800
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      1310,
+      1160,
+      2490,
+      1440
+     ],
+     "color": "#C3002F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{room} · {time}",
+     "size": 80,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      1310,
+      220,
+      2490,
+      1140
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 4,
+     "sample": "Demo night this way",
+     "size": 170,
+     "valign": "middle"
+    }
+   },
+   "template": "event-signage"
+  },
+  "event-signage-bioscience-basin-2700x1800.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      260,
+      320,
+      980,
+      1040
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "ppi": 75,
+   "region": "bioscience-basin",
+   "size": [
+    2700,
+    1800
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      1310,
+      1160,
+      2490,
+      1440
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{room} · {time}",
+     "size": 80,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      1310,
+      220,
+      2490,
+      1140
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 4,
+     "sample": "Demo night this way",
+     "size": 170,
+     "valign": "middle"
+    }
+   },
+   "template": "event-signage"
+  },
   "event-signage-fusion-canyon-2700x1800.png": {
    "art": [],
    "crest": [
@@ -670,7 +1214,61 @@
       2490,
       1440
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{room} · {time}",
+     "size": 80,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      1310,
+      220,
+      2490,
+      1140
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 4,
+     "sample": "Demo night this way",
+     "size": 170,
+     "valign": "middle"
+    }
+   },
+   "template": "event-signage"
+  },
+  "event-signage-outdoor-mesa-2700x1800.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      260,
+      320,
+      980,
+      1040
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "ppi": 75,
+   "region": "outdoor-mesa",
+   "size": [
+    2700,
+    1800
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      1310,
+      1160,
+      2490,
+      1440
+     ],
+     "color": "#03791F",
      "family": "atkinson",
      "lines": 2,
      "sample": "{room} · {time}",
@@ -865,6 +1463,114 @@
    },
    "template": "event-table-card"
   },
+  "event-table-card-aerospace-ridge-1800x1200.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      170,
+      220,
+      670,
+      720
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "aerospace-ridge",
+   "size": [
+    1800,
+    1200
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      860,
+      720,
+      1660,
+      970
+     ],
+     "color": "#C3002F",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{host} · {topic}",
+     "size": 60,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      200,
+      1660,
+      700
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Founders table",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "event-table-card"
+  },
+  "event-table-card-bioscience-basin-1800x1200.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      170,
+      220,
+      670,
+      720
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "bioscience-basin",
+   "size": [
+    1800,
+    1200
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      860,
+      720,
+      1660,
+      970
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{host} · {topic}",
+     "size": 60,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      200,
+      1660,
+      700
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Founders table",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "event-table-card"
+  },
   "event-table-card-fusion-canyon-1800x1200.png": {
    "art": [],
    "crest": [
@@ -898,7 +1604,61 @@
       1660,
       970
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{host} · {topic}",
+     "size": 60,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      200,
+      1660,
+      700
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Founders table",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "event-table-card"
+  },
+  "event-table-card-outdoor-mesa-1800x1200.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      170,
+      220,
+      670,
+      720
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "outdoor-mesa",
+   "size": [
+    1800,
+    1200
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      860,
+      720,
+      1660,
+      970
+     ],
+     "color": "#03791F",
      "family": "atkinson",
      "lines": 3,
      "sample": "{host} · {topic}",
@@ -1078,6 +1838,84 @@
    },
    "template": "member-badge"
   },
+  "member-badge-aerospace-ridge-900x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      250,
+      120,
+      650,
+      520
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "aerospace-ridge",
+   "size": [
+    900,
+    900
+   ],
+   "slots": {
+    "since": {
+     "align": "center",
+     "box": [
+      300,
+      730,
+      600,
+      790
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "Since {year}",
+     "size": 32,
+     "valign": "middle"
+    }
+   },
+   "template": "member-badge"
+  },
+  "member-badge-bioscience-basin-900x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      250,
+      120,
+      650,
+      520
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "bioscience-basin",
+   "size": [
+    900,
+    900
+   ],
+   "slots": {
+    "since": {
+     "align": "center",
+     "box": [
+      300,
+      730,
+      600,
+      790
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "Since {year}",
+     "size": 32,
+     "valign": "middle"
+    }
+   },
+   "template": "member-badge"
+  },
   "member-badge-fusion-canyon-900x900.png": {
    "art": [],
    "crest": [
@@ -1094,6 +1932,45 @@
    ],
    "ppi": 300,
    "region": "fusion-canyon",
+   "size": [
+    900,
+    900
+   ],
+   "slots": {
+    "since": {
+     "align": "center",
+     "box": [
+      300,
+      730,
+      600,
+      790
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "Since {year}",
+     "size": 32,
+     "valign": "middle"
+    }
+   },
+   "template": "member-badge"
+  },
+  "member-badge-outdoor-mesa-900x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      250,
+      120,
+      650,
+      520
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "outdoor-mesa",
    "size": [
     900,
     900
@@ -1249,6 +2126,114 @@
    },
    "template": "name-badge"
   },
+  "name-badge-aerospace-ridge-1200x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      50,
+      50,
+      270,
+      270
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "aerospace-ridge",
+   "size": [
+    1200,
+    900
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      620,
+      1140,
+      760
+     ],
+     "color": "#C3002F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{Company} · {Role}",
+     "size": 54,
+     "valign": "top"
+    },
+    "name": {
+     "align": "left",
+     "box": [
+      60,
+      360,
+      1140,
+      600
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "{Name}",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "name-badge"
+  },
+  "name-badge-bioscience-basin-1200x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      50,
+      50,
+      270,
+      270
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "bioscience-basin",
+   "size": [
+    1200,
+    900
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      620,
+      1140,
+      760
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{Company} · {Role}",
+     "size": 54,
+     "valign": "top"
+    },
+    "name": {
+     "align": "left",
+     "box": [
+      60,
+      360,
+      1140,
+      600
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "{Name}",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "name-badge"
+  },
   "name-badge-fusion-canyon-1200x900.png": {
    "art": [],
    "crest": [
@@ -1282,7 +2267,61 @@
       1140,
       760
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{Company} · {Role}",
+     "size": 54,
+     "valign": "top"
+    },
+    "name": {
+     "align": "left",
+     "box": [
+      60,
+      360,
+      1140,
+      600
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "{Name}",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "name-badge"
+  },
+  "name-badge-outdoor-mesa-1200x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      50,
+      50,
+      270,
+      270
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "outdoor-mesa",
+   "size": [
+    1200,
+    900
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      620,
+      1140,
+      760
+     ],
+     "color": "#03791F",
      "family": "atkinson",
      "lines": 2,
      "sample": "{Company} · {Role}",
@@ -1465,6 +2504,50 @@
    "slots": {},
    "template": "qr-style"
   },
+  "slide-closing-aerospace-ridge-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      710,
+      140,
+      1210,
+      640
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "region": "aerospace-ridge",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {},
+   "template": "slide-closing"
+  },
+  "slide-closing-bioscience-basin-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      710,
+      140,
+      1210,
+      640
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {},
+   "template": "slide-closing"
+  },
   "slide-closing-fusion-canyon-1920x1080.png": {
    "art": [],
    "crest": [
@@ -1490,6 +2573,28 @@
      "text": "Built jointly by Colorado Startups and Colorado Compute."
     }
    },
+   "template": "slide-closing"
+  },
+  "slide-closing-outdoor-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      710,
+      140,
+      1210,
+      640
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {},
    "template": "slide-closing"
   },
   "slide-closing-photon-mountain-1920x1080.png": {
@@ -1614,6 +2719,142 @@
    },
    "template": "slide-content"
   },
+  "slide-content-aerospace-ridge-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      96,
+      984,
+      168,
+      1056
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "region": "aerospace-ridge",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "body": {
+     "align": "left",
+     "box": [
+      120,
+      260,
+      1800,
+      930
+     ],
+     "color": "#001970",
+     "family": "atkinson",
+     "lines": 12,
+     "sample": "Body text, navy on white.",
+     "size": 40,
+     "valign": "top"
+    },
+    "page": {
+     "align": "left",
+     "box": [
+      1640,
+      995,
+      1824,
+      1045
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "{n}",
+     "size": 26,
+     "valign": "middle"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      120,
+      80,
+      1800,
+      220
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Slide title",
+     "size": 64,
+     "valign": "top"
+    }
+   },
+   "template": "slide-content"
+  },
+  "slide-content-bioscience-basin-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      96,
+      984,
+      168,
+      1056
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "body": {
+     "align": "left",
+     "box": [
+      120,
+      260,
+      1800,
+      930
+     ],
+     "color": "#001970",
+     "family": "atkinson",
+     "lines": 12,
+     "sample": "Body text, navy on white.",
+     "size": 40,
+     "valign": "top"
+    },
+    "page": {
+     "align": "left",
+     "box": [
+      1640,
+      995,
+      1824,
+      1045
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "{n}",
+     "size": 26,
+     "valign": "middle"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      120,
+      80,
+      1800,
+      220
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Slide title",
+     "size": 64,
+     "valign": "top"
+    }
+   },
+   "template": "slide-content"
+  },
   "slide-content-fusion-canyon-1920x1080.png": {
    "art": [],
    "crest": [
@@ -1629,6 +2870,74 @@
     }
    ],
    "region": "fusion-canyon",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "body": {
+     "align": "left",
+     "box": [
+      120,
+      260,
+      1800,
+      930
+     ],
+     "color": "#001970",
+     "family": "atkinson",
+     "lines": 12,
+     "sample": "Body text, navy on white.",
+     "size": 40,
+     "valign": "top"
+    },
+    "page": {
+     "align": "left",
+     "box": [
+      1640,
+      995,
+      1824,
+      1045
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "{n}",
+     "size": 26,
+     "valign": "middle"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      120,
+      80,
+      1800,
+      220
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Slide title",
+     "size": 64,
+     "valign": "top"
+    }
+   },
+   "template": "slide-content"
+  },
+  "slide-content-outdoor-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      96,
+      984,
+      168,
+      1056
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
    "size": [
     1920,
     1080
@@ -1871,6 +3180,112 @@
    },
    "template": "slide-section"
   },
+  "slide-section-aerospace-ridge-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      184,
+      340,
+      584,
+      740
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "region": "aerospace-ridge",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "number": {
+     "align": "left",
+     "box": [
+      860,
+      300,
+      1800,
+      380
+     ],
+     "color": "#C3002F",
+     "family": "atkinson-bold",
+     "lines": 1,
+     "sample": "Part {n}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      390,
+      1800,
+      780
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Section title",
+     "size": 88,
+     "valign": "top"
+    }
+   },
+   "template": "slide-section"
+  },
+  "slide-section-bioscience-basin-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      184,
+      340,
+      584,
+      740
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "number": {
+     "align": "left",
+     "box": [
+      860,
+      300,
+      1800,
+      380
+     ],
+     "color": "#067272",
+     "family": "atkinson-bold",
+     "lines": 1,
+     "sample": "Part {n}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      390,
+      1800,
+      780
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Section title",
+     "size": 88,
+     "valign": "top"
+    }
+   },
+   "template": "slide-section"
+  },
   "slide-section-fusion-canyon-1920x1080.png": {
    "art": [],
    "crest": [
@@ -1899,7 +3314,60 @@
       1800,
       380
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson-bold",
+     "lines": 1,
+     "sample": "Part {n}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      390,
+      1800,
+      780
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Section title",
+     "size": 88,
+     "valign": "top"
+    }
+   },
+   "template": "slide-section"
+  },
+  "slide-section-outdoor-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      184,
+      340,
+      584,
+      740
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "number": {
+     "align": "left",
+     "box": [
+      860,
+      300,
+      1800,
+      380
+     ],
+     "color": "#03791F",
      "family": "atkinson-bold",
      "lines": 1,
      "sample": "Part {n}",
@@ -2030,6 +3498,112 @@
    },
    "template": "slide-section"
   },
+  "slide-title-aerospace-ridge-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      220,
+      220,
+      740,
+      740
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "region": "aerospace-ridge",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      830,
+      790,
+      1800,
+      920
+     ],
+     "color": "#C3002F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{presenter} · {date}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      830,
+      380,
+      1800,
+      770
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Deck title",
+     "size": 96,
+     "valign": "middle"
+    }
+   },
+   "template": "slide-title"
+  },
+  "slide-title-bioscience-basin-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      220,
+      220,
+      740,
+      740
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      830,
+      790,
+      1800,
+      920
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{presenter} · {date}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      830,
+      380,
+      1800,
+      770
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Deck title",
+     "size": 96,
+     "valign": "middle"
+    }
+   },
+   "template": "slide-title"
+  },
   "slide-title-fusion-canyon-1920x1080.png": {
    "art": [],
    "crest": [
@@ -2062,7 +3636,60 @@
       1800,
       920
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{presenter} · {date}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      830,
+      380,
+      1800,
+      770
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Deck title",
+     "size": 96,
+     "valign": "middle"
+    }
+   },
+   "template": "slide-title"
+  },
+  "slide-title-outdoor-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      220,
+      220,
+      740,
+      740
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      830,
+      790,
+      1800,
+      920
+     ],
+     "color": "#03791F",
      "family": "atkinson",
      "lines": 2,
      "sample": "{presenter} · {date}",
@@ -2264,7 +3891,7 @@
    },
    "template": "social-landscape"
   },
-  "social-landscape-fusion-canyon-1200x630.png": {
+  "social-landscape-aerospace-ridge-1200x630.png": {
    "art": [
     {
      "box": [
@@ -2273,7 +3900,7 @@
       1200,
       560
      ],
-     "source": "dist/places/fortcollins.jpg"
+     "source": "dist/regions/aerospace-ridge.jpg"
     }
    ],
    "crest": [
@@ -2284,20 +3911,16 @@
       190,
       180
      ],
-     "slot": "crest_slot.fusion-canyon",
-     "source": "dist/crests/fusion-canyon-1024.png"
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
     }
    ],
-   "region": "fusion-canyon",
+   "region": "aerospace-ridge",
    "size": [
     1200,
     630
    ],
    "slots": {
-    "_joint_line": {
-     "fixed": true,
-     "text": "Built jointly by Colorado Startups and Colorado Compute."
-    },
     "detail": {
      "align": "left",
      "box": [
@@ -2331,6 +3954,199 @@
    },
    "template": "social-landscape"
   },
+  "social-landscape-bioscience-basin-1200x630.png": {
+   "art": [
+    {
+     "box": [
+      640,
+      0,
+      1200,
+      560
+     ],
+     "source": "dist/regions/bioscience-basin.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      50,
+      40,
+      190,
+      180
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1200,
+    630
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      450,
+      600,
+      530
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 28,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      60,
+      230,
+      600,
+      440
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 52,
+     "valign": "top"
+    }
+   },
+   "template": "social-landscape"
+  },
+  "social-landscape-fusion-canyon-1200x630.png": {
+   "art": [
+    {
+     "box": [
+      640,
+      0,
+      1200,
+      560
+     ],
+     "source": "dist/regions/fusion-canyon.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      50,
+      40,
+      190,
+      180
+     ],
+     "slot": "crest_slot.fusion-canyon",
+     "source": "dist/crests/fusion-canyon-1024.png"
+    }
+   ],
+   "region": "fusion-canyon",
+   "size": [
+    1200,
+    630
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      450,
+      600,
+      530
+     ],
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 28,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      60,
+      230,
+      600,
+      440
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 52,
+     "valign": "top"
+    }
+   },
+   "template": "social-landscape"
+  },
+  "social-landscape-outdoor-mesa-1200x630.png": {
+   "art": [
+    {
+     "box": [
+      640,
+      0,
+      1200,
+      560
+     ],
+     "source": "dist/regions/outdoor-mesa.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      50,
+      40,
+      190,
+      180
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
+   "size": [
+    1200,
+    630
+   ],
+   "slots": {
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      450,
+      600,
+      530
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 28,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      60,
+      230,
+      600,
+      440
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 52,
+     "valign": "top"
+    }
+   },
+   "template": "social-landscape"
+  },
   "social-landscape-photon-mountain-1200x630.png": {
    "art": [
     {
@@ -2340,7 +4156,7 @@
       1200,
       560
      ],
-     "source": "dist/places/denver.jpg"
+     "source": "dist/regions/photon-mountain.jpg"
     }
    ],
    "crest": [
@@ -2399,14 +4215,24 @@
    "template": "social-landscape"
   },
   "social-landscape-space-peak-1200x630.png": {
-   "art": [],
+   "art": [
+    {
+     "box": [
+      640,
+      0,
+      1200,
+      560
+     ],
+     "source": "dist/regions/space-peak.jpg"
+    }
+   ],
    "crest": [
     {
      "box": [
-      700,
-      70,
-      1140,
-      510
+      50,
+      40,
+      190,
+      180
      ],
      "slot": "crest_slot.space-peak",
      "source": "dist/crests/space-peak-1024.png"
@@ -2508,6 +4334,112 @@
    },
    "template": "social-square"
   },
+  "social-square-aerospace-ridge-1080x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      330,
+      60,
+      750,
+      480
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "region": "aerospace-ridge",
+   "size": [
+    1080,
+    1080
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      860,
+      950,
+      935
+     ],
+     "color": "#C3002F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 34,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      705,
+      950,
+      850
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Demo night",
+     "size": 60,
+     "valign": "middle"
+    }
+   },
+   "template": "social-square"
+  },
+  "social-square-bioscience-basin-1080x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      330,
+      60,
+      750,
+      480
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1080,
+    1080
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      860,
+      950,
+      935
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 34,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      705,
+      950,
+      850
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Demo night",
+     "size": 60,
+     "valign": "middle"
+    }
+   },
+   "template": "social-square"
+  },
   "social-square-fusion-canyon-1080x1080.png": {
    "art": [],
    "crest": [
@@ -2540,7 +4472,60 @@
       950,
       935
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 34,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      705,
+      950,
+      850
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Demo night",
+     "size": 60,
+     "valign": "middle"
+    }
+   },
+   "template": "social-square"
+  },
+  "social-square-outdoor-mesa-1080x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      330,
+      60,
+      750,
+      480
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
+   "size": [
+    1080,
+    1080
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      860,
+      950,
+      935
+     ],
+     "color": "#03791F",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -2732,6 +4717,112 @@
    },
    "template": "social-story"
   },
+  "social-story-aerospace-ridge-1080x1920.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      280,
+      300,
+      800,
+      820
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    }
+   ],
+   "region": "aerospace-ridge",
+   "size": [
+    1080,
+    1920
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      1420,
+      950,
+      1550
+     ],
+     "color": "#C3002F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      1110,
+      950,
+      1400
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 80,
+     "valign": "middle"
+    }
+   },
+   "template": "social-story"
+  },
+  "social-story-bioscience-basin-1080x1920.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      280,
+      300,
+      800,
+      820
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
+    }
+   ],
+   "region": "bioscience-basin",
+   "size": [
+    1080,
+    1920
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      1420,
+      950,
+      1550
+     ],
+     "color": "#067272",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      1110,
+      950,
+      1400
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 80,
+     "valign": "middle"
+    }
+   },
+   "template": "social-story"
+  },
   "social-story-fusion-canyon-1080x1920.png": {
    "art": [],
    "crest": [
@@ -2764,7 +4855,60 @@
       950,
       1550
      ],
-     "color": "#C3002F",
+     "color": "#9A4901",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      1110,
+      950,
+      1400
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 80,
+     "valign": "middle"
+    }
+   },
+   "template": "social-story"
+  },
+  "social-story-outdoor-mesa-1080x1920.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      280,
+      300,
+      800,
+      820
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    }
+   ],
+   "region": "outdoor-mesa",
+   "size": [
+    1080,
+    1920
+   ],
+   "slots": {
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      1420,
+      950,
+      1550
+     ],
+     "color": "#03791F",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -2938,43 +5082,73 @@
     },
     {
      "box": [
-      2055,
+      1995,
       320,
-      2205,
-      470
+      2115,
+      440
      ],
      "slot": "crest_slot.statewide",
      "source": "dist/logo/emblem-1024.png"
     },
     {
      "box": [
-      2055,
-      490,
-      2205,
-      640
+      2145,
+      320,
+      2265,
+      440
      ],
      "slot": "crest_slot.photon-mountain",
      "source": "dist/crests/photon-mountain-1024.png"
     },
     {
      "box": [
-      2055,
-      660,
-      2205,
-      810
+      1995,
+      485,
+      2115,
+      605
      ],
      "slot": "crest_slot.fusion-canyon",
      "source": "dist/crests/fusion-canyon-1024.png"
     },
     {
      "box": [
-      2055,
-      830,
-      2205,
-      980
+      2145,
+      485,
+      2265,
+      605
      ],
      "slot": "crest_slot.space-peak",
      "source": "dist/crests/space-peak-1024.png"
+    },
+    {
+     "box": [
+      1995,
+      650,
+      2115,
+      770
+     ],
+     "slot": "crest_slot.outdoor-mesa",
+     "source": "dist/crests/outdoor-mesa-1024.png"
+    },
+    {
+     "box": [
+      2145,
+      650,
+      2265,
+      770
+     ],
+     "slot": "crest_slot.aerospace-ridge",
+     "source": "dist/crests/aerospace-ridge-1024.png"
+    },
+    {
+     "box": [
+      2070,
+      815,
+      2190,
+      935
+     ],
+     "slot": "crest_slot.bioscience-basin",
+     "source": "dist/crests/bioscience-basin-1024.png"
     }
    ],
    "region": "statewide",
