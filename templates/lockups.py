@@ -314,23 +314,24 @@ def example(brand, rule):
     part = {p["part"]: [p["box"][0] + ox, p["box"][1] + oy, p["box"][2] + ox, p["box"][3] + oy] for p in lay["parts"]}
     slot = [v + (ox if i % 2 == 0 else oy) for i, v in enumerate(lay["slots"][0]["box"])]
 
-    def vbar(xp, y0, y1, label, side="left"):  # a measure along y, its label beside it
+    def vbar(xp, y0, y1, label, side="left", size=30):  # a measure along y, its label beside it
         d.rectangle((xp - 1, y0, xp + 1, y1), fill=navy)
         d.rectangle((xp - 10, y0 - 1, xp + 10, y0 + 1), fill=navy)
         d.rectangle((xp - 10, y1 - 1, xp + 10, y1 + 1), fill=navy)
-        t((xp - 18 if side == "left" else xp + 18, (y0 + y1) / 2), label, 30, anchor="rm" if side == "left" else "lm")
+        t((xp - 18 if side == "left" else xp + 14, (y0 + y1) / 2), label, size, anchor="rm" if side == "left" else "lm")
 
-    def hbar(x0, x1, yp, label):  # a measure along x, its label above
+    def hbar(x0, x1, yp, label):  # a measure along x, its label below, inside the clear-space band
         d.rectangle((x0, yp - 1, x1, yp + 1), fill=navy)
         d.rectangle((x0 - 1, yp - 10, x0 + 1, yp + 10), fill=navy)
         d.rectangle((x1 - 1, yp - 10, x1 + 1, yp + 10), fill=navy)
-        t(((x0 + x1) / 2, yp - 14), label, 26, anchor="md")
+        t(((x0 + x1) / 2, yp + 12), label, 26, anchor="ma")
 
     vbar(ox + c[0] - 24, part["crest"][1], part["crest"][3], "x")
     vbar(ox + c[0] + 30, oy, oy + c[1], "½x clear space", side="right")
-    hbar(part["wordmark"][2], part["divider"][0], part["crest"][1] - 6, "½x")
-    hbar(part["divider"][2], slot[0], part["crest"][1] - 6, "½x")
-    vbar(slot[2] + 24, slot[1], slot[3], "¾x", side="right")
+    gy = oy + c[3] + 18  # the gap measures sit in the clear space under the lockup, clear of the label
+    hbar(part["wordmark"][2], part["divider"][0], gy, "½x")
+    hbar(part["divider"][2], slot[0], gy, "½x")
+    vbar(slot[2] + 18, slot[1], slot[3], "¾x", side="right", size=26)
     t(((part["divider"][0] + part["divider"][2]) / 2, oy + lh + 24), "divider: x ÷ 32, x long", 26, fill=dim, anchor="ma")
 
     # The order: 1, 2, 3 in numbered discs under the parts.
