@@ -1,7 +1,7 @@
 {
  "clip": "fusion",
  "still": "dist/places/fortcollins.jpg",
- "still_sha256": "b1462867ebd3fa3e36eb9cb7a5d376a02c005c23a8ae160fc3f4f76a184a131a",
+ "still_sha256": "6be533876bb986e9eee4d9cba698f75936666d72cf0f4e3923e7e1d1b03d6793",
  "place": "Fort Collins (Fusion Canyon)",
  "source_photo": "Photo by Charles Willgren, CC BY 2.0 (commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg), edited",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
@@ -18,9 +18,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 5.68,
-  "ordinary_median": 1.0,
-  "ordinary_max": 1.97
+  "seam_change": 6.24,
+  "ordinary_median": 0.97,
+  "ordinary_max": 2.08
  },
  "audio": "dropped",
  "label": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
@@ -28,48 +28,83 @@
  "approved": "Paul, in the brand chat on 2026-11-15: accepted the gated licences of Lightricks/LTX-2.5-Diffusers and Lightricks/LTX-2.5-22b-LoRA-Cinemagraph, and the HF_TOKEN push to the brand-ltx Space (keys.sh dialog); free lanes only",
  "spend": "huggingface.co/settings/billing, read before the first call and after the last of 4 calls (2 seeds each): ZeroGPU 13.9 to 16.6 of 40 min; credit $1.72 to $1.72; period usage $0.28 to $0.28; automatic recharge off",
  "grade": {
-  "how": "the navy point (decision 82) on every frame, settled, then every frame tested as shipped (decision 99); the seam is measured again on the graded MP4",
+  "how": "graded in BT.601 by https://github.com/Colorado-Startups/brand/actions/runs/46192116312 (decision 99), then converted to BT.709 with no second curve, given the headroom and settled again, every frame tested under BT.709 and BT.601 (decision 93); the seam is measured again on the converted MP4",
   "tool": "tools/grade_clips.py",
-  "run": "https://github.com/Colorado-Startups/brand/actions/runs/46192116312",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
   "from_sha256": {
-   "fusion.mp4": "ac80614b9d5ded4faeb96dbc10b8cdf6eadcb220070773dfb72d74235d19f4db",
-   "fusion.webm": "0c22d62106325a274f6146bf8bd21d388f840b78229f3292c43a8425bea06d67"
+   "fusion.mp4": "75c2b98a21eb90271ff9dd84fc87690cef85926f8fb34a24ec9e97dc1238f7e4",
+   "fusion.webm": "9000acc2a7fddf2e95597f17395d0dc3ef1b6fba5a7be8850ed8fedc8457d172"
+  },
+  "headroom": {
+   "fusion.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 5017861,
+    "share": "6.31%",
+    "darkest_L": 0.2953
+   },
+   "fusion.webm": {
+    "target_L": 0.2972,
+    "raised_px": 5134126,
+    "share": "6.46%",
+    "darkest_L": 0.2953
+   }
   },
   "settle_rounds": {
-   "fusion.mp4": 4,
-   "fusion.webm": 7
+   "fusion.mp4": 3,
+   "fusion.webm": 6
   },
   "worst_frame": {
    "fusion.mp4": {
-    "under": "0.0999%",
-    "patch_px": 15
+    "under": "0.0696%",
+    "patch_px": 10,
+    "under_bt601": "0.0778%",
+    "patch_px_bt601": 14
    },
    "fusion.webm": {
-    "under": "0.1000%",
-    "patch_px": 15
+    "under": "0.0664%",
+    "patch_px": 13,
+    "under_bt601": "0.0768%",
+    "patch_px_bt601": 14
    }
   }
  },
  "files": {
   "fusion.webm": {
-   "bytes": 400342,
+   "bytes": 378829,
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [
     "video"
    ],
    "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "sha256": "9000acc2a7fddf2e95597f17395d0dc3ef1b6fba5a7be8850ed8fedc8457d172"
+   "sha256": "52a3438eb0b912631d2637c9a91062cdfd9ea86180546d07dbcc8bd2facc7025",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "fusion.mp4": {
-   "bytes": 493314,
+   "bytes": 434157,
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [
     "video"
    ],
    "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "sha256": "75c2b98a21eb90271ff9dd84fc87690cef85926f8fb34a24ec9e97dc1238f7e4"
+   "sha256": "0ab7e8fa79c644502e6f7db196ee5eaa45dcb4b7ec557f426529a469a12a8e81",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

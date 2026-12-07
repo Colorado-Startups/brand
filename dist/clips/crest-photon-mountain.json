@@ -19,9 +19,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 1.36,
-  "ordinary_median": 0.26,
-  "ordinary_max": 0.76
+  "seam_change": 1.52,
+  "ordinary_median": 0.25,
+  "ordinary_max": 0.75
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -222,14 +222,84 @@
  "raw_sha256": "af38fc9ecf2abd930a3519ee859824dadbd076d8cff36de3b0ae5d734d3a3c56",
  "approved": "Paul, in the orchestrator chat on 2026-12-07 (decision 105): \"Yes, run all of it (Recommended)\", which covers 7 LTX-V 2.5 crest loops in at most 12 calls; free lanes only",
  "spend": "huggingface.co/settings/billing, read in Chrome before the first call (14:15 MT) and after the last of 8 calls (14:32 MT): ZeroGPU 11.4 to 16.0 of 40 min, an upper bound as other sessions share the account; credit $2.00 to $2.00; period usage $0.00 to $0.00; December total $0.00; automatic recharge off",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
+  "from_sha256": {
+   "crest-photon-mountain.mp4": "43e82da38c95a95984ed00788bbec7887f8c1f6abef01ef9f8426730226b6e46",
+   "crest-photon-mountain.webm": "d71d5842ce4f1f5e2b747c86bfd7a78351fe844298a6b0ea38ef13a45c5724dd"
+  },
+  "headroom": {
+   "crest-photon-mountain.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "crest-photon-mountain.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "crest-photon-mountain.mp4": 2,
+   "crest-photon-mountain.webm": 3
+  },
+  "worst_frame": {
+   "crest-photon-mountain.mp4": {
+    "under": "0.0263%",
+    "patch_px": 10,
+    "under_bt601": "0.0378%",
+    "patch_px_bt601": 14
+   },
+   "crest-photon-mountain.webm": {
+    "under": "0.0566%",
+    "patch_px": 15,
+    "under_bt601": "0.0982%",
+    "patch_px_bt601": 15
+   }
+  }
+ },
  "files": {
   "crest-photon-mountain.webm": {
-   "bytes": 113224,
-   "sha256": "d71d5842ce4f1f5e2b747c86bfd7a78351fe844298a6b0ea38ef13a45c5724dd"
+   "bytes": 110020,
+   "sha256": "5c858d92d067298f21b214a23230b013d597b7d3f1f6dd5dba4882a53aee9dd3",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "crest-photon-mountain.mp4": {
-   "bytes": 135385,
-   "sha256": "43e82da38c95a95984ed00788bbec7887f8c1f6abef01ef9f8426730226b6e46"
+   "bytes": 124387,
+   "sha256": "5c309e41a49093ce8537a50fa3c20227bb6a5c1e855298ffbb6d356a78dc48fa",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

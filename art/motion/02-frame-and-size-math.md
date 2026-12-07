@@ -38,6 +38,6 @@ ffmpeg -i ltx-output.mp4 -vf "crop=1280:720:0:8" -frames:v 232 -an \
   -metadata comment="AI-made (LTX-2.5)" hall.mp4
 ```
 
-**Color.** The export's files are only the start: `tools/grade_clips.py` grades every frame with the navy point, then converts and tags the file BT.709, limited range, and settles it until every frame passes decoded as BT.709 and as BT.601, so a player that ignores the tag shows what was tested (decision 93).
+**Color.** The export's files are only the start: `tools/grade_clips.py` grades every frame with the navy point, then converts and tags the file BT.709, limited range, raises every pixel within 0.02 of the floor, and settles it until every frame passes decoded as BT.709 and as BT.601, so a player that ignores the tag shows what was tested (decision 93).
 
 **Provenance beats the size goal.** Check the first LTX-2.5 output for embedded provenance: a content-credentials manifest, metadata tags or a watermark. If it carries any, the shipped files must carry it too. If an encode drops it, ship a format that keeps it, and meet the size goal second (LTX-2.x license §6; Attachment A, item 19). The `-metadata comment` tag above is the AI-made label (decision 46); read it back with `ffprobe` after each encode.

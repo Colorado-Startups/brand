@@ -586,6 +586,44 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Seen on the sheet: Photon Mountain keeps the great third Flatiron and the ridge but turns the first two slabs into separate spires. Fusion Canyon's walls become taller and sheerer than the real slopes; seed 7 turns the brick building into the brass workshop. Space Peak 7 keeps the summit masts and the ski runs but has no violet zenith and no star; seed 11 has both and adds a large bluebird nobody asked for. Outdoor Mesa adds a snowy Grand Mesa on the right; its brachiosaurs stand on the rim, not head-high in the clouds; its giants read as ogres (7) or carry tails (11). Bioscience Basin loses the photo's light streak and gains a spiral glyph above the horn in both seeds. No letters in any render.
     - Reverse: revert this decision's PR; `dist/regions/` and its `brand.json` rows go with it.
 
+93. **2026-12-07, Claude (unit U25), under decision 4, applying decisions 62, 70, 99 and 105. Seven crest loops, every clip tagged BT.709 and tested under both matrices, and the frame check on every pull request.** Evidence: `docs/brand-update/units/U25.md`. Fixes #107; part of #83.
+
+    - Paul's yes: decision 105, "Yes, run all of it (Recommended)", covers 7 LTX-V 2.5 crest loops. The orchestrator's brief capped them at 12 calls, retries only when the frame check fails. Paul's rule of 2026-12-07 (decision 107) holds: one render per crest, no A/B.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | One Cinemagraph loop per crest: the crest composited on a white ground, 768 × 768, seed 12, LoRA strength 1.4, 97 frames after the loop | `CRESTS`, `cinemagraph` in `art/render/ltx_clips.py` | Plan section 7, step 7. Seed 12 at 1.4 held the camera in decision 62. Video has no alpha, and every crest was keyed from white (decisions 88 and 107) | Drop the entries |
+    | Motion: a slow gleam on the gold rim and one small motion per creature; the shield and the wings stay still in the prompt | `CRESTS[...]["moves"]` | A crest is a mark: it breathes, it does not act | Edit `moves` |
+    | The prompt sent names each crest's influences; the record in `dist/clips/` keeps the prompt without them | `CRESTS[...]["ref"]`, `crest_prompt` | Decision 70. `franchise_gate.py` reads `dist/`: 0 findings | Drop `ref` |
+    | The frame check reads the camera from the shield: the scale (0.90 to 1.10) and shift that best lay every 8th frame on frame 0, over the tile's middle columns. It passes at 4 px or less at the edge of the 768 px frame, correlation 0.9 or more, and no step in mean luma over 2.0 | `frame_check`, `camera`, `ltx_clips.py check` | The brief's retry rule: a flash, or the camera moves. A box around the whole crest read the wings' own motion as a camera move: Photon Mountain's box moved 25.2 px while its shield held at scale 1.000 | The box is still logged, `crest_box_moved_px` |
+    | Export refuses a crest without a passing frame check | `export` | The check is the gate, not a note | Drop the test |
+    | Every encode is tagged BT.709, limited range: matrix, primaries and transfer, stamped on every frame | `SHIP_COLOR`, `encode` in `tools/grade_clips.py` | Issue #107. A player that reads the tag decodes what was tested. The `-color_*` flags alone left primaries and transfer `unknown` (run 47922023808) | Tag BT.601 again |
+    | Every frame is tested decoded as BT.709 and as BT.601; the settle lifts each bad pixel from the darker decode | `TESTED`, `settle`, `darker`, `--check` | A player that ignores the tag decodes BT.601 | `TESTED = ("bt709",)` |
+    | Headroom: before the first encode, every pixel darker than the floor's L + 0.02 is raised to it, its a and b kept | `HEADROOM`, `headroom` | Navy encoded BT.709 and decoded BT.601 loses 0.009 of OKLab L, more than the floor's 0.007 slack. Without headroom, photonics.webm still had 11 failing frames after 16 rounds and space.webm 3 (run 47922939467) | `HEADROOM = 0` |
+    | The settle runs up to 32 rounds, from decision 99's 16, and stops at the first round in which every frame passes under both matrices | `ROUNDS` | With 16, crest-master.webm ended with 3 frames failing under BT.601 and photonics.webm with 1 under each, both counts still falling (run 47925116538) | `ROUNDS = 16` |
+    | Decision 99's three clips are converted: decoded through their BT.601 tag, given the headroom, settled and tagged BT.709, never curved twice. A clip whose record says BT.709 is skipped | `grade_file(curve=False)`, `grade_all` | The raw renders are not kept, so the shipped files are the only source | Render again |
+    | `clip-check` runs on every pull request that changes `dist/clips/` or the tools that test it. Advisory in the ruleset; the merging skill waits for it | `.github/workflows/clip-check.yml`, `governance/folders.md` | Issue #107. A path-filtered check reports nothing on other pull requests, so it cannot be required | Delete the workflow |
+    | `setup-python` pinned to the patch, 3.15.2 | `ci.yml`, `cloud-test.yml`, `clip-check.yml` | Issue #107 | `"3.15"` |
+    | No Rive crest states here | none | The orchestrator split them into unit U25b on 2026-12-07, with the keeper rigs, and reports Paul's Rive Cadet seat active (decision 64) | U25b's PR |
+
+    | Crest | Seed | Camera | Whole-crest box | Largest luma step | Seam change | WebM, MP4 |
+    |---|---|---|---|---|---|---|
+    | Colorado Startups | 12 | 0.0 px | 1.2 px | 0.17 | 1.19 | 104 KB, 93 KB |
+    | Photon Mountain | 12 | 0.0 px | 25.2 px | 0.42 | 1.52 | 110 KB, 124 KB |
+    | Fusion Canyon | 13 | 0.0 px | 0.0 px | 0.13 | 0.78 | 55 KB, 67 KB |
+    | Space Peak | 12 | 0.0 px | 2.4 px | 0.15 | 1.04 | 65 KB, 81 KB |
+    | Outdoor Mesa | 12 | 0.0 px | 1.2 px | 0.19 | 1.1 | 76 KB, 91 KB |
+    | Aerospace Ridge | 12 | 0.0 px | 0.0 px | 0.16 | 1.06 | 70 KB, 80 KB |
+    | Bioscience Basin | 12 | 0.0 px | 0.0 px | 0.12 | 0.76 | 57 KB, 66 KB |
+
+    - Calls: 8 of the 12 allowed. Seven first renders and one retry: Fusion Canyon's seed 12 pushed in (shield scale 1.0575, 22.1 px), and seed 13 holds. Wall time 13.7 to 24.1 s a call.
+    - Billing (huggingface.co/settings/billing, read in Chrome): 14:15 MT, ZeroGPU 11.4 of 40 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00. At 14:32 MT, after the last call, ZeroGPU 16.0, credit $2.00, recharge off, period usage $0.00, December total $0.00. Other sessions share the account, so the 4.6 minutes is an upper bound for this unit.
+    - Graded and tested in cloud-test run 47928911799: all 20 files pass, every frame decoded as BT.709 and as BT.601. The crest loops went from 0.48% to 1.03% of the worst frame under the floor (patches 161 to 807 px) to 0.0047% to 0.0566% (BT.601: 0.0137% to 0.0982%), patches 16 px at most, in 2 to 19 rounds. Each is 55 to 124 KB.
+    - Decision 99's three clips, converted: the headroom raised 6.3% to 14.2% of their pixels. They settled in 3 to 17 rounds; worst frame 0.0295% to 0.0696% (BT.601: 0.0555% to 0.0959%), patches 16 px at most. Sizes 221 to 505 KB, all under 1 MB. Seams of fusion, photonics and space: 6.24, 5.26 and 4.23, from 5.68, 5.1 and 3.86; the largest step in mean luma is 1.27, so nothing flashes.
+    - The two runs before it: without headroom, photonics.webm and space.webm failed (run 47922939467); with headroom and 16 rounds, crest-master.webm and photonics.webm still had 1 to 3 failing frames (run 47925116538).
+    - Seen by eye in each contact sheet: the shield holds and the crest stays whole in every loop. Photon Mountain's wings sweep and its glow swells mid-loop; the prompt asked for still wings, and it ships, per Paul's rule.
+    - Reverse: revert this decision's PR. `dist/clips/` loses the seven crest loops, and decision 99's three clips return to BT.601.
+
 94. **2026-11-28, Claude (unit U28), under decision 4. The code theme, the chart theme, the map style and the mono typeface.** Plan: `docs/brand-update-plan.md` section 6 and section 8, rows 9, 16, 17 and 24. Evidence: `docs/brand-update/units/U28.md`. Refs brand#41.
 
     | Call | Where | Why | Reverse |
@@ -685,6 +723,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Seen in figures, not by eye: the seam change across the wrap moves from 4.84, 5.0 and 3.57 to 5.68, 5.1 and 3.86; the largest step in mean luma is 1.19 at most, so nothing flashes (WCAG 2.3.1). The stills, the clips' posters, were graded in U13 with the same curve.
     - Pillow in CI: CI run 46188706593 printed the raster scan of `dist/` in block mode with 0 findings, and Python 3.15.2 with the pins installed.
     - Not here: `art/render/ltx_clips.py export` does not grade; after any export, run `grade-clips` before the clips ship. A raster exception for an outside logo or a real person's photo (decision 98).
+    - Later: until decision 93, the frame check (`clip-check`) ran only on dispatch; it now runs on every pull request that changes `dist/clips/`, and decision 93 tags every clip BT.709 and tests it under both matrices.
     - Reverse: revert this decision's PR.
 100. **2026-12-01, Paul and Claude, under decision 4. Solarpunk Frontier place art via Apache-2.0 contributor lane (`Qwen/Qwen-Image-Edit`), light-only LinkedIn banner and slides, and Colorado-first strategy hierarchy.** Replaces heavy medieval/fantasy framing on Boulder, Golden, LinkedIn, and slides with welcoming sunlit Colorado tech scenes; scales strategy-game framing back to clear mechanics on top (inspired by Warcraft III, StarCraft II, and Civilization VI, kept out of shipped copy per decision 70).
     - **Contributor/contractor lane (`art/LICENSES.md`, `tools/build_skill.py`, `art/render/fibo_cards.py`)**: Approved `Qwen/Qwen-Image-Edit` under **Apache-2.0** on Hugging Face ZeroGPU (`Soul-Craft` HF PRO) so external contributors and contractors can render commercial brand stills without switching to `paul-co-startups` or touching org Bria credentials; `art/fibo-calls.yaml` `2026-12` stays `0` of `1,950` (`$0` spent).

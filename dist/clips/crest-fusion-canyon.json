@@ -19,9 +19,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 0.85,
-  "ordinary_median": 0.03,
-  "ordinary_max": 0.09
+  "seam_change": 0.78,
+  "ordinary_median": 0.02,
+  "ordinary_max": 0.08
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -222,14 +222,84 @@
  "raw_sha256": "6085317f72b7cde9c10e76cb66e07b0afe6b9b2a80cb5da04fe7d6bb2938502f",
  "approved": "Paul, in the orchestrator chat on 2026-12-07 (decision 105): \"Yes, run all of it (Recommended)\", which covers 7 LTX-V 2.5 crest loops in at most 12 calls; free lanes only",
  "spend": "huggingface.co/settings/billing, read in Chrome before the first call (14:15 MT) and after the last of 8 calls (14:32 MT): ZeroGPU 11.4 to 16.0 of 40 min, an upper bound as other sessions share the account; credit $2.00 to $2.00; period usage $0.00 to $0.00; December total $0.00; automatic recharge off",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
+  "from_sha256": {
+   "crest-fusion-canyon.mp4": "d6cf20476192d27584104d6cee7d66468114fc85dd27d5c72833211a5140e10a",
+   "crest-fusion-canyon.webm": "1fa1defc032932da334f0c878900fecbc70aa9803d395f61bd384ec7944f40f4"
+  },
+  "headroom": {
+   "crest-fusion-canyon.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "crest-fusion-canyon.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "crest-fusion-canyon.mp4": 2,
+   "crest-fusion-canyon.webm": 3
+  },
+  "worst_frame": {
+   "crest-fusion-canyon.mp4": {
+    "under": "0.0170%",
+    "patch_px": 5,
+    "under_bt601": "0.0414%",
+    "patch_px_bt601": 12
+   },
+   "crest-fusion-canyon.webm": {
+    "under": "0.0047%",
+    "patch_px": 4,
+    "under_bt601": "0.0137%",
+    "patch_px_bt601": 14
+   }
+  }
+ },
  "files": {
   "crest-fusion-canyon.webm": {
-   "bytes": 57341,
-   "sha256": "1fa1defc032932da334f0c878900fecbc70aa9803d395f61bd384ec7944f40f4"
+   "bytes": 55013,
+   "sha256": "f0c09f1e76ee9c3a4d71a4a661e371b02017280fb6f46543992f781e13342fa5",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "crest-fusion-canyon.mp4": {
-   "bytes": 74086,
-   "sha256": "d6cf20476192d27584104d6cee7d66468114fc85dd27d5c72833211a5140e10a"
+   "bytes": 67104,
+   "sha256": "4a63ffe48c724d84373b569eda031dbda5f9b4dcb569c65d5bdf6aae7e3d0126",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

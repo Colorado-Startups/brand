@@ -1,7 +1,7 @@
 {
  "clip": "photonics",
  "still": "dist/places/boulder.jpg",
- "still_sha256": "cd6fac404c2192e92346db4eb0b3f18527c30dd6ddd98bdfd973a4cdf0cc737d",
+ "still_sha256": "8acfdcfc6b5375ba4d31aa23a1220cc9f4eda0015e714d5e251bd0abae2d7efb",
  "place": "Boulder (Photon Mountain)",
  "source_photo": "Photo by Jimbo Herndan, public domain (commons.wikimedia.org/wiki/File:Flatirons_2007.jpg)",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
@@ -16,9 +16,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 5.1,
-  "ordinary_median": 2.09,
-  "ordinary_max": 3.0
+  "seam_change": 5.26,
+  "ordinary_median": 1.98,
+  "ordinary_max": 2.96
  },
  "audio": "dropped",
  "label": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
@@ -26,48 +26,83 @@
  "approved": "Paul, in the website session on 2026-11-15: \"Yes, render 3 (Recommended)\", on free GPU lanes only",
  "spend": "huggingface.co/settings/billing, read before and after each call: ZeroGPU 9.1 to 10.0 of 40 min for this call; credit $1.72 to $1.72; period usage $0.28 to $0.28; automatic recharge off",
  "grade": {
-  "how": "the navy point (decision 82) on every frame, settled, then every frame tested as shipped (decision 99); the seam is measured again on the graded MP4",
+  "how": "graded in BT.601 by https://github.com/Colorado-Startups/brand/actions/runs/46192116312 (decision 99), then converted to BT.709 with no second curve, given the headroom and settled again, every frame tested under BT.709 and BT.601 (decision 93); the seam is measured again on the converted MP4",
   "tool": "tools/grade_clips.py",
-  "run": "https://github.com/Colorado-Startups/brand/actions/runs/46192116312",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
   "from_sha256": {
-   "photonics.mp4": "9923f4ace75554f8a64d48c7799978c89e0af795ae563f834c222370353bdeb7",
-   "photonics.webm": "494c8b69c52433dd6977debd54d47b2632f302b527c7226b87cff55f0d651425"
+   "photonics.mp4": "d632ebabef8e6fd28e16e12518c50efa5e1fd4320f4e78db12ee6916a743b904",
+   "photonics.webm": "5a19c509949e42db06b023297b87bebca40a74d0ced0ba3154a1ce8df7f1ce2b"
+  },
+  "headroom": {
+   "photonics.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 11267281,
+    "share": "14.18%",
+    "darkest_L": 0.2953
+   },
+   "photonics.webm": {
+    "target_L": 0.2972,
+    "raised_px": 11171473,
+    "share": "14.06%",
+    "darkest_L": 0.2953
+   }
   },
   "settle_rounds": {
-   "photonics.mp4": 6,
-   "photonics.webm": 12
+   "photonics.mp4": 4,
+   "photonics.webm": 17
   },
   "worst_frame": {
    "photonics.mp4": {
-    "under": "0.0973%",
-    "patch_px": 14
+    "under": "0.0482%",
+    "patch_px": 12,
+    "under_bt601": "0.0930%",
+    "patch_px_bt601": 15
    },
    "photonics.webm": {
-    "under": "0.0974%",
-    "patch_px": 16
+    "under": "0.0524%",
+    "patch_px": 16,
+    "under_bt601": "0.0959%",
+    "patch_px_bt601": 16
    }
   }
  },
  "files": {
   "photonics.webm": {
-   "bytes": 530228,
+   "bytes": 504939,
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [
     "video"
    ],
    "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "sha256": "5a19c509949e42db06b023297b87bebca40a74d0ced0ba3154a1ce8df7f1ce2b"
+   "sha256": "8b3cb6d0fecef37fb1953d0195566efc6d8ee0792c91b4aaaa5ac715ea449a58",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "photonics.mp4": {
-   "bytes": 554429,
+   "bytes": 499115,
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [
     "video"
    ],
    "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "sha256": "d632ebabef8e6fd28e16e12518c50efa5e1fd4320f4e78db12ee6916a743b904"
+   "sha256": "ef03dcb6d74842accff1344899163cb89e43a1fe84a957544e662f74e5aa9370",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

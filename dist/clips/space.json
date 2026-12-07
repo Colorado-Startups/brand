@@ -1,7 +1,7 @@
 {
  "clip": "space",
  "still": "dist/places/springs.jpg",
- "still_sha256": "2a89a855f339c58bff478fe9828114d65f06c961e044370c8c29356ebdeb1bb6",
+ "still_sha256": "35333e34d06aaeb9deba9fdfaee3397c9ebc329b2183d01e061e91323791c46a",
  "place": "Colorado Springs (Space Peak)",
  "source_photo": "Photo by Huttarl, CC BY 2.5 (commons.wikimedia.org/wiki/File:Pikes_Peak_from_CO_Springs.jpg), edited",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
@@ -18,8 +18,8 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 3.86,
-  "ordinary_median": 0.51,
+  "seam_change": 4.23,
+  "ordinary_median": 0.48,
   "ordinary_max": 1.48
  },
  "audio": "dropped",
@@ -28,48 +28,83 @@
  "approved": "Paul, in the brand chat on 2026-11-15: accepted the gated licences of Lightricks/LTX-2.5-Diffusers and Lightricks/LTX-2.5-22b-LoRA-Cinemagraph, and the HF_TOKEN push to the brand-ltx Space (keys.sh dialog); free lanes only",
  "spend": "huggingface.co/settings/billing, read before the first call and after the last of 4 calls (2 seeds each): ZeroGPU 13.9 to 16.6 of 40 min; credit $1.72 to $1.72; period usage $0.28 to $0.28; automatic recharge off",
  "grade": {
-  "how": "the navy point (decision 82) on every frame, settled, then every frame tested as shipped (decision 99); the seam is measured again on the graded MP4",
+  "how": "graded in BT.601 by https://github.com/Colorado-Startups/brand/actions/runs/46192116312 (decision 99), then converted to BT.709 with no second curve, given the headroom and settled again, every frame tested under BT.709 and BT.601 (decision 93); the seam is measured again on the converted MP4",
   "tool": "tools/grade_clips.py",
-  "run": "https://github.com/Colorado-Startups/brand/actions/runs/46192116312",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
   "from_sha256": {
-   "space.mp4": "9801857698ae986930ba2da7f8b4c6a530ab6249f57fd649d3de68096f9fb615",
-   "space.webm": "14f15e8eef47da9f31356f284e3b13ae768b08797f9e6986e1af5efadb9e8c5b"
+   "space.mp4": "21e067d999eb800a6861a421960815d2d89f2d97b4fc546fe6ac7a55fc74b2b4",
+   "space.webm": "63c26fb2e65295bcc470e6c3763e33361c9102909ddc104970f32c3ace48e315"
+  },
+  "headroom": {
+   "space.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 9084972,
+    "share": "11.43%",
+    "darkest_L": 0.2953
+   },
+   "space.webm": {
+    "target_L": 0.2972,
+    "raised_px": 9289803,
+    "share": "11.69%",
+    "darkest_L": 0.2953
+   }
   },
   "settle_rounds": {
-   "space.mp4": 4,
-   "space.webm": 4
+   "space.mp4": 5,
+   "space.webm": 9
   },
   "worst_frame": {
    "space.mp4": {
-    "under": "0.0653%",
-    "patch_px": 14
+    "under": "0.0323%",
+    "patch_px": 9,
+    "under_bt601": "0.0828%",
+    "patch_px_bt601": 16
    },
    "space.webm": {
-    "under": "0.0803%",
-    "patch_px": 16
+    "under": "0.0295%",
+    "patch_px": 14,
+    "under_bt601": "0.0555%",
+    "patch_px_bt601": 16
    }
   }
  },
  "files": {
   "space.webm": {
-   "bytes": 229661,
+   "bytes": 221101,
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [
     "video"
    ],
    "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "sha256": "63c26fb2e65295bcc470e6c3763e33361c9102909ddc104970f32c3ace48e315"
+   "sha256": "51a682f80165b8f3806bf69b6c4f1673d0a527cb989a7c6d5991b649ae898dad",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "space.mp4": {
-   "bytes": 326915,
+   "bytes": 293549,
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [
     "video"
    ],
    "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "sha256": "21e067d999eb800a6861a421960815d2d89f2d97b4fc546fe6ac7a55fc74b2b4"
+   "sha256": "80f011fbdde6b84691f8709bd9386725de200ff9fe441ed1b155803285c0b23b",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

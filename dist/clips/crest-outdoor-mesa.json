@@ -19,9 +19,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 1.08,
+  "seam_change": 1.1,
   "ordinary_median": 0.16,
-  "ordinary_max": 0.27
+  "ordinary_max": 0.26
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -222,14 +222,84 @@
  "raw_sha256": "5dd3e5e4795238b06a19e8fc8c5b1d107787dadedd61f1c7182704d5c66f2ff6",
  "approved": "Paul, in the orchestrator chat on 2026-12-07 (decision 105): \"Yes, run all of it (Recommended)\", which covers 7 LTX-V 2.5 crest loops in at most 12 calls; free lanes only",
  "spend": "huggingface.co/settings/billing, read in Chrome before the first call (14:15 MT) and after the last of 8 calls (14:32 MT): ZeroGPU 11.4 to 16.0 of 40 min, an upper bound as other sessions share the account; credit $2.00 to $2.00; period usage $0.00 to $0.00; December total $0.00; automatic recharge off",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
+  "from_sha256": {
+   "crest-outdoor-mesa.mp4": "786897a1d80878e98d0fc3490a2398a2b3ff92ca2ac7b6318aa3cac8cf263d2f",
+   "crest-outdoor-mesa.webm": "a0f2a69da74ec27e0300720d507fbff48f91eba19ec0f96fd22819b064c6d701"
+  },
+  "headroom": {
+   "crest-outdoor-mesa.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "crest-outdoor-mesa.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "crest-outdoor-mesa.mp4": 3,
+   "crest-outdoor-mesa.webm": 3
+  },
+  "worst_frame": {
+   "crest-outdoor-mesa.mp4": {
+    "under": "0.0212%",
+    "patch_px": 13,
+    "under_bt601": "0.0188%",
+    "patch_px_bt601": 10
+   },
+   "crest-outdoor-mesa.webm": {
+    "under": "0.0397%",
+    "patch_px": 12,
+    "under_bt601": "0.0309%",
+    "patch_px_bt601": 13
+   }
+  }
+ },
  "files": {
   "crest-outdoor-mesa.webm": {
-   "bytes": 80911,
-   "sha256": "a0f2a69da74ec27e0300720d507fbff48f91eba19ec0f96fd22819b064c6d701"
+   "bytes": 76444,
+   "sha256": "03864fd8d1bec602983605ef1b7a533b5c5860cb9a3aa5f83d209e77d7b3eece",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "crest-outdoor-mesa.mp4": {
-   "bytes": 100754,
-   "sha256": "786897a1d80878e98d0fc3490a2398a2b3ff92ca2ac7b6318aa3cac8cf263d2f"
+   "bytes": 90517,
+   "sha256": "2f713645597e8a7a8ab8cc0f1b339f57b68e86c8a2e23df864b97daf63edb737",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

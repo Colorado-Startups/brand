@@ -4,16 +4,18 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
-Photos of real Colorado ship: 11 in `dist/photos/`, one per city or more, graded with the navy point and credited (decision 108).
+Photos of real Colorado ship: 11 in `dist/photos/`, one per city or more, graded with the navy point and credited (decision 108). Seven crest loops ship in `dist/clips/`, and every clip is now tagged BT.709 (decision 93).
 
 ### Consumers must
 - Show each photo's credit line from `dist/photos/credits.json` wherever the photo appears. The Chautauqua photo is CC BY 2.0, so its credit is required.
+- Re-pull `dist/clips/photonics.*`, `fusion.*` and `space.*`: they are re-encoded and tagged BT.709, limited range (decision 93). Each record's `files` gives the new bytes and sha256.
 
 ### Added
 
 | PR | Where | What |
 |---|---|---|
 | #182 (U29, decision 108) | `dist/photos/`, `tools/photo_grade.py`, `art/photos/starter-set.json` | 11 photos, 11.1 MB, three cropped. The tool takes a crop box in the upright photo's pixels and needs the date of Paul's yes. `horsetooth-reservoir` is held for a person. `chautauqua-flatirons` is CC BY 2.0: credit Akos Kokai |
+| U25, decision 93 | `dist/clips/crest-*`, `art/render/ltx_clips.py`, `tools/grade_clips.py`, `.github/workflows/clip-check.yml` | Seven LTX-2.5 crest loops, 768 × 768 on white, 55 to 124 KB a file, 8 calls. Every clip tagged BT.709 and tested under BT.709 and BT.601. `clip-check` runs on every pull request that changes a clip. Fixes #107 |
 
 ## [5.0.0-alpha.7] - 2026-12-07
 

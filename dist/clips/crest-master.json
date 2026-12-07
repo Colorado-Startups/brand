@@ -19,9 +19,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 1.08,
-  "ordinary_median": 0.2,
-  "ordinary_max": 0.32
+  "seam_change": 1.19,
+  "ordinary_median": 0.21,
+  "ordinary_max": 0.33
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -222,14 +222,84 @@
  "raw_sha256": "fe044b68948e6775c749b659e1feb967de03a6affc81e76bbfab835038a183db",
  "approved": "Paul, in the orchestrator chat on 2026-12-07 (decision 105): \"Yes, run all of it (Recommended)\", which covers 7 LTX-V 2.5 crest loops in at most 12 calls; free lanes only",
  "spend": "huggingface.co/settings/billing, read in Chrome before the first call (14:15 MT) and after the last of 8 calls (14:32 MT): ZeroGPU 11.4 to 16.0 of 40 min, an upper bound as other sessions share the account; credit $2.00 to $2.00; period usage $0.00 to $0.00; December total $0.00; automatic recharge off",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
+  "from_sha256": {
+   "crest-master.mp4": "5c39dcaede675778a99acf542b657d494ea372d8ebc0db8e2b810e81207c53b4",
+   "crest-master.webm": "f804de881e2d39d1ffda2c32cb3a9bcdb8cc279d348869b102f210a665abc78a"
+  },
+  "headroom": {
+   "crest-master.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "crest-master.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "crest-master.mp4": 8,
+   "crest-master.webm": 19
+  },
+  "worst_frame": {
+   "crest-master.mp4": {
+    "under": "0.0122%",
+    "patch_px": 8,
+    "under_bt601": "0.0346%",
+    "patch_px_bt601": 15
+   },
+   "crest-master.webm": {
+    "under": "0.0068%",
+    "patch_px": 12,
+    "under_bt601": "0.0307%",
+    "patch_px_bt601": 16
+   }
+  }
+ },
  "files": {
   "crest-master.webm": {
-   "bytes": 85521,
-   "sha256": "f804de881e2d39d1ffda2c32cb3a9bcdb8cc279d348869b102f210a665abc78a"
+   "bytes": 103727,
+   "sha256": "daa25587c5b17498a7ce99cbc9b79ccedad210a986b95e9ef93a5c357d906f54",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "crest-master.mp4": {
-   "bytes": 100073,
-   "sha256": "5c39dcaede675778a99acf542b657d494ea372d8ebc0db8e2b810e81207c53b4"
+   "bytes": 92858,
+   "sha256": "f9a19b292fb49ed760189fb51d5cc716a467a7977fdd82df207764ec6a8fdf9c",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }
