@@ -680,3 +680,34 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Not here: no photo is downloaded, so `dist/photos/` holds `credits.json` with no rows. A people photo needs its own `tools/check_ink_exempt.json` row from the unit that ships it.
     - Found: `dist/places/denver.jpg`'s credit says public domain, but its Commons page carries both CC BY 2.0 and PD-USGov-FWS and names a contractor as photographer (Rich Keen, DPRA). Treat it as CC BY 2.0 until the orchestrator decides; a `REQUEST:` is in the PR.
     - Reverse: revert this decision's PR.
+
+105. **2026-12-07, Paul. The finish line: Colorado Startups, five cities and six regions, finalized and visual.** Asked one question at a time in the orchestrator chat, each with research, a recommended option and others. His scope, in his words: "With this session all we're trying to do is get the Colorado Startups brand, assets, and art finalized for Colorado Startups, each city (Boulder, Denver, Golden, Fort Collins, Colorado Springs), each region". He added: "complete, thorough, simple, and concise as possible without over complexity or engineering", and every doc, page, app and file as visual as possible.
+
+    | Call | Paul's answer | Changes |
+    |---|---|---|
+    | Three new regions, named "Industry" + "Type of Geography" with no repeated word | "Outdoor Mesa"; "Aerospace Ridge (Recommended)"; "Bioscience Basin?" | 3 regions become 6 |
+    | Where they are | "Grand Juction area, and then Two parts of Denver one for Aerospace and one for health"; "Suburbs split, Denver stays (Recommended)" | Outdoor Mesa: Grand Junction, Fruita, Palisade. Aerospace Ridge: Centennial, Littleton, Lone Tree. Bioscience Basin: Aurora. Denver stays in Photon Mountain |
+    | Crest creatures | "Sky Brachiosaur (Recommended)", "Pegasus (Recommended)", "Dawn unicorn (Recommended)" | Outdoor Mesa, Aerospace Ridge, Bioscience Basin |
+    | Peoples | "Gentle giants (Recommended)", "Valkyries", "Elf healers (Recommended)" | Same order |
+    | What "finalized" means | "That set (Recommended)" | The asset matrix in `docs/brand-update-plan.md`: per region a crest, hue, painting, templates, crest loop and 3D crest; per city a painting, a photo and its town band |
+    | Region crest finals (#169) | "A, A, A (Recommended)" | Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` |
+    | City painting style | "All Solarpunk (Recommended)" | Denver, Colorado Springs and Fort Collins get the Solarpunk Frontier pass that Boulder and Golden had (decision 101). Ends decision 71 ("City designs stay for now; the work is the regions."). Creatures and peoples live in the region paintings, never in city paintings |
+    | Photo downloads, 11 files, 55.6 MB by the `bytes` fields of `art/photos/starter-set.json`, Wikimedia Commons | "Download all 11 (Recommended)" | U29 downloads, grades and credits them |
+    | Renders on the free lanes | "Yes, run all of it (Recommended)" | Up to 42 FIBO 2.0 calls, retries included: 15 for 3 crests, 18 for 6 region paintings, 9 for 3 city repaints. Then 7 LTX-V 2.5 crest loops. Paul picks every final |
+
+    - Correction, owned: the first city question offered fantasy "places-v2" for all five and did not say Boulder and Golden were already Solarpunk. The second question fixed it before any render.
+    - Reverse: Paul's word in chat.
+
+106. **2026-12-07, Claude (orchestrator), under decision 4. The new regions' hues, crafts and units.** Applies decision 105.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Outdoor Mesa takes Meadow, Bioscience Basin takes Hanging Lake, Aerospace Ridge takes Red Rocks | `tokens/brand_tokens.yaml` regions (U33) | One Prism hue marks one region's map. Red Rocks for the tilted red Fountain Formation sandstone of Roxborough State Park near Littleton (en.wikipedia.org/wiki/Roxborough_State_Park, read 2026-12-07), and for rocket fire. Neighbors on the metro map (gold, red, teal, blue) stay far apart in hue | Swap hues |
+    | Fusion Canyon becomes Alpenglow alone: its ink and map mark move from Red Rocks to Alpenglow (`#9A4901` ink, `#D26600` mark) | same | Otherwise two regions share a red map mark. Its crest finalist A has an Alpenglow peach field, `#FDD8B2` (#169) | Restore `red-rocks.ink` and `red-rocks.mark` |
+    | Space Peak keeps Bluebird and Columbine | same | No conflict | None |
+    | Crafts: Outdoor Mesa "trails and the open land", Aerospace Ridge "wings and launch", Bioscience Basin "healing and growth" | `data/world.yaml` regions (U33) | Each region's people are painted at work on its craft (craft_rule) | Edit `craft` |
+    | Sacred subjects stay out: no Grand Mesa thunderbird, no Ute story in any new crest or painting | U21b, U23 briefs | The Tava rule (decision 84) applied to the Western Slope | None |
+    | Town bands go to the five cities only; the new regions' towns are corridor towns, like Arvada | `data/world.yaml` | Paul's city list | Add a band |
+    | Units and their reserved decision numbers: U21 exports A, A, A (89); U21b three new crests (107); U23 six region paintings (91); U24 seven 3D crests after Meshy (92); U25 seven crest loops (93); U29 downloads (108); U33 new regions' data and tokens (109); U34 city Solarpunk pass (110) | `docs/brand-update-plan.md` | Parallel sessions never take the same number | Renumber |
+
+    - Reverse: revert this decision's PR.
