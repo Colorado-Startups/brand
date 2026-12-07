@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "note": "One row per shipped photo, written by tools/photo_grade.py. A photo of people has people true, graded false and a release on file (decision 98).",
+  "photos": [
+  ]
+}

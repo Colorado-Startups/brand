@@ -24,6 +24,11 @@ finding is exempt when its file matches `path` and its line contains `pattern`.
 --check-exempt is the contract test: it fails if an exception's file is gone
 or no longer contains its pattern.
 
+Two more kinds keep what decisions 75 and 98 keep as it is: "kind": "real-person-photo" and "kind":
+"third-party-logo". Each row names one raster file by its literal path (no wildcard) and carries a reason and the decision number
+(98 for a photo; 75 or 98 for a logo); it takes no pattern or scope. It exempts raster findings in that file and
+nothing else, and the contract test fails when the file is gone.
+
 Modes:
   check_ink.py                  scan the shipped folders, warn (exit 0)
   check_ink.py --dir DIR        scan every text file under DIR instead
@@ -44,9 +49,8 @@ A fully transparent pixel is not seen, so it is not judged; any other pixel
 is judged by its color, whatever its alpha. Every frame of an ICO or an
 animation is read. Video is listed as a note here: tools/grade_clips.py
 --check reads its every frame, with ffmpeg (decision 99). A raster finding
-has no line text, so no exception row matches it yet; outside logos and
-photos of real people, kept as they are (decisions 75 and 98), bring raster
-exceptions with them.
+has no line text, so only the two image kinds above match it: outside logos and
+photos of real people, kept as they are (decisions 75 and 98).
 
 Exit contract: 0 clean (or warn mode), 1 finding (block mode) or broken
 exception, 2 usage error, 3 could not check (navy unreadable, file list
@@ -65,6 +69,10 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join("research", "color", "state.yaml")
 EXEMPT = os.path.join("tools", "check_ink_exempt.json")
+KINDS = ("text", "real-person-photo", "third-party-logo")
+IMAGE_KINDS = KINDS[1:]
+IMAGE_DECISIONS = {"real-person-photo": ("98",), "third-party-logo": ("75", "98")}
+RASTER_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".avif")
 SHIPPED = ("tokens/", "dist/", "guide/", "templates/", "data/", "logo/")
 
 FLOOR_SLACK = 0.007          # lightness allowed for rounding
@@ -475,6 +483,24 @@ def load_exempt(root):
         data = json.load(fh)
     rows = data["exceptions"]
     for row in rows:
+        kind = row.get("kind", "text")
+        if kind not in KINDS:
+            raise ValueError(f"kind is one of {', '.join(KINDS)}: {row}")
+        if kind in IMAGE_KINDS:
+            # An outside logo or a photo of a real person, kept as it is (decisions 75 and 98): a raster file, named
+            # by its literal path, one file per row, with the reason and the decision that keep it. No glob, so no
+            # row can reach the art we design (logo/, dist/crests/ and the like); no pattern: a raster finding has no line.
+            if not all(isinstance(row.get(k), str) and row[k] for k in ("path", "reason", "decision")):
+                raise ValueError(f"{kind} exception needs path, reason and decision: {row}")
+            if "pattern" in row or "scope" in row:
+                raise ValueError(f"{kind} exception takes no pattern or scope: {row}")
+            if any(c in row["path"] for c in "*?[]"):
+                raise ValueError(f"{kind} exception path must be one literal file, with no wildcard: {row}")
+            if not row["path"].lower().endswith(RASTER_EXT):
+                raise ValueError(f"{kind} exception path must name a raster file: {row}")
+            if row["decision"] not in IMAGE_DECISIONS[kind]:
+                raise ValueError(f"{kind} exception decision must be {' or '.join(IMAGE_DECISIONS[kind])}: {row}")
+            continue
         if not all(isinstance(row.get(k), str) and row[k] for k in ("path", "pattern", "reason")):
             raise ValueError(f"exception needs path, pattern and reason: {row}")
         if row.get("scope", "line") not in ("line", "file"):
@@ -483,9 +509,13 @@ def load_exempt(root):
 
 
 def exempted(finding, rows, file_text):
-    """Line scope: the finding's line holds the pattern. File scope: the file holds it."""
+    """Line scope: the finding's line holds the pattern. File scope: the file holds it. An image kind: any raster finding in a file its path names."""
     for r in rows:
         if not fnmatch.fnmatchcase(finding["path"], r["path"]):
+            continue
+        if r.get("kind", "text") in IMAGE_KINDS:
+            if finding["line"] == 0:
+                return True
             continue
         hay = file_text if r.get("scope") == "file" else finding["text"]
         if r["pattern"] in hay:
@@ -554,6 +584,8 @@ def check_exempt(root):
         if not matches:
             broken.append(f"{r['path']}: no such file")
             continue
+        if r.get("kind", "text") in IMAGE_KINDS:
+            continue  # a raster file has no pattern to find; its literal path still naming a file is the contract
         texts = [_read(os.path.join(root, p)) for p in matches]
         if any(t is not None and r["pattern"] in t for t in texts):
             continue
@@ -637,6 +669,65 @@ CLEAN_LINES = [
 MD_SAMPLE = "Prose says #333 and color: black here.\n`#06007E` is quoted in code.\n```css\na { color: #444 }\n```\n"
 
 
+def _image_kind_cases(d):
+    """The two image kinds (decisions 75 and 98): the rows load only with a reason and a decision, they exempt raster
+    findings alone, and the contract test goes stale when their file is gone. Works in the temp dir d."""
+    errors = []
+    ok = {"path": "p/a.png", "kind": "real-person-photo", "decision": "98", "reason": "test"}
+    logo = {**ok, "kind": "third-party-logo", "decision": "75"}
+    bad = {
+        "no reason": {**ok, "reason": ""},
+        "no decision": {k: v for k, v in ok.items() if k != "decision"},
+        "decision x": {**ok, "decision": "x"},
+        "photo under 75": {**ok, "decision": "75"},
+        "logo under 12": {**logo, "decision": "12"},
+        "bare wildcard": {**ok, "path": "*"},
+        "every png": {**ok, "path": "*.png"},
+        "every png deep": {**ok, "path": "**/*.png"},
+        "a folder of pngs": {**ok, "path": "logo/*.png"},
+        "a character class": {**ok, "path": "p/[a].png"},
+        "not a raster": {**ok, "path": "p/a.css"},
+        "a pattern": {**ok, "pattern": "x"},
+        "unknown kind": {**ok, "kind": "poster"},
+    }
+    for label, row in [("good photo", ok), ("good logo", logo), *bad.items()]:
+        with open(os.path.join(d, EXEMPT), "w", encoding="utf-8") as fh:
+            json.dump({"exceptions": [row]}, fh)
+        try:
+            load_exempt(d)
+            loaded = True
+        except ValueError:
+            loaded = False
+        if loaded != label.startswith("good"):
+            errors.append(f"image kind row ({label}) loaded: {loaded}")
+    raster = {"path": "p/a.png", "line": 0, "text": ""}
+    text = {"path": "p/a.png", "line": 3, "text": "#000"}
+    for row in (ok, logo):
+        if not exempted(raster, [row], ""):
+            errors.append(f"{row['kind']} should exempt a raster finding")
+        if exempted(text, [row], ""):
+            errors.append(f"{row['kind']} must not exempt a text finding")
+        if exempted({**raster, "path": "q/a.png"}, [row], ""):
+            errors.append(f"{row['kind']} must not exempt a file its path does not name")
+    os.makedirs(os.path.join(d, "p"), exist_ok=True)
+    with open(os.path.join(d, EXEMPT), "w", encoding="utf-8") as fh:
+        json.dump({"exceptions": [ok]}, fh)
+    with open(os.path.join(d, "p", "a.png"), "wb") as fh:
+        fh.write(b"\x89PNG")
+    sink = open(os.devnull, "w")
+    old, sys.stdout = sys.stdout, sink
+    try:
+        present = check_exempt(d)
+        os.remove(os.path.join(d, "p", "a.png"))
+        gone = check_exempt(d)
+    finally:
+        sys.stdout = old
+        sink.close()
+    if (present, gone) != (0, 1):
+        errors.append(f"image kind contract test codes {(present, gone)}, want (0, 1)")
+    return errors
+
+
 def self_test():
     floor = Floor(hex_rgb("001970"))
     errors = []
@@ -695,6 +786,7 @@ def self_test():
             sink.close()
         if (good, stale, gone) != (0, 1, 1):
             errors.append(f"contract test codes {(good, stale, gone)}, want (0, 1, 1)")
+        errors += _image_kind_cases(d)
     for e in errors:
         print("check_ink self-test:", e)
     total = sum(map(len, BAD.values())) + len(CLEAN) + len(BAD_LINES) + len(CLEAN_LINES)
@@ -775,6 +867,12 @@ def _raster_cases(cases, floor):
                     errors.append(f"icon.ico findings should name the 32x32 frame alone: {icon}")
                 if len(notes) != 2 or not any("clip.mp4" in n for n in notes):
                     errors.append(f"the video and the broken file should each be a note: {notes}")
+        # A real person's photo kept as it is (decision 98): its rows exempt its raster findings, and no other file's.
+        Image.new("RGB", (50, 50), (0, 0, 0)).save(os.path.join(d, "person.png"))
+        row = {"path": "person.png", "kind": "real-person-photo", "decision": "98", "reason": "test"}
+        found, skipped, _ = scan(d, ["person.png", "icon.ico"], floor, [row], raster_scanners(False))
+        if skipped < 1 or any(f["path"] == "person.png" for f in found) or not any(f["path"] == "icon.ico" for f in found):
+            errors.append(f"photo exception should clear person.png and only it: {len(found)} found, {skipped} exempt")
     return errors
 
 

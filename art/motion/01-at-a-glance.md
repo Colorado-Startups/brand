@@ -5,6 +5,7 @@ Part 1 of 4 of [`motion.md`](../motion.md).
 ## At a glance
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   S("Approved FIBO 2.0 still") --> R{"Run approved by Paul?"}
   R -->|"No"| X("Still only")

@@ -457,7 +457,7 @@ def skill_text(src):
     if set(stems) - found:
         add(f"- Slice hexes: no token named {', '.join(f'`{x}`' for x in stems if x not in found)} in "
             "`dist/tokens.json` yet. Until the tokens unit (U10) ships them, section 6 of "
-            "`docs/brand-update-plan.md` holds the approved values, and the `region-*` roles above still carry "
+            "`docs/brand-update/plan-r4.md` holds the approved values, and the `region-*` roles above still carry "
             "the older stone colors.")
     parts = {p["id"]: p["rule"] for p in w["crests"]["parts"]}
     add(f"- Crest frame: {cell(parts['rim'])}")
