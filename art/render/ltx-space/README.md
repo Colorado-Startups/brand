@@ -13,6 +13,8 @@ pinned: false
 
 LTX-2.5 distilled image-to-video with Lightricks' Cinemagraph LoRA for the Colorado Startups brand, on ZeroGPU at the
 `xlarge` size (2x quota; about 68 GB of weights): the camera stays still and only the named parts move (decision 62).
+An optional `pins` input pins the still again at chosen latent frames with `LTX2ConditionPipeline`, so the camera
+cannot drift in (decision 118).
 Both repos are gated and need the owner's licence click; the Space secret `HF_TOKEN` (pushed by `keys.sh` in
 `paul-co-startups/api-keys`) carries that access. Source of truth: `Colorado-Startups/brand` `art/render/ltx-space/`;
 the client is `art/render/ltx_clips.py cinemagraph`.
