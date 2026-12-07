@@ -641,6 +641,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Pixels under navy (`Floor.under`, every PNG) | 0 in 61 |
     | `check_ink.py --raster --dir dist/templates --block` | 0 findings |
     | Signature and newsletter in a browser, dark scheme emulated; every computed color through `tools/render-audit/judge.py` | scheme "light only"; 0 findings |
+    | `--check` on a hosted runner, head `0db3c83` merged with main `493bc28` ([run 47868206172](https://github.com/Colorado-Startups/brand/actions/runs/47868206172)) | 64 files, 0 differ |
 
     - Reverse: revert this decision's PR. Main's channel kit stays as main built it.
 
