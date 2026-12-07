@@ -31,6 +31,10 @@ run python3 -I tools/navy_point.py --self-test
 run python3 -I tools/check_ink.py --raster --self-test
 run python3 -I tools/check_ink.py --raster
 run python3 -I tools/check_ink.py --raster --dir dist --block
+# Photos of real Colorado (decision 104): the credit tool's self-test, then the candidate list, dist/photos and its
+# credits file against the rules. Needs Pillow; without it each exits 3, a note.
+run python3 -I tools/photo_grade.py --self-test
+run python3 -I tools/photo_grade.py --check
 # The clips (decision 99): the clip grade's tables against navy_point and check_ink, then the raster test on every
 # frame of dist/clips/. Needs numpy and Pillow; the frames also need ffmpeg, used only where CI is set, so on the Mac
 # and on runners without ffmpeg the check exits 3, a note. cloud-test's clip-check runs it with ffmpeg.
