@@ -5,6 +5,7 @@ Every `--c-*` name keeps working; this table gives each one's new value (decisio
 | Count | Roles |
 |---|---|
 | 42 roles | 25 take a new value, 17 keep theirs |
+| 6 new roles | The fill and its navy text for each region decision 105 added (decision 109) |
 | 12 aliases | Each follows its role; 2 change (glacier, twilight) |
 | 25 night values | All removed, with the dark theme (decision 69) |
 | 7 night-band names | Kept for one major with light values, marked deprecated; removed in `v6.0.0` |
@@ -25,7 +26,7 @@ The rule: each role takes the Prism step nearest its old hue that does its job (
 | accent | #FFD100 State Yellow | | #FFD100 | aspen-gold.glow | Unchanged: `--c-accent` stays State Yellow |
 | accent-deep | #E0B800 | | #E0B800 | Aspen Gold shade | Unchanged: no step is a pressed fill |
 | on-accent | #001970 State Blue | | #001970 | navy | Unchanged |
-| **link** | **#C3002F State Red** | #FFD100 | **#0568A4** | **bluebird.ink** | Red now means Fusion Canyon or danger, never a link. Visited: Columbine ink #6D47B8 |
+| **link** | **#C3002F State Red** | #FFD100 | **#0568A4** | **bluebird.ink** | Red now means Aerospace Ridge or danger, never a link. Visited: Columbine ink #6D47B8 |
 | community | #35647E State Right Mountain Teal | #86A2B2 | #067272 | hanging-lake.ink | The Prism's teal; stays apart from the Bluebird link |
 | fire | #C3002F State Red | #DE738D | #C3002F | red-rocks.ink | Unchanged: State Red is the Red Rocks ink |
 | focus | #001970 State Blue | #FFD100 | #001970 | navy | Unchanged |
@@ -55,8 +56,14 @@ The rule: each role takes the Prism step nearest its old hue that does its job (
 | on-region-photon-mountain | #FFFFFF | #000A33 | #001970 | navy | Navy on the glow, 10.47 |
 | **region-space-peak** | **#C67273** | #E8A3B4 | **#71BFFF** | bluebird.glow | The region's slice, Bluebird and Columbine |
 | on-region-space-peak | #000A33 | #000A33 | #001970 | navy | Was below the floor; navy on the glow, 7.72 |
-| **region-fusion-canyon** | **#7A2A1E** | #D9703F | **#FF9B5A** | alpenglow.glow | The region's slice, Red Rocks and Alpenglow |
+| **region-fusion-canyon** | **#7A2A1E** | #D9703F | **#FF9B5A** | alpenglow.glow | The region's slice, Alpenglow alone since decision 109 |
 | on-region-fusion-canyon | #FFFFFF | #000A33 | #001970 | navy | Navy on the glow, 7.35 |
+| region-outdoor-mesa | none, new | none | **#75E07C** | meadow.glow | New with the region (decision 109); its slice, Meadow |
+| on-region-outdoor-mesa | none, new | none | #001970 | navy | Navy on the glow, 9.26 |
+| region-aerospace-ridge | none, new | none | **#FD7276** | red-rocks.glow | New with the region (decision 109); its slice, Red Rocks |
+| on-region-aerospace-ridge | none, new | none | #001970 | navy | Navy on the glow, 5.71 |
+| region-bioscience-basin | none, new | none | **#14DFE0** | hanging-lake.glow | New with the region (decision 109); its slice, Hanging Lake |
+| on-region-bioscience-basin | none, new | none | #001970 | navy | Navy on the glow, 9.22 |
 
 ## Aliases
 
@@ -80,14 +87,17 @@ The rule: each role takes the Prism step nearest its old hue that does its job (
 | Names | What |
 |---|---|
 | `--cs-<hue>-mist`, `-glow`, `-mark`, `-ink` (28), `--cs-light`, `--cs-navy` | The Prism. The hues: `red-rocks`, `alpenglow`, `aspen-gold`, `meadow`, `hanging-lake`, `bluebird`, `columbine` |
-| `--cs-region-fill`, `--cs-region-ink`, `--cs-region-ground`, `--cs-on-region-fill` | Region mode: statewide on `:root`, each region under `[data-region="photon-mountain"]`, `fusion-canyon`, `space-peak` |
+| `--cs-region-fill`, `--cs-region-ink`, `--cs-region-ground`, `--cs-on-region-fill` | Region mode: statewide on `:root`, each region under `[data-region="photon-mountain"]`, `fusion-canyon`, `space-peak`, `outdoor-mesa`, `aerospace-ridge`, `bioscience-basin` |
 
 | Region | Fill | Ink | Ground | Map mark |
 |---|---|---|---|---|
 | Statewide | navy, white text | navy | white | the master mark |
 | Photon Mountain | Aspen Gold glow | Aspen Gold ink | Aspen Gold mist | the gold glow inside a navy keyline |
-| Fusion Canyon | Alpenglow glow | Red Rocks ink | Alpenglow mist | Red Rocks mark #DE565D |
-| Space Peak | Bluebird glow | Columbine ink | Columbine mist | Columbine ink |
+| Fusion Canyon | Alpenglow glow | Alpenglow ink | Alpenglow mist | Alpenglow mark #D26600 |
+| Space Peak | Bluebird glow | Columbine ink | Columbine mist | Columbine mark #926FE3 |
+| Outdoor Mesa | Meadow glow | Meadow ink | Meadow mist | Meadow mark #269836 |
+| Aerospace Ridge | Red Rocks glow | Red Rocks ink | Red Rocks mist | Red Rocks ink #C3002F |
+| Bioscience Basin | Hanging Lake glow | Hanging Lake ink | Hanging Lake mist | Hanging Lake mark #059394 |
 
 ## Gone
 
