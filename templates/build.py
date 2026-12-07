@@ -967,13 +967,18 @@ _KIT = {}
 
 def channel_kit(file):
     """One channel-kit file as (image, XMP text). square(), linkedin_cover() and slides() run unchanged, once, into a
-    scratch folder, so --check writes nothing; run() then diffs and writes these files like every other."""
+    scratch folder, so --check writes nothing; run() then diffs and writes these files like every other.
+
+    Their text is shaped with the BASIC layout, as font() shapes ours. A hosted runner's Pillow has raqm and the Mac's
+    has not; raqm moved 0.2% to 0.8% of the cover's and slides' pixels (cloud run 47866166265). BASIC is what the Mac
+    uses anyway, so the files stay main's, pixel for pixel."""
     global OUT
     if not _KIT:
         import contextlib
-        keep = OUT
+        keep, truetype = OUT, ImageFont.truetype
         with tempfile.TemporaryDirectory() as tmp:
             OUT = pathlib.Path(tmp)
+            ImageFont.truetype = lambda *a, **k: truetype(*a, **{"layout_engine": ImageFont.Layout.BASIC, **k})
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     square(); linkedin_cover(); slides()  # noqa: E702
@@ -982,7 +987,7 @@ def channel_kit(file):
                         im.load()
                         _KIT[n] = (im.copy(), im.info.get("XML:com.adobe.xmp"))
             finally:
-                OUT = keep
+                OUT, ImageFont.truetype = keep, truetype
     return _KIT[file]
 
 
