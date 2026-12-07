@@ -25,9 +25,9 @@ finding is exempt when its file matches `path` and its line contains `pattern`.
 or no longer contains its pattern.
 
 Two more kinds keep what decisions 75 and 98 keep as it is: "kind": "real-person-photo" and "kind":
-"third-party-logo". Each row names raster files by a path glob and carries a reason and the decision number;
-it takes no pattern or scope. It exempts raster findings in those files and nothing else, and the contract test
-fails when its glob matches no file.
+"third-party-logo". Each row names one raster file by its literal path (no wildcard) and carries a reason and the decision number
+(98 for a photo; 75 or 98 for a logo); it takes no pattern or scope. It exempts raster findings in that file and
+nothing else, and the contract test fails when the file is gone.
 
 Modes:
   check_ink.py                  scan the shipped folders, warn (exit 0)
@@ -71,6 +71,7 @@ STATE = os.path.join("research", "color", "state.yaml")
 EXEMPT = os.path.join("tools", "check_ink_exempt.json")
 KINDS = ("text", "real-person-photo", "third-party-logo")
 IMAGE_KINDS = KINDS[1:]
+IMAGE_DECISIONS = {"real-person-photo": ("98",), "third-party-logo": ("75", "98")}
 RASTER_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".avif")
 SHIPPED = ("tokens/", "dist/", "guide/", "templates/", "data/", "logo/")
 
@@ -487,13 +488,18 @@ def load_exempt(root):
             raise ValueError(f"kind is one of {', '.join(KINDS)}: {row}")
         if kind in IMAGE_KINDS:
             # An outside logo or a photo of a real person, kept as it is (decisions 75 and 98): a raster file, named
-            # by a glob, with the reason and the decision that keep it. No pattern: a raster finding has no line.
+            # by its literal path, one file per row, with the reason and the decision that keep it. No glob, so no
+            # row can reach the art we design (logo/, dist/crests/ and the like); no pattern: a raster finding has no line.
             if not all(isinstance(row.get(k), str) and row[k] for k in ("path", "reason", "decision")):
                 raise ValueError(f"{kind} exception needs path, reason and decision: {row}")
             if "pattern" in row or "scope" in row:
                 raise ValueError(f"{kind} exception takes no pattern or scope: {row}")
-            if not row["path"].lower().endswith(RASTER_EXT) or not row["path"].strip("*?/."):
-                raise ValueError(f"{kind} exception path must name raster files, not a bare wildcard: {row}")
+            if any(c in row["path"] for c in "*?[]"):
+                raise ValueError(f"{kind} exception path must be one literal file, with no wildcard: {row}")
+            if not row["path"].lower().endswith(RASTER_EXT):
+                raise ValueError(f"{kind} exception path must name a raster file: {row}")
+            if row["decision"] not in IMAGE_DECISIONS[kind]:
+                raise ValueError(f"{kind} exception decision must be {' or '.join(IMAGE_DECISIONS[kind])}: {row}")
             continue
         if not all(isinstance(row.get(k), str) and row[k] for k in ("path", "pattern", "reason")):
             raise ValueError(f"exception needs path, pattern and reason: {row}")
@@ -579,7 +585,7 @@ def check_exempt(root):
             broken.append(f"{r['path']}: no such file")
             continue
         if r.get("kind", "text") in IMAGE_KINDS:
-            continue  # a raster file has no pattern to find; its glob still matching a file is the contract
+            continue  # a raster file has no pattern to find; its literal path still naming a file is the contract
         texts = [_read(os.path.join(root, p)) for p in matches]
         if any(t is not None and r["pattern"] in t for t in texts):
             continue
@@ -667,12 +673,19 @@ def _image_kind_cases(d):
     """The two image kinds (decisions 75 and 98): the rows load only with a reason and a decision, they exempt raster
     findings alone, and the contract test goes stale when their file is gone. Works in the temp dir d."""
     errors = []
-    ok = {"path": "p/*.png", "kind": "real-person-photo", "decision": "98", "reason": "test"}
+    ok = {"path": "p/a.png", "kind": "real-person-photo", "decision": "98", "reason": "test"}
     logo = {**ok, "kind": "third-party-logo", "decision": "75"}
     bad = {
         "no reason": {**ok, "reason": ""},
         "no decision": {k: v for k, v in ok.items() if k != "decision"},
+        "decision x": {**ok, "decision": "x"},
+        "photo under 75": {**ok, "decision": "75"},
+        "logo under 12": {**logo, "decision": "12"},
         "bare wildcard": {**ok, "path": "*"},
+        "every png": {**ok, "path": "*.png"},
+        "every png deep": {**ok, "path": "**/*.png"},
+        "a folder of pngs": {**ok, "path": "logo/*.png"},
+        "a character class": {**ok, "path": "p/[a].png"},
         "not a raster": {**ok, "path": "p/a.css"},
         "a pattern": {**ok, "pattern": "x"},
         "unknown kind": {**ok, "kind": "poster"},
