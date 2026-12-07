@@ -12,11 +12,11 @@ flowchart LR
   W0["W0 · U00 to U06<br/>✅ 7 of 7"] --> W1["W1 · U10 to U14<br/>✅ 7 of 7"]
   W1 --> A1(["✅ Gate A1"])
   W0 --> W1b["W1 alongside · U15a to U17<br/>✅ 5 of 5"] --> A2(["✅ alpha.2 to alpha.6"])
-  W1b --> W2["W2 renders · U20 to U25, U21b, U34<br/>✅ U20 · 🔄 U21 · ⬜ 6"]
-  A1 --> W2b["W2 alongside · U26 to U30<br/>✅ U26, U28 · 🔄 U29, U30 · ⬜ U27"]
-  W2 --> P{{"Paul picks<br/>✅ master · ✅ regions A A A"}} --> B1(["⬜ beta.1"])
+  W1b --> W2["W2 renders · U20 to U25, U21b, U34<br/>✅ U20, U21, U21b, U34 · 🔄 U22, U23, U25 · ⬜ U24"]
+  A1 --> W2b["W2 alongside · U26 to U33<br/>✅ U26, U28, U29, U33 · 🔄 U26b, U27, U30"]
+  W2 --> P{{"Paul's calls<br/>✅ master · ✅ regions A A A<br/>✅ no A/B: Claude picks"}} --> B1(["⬜ beta.1"])
   W2b --> B1
-  B1 --> U31["⬜ U31"] --> RC(["⬜ rc.1"]) --> R(["⬜ v5.0.0"])
+  B1 --> U31["🔄 U31"] --> RC(["⬜ rc.1"]) --> R(["⬜ v5.0.0"])
   W2 --> RC
   W2 --> U32["⬜ U32"]
   A1 --> W3["W3 consumers · C1 to C7<br/>✅ C6, C7 · 🔄 C1 · ⬜ 4"]
@@ -28,8 +28,8 @@ flowchart LR
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done · doing · to do | 24 · 4 · 17 | 45 | `progress.md`, 2026-12-07; U21b, U33, U34 added (decision 106) |
-| FIBO calls, standing yes | 27 used (U20 12, U21 15) | 162: 120, plus 42 on 2026-12-07 (decision 105) | `progress.md` Spend; `art/fibo-calls.yaml` |
+| Units done · doing · to do | 29 · 8 · 9 | 46 | `progress.md`, 2026-12-07; U21b, U33, U34 added (decision 106); U26b added (decision 111) |
+| FIBO calls, standing yes | 55 used (U20 12, U21 15, U21b 21, U34 7); U23's land with #183 | 162: 120, plus 42 on 2026-12-07 (decision 105) | `progress.md` Spend; `art/fibo-calls.yaml` |
 | LTX calls, standing yes | none logged | 12, covering the 7 crest loops (decision 105) | same |
 | Meshy credits | 0, not subscribed | 1,000 (Pro, $20, decision 74) | same |
 | Rive Cadet | not subscribed | $17 a month, approved 2026-11-16 | same; plan section 3 |
@@ -60,21 +60,22 @@ flowchart LR
 | U16 | Art direction v6 | ✅ | [#97](https://github.com/Colorado-Startups/brand/pull/97) |
 | U17 | Brand skill | ✅ | [#94](https://github.com/Colorado-Startups/brand/pull/94) |
 | U20 | Master crest, banner, icon | ✅ | [#106](https://github.com/Colorado-Startups/brand/pull/106) |
-| U21 | Region crests | 🔄 | [#169](https://github.com/Colorado-Startups/brand/pull/169): Paul picked A, A, A (decision 105); export next |
-| U21b | Three new region crests | ⬜ | |
-| U22 | Seals, favicons, channel kit, icons | ⬜ | |
-| U23 | Region art, six paintings | ⬜ | |
+| U21 | Region crests | ✅ | [#169](https://github.com/Colorado-Startups/brand/pull/169): Paul's A, A, A |
+| U21b | Three new region crests | ✅ | [#184](https://github.com/Colorado-Startups/brand/pull/184) |
+| U22 | Seals, favicons, channel kit, icons, town bands | 🔄 | |
+| U23 | Region art, six paintings | 🔄 | [#183](https://github.com/Colorado-Startups/brand/pull/183) |
 | U24 | 3D with Meshy, seven crests | ⬜ | |
-| U25 | Motion, seven crest loops | ⬜ | |
+| U25 | Motion, seven crest loops | 🔄 | |
 | U26 | Templates | ✅ | [#159](https://github.com/Colorado-Startups/brand/pull/159) |
-| U27 | Co-brand lockups | ⬜ | |
+| U26b | Templates for the three new regions; rebuild for Alpenglow | 🔄 | fixes #185 |
+| U27 | Co-brand lockups | 🔄 | |
 | U28 | Code, chart, map themes, mono | ✅ | [#104](https://github.com/Colorado-Startups/brand/pull/104) |
-| U29 | Photography | 🔄 | [#161](https://github.com/Colorado-Startups/brand/pull/161) first pass; downloads approved (decision 105) |
-| U30 | Guide sections, interactive pieces | 🔄 | waits for U22 |
-| U31 | Asset library and kits | ⬜ | |
+| U29 | Photography | ✅ | [#161](https://github.com/Colorado-Startups/brand/pull/161), [#182](https://github.com/Colorado-Startups/brand/pull/182): 11 photos |
+| U30 | Guide sections, interactive pieces | 🔄 | slots for U22, U24, U25 |
+| U31 | Asset library and kits | 🔄 | |
 | U32 | Channel uploads | ⬜ | |
-| U33 | New regions: data and tokens | ⬜ | |
-| U34 | City paintings: Solarpunk pass for Denver, Colorado Springs, Fort Collins | ⬜ | |
+| U33 | New regions: data and tokens | ✅ | [#181](https://github.com/Colorado-Startups/brand/pull/181) |
+| U34 | City paintings: Solarpunk pass for Denver, Colorado Springs, Fort Collins | ✅ | [#180](https://github.com/Colorado-Startups/brand/pull/180) |
 | C1 | space-peak, canary, live | 🔄 | Space Peak session |
 | C2 | photon-mountain | ⬜ | |
 | C3 | fusion-canyon | ⬜ | |
@@ -144,21 +145,21 @@ Fusion Canyon's ink moves from Red Rocks to Alpenglow in U33, so Aerospace Ridge
 
 | | Crest | Hue | Painting | Templates | Crest loop | 3D crest | Unit |
 |---|---|---|---|---|---|---|---|
-| Colorado Startups | ✅ | ✅ | ✅ Golden master | ✅ | ⬜ | ⬜ | U20, U25, U24 |
-| 🐉 Photon Mountain | 🔄 A | ✅ | ⬜ | ✅ | ⬜ | ⬜ | U21, U23 |
-| 🐦‍🔥 Fusion Canyon | 🔄 A | 🔄 ink | ⬜ | ✅ | ⬜ | ⬜ | U21, U33, U23 |
-| 🦅 Space Peak | 🔄 A | ✅ | ⬜ | ✅ | ⬜ | ⬜ | U21, U23 |
-| 🦕 Outdoor Mesa | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | U21b, U33, U23, U26 |
-| 🪽 Aerospace Ridge | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | same |
-| 🦄 Bioscience Basin | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | same |
+| Colorado Startups | ✅ | ✅ | ✅ Golden master | ✅ | 🔄 | ⬜ | U20, U25, U24 |
+| 🐉 Photon Mountain | ✅ A | ✅ | 🔄 | ✅ | 🔄 | ⬜ | U21, U23 |
+| 🐦‍🔥 Fusion Canyon | ✅ A | ✅ Alpenglow | 🔄 | 🔄 rebuild | 🔄 | ⬜ | U21, U33, U23, U26b |
+| 🦅 Space Peak | ✅ A | ✅ | 🔄 | ✅ | 🔄 | ⬜ | U21, U23 |
+| 🦕 Outdoor Mesa | ✅ | ✅ | 🔄 | 🔄 | 🔄 | ⬜ | U21b, U33, U23, U26b |
+| 🪽 Aerospace Ridge | ✅ | ✅ | 🔄 | 🔄 | 🔄 | ⬜ | same |
+| 🦄 Bioscience Basin | ✅ | ✅ | 🔄 | 🔄 | 🔄 | ⬜ | same |
 
 | City | Painting | Photo | Town band | Unit |
 |---|---|---|---|---|
-| Boulder | ✅ Solarpunk | ⬜ no candidate yet | ⬜ | U29, U22 |
-| Golden | ✅ Solarpunk | 🔄 Mount Zion M | ⬜ | U29, U22 |
-| Denver | ⬜ Solarpunk pass | 🔄 from orbit | ⬜ | U34, U29, U22 |
-| Colorado Springs | ⬜ Solarpunk pass | 🔄 Cheyenne Mountain, Olympic center | ⬜ | U34, U29, U22 |
-| Fort Collins | ⬜ Solarpunk pass | 🔄 Horsetooth | ⬜ | U34, U29, U22 |
+| Boulder | ✅ Solarpunk | ✅ Chautauqua Flatirons | 🔄 | U29, U22 |
+| Golden | ✅ Solarpunk | ✅ Mount Zion M | 🔄 | U29, U22 |
+| Denver | ✅ Solarpunk | ✅ from orbit | 🔄 | U34, U29, U22 |
+| Colorado Springs | ✅ Solarpunk | ✅ Cheyenne Mountain, Olympic center | 🔄 | U34, U29, U22 |
+| Fort Collins | ✅ Solarpunk | ✅ Horsetooth trail | 🔄 | U34, U29, U22 |
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
@@ -170,7 +171,7 @@ flowchart LR
   D --> N["U21b 3 new crests"]
   X --> R["U23 6 region paintings"]
   N --> R
-  N --> T["U26 templates, 3 regions"]
+  N --> T["U26b templates, new regions"]
   R --> L["U25 7 crest loops"]
   N --> M["U24 7 3D crests<br/>after Meshy"]
   L --> B(["beta.1"])
@@ -185,11 +186,12 @@ flowchart LR
 | Question | Status |
 |---|---|
 | Symbol finals | ✅ master (decision 88); ✅ regions A, A, A (decision 105) |
+| Pick sheets | ✅ none: Claude picks one version and ships it (decision 111) |
 | City paintings and their pass | ✅ all five Solarpunk (decision 105) |
 | Black hair in a graded portrait | ✅ decision 98: a real person's photo is never regraded |
 | The core line beside decision 46, "Southern Colorado" on spacepeak.co, Colorado Compute's kit, Git Crafter gaps | Defaults in plan section 14; outside this finish |
 
 | Paul's step | Before | If skipped |
 |---|---|---|
-| Subscribe to Meshy Pro, $20, one month, once the 7 crests are final | U24 | 3D waits |
+| Subscribe to Meshy Pro, $20, one month: due now, all 7 crests are final | U24 | 3D waits |
 | Subscribe to Rive Cadet, $17 a month | Rive part of U25 | Motion ships as LTX loops |

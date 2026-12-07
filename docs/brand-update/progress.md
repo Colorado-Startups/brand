@@ -4,10 +4,10 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
-pie showData title 45 units on 2026-12-07
-  "✅ Done" : 24
-  "🔄 Doing" : 4
-  "⬜ To do" : 17
+pie showData title 46 units on 2026-12-07
+  "✅ Done" : 29
+  "🔄 Doing" : 8
+  "⬜ To do" : 9
 ```
 
 ## Resume here
@@ -16,7 +16,7 @@ pie showData title 45 units on 2026-12-07
 2. Continue the first unblocked unit below whose needs (plan section 12) are done.
 3. Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
-## ✅ Done: 24
+## ✅ Done: 29
 
 | Unit, PR, sha | | |
 |---|---|---|
@@ -28,28 +28,30 @@ pie showData title 45 units on 2026-12-07
 | U15c [#61](https://github.com/Colorado-Startups/brand/pull/61) `6ddc05a` | U16 [#97](https://github.com/Colorado-Startups/brand/pull/97) `d62cf44` | U17 [#94](https://github.com/Colorado-Startups/brand/pull/94) `cb21f2d` |
 | U20 [#106](https://github.com/Colorado-Startups/brand/pull/106) `ca4d577` | U28 [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | C7 startup-credits [#18](https://github.com/Colorado-Startups/startup-credits/pull/18) `314c8ee` |
 | U12b [#152](https://github.com/Colorado-Startups/brand/pull/152) `493bc28`: [`units/U12b.md`](units/U12b.md) | U26 [#110](https://github.com/Colorado-Startups/brand/pull/110) `984718f`, [#111](https://github.com/Colorado-Startups/brand/pull/111) `3bb9717`, [#113](https://github.com/Colorado-Startups/brand/pull/113) `0393d52`, [#115](https://github.com/Colorado-Startups/brand/pull/115) `f3d897b`, [#159](https://github.com/Colorado-Startups/brand/pull/159) `151bf5e`: [`units/U26.md`](units/U26.md) | C6 .github [#22](https://github.com/Colorado-Startups/.github/pull/22) `91e7a7b` |
+| U21 [#169](https://github.com/Colorado-Startups/brand/pull/169) `e5e0355`: Paul's A, A, A | U21b [#184](https://github.com/Colorado-Startups/brand/pull/184) `d247b3e`: three new crests | U29 [#161](https://github.com/Colorado-Startups/brand/pull/161), [#182](https://github.com/Colorado-Startups/brand/pull/182) `517447a`: 11 photos |
+| U33 [#181](https://github.com/Colorado-Startups/brand/pull/181) `5229386`: six regions in data and tokens | U34 [#180](https://github.com/Colorado-Startups/brand/pull/180) `b21b951`: three Solarpunk cities | |
 
-## 🔄 Doing: 4
+## 🔄 Doing: 8
 
 | Unit | PR | Next |
 |---|---|---|
-| U21 | [#169](https://github.com/Colorado-Startups/brand/pull/169) open | Paul picked A, A, A (decision 105); export to `dist/crests/` next |
-| U29 | [#161](https://github.com/Colorado-Startups/brand/pull/161) `b20eae5` | First pass: shot list, 11 candidates, `photo_grade.py` (decision 104). Downloads approved (decision 105) |
-| U30 | #111, #115 | Shipped hero, light-only logo tiers, light contrast matrix, Solarpunk Frontier copy. After U22: new sections, interactive pieces |
-| C1 | Space Peak session | Planned after `alpha.2` |
+| U22 | | Seals, favicons, channel kit, icons, town bands |
+| U23 | [#183](https://github.com/Colorado-Startups/brand/pull/183) | Six region paintings; merge after the Actions outage (#189) |
+| U25 | | Seven crest loops; BT.709 (#107) |
+| U26b | | Templates for the three new regions; rebuild (#185) |
+| U27 | | Co-brand lockups (#86) |
+| U30 | #111, #115 | Six regions, five cities; slots for U22, U24, U25 |
+| U31 | | Brand, organizer and press kits (#89) |
+| C1 | Space Peak session | |
 
-## ⬜ To do: 14
+## ⬜ To do: 9
 
 | Waits for | Units |
 |---|---|
-| U21 | U23, U25 |
-| U21 and Paul's pick | U22 |
-| U21 and Paul's Meshy sign-in | U24 |
-| U22 | U27, U32 |
-| U22 to U30 | U31 |
-| C1's first pass | C2, C3, C4 |
-| C4 | C5 |
-| `rc.1`, `v5.0.0`, all | U40, U41, U42 |
+| Paul's Meshy Pro | U24 |
+| U22 | U32 |
+| `rc.1` | C2, C3, C4, then C5 |
+| `v5.0.0` | U40, U41, U42 |
 
 ## Also merged, 2026-12-07
 
@@ -57,6 +59,7 @@ pie showData title 45 units on 2026-12-07
 |---|---|---|
 | [#164](https://github.com/Colorado-Startups/brand/pull/164), [#174](https://github.com/Colorado-Startups/brand/pull/174) | `c8d3fbb`, `305f4e6` | Denver credit CC BY 2.0 in text and XMP; closes #162 |
 | [#175](https://github.com/Colorado-Startups/brand/pull/175) | `0d7a0af` | `alpha.7` changelog and progress |
+| [#179](https://github.com/Colorado-Startups/brand/pull/179) | `066194c` | Paul's calls: six regions, the asset matrix (decisions 105, 106) |
 | [#178](https://github.com/Colorado-Startups/brand/pull/178) | `9e17551` | Hosted `verify` installs `tools/requirements.txt`: 12 more checks run; closes #177 |
 | [#128](https://github.com/Colorado-Startups/brand/pull/128), [#138](https://github.com/Colorado-Startups/brand/pull/138) | `bff490b`, `8ba0d00` | Quality tokens-export tab; Dependabot pip |
 | [#156](https://github.com/Colorado-Startups/brand/pull/156), [#157](https://github.com/Colorado-Startups/brand/pull/157) | `cb61da9`, `430aa76` | `check_ink` exception kinds; `verify.sh` runs every collector test |
@@ -81,7 +84,9 @@ pie showData title 45 units on 2026-12-07
 | 79 to 88 | U01, U10, U12, U13, U15a, U15b, U15c, U16, U17, U20 |
 | 94, 95, 96, 99, 102, 103, 104 | U28, U11, U26, U13b, U26, U12b, U29 |
 | 98 · 100, 101 | Paul's portrait and outside-logo call · Solarpunk Frontier art |
-| Reserved: 89 to 93, 97 | U21 to U25, U27 |
+| 89, 107, 108, 109, 110 | U21, U21b, U29, U33, U34 |
+| 111 | Paul: no A/B testing; U26b added |
+| Reserved: 90, 92, 93, 97 · 91 · 112 to 116 | U22, U24, U25, U27 · U23 · U26b, fix sweep, CI gates, U30, U31 |
 
 ## Spend
 
@@ -90,8 +95,9 @@ $0 billed on every lane.
 | Lane | Before | After | Note |
 |---|---|---|---|
 | FIBO calls, `2026-11` (`art/fibo-calls.yaml`) | 136 of 1,950 | 148 after U20 | Standing yes: 12 of 120 used |
-| FIBO calls, `2026-12` | 0 of 1,950 | 15 used by U21; the ledger lands with open #169 | Boulder and Golden: Apache-2.0 `Qwen/Qwen-Image-Edit` on HF PRO (`Soul-Craft`) |
+| FIBO calls, `2026-12` | 0 of 1,950 | 43: U21 15, U21b 21, U34 7; U23's land with #183 | U21b went 6 over its 15 at $0 (#188, decision 107) |
 | Hugging Face, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, period $0.28 | ZeroGPU 2.9 of 40 min, rest unchanged | Recharge off |
 | Hugging Face, U21 batch, 2026-12-07 | 09:11 MT: ZeroGPU 0 of 40 min, credit $2.00, period $0.00 | ZeroGPU 3.4 of 40 min, rest unchanged | Recharge off |
+| Hugging Face, U21b batch, 2026-12-07 | 11:43 MT: ZeroGPU 5.6 of 40 min, credit $2.00 | 11:59 MT: ZeroGPU 11.4 of 40 min, credit $2.00 | Recharge off |
 | LTX calls | | | Standing yes: 12 |
 | Meshy · Rive | not subscribed | | Paul's steps |
