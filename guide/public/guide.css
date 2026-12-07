@@ -104,9 +104,11 @@ input[type="text"], input[type="search"] { width: 100%; max-width: 32rem; }
 .pairs td:first-child { border-left: .25rem solid var(--co-tree-green); } .pairs td:last-child { border-left: .25rem solid var(--accent); color: var(--muted); }
 .dials { display: grid; gap: .5rem; max-width: 34rem; }
 .dial { display: grid; grid-template-columns: 5.5rem 1fr 2.5rem; gap: .6rem; align-items: center; font-size: .9rem; }
-.dial i { display: block; height: .7rem; border-radius: 99rem; background: linear-gradient(90deg in oklab, var(--co-blue) -4%, var(--accent)); }
+.dial i { display: block; height: .7rem; border-radius: 99rem; background: linear-gradient(90deg, var(--co-blue) -30%, var(--accent));
+  background: linear-gradient(90deg in oklab, var(--co-blue) -4%, var(--accent)); }
 /* In sRGB, navy to red dips under navy for the bar's first quarter; OKLab keeps lightness rising, and the -4% stop
-   keeps the browser's gradient dithering off the floor (decision 103) */
+   keeps the browser's gradient dithering off the floor (decision 103). A browser without "in oklab" drops that line
+   and draws the sRGB one (#197): its dip sits under 20% of the ramp, and the -30% stop puts it before the bar starts */
 .dial b { display: block; height: .7rem; border-radius: 99rem; background: var(--line); }
 
 .gloss { margin: .6rem 0; } .gloss dt { font-weight: 700; margin-top: .5rem; } .gloss dd { margin: 0 0 .3rem; color: var(--muted); }
