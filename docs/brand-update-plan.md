@@ -34,7 +34,7 @@ flowchart LR
 | Meshy credits | 210 spent; balance 1,340 (decision 92) | 1,000 a month (Pro, $20, decision 74); stays on (decision 118) | same |
 | Rive Cadet | active; 0 agent credits (decision 117) | $17 a month, approved 2026-11-16; stays on (decision 118) | same; plan section 3 |
 | Billed in dollars | $0 | | same |
-| Tags published | 7 (`alpha.2` to `alpha.7`, `beta.1`) | | `gh release list`, 2026-12-07 |
+| Tags published | 6 (`alpha.2` to `alpha.7`); `beta.1` goes on this PR's merge | | `gh release list`, 2026-12-07 |
 
 ## Units
 
@@ -98,7 +98,7 @@ Every merged PR and sha: [`progress.md`](brand-update/progress.md). Needs and do
 | A2 | `alpha.2` | Builder and franchise gate pass; every figure sourced | ✅ `984718f` |
 | | `alpha.3` to `alpha.6` | Pre-releases between gates | ✅ `3bb9717`, `dc85e48`, `2882b4d`, `29caca3` |
 | | `alpha.7` | After the template credit fix (#162) | ✅ `0d7a0af` |
-| B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ this PR's merge: decisions 88, 105, 111; 90 and #208; 112 |
+| B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ gate met: decisions 88, 105, 111; 90 and #208; 112. Tag on this PR's merge |
 | RC | `rc.1` | Rasters pass; 3D loads; clips pass the frame check | ⬜ |
 | R | `v5.0.0` | Every consumer green on `rc.1`; changelog lists "Consumers must" | ⬜ |
 | Done | | Plan section 15 | ⬜ |
