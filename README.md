@@ -1,8 +1,15 @@
+<p align="center"><img src="dist/logo/emblem-512.png" alt="The Colorado Startups winged clan crest" width="200"></p>
+
 # Colorado Startups brand
 
-The open source of the Colorado Startups brand: strategy, voice, world, tokens, logos, art direction and templates. Colorado first, with the State of Colorado's palette and real Front Range places transformed with magic, painted bright in a video-game style. All artwork is FIBO 2.0, video is LTX-2.5 and image motion is Rive (decision 37).
+| | |
+|---|---|
+| 💡 What this is | The open source of the Colorado Startups brand: strategy, voice, world, tokens, logos, art direction and templates. Colorado is the land of light: white grounds, navy `#001970` the darkest color, no black (decisions 68, 69). Real Colorado first, the theme second |
+| 🧭 The guide | [colorado-startups.github.io/brand](https://colorado-startups.github.io/brand/), built from `dist/` on GitHub Pages |
+| 📌 Pin a release | From `v3.0.0`: put a [release](https://github.com/Colorado-Startups/brand/releases) tag in your repo's `brand.lock.json`, commit copies of the `dist/` files you use, and check each against its sha256 in `dist/brand.json` (decision 10). `tools/brand_pull.py` is planned |
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   D[data/*.yaml<br/>strategy · voice · world] --> B[tools/ build]
   T[tokens/*.yaml] --> B
@@ -13,11 +20,9 @@ flowchart LR
   X --> C[Every other repo<br/>pins a release]
 ```
 
-| Need | Go to |
+| More | Go to |
 |---|---|
-| See the brand | [The guide](https://colorado-startups.github.io/brand/) |
-| See how healthy the repo is | [Quality, Speed, Consumption](https://colorado-startups.github.io/brand/quality/) · [Process](https://colorado-startups.github.io/brand/quality/process.html) |
-| Use it in a repo | From `v3.0.0`: pin a release in `brand.lock.json`, pull with `tools/brand_pull.py`, commit the copies |
+| Repo health | [Quality, Speed, Consumption](https://colorado-startups.github.io/brand/quality/) · [Process](https://colorado-startups.github.io/brand/quality/process.html) |
 | Why something is the way it is | [`decisions.md`](decisions.md) |
 | Contribute | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
 | Reuse it | Everything ours: [CC0 1.0](LICENSE); code: CC0 1.0 or [0BSD](LICENSES/0BSD.txt). Nothing is reserved ([`TRADEMARKS.md`](TRADEMARKS.md)). Third-party exceptions: [`LICENSING.md`](LICENSING.md) |
