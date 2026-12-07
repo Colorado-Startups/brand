@@ -23,7 +23,7 @@ Every render the brand needs is in [`art/render-queue.yaml`](../render-queue.yam
 | Tool | What it makes | Route | Limit |
 |---|---|---|---|
 | Meshy (decision 74) | A textured GLB of each creature statue, from a FIBO 2.0 three-quarter still (`art/prompts/region-*.txt`) | Paul's Pro account, web app or API, after the training opt-out | The 1,000 included credits; never buy more (`art/LICENSES.md`) |
-| Rive (decision 64) | Crest idle and hover states, animating FIBO art only (decision 73) | Paul's Cadet seat, files kept Private | $17 a month; Paul cancels when the rigs ship |
+| Rive (decision 64) | Crest idle and hover states, animating FIBO art only (decision 73) | Paul's Cadet seat, files kept Private | $17 a month; the seat stays on after the rigs ship (decision 118) |
 
 ## Texture tiles
 

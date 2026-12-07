@@ -4,18 +4,52 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
-Photos of real Colorado ship: 11 in `dist/photos/`, one per city or more, graded with the navy point and credited (decision 108). Seven crest loops ship in `dist/clips/`, and every clip is now tagged BT.709 (decision 93).
+## [5.0.0-beta.1] - 2026-12-07
+
+Gate B1 passes: Paul's picks are in (decisions 88, 105 and 111), the symbols pass the raster check (decision 90, #208), and the templates are rebuilt in six regions (decision 112). Six regions ship, each with its crest, painting, templates, crest loop and 3D crest (decision 105). Photos of real Colorado ship (decision 108). Every release now attaches three kits (decision 116).
+
+| Measure | `alpha.7` | `beta.1` |
+|---|---|---|
+| Files in `dist/` | 137 | 353 |
+| Regions in the data and tokens | 3 | 6 |
+| Region paintings · crest loops · 3D crests · Rive files | 0 · 0 · 0 · 0 | 6 · 7 · 7 · 11 |
+| Photos shipped | 0 | 11 |
 
 ### Consumers must
 - Show each photo's credit line from `dist/photos/credits.json` wherever the photo appears. The Chautauqua photo is CC BY 2.0, so its credit is required.
 - Re-pull `dist/clips/photonics.*`, `fusion.*` and `space.*`: they are re-encoded and tagged BT.709, limited range (decision 93). Each record's `files` gives the new bytes and sha256.
+- Re-pull `dist/tokens.*`, `dist/figma/` and `dist/map-style.json`: three regions join, and Fusion Canyon's ink is now Alpenglow `#9A4901`, so Red Rocks marks Aerospace Ridge alone (decisions 106 and 109).
+- Re-pull `dist/templates/` and `dist/brand.json`: every template is rebuilt (decision 112).
 
 ### Added
 
 | PR | Where | What |
 |---|---|---|
+| #181 (U33, decision 109) | `data/`, `tokens/`, `dist/tokens.*`, `dist/figma/` | Outdoor Mesa, Aerospace Ridge and Bioscience Basin in the data and tokens |
+| #169 (U21, decision 89), #184 (U21b, decision 107) | `dist/crests/` | Region crests on light grounds: Paul's A, A, A, and the three new crests |
+| #183 (U23, decision 91) | `dist/regions/` | Six region paintings |
+| #180 (U34, decision 110) | `dist/places/` | Denver, Colorado Springs and Fort Collins in the Solarpunk Frontier style |
 | #182 (U29, decision 108) | `dist/photos/`, `tools/photo_grade.py`, `art/photos/starter-set.json` | 11 photos, 11.1 MB, three cropped. The tool takes a crop box in the upright photo's pixels and needs the date of Paul's yes. `horsetooth-reservoir` is held for a person. `chautauqua-flatirons` is CC BY 2.0: credit Akos Kokai |
-| U25, decision 93 | `dist/clips/crest-*`, `art/render/ltx_clips.py`, `tools/grade_clips.py`, `.github/workflows/clip-check.yml` | Seven LTX-2.5 crest loops, 768 × 768 on white, 55 to 124 KB a file, 8 calls. Every clip tagged BT.709 and tested under BT.709 and BT.601. `clip-check` runs on every pull request that changes a clip. Fixes #107 |
+| #199 (U22, decision 90) | `dist/icons/`, `dist/favicons/`, `dist/emoji/`, `dist/channels/`, `dist/crests/` | Seals, the icon set, favicons, crest emoji, the emoji list, the channel kit and town bands |
+| #198 (U26b, decision 112) | `templates/`, `dist/templates/` | Templates in six regions, each with its painting; 103 files |
+| #201 (U27, decision 97) | `templates/lockups.py`, `dist/lockups/` | Partner and sponsor lockups; the partner-logo rule in `data/architecture.yaml` |
+| #203 (U24, decision 92) | `dist/3d/`, `tools/check_glb.py` | Seven 3D crests as web GLBs with posters, and a GLB check |
+| #204 (U25, decision 93) | `dist/clips/crest-*`, `art/render/ltx_clips.py`, `tools/grade_clips.py`, `.github/workflows/clip-check.yml` | Seven LTX-2.5 crest loops, 768 × 768 on white, 55 to 124 KB a file, 8 calls. Every clip tagged BT.709 and tested under BT.709 and BT.601. `clip-check` runs on every pull request that changes a clip. Fixes #107 |
+| #205 (U25, decision 117) | `dist/rive/`, `art/rive/` | Crest states, three keeper rigs and the Golden hero: 11 `.riv` files |
+| #195 (U30, decision 115) | `guide/` | Crests, Regions, Cities, Photos and Templates sections, with a marked slot for each file in work |
+| #194 (U31, decision 116) | `.github/workflows/release.yml`, `tools/build_kits.py` | Brand, organizer and press kits on every release |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| #179 (decisions 105 and 106), #191 (decision 111) | `decisions.md`, docs | Paul's calls: six regions, crest finals, the asset matrix; no A/B testing |
+| #192 (decision 113) | `data/`, `art/`, `dist/figma/`, `governance/releases/` | Six regions in the live files, plan-r4 citations, signed tags from `alpha.7` on |
+| #200 (decision 114), #193 | `.github/`, `tools/`, `quality/` | The rendered audit walks the Quality and Process pages and every iframe; a cloud-test entry for lockups |
+| #209 (decision 114's reversal row) | `.github/workflows/pages.yml`, `.github/cloud-test.json`, `guide/public/guide.css`, `tools/build_exports.py`, `dist/quality-tokens.css` | The Process page wears the brand's tokens, the rendered audit blocks, and the Voice dial keeps above navy. Fixes #196 and #197 |
+| #208 (#206), #178 | `tools/verify.sh`, `.github/cloud-test.json` | One raster scan over every shipped folder; the hosted `verify` installs `tools/requirements.txt` |
+| #171 | `.github/` | Actions group bump |
+| This release's PR (decision 118) | `decisions.md`, `art/LICENSES.md`, `governance/owners/`, docs | Meshy Pro and Rive Cadet stay on; Meshy's training opt-out sent; one board per repo; progress at `beta.1` |
 
 ## [5.0.0-alpha.7] - 2026-12-07
 
