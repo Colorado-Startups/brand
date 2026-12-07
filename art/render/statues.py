@@ -173,7 +173,7 @@ def ship(symbol: str, glb: str, tex: str = str(TEX_MAX)):
     texture is cut to at most tex px; the baseColor and emissive textures go through the navy point (decision 82),
     a JPEG settling until no texel is under the floor; the binary chunk is repacked. Meshy's own asset fields and
     extras are kept (ToS 2.4) and our AI-made label is added beside them (decision 46). Then tools/check_glb.py."""
-    import io, struct
+    import io, os, struct
     sys.path.insert(0, str(ROOT / "tools"))
     import check_glb, check_ink, navy_point
     from PIL import Image
@@ -204,6 +204,7 @@ def ship(symbol: str, glb: str, tex: str = str(TEX_MAX)):
             if any(curve.floor.under(px) for _, px in Image.open(io.BytesIO(data)).convert("RGB").getcolors(1 << 24)):
                 img.save(buf, "PNG", optimize=True)
                 data, mime = buf.getvalue(), "image/png"
+                print(f"{symbol}: image {i} ships as PNG; a JPEG left texels under the navy floor", flush=True)
         else:
             img.save(buf, "JPEG", quality=88, optimize=True)
             data, mime = buf.getvalue(), "image/jpeg"
@@ -229,9 +230,13 @@ def ship(symbol: str, glb: str, tex: str = str(TEX_MAX)):
            + struct.pack("<II", len(packed), 0x004E4942) + bytes(packed))
     dest = ROOT / "dist" / "3d" / f"{symbol}.glb"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_bytes(out)
+    tmp = dest.parent / f".{symbol}.glb.tmp"  # checked before it replaces the shipped file, so a failed check ships nothing
+    tmp.write_bytes(out)
     print(symbol, f"{len(out):,} bytes", flush=True)
-    subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "check_glb.py"), str(dest)], check=True)
+    if subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "check_glb.py"), str(tmp)]).returncode != 0:
+        tmp.unlink()
+        raise SystemExit(f"{symbol}: check_glb failed; {dest} left as it was")
+    os.replace(tmp, dest)
 
 
 ENTRIES = {"render": render, "grade": grade, "posters": posters, "ship": ship}

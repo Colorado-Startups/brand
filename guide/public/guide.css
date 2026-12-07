@@ -166,6 +166,15 @@ details { margin: .8rem 0; } summary { cursor: pointer; color: var(--link); }
 .filled { grid-column: 1 / -1; padding: .8rem 0; border-top: 1px solid var(--line); }
 .filled > div { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .4rem; }
 .filled video { border-radius: .8rem; background: var(--panel); max-width: 100%; height: auto; }
+/* The 3D crests (U24): the poster, then the turntable's canvas over it once the model has loaded. pan-y keeps a
+   vertical swipe scrolling the page while a sideways drag turns the model. */
+.filled.glb > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+.model { position: relative; margin: 0; }
+.model img, .model canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: .8rem; }
+.model canvas { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .3s; touch-action: pan-y; cursor: grab; }
+.model.live canvas { opacity: 1; }
+.model figcaption { margin-top: .4rem; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .model canvas { transition: none; } }
 
 .crest-row { --crest: 128px; display: flex; flex-wrap: wrap; gap: .8rem; align-items: flex-end; padding: 1rem; border-radius: 1rem;
              background: #fff; border: 1px solid var(--line); }

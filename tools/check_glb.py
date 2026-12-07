@@ -276,13 +276,23 @@ def main(argv):
         print(__doc__)
         return 2
     folder = os.path.join(ROOT, "dist", "3d")
+    missing = [a for a in argv if not os.path.isfile(a)]
+    if missing:
+        print(f"check_glb: no such file: {', '.join(missing)}", file=sys.stderr)
+        return 2
     paths = argv or (sorted(os.path.join(folder, f) for f in os.listdir(folder) if f.endswith(".glb"))
                      if os.path.isdir(folder) else [])
+    if not paths:
+        print("check_glb: no GLB in dist/3d, nothing to check")
+        return 0
     try:
         import PIL  # noqa: F401
         floor = check_ink.Floor(check_ink.read_navy(ROOT))
     except ImportError:
         floor = None
+    except (OSError, ValueError) as exc:  # navy unreadable: could not check, never a finding (fail open)
+        print(f"check_glb: could not read navy: {exc}")
+        return 3
     found = []
     for p in paths:
         found += check(p, floor)

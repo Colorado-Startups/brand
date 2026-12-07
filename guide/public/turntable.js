@@ -15,7 +15,6 @@ precision highp float;
 in vec3 vn; in vec2 vuv;
 uniform sampler2D tex; uniform vec4 base; uniform bool hasTex;
 out vec4 o;
-vec3 lin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
 vec3 srgb(vec3 c) { c = clamp(c, 0.0, 1.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
 vec3 oklab(vec3 c) {
   vec3 l = pow(mat3(0.4122214708, 0.2119034982, 0.0883024619, 0.5363325363, 0.6806995451, 0.2817188376,
@@ -34,7 +33,8 @@ void main() {
   vec4 c = base * (hasTex ? texture(tex, vuv) : vec4(1.0));
   vec3 nn = normalize(vn);
   float key = max(dot(nn, normalize(vec3(-0.5, 0.8, 0.6))), 0.0), fill = max(dot(nn, normalize(vec3(0.7, 0.2, 0.5))), 0.0);
-  vec3 lit = lin(c.rgb) * (0.58 + 0.42 * key + 0.12 * fill);
+  // Linear already: the texture is SRGB8_ALPHA8, so the sampler decodes it, and glTF's baseColorFactor is linear.
+  vec3 lit = c.rgb * (0.58 + 0.42 * key + 0.12 * fill);
   vec3 lab = oklab(lit);
   if (lab.x < 0.30) {  // the toe: lift to 0.30, a and b toward navy's by depth (tools/navy_point.py)
     float t = 1.0 - max(lab.x, 0.0) / 0.30;
@@ -123,11 +123,14 @@ void main() { float d = length(vq); o = vec4(0.0, 0.098, 0.439, 0.20 * (1.0 - sm
     return tex;
   }
 
-  // Draws the GLB at url into canvas. Returns {pause(on), stop()}; status(text) reports what happened.
+  // Draws the GLB at url into canvas. Returns {pause(on), stop()}, or null with no WebGL2; status(text) reports what
+  // happened. It rejects when the model cannot load (a failed fetch, a bad GLB, a shader error): the caller says so.
   async function turntable(canvas, url, status = () => {}) {
     const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
     if (!gl) { status("This browser has no WebGL2, so the model cannot turn here. Download the GLB instead."); return null; }
-    const g = parse(await (await fetch(url)).arrayBuffer());
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+    const g = parse(await r.arrayBuffer());
     const prog = program(gl, VS, FS), shadow = program(gl, SVS, SFS);
     const loc = (p, n) => gl.getUniformLocation(p, n);
     const meshes = [], lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
@@ -212,7 +215,8 @@ void main() { float d = length(vq); o = vec4(0.0, 0.098, 0.439, 0.20 * (1.0 - sm
     new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(canvas);
     canvas.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, a: angle }; canvas.setPointerCapture(e.pointerId); });
     canvas.addEventListener("pointermove", (e) => { if (drag) angle = drag.a + (e.clientX - drag.x) * 0.01; });
-    canvas.addEventListener("pointerup", () => { drag = null; });
+    // A touch drag the browser takes over for scrolling ends in pointercancel, never pointerup.
+    for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) canvas.addEventListener(ev, () => { drag = null; });
     status("");
     return { pause: (on) => { paused = on; }, paused: () => paused, stop: () => cancelAnimationFrame(raf) };
   }
