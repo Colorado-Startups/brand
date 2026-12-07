@@ -89,8 +89,8 @@ deferred:
     note: "Comes before any Rive rigging: no keeper is rigged until its restyle is approved (decision 64). Website plan step B1, then B2"
     decision: 48
   - id: clips
-    what: "LTX-2.5 ambient loops from approved stills (art/motion.md). Regraded photonics, fusion and space loops shipped (decisions 61, 62, 99); new LTX-V 2.5 loops wait on approved region paintings (decision 73)"
-    status: "Shipped regraded v5 clips; next region loops queued behind region art"
+    what: "LTX-2.5 ambient loops from approved stills (art/motion.md). Regraded photonics, fusion and space loops shipped (decisions 61, 62, 99); the seven crest loops shipped (decision 93); loops of the region paintings wait on approved region art (decision 73)"
+    status: "Shipped v5 painting clips and the seven crest loops, all BT.709; region painting loops queued behind region art"
     decision: 73
 
 dropped:

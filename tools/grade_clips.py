@@ -278,12 +278,16 @@ def encode(frames, info, dest, color=None):
     n, h, w, _ = frames.shape
     color = color or SHIP_COLOR
     m, rng = matrix({"color": color})
-    color = [x for key, flag in COLOR if color.get(key, "unknown") not in ("unknown", "reserved")
+    # setparams stamps all four on every frame. The encoder writes the frame's own values, and scale sets only the
+    # matrix and range, so the -color_* flags alone left primaries and transfer "unknown" (actions/runs/47922023808).
+    stamp = ":".join(f"{p}={color[key]}" for key, p in (("color_space", "colorspace"), ("color_primaries",
+                     "color_primaries"), ("color_transfer", "color_trc"), ("color_range", "range")))
+    flags = [x for key, flag in COLOR if color.get(key, "unknown") not in ("unknown", "reserved")
              for x in (flag, color[key])]
     tags = ["-map_metadata", "-1"] + [x for k, v in info["tags"].items() for x in ("-metadata", f"{k}={v}")]
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-framerate",
-           info["fps"], "-i", "-", "-vf", f"scale=out_color_matrix={m}:out_range={rng},format=yuv420p", "-an",
-           "-r", info["fps"], "-pix_fmt", "yuv420p", *ENCODERS[info["codec"]], *color, *tags, dest]
+           info["fps"], "-i", "-", "-vf", f"scale=out_color_matrix={m}:out_range={rng},format=yuv420p,setparams={stamp}",
+           "-an", "-r", info["fps"], "-pix_fmt", "yuv420p", *ENCODERS[info["codec"]], *flags, *tags, dest]
     r = subprocess.run(cmd, input=frames.tobytes(), capture_output=True)
     if r.returncode:
         raise RuntimeError(f"ffmpeg exited {r.returncode}: {r.stderr.decode(errors='replace')[:1500]}")
