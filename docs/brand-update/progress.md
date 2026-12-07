@@ -5,8 +5,8 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md), approved by Paul on 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
 pie showData title 42 units on 2026-12-07
-  "✅ Done" : 21
-  "🔄 Doing" : 7
+  "✅ Done" : 22
+  "🔄 Doing" : 6
   "⬜ To do" : 14
 ```
 
@@ -16,7 +16,7 @@ pie showData title 42 units on 2026-12-07
 2. Continue the first unit below whose needs (plan section 12) are done and that is not blocked.
 3. Backup point: `main` at `96a1a82`, one commit past tag `v4.5.0`; `backup-dist-sha256.txt` holds every `dist/` file's sha256 there.
 
-## ✅ Done: 21
+## ✅ Done: 22
 
 | Unit, PR, sha | | |
 |---|---|---|
@@ -27,12 +27,12 @@ pie showData title 42 units on 2026-12-07
 | U14 [#95](https://github.com/Colorado-Startups/brand/pull/95) `01d6ff2` | U15a [#59](https://github.com/Colorado-Startups/brand/pull/59) `c4d60ae` | U15b [#66](https://github.com/Colorado-Startups/brand/pull/66) `a08b487` |
 | U15c [#61](https://github.com/Colorado-Startups/brand/pull/61) `6ddc05a` | U16 [#97](https://github.com/Colorado-Startups/brand/pull/97) `d62cf44` | U17 [#94](https://github.com/Colorado-Startups/brand/pull/94) `cb21f2d` |
 | U20 [#106](https://github.com/Colorado-Startups/brand/pull/106) `ca4d577` | U28 [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | C7 startup-credits [#18](https://github.com/Colorado-Startups/startup-credits/pull/18) `314c8ee` |
+| U12b [#152](https://github.com/Colorado-Startups/brand/pull/152) `493bc28`; rendered audit 68 → 3, the 3 in U26's email signature: [`units/U12b.md`](units/U12b.md) | | |
 
-## 🔄 Doing: 7
+## 🔄 Doing: 6
 
 | Unit | PR | Next |
 |---|---|---|
-| U12b | [#152](https://github.com/Colorado-Startups/brand/pull/152) open | Run 47861535890 on `29caca3`, 2026-12-07: last findings are the default tap highlight, focus outline and placeholder grey (decision 103) |
 | U21 | | After U20 and Paul's pick |
 | U26 | [#110](https://github.com/Colorado-Startups/brand/pull/110) `984718f`, [#111](https://github.com/Colorado-Startups/brand/pull/111) `3bb9717`, [#113](https://github.com/Colorado-Startups/brand/pull/113) `0393d52`, [#115](https://github.com/Colorado-Startups/brand/pull/115) `f3d897b`; [#159](https://github.com/Colorado-Startups/brand/pull/159) open | Shipped `square-512.png`, LinkedIn cover, light slides (decisions 96, 100, 101). #159: social, events, cover, newsletter, badges, swag, QR, email signature (decision 102) |
 | U29 | | After U13 |
@@ -73,10 +73,10 @@ Unit names: the plan's units table.
 | Decisions | Units |
 |---|---|
 | 79, 80, 81, 82, 83, 84, 85, 86, 87, 88 | U01, U10, U12, U13, U15a, U15b, U15c, U16, U17, U20 |
-| 94, 95, 96, 99 | U28, U11, U26, U13b |
+| 94, 95, 96, 99, 103 | U28, U11, U26, U13b, U12b |
 | 98 · 100, 101 | Paul's portrait and outside-logo call · Solarpunk Frontier art |
 | Reserved: 89, 90, 91, 92, 93, 97 | U21, U22, U23, U24, U25, U27 |
-| Reserved: 102, 103 | U26 kit, extending 96; U12b |
+| Reserved: 102 | U26 kit, extending 96 |
 
 ## Spend
 

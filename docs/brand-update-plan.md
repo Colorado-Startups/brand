@@ -9,8 +9,8 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-07. Full text: [`plan-r
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  W0["W0 · U00 to U06<br/>✅ 7 of 7"] --> W1["W1 · U10 to U14<br/>✅ 6 · 🔄 U12b"]
-  W1 --> A1(["Gate A1<br/>🔄 clears with U12b"])
+  W0["W0 · U00 to U06<br/>✅ 7 of 7"] --> W1["W1 · U10 to U14<br/>✅ 7 of 7"]
+  W1 --> A1(["Gate A1<br/>🔄 clears with U26"])
   W0 --> W1b["W1 alongside · U15a to U17<br/>✅ 5 of 5"] --> A2(["✅ alpha.2 to alpha.6"])
   W1b --> W2["W2 renders · U20 to U25<br/>✅ U20 · 🔄 U21 · ⬜ 4"]
   A1 --> W2b["W2 alongside · U26 to U30<br/>✅ U28 · 🔄 U26, U29, U30 · ⬜ U27"]
@@ -26,8 +26,8 @@ flowchart LR
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done | 21 | 42 | `progress.md`, 2026-12-07 |
-| Units doing · to do | 7 · 14 | 42 | same |
+| Units done | 22 | 42 | `progress.md`, 2026-12-07 |
+| Units doing · to do | 6 · 14 | 42 | same |
 | FIBO calls, standing yes | 12 used | 120 | `progress.md` Spend (U20) |
 | LTX calls, standing yes | none logged | 12 | same |
 | Meshy credits | 0, not subscribed | 1,000 (Pro, $20, decision 74) | same |
@@ -47,7 +47,7 @@ flowchart LR
 | U04 | Issues, label recolors | ✅ | no PR |
 | U05 | Project fields, views, cards | ✅ | no PR |
 | U12 | Guide goes light | ✅ | [#57](https://github.com/Colorado-Startups/brand/pull/57) |
-| U12b | Guide clears the rendered audit | 🔄 | [#152](https://github.com/Colorado-Startups/brand/pull/152) |
+| U12b | Guide clears the rendered audit | ✅ | [#152](https://github.com/Colorado-Startups/brand/pull/152) |
 | U10 | Prism tokens | ✅ | [#96](https://github.com/Colorado-Startups/brand/pull/96) |
 | U11 | Tailwind, Figma, Quality exports | ✅ | [#102](https://github.com/Colorado-Startups/brand/pull/102) |
 | U13 | Navy-point regrade | ✅ | [#99](https://github.com/Colorado-Startups/brand/pull/99) |
@@ -89,7 +89,7 @@ Every merged PR and sha: [`progress.md`](brand-update/progress.md). Needs and do
 | Gate | Tag | Passes when | Status |
 |---|---|---|---|
 | G0 | | Lint self-test, baseline counts, issues and cards | ✅ |
-| A1 | `alpha.1` | Verify, contrast matrix, rasters and rendered audit green | 🔄 failed at `8aaefce`, 70 findings; never tagged; U12b clears it |
+| A1 | `alpha.1` | Verify, contrast matrix, rasters and rendered audit green | 🔄 findings: 70 at `8aaefce`, 3 after U12b, in U26's email signature (#159) |
 | A2 | `alpha.2` | Builder and franchise gate pass; every figure sourced | ✅ `984718f` |
 | | `alpha.3` to `alpha.6` | Pre-releases between gates | ✅ `3bb9717`, `dc85e48`, `2882b4d`, `29caca3` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ⬜ |
