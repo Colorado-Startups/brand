@@ -923,7 +923,7 @@ _FRAME_REFS = "the frame is World of Warcraft's race crests, like the Alliance's
 for _r, _name in REGION_NAMES.items():
     SHEETS[_r] = {
         "title": f"{_name} region crest on a light ground (U21, decision 89)", "flat": False, "decision": 89,
-        "shipped": f"dist/crests/{_r}-1024.png",
+        "shipped": f"dist/crests/{_r}-1024.png", "shipped_note": " (Paul's pick, finalist A, keyed)",
         "rows": {f"crest-{_r}-light": REGION_ROWS["light"],
                  **({f"crest-{_r}-light2": REGION_ROWS["light2"][_r]} if _r in REGION_ROWS["light2"] else {})},
         "finalists": dict(zip(REGION_FINALISTS[_r], ("finalist A", "finalist B"))),
@@ -1007,7 +1007,7 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets"):
     print("pick.png", board.size, (out / "pick.png").stat().st_size // 1024, "KB")
 
 
-REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 105)
+REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 89)
     "photon-mountain": "crest-photon-mountain-light2-9",
     "fusion-canyon": "crest-fusion-canyon-light2-5",
     "space-peak": "crest-space-peak-light-13",

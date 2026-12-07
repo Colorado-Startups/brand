@@ -548,7 +548,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Time, measured per call: 313.5 s of wall time, of which 85.2 s was Bria's VGL step and 201.7 s our Space. At 2x of wall the estimate was 10.5 minutes; the billing page counted 3.4.
     - Billing (huggingface.co/settings/billing, read in Chrome): 09:11 MT, ZeroGPU 0 of 40 minutes, credit $2.00, recharge off, period usage $0.00. After round 1, 2.4 minutes. After the retry, 3.4 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00.
     - Raster test (decision 82): the raw renders are 2.47% to 6.24% under the floor, in the navy outlines. After the navy point all 15 candidates and the five sheets have 0 pixels under it.
-    - Paul's pick (decision 105): "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07. Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` (`REGION_FINALS`).
+    - Paul's pick: "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (logged with his other calls of that day in #179). Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` (`REGION_FINALS`).
     - Exported with `crest_export`: `dist/crests/<region>-1024.png` and `-512.png`, the white ground keyed out like decision 88's emblem (`key_white`, 49 to 61% transparent), the AI-made label in the XMP, then the navy point's toe on every file. Raster test, blocking: 0 px under the floor. `dist/brand.json` rebuilt.
     - `data/world.yaml` crests (S2's file) still says the shipped crests sit on navy: a `REQUEST:` to U33, which edits that file next.
     - Reverse: revert this decision's PR. `dist/crests/` returns to decision 60's navy-ground crests.
