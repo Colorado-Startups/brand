@@ -1,5 +1,5 @@
-# From Bastion templates/ci/dependabot.yml. The repo's only ecosystem is GitHub Actions. A 14-day
-# cooldown holds brand-new releases back (security updates bypass it), and one group keeps it to one PR a week.
+# From Bastion templates/ci/dependabot.yml. Two ecosystems: GitHub Actions, and pip for tools/requirements.txt. A 14-day
+# cooldown holds brand-new releases back (security updates bypass it), and one group per ecosystem keeps it to one PR a week.
 # Every PR is merged by hand; nothing auto-merges.
 version: 2
 updates:
@@ -15,5 +15,19 @@ updates:
         patterns: ["*"]
         applies-to: version-updates
       actions-security:
+        patterns: ["*"]
+        applies-to: security-updates
+  - package-ecosystem: "pip"
+    directory: "/tools"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 14
+    groups:
+      pip:
+        patterns: ["*"]
+        applies-to: version-updates
+      pip-security:
         patterns: ["*"]
         applies-to: security-updates
