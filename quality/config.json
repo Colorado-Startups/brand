@@ -1,5 +1,5 @@
 {
- "comment": "The brand repo's Quality, Speed and Consumption config, copied from Colorado-Startups/website quality/config.json at b8d3a92 (Bastion v7.0.0 templates): all 13 tabs, the brand's own color tab (unit U03: quality/targets/color.json, quality/ideals/color.json, quality/collectors/color.mjs), the tokens-export tab (quality/targets/tokens-export.json, quality/ideals/tokens-export.json, quality/collectors/tokens-export.mjs: its three metrics are not measured yet, each with its reason) and the six Tekton tabs, as [id, Name] pairs. Engine Bastion v7.2.0 (pages.yml); the pack is Tekton, pinned by full SHA (decision 33). Keys: Bastion quality/CONFIG.md. tokens_css names dist/quality-tokens.css, the Quality page's colors (unit U11, decision 95).",
+ "comment": "The brand repo's Quality, Speed and Consumption config, copied from Colorado-Startups/website quality/config.json at b8d3a92 (Bastion v7.0.0 templates): all 13 tabs, the brand's own color tab (unit U03: quality/targets/color.json, quality/ideals/color.json, quality/collectors/color.mjs), the tokens-export tab (quality/targets/tokens-export.json, quality/ideals/tokens-export.json, quality/collectors/tokens-export.mjs: its three metrics are not measured yet, each with its reason) the six Tekton tabs and Pylon's Credits tab, as [id, Name] pairs. Engine Bastion v7.2.0 (pages.yml); the packs are Tekton (formerly Claudius, decision 33) and Pylon v0.2.0, each pinned by full SHA. Keys: Bastion quality/CONFIG.md. tokens_css names dist/quality-tokens.css, the Quality page's colors (unit U11, decision 95).",
  "tabs": [
   "code",
   "documentation",
@@ -45,11 +45,16 @@
   [
    "instructions",
    "Instructions"
+  ],
+  [
+   "credits",
+   "Credits"
   ]
  ],
  "web": true,
  "tokens_css": "dist/quality-tokens.css",
  "packs": [
-  "SoulCraft-Org/tekton@a6f07b1b6987e29e37169682fd46f5714b77608a"
+  "SoulCraft-Org/tekton@a6f07b1b6987e29e37169682fd46f5714b77608a",
+  "SoulCraft-Org/pylon@1a61a98297af903cf56d17d90303020cfcf60705"
  ]
 }
