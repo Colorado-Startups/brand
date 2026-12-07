@@ -960,4 +960,20 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | After | [47922527307](https://github.com/Colorado-Startups/brand/actions/runs/47922527307) | 6 | 694, all process | 6, all process |
 
     - Measured: self-test 19 bad samples caught, the iframe one included, and 1 clean page; `check_ink.py --check-exempt` 7 rows, 0 stale; `qr.py --self-test` PASS.
+
+115. **2026-12-07, Claude (unit U30), under decision 4, applying decision 105's asset matrix. The guide shows what has shipped: crests, regions, cities, photos and templates, with a marked slot for each file still in work.** Evidence: `docs/brand-update/units/U30.md`. Issue #145.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Five new sections: Crests (`#crests`), Regions (`#regions`), Cities (`#places`), Photos (`#photos`) and Templates (`#templates`). The World section's place gallery moves into Cities | `guide/public/` | Decision 105: per region a crest, hue and painting; per city a painting, a photo and its credit. The board card names `#templates` and `#places` | Revert this decision's PR |
+    | Every image is found by its path in `dist/brand.json`'s `downloads`; no builder change | `guide/public/guide.js` `shelf` | A file that lands in `dist/` shows with no guide edit, and `guide/` is this unit's only folder. A `regions` key wins when the builder adds one | Read a `regions` key only |
+    | Region hues come from `tokens.css`: the panel sets `data-region`, and the fill, ink and mist are read from the computed custom properties | `regions()`, `huesOf` | One source: the swatches show the hexes the tokens ship, and the panel wears them | Hexes in the data |
+    | A photo belongs to a city when its `region` matches and its `place` names the town as a word | `places()` | `dist/photos/credits.json` has a region and a place but no city field. The golden eagle photo is statewide, so "Golden eagle" never matches Golden | A `city` field in the credits |
+    | A file still in work shows as a dashed slot naming its unit, and fills itself once `downloads` lists it: seals, icons and town bands (U22), crest loops (U25), 3D crests (U24), region paintings (U23), new-region templates (U26b) | `SLOTS`, `slot()` | The brief: clearly marked slots. The path patterns are in `guide/README.md` | Delete a slot |
+    | City panels show people and mount, never a creature | `places()` | Decision 105: creatures live in region art only | Show `creature` again |
+    | The Files section drops its text list of templates; the Templates section shows each one, statewide or a region's version, and links its files | `files()`, `templates()` | The list repeated the new section and held 482 of the page's words | Restore the Applications list |
+    | Fills sit only on small marks and bands; large areas take a region's mist | `guide/public/guide.css` | Light only (decisions 69 and 81). Every glow is at OKLCH lightness 0.72 or more, so even a filled area clears the audit's 0.70 ground rule | None |
+
+    - Measured: words on load fell from 1,401 on `main` to 1,197 at 375 px and 1,024 px (`document.body.innerText`), still over decision 15's 900 goal. Every control in the five sections (95) clicked at 1,024 px with 0 console errors and 0 broken images, in the Browser pane against a local copy of the site.
+    - `REQUEST:` S10, a `regions` key in `dist/brand.json` from `data/world.yaml` (id, name, plain_label, symbol, craft, towns), so the region panel can name each creature. U29 or S10, 480 px photo thumbnails: the Photos grid lazy-loads the 2,400 px files, 11.1 MB for all 11.
     - Reverse: revert this decision's PR.
