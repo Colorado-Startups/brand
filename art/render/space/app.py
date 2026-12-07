@@ -4,6 +4,7 @@ render mirrors Fibo.render in art/render/fibo_cards.py (Fibo-2.0-dev). edit foll
 client brings a structured edit JSON from Bria's VGL step, and Fibo-2.0-edit-turbo runs it in 4 guidance-free steps.
 The client sends the prompt, negative, size, steps and guidance, so the brand's values live in one file. Each image
 goes to Bria's attribution API before it is returned. Both pipelines (about 50 GB) need the full GPU: xlarge.
+attribute does that step alone, on CPU, for an image the Comfy Cloud lane made (decision 120): the key stays here.
 """
 import base64, io, json, os, tempfile
 import gradio as gr
@@ -59,6 +60,10 @@ def edit(photo: str, crop: str, ref: str | None, mask: str | None, prompt: str, 
     return _attribute(_run(prompt, negative, int(seed), image, m, int(width), int(height), int(steps), float(guidance)))
 
 
+def attribute(png: str):  # no @spaces.GPU, so no quota
+    return _attribute(Image.open(png).convert("RGB"))
+
+
 num = lambda label, v: gr.Number(v, label=label, precision=None if isinstance(v, float) else 0)
 out = lambda: [gr.File(label="png"), gr.Number(label="attribution_status", precision=0), gr.Textbox(label="attribution")]
 base = lambda: [gr.Textbox(label="prompt"), gr.Textbox(label="negative"), num("seed", 11), num("width", 1440), num("height", 720),
@@ -66,6 +71,7 @@ base = lambda: [gr.Textbox(label="prompt"), gr.Textbox(label="negative"), num("s
 demo = gr.TabbedInterface(
     [gr.Interface(render, base(), out(), api_name="render"),
      gr.Interface(edit, [gr.File(label="photo", type="filepath"), gr.Textbox(label="crop", value="[0,0,1,1]"),
-                         gr.File(label="ref", type="filepath"), gr.File(label="mask", type="filepath")] + base(), out(), api_name="edit")],
-    ["render", "edit"], title="FIBO 2.0 for the Colorado Startups brand")
+                         gr.File(label="ref", type="filepath"), gr.File(label="mask", type="filepath")] + base(), out(), api_name="edit"),
+     gr.Interface(attribute, [gr.File(label="png", type="filepath")], out(), api_name="attribute")],
+    ["render", "edit", "attribute"], title="FIBO 2.0 for the Colorado Startups brand")
 demo.queue(default_concurrency_limit=1).launch()
