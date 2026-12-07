@@ -61,14 +61,14 @@ def _run(prompt, negative, image, height, width, frames, seed, strength, pins):
                   audio_guidance_scale=1.0, stg_scale=0.0, audio_stg_scale=0.0, modality_scale=1.0, audio_modality_scale=1.0,
                   guidance_rescale=0.0, audio_guidance_rescale=0.0, spatio_temporal_guidance_blocks=None, generator=gen,
                   return_dict=False)
-    if pins:
-        run = cond
+    if pins:  # the condition pipeline does not read the size from stage 2's latents, so it is passed there too
+        run, full = cond, dict(height=height, width=width)
         shared["conditions"] = [LTX2VideoCondition(frames=still, index=i, strength=1.0) for i in [0, *pins]]
     else:
-        run, shared["image"] = pipe, still
+        run, full, shared["image"] = pipe, {}, still
     s1, a1 = run(height=height // 2, width=width // 2, num_frames=frames, sigmas=DISTILLED_SIGMA_VALUES, output_type="latent", **shared)
     up = upsample(latents=s1, output_type="latent", return_dict=False)[0]
-    video, _ = run(num_frames=frames, sigmas=STAGE_2_DISTILLED_SIGMA_VALUES, latents=up, audio_latents=a1,
+    video, _ = run(num_frames=frames, sigmas=STAGE_2_DISTILLED_SIGMA_VALUES, latents=up, audio_latents=a1, **full,
                     noise_scale=STAGE_2_DISTILLED_SIGMA_VALUES[0], output_type="np", **shared)
     path = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False).name
     encode_video(video[0], fps=int(FPS), output_path=path)  # silent: no audio kwargs
