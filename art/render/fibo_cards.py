@@ -1146,6 +1146,98 @@ def solarpunk_export(cards: str = "boulder,golden"):
     subprocess.run([sys.executable, "-I", str(root / "tools" / "check_ink.py"), "--raster", "--block", *exported], check=True)
 
 
+# The city Solarpunk pass on FIBO 2.0 (decisions 105 and 110): Denver, Colorado Springs and Fort Collins repainted to
+# match the shipped Boulder and Golden paintings (decision 101), with Bria's edit method (decision 41) on our ZeroGPU
+# Space. `ref` passes a shipped painting, our own art, as <image_2> for its drawing style only. No creatures, castles or
+# peoples: those live in the region paintings (decision 105). No sacred place (art/direction/13-photography.md), so
+# Colorado Springs is Cheyenne Mountain, never Tava (Pikes Peak) or Garden of the Gods.
+CITY_LOOK = ("Repaint this whole photo as a bright Solarpunk Frontier architectural concept illustration: clean fine ink "
+             "linework with soft watercolor wash, a clear pale sky-blue morning sky warming to soft cream at the horizon, "
+             "crisp natural greens, warm sandstone, clear glass with sky-blue reflections, and three thin delicate gold "
+             "and sky-blue light arcs sweeping across the upper sky. ")
+CITY_REF = ("Use the drawing style, linework and colors of <image_2> only; take none of its mountains, mesas or "
+            "buildings. ")
+CITY_TAIL = (" A few small founders and engineers walk the paths. Deep navy for the darkest lines and shadows, never "
+             "black. No castles, no towers of stone, no creatures, no fantasy peoples, no text, no letters, no signs, "
+             "no logos.")
+CITY_STYLE = {"style_medium": "digital illustration",
+              "artistic_style": "architectural concept illustration, clean fine ink linework with soft watercolor wash, bright and airy",
+              "context": "Solarpunk Frontier architectural concept illustration of a real Colorado city for a founders "
+                         "community; the image contains no text",
+              "aesthetics": {"color_scheme": "pale sky blue and soft cream sky, warm red and honey sandstone, fresh pine "
+                                             "and meadow greens, clear glass with sky-blue reflections, thin gold (#FFD100) "
+                                             "and sky-blue light arcs, deep navy (#001970) for the darkest lines, never black",
+                             "mood_atmosphere": "bright, optimistic, welcoming, sunlit morning"},
+              "text_render": []}
+SOLARPUNK_CITIES = {  # photo in art/render/src/, crop as fractions, then the place's own instruction
+    "denver": ("denver-skyline-usfws-pd.jpg", (0.4, 0.25, 1.0, 0.701),
+               "Keep downtown Denver's cluster of skyscrapers clearly recognizable in the middle distance, in their exact "
+               "shapes and places, with the broad Front Range mountains rising behind them, and keep the golden "
+               "cottonwood tree at the left edge. Replace the flat dry grassland in the foreground with a welcoming "
+               "modern Colorado innovation campus: low glass-and-sandstone halls with curved solar-glass roofs and green "
+               "rooftop gardens, honey-timber pergolas, a sleek electric light-rail train on a slender arched viaduct, "
+               "prairie grass, wildflowers and a clear canal."),
+    "springs": ("cheyenne-mountain-cc0.jpg", (0.0, 0.1, 1.0, 0.85),
+                "Keep Cheyenne Mountain's broad forested summit ridge exactly in its shape and place across the "
+                "background, with its top clear under a few soft white clouds, and add no other peak. Remove the street, "
+                "traffic lights, power lines, poles, cars and every sign. In their place build a welcoming modern "
+                "Colorado aerospace and space-science campus on the green foothills below the mountain: glass-and-"
+                "sandstone halls in warm pink-red sandstone with curved solar-glass roofs and green rooftop gardens, a "
+                "small white observatory dome, two satellite dishes, a sandstone plaza with garden paths and ponderosa "
+                "pines, and one small electric glider high in the sky."),
+    "fortcollins": ("poudre-canyon-greyrock-ccby.jpg", (0.0, 0.22, 1.0, 0.8867),
+                    "Keep Poudre Canyon's steep rocky wall on the left, its ponderosa pines and the far granite ridges "
+                    "exactly in their shapes and places. Along the canyon floor add the clear Cache la Poudre River, and "
+                    "on its banks a welcoming modern Colorado clean-energy research campus: glass-and-sandstone halls "
+                    "with curved solar-glass roofs and green rooftop gardens, honey-timber footbridges over the river, a "
+                    "small water-powered turbine house of sandstone and glass, garden paths and golden rabbitbrush in "
+                    "bloom."),
+}
+
+
+def solarpunk_fibo(cards: str = "denver", seeds: str = "7", ref: str = ""):
+    """FIBO 2.0 edits of SOLARPUNK_CITIES; writes out/<city>-solar-<seed>.png, or out/<city>-solarref-<seed>.png with
+    --ref <shipped place>, which sends dist/places/<ref>.jpg as <image_2>. One call per city and seed: reserve them first
+    with tools/fibo_budget.py."""
+    here = pathlib.Path(__file__).parent
+    out = here / "out"; out.mkdir(exist_ok=True)
+    ref_path = str(here.parent.parent / "dist" / "places" / f"{ref}.jpg") if ref else None
+    jobs = [(c, int(s)) for c in cards.split(",") for s in seeds.split(",")]
+    args = [((here / "src" / SOLARPUNK_CITIES[c][0]).read_bytes(), SOLARPUNK_CITIES[c][1],
+             json.dumps({"edit_instruction": CITY_LOOK + (CITY_REF if ref else "") + SOLARPUNK_CITIES[c][2] + CITY_TAIL,
+                         "style": CITY_STYLE}, ensure_ascii=False), s, ref_path, None) for c, s in jobs]
+    kind = "solarref" if ref else "solar"
+    for (c, s), res in zip(jobs, fibo_map("edit", args)):  # each row logged as it lands
+        (out / f"{c}-{kind}-{s}.png").write_bytes(res["png"])
+        log_runs(out, [{"card": c, "seed": s, "mode": f"city-{kind}", "photo": SOLARPUNK_CITIES[c][0],
+                        **({"ref": f"dist/places/{ref}.jpg"} if ref else {}), "attribution_status": res["attribution_status"],
+                        "attribution": res["attribution"], "seconds": res["seconds"]}])
+        print(c, kind, s, "attribution", res["attribution_status"], res["seconds"])
+
+
+def _city_jpeg(stem: str, c: str) -> bytes:
+    """One city painting, 1440x720 JPEG with the AI-made label and the photo credit in the XMP (graded after)."""
+    from PIL import Image
+    img = Image.open(pathlib.Path(__file__).parent / "out" / f"{stem}.png").convert("RGB").resize((1440, 720), Image.LANCZOS)
+    buf = io.BytesIO(); img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
+    return with_provenance(buf.getvalue(), {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
+                                            "source": photo_source(c)})
+
+
+def solarpunk_fibo_export(picks: str = "denver=solar-13"):
+    """picks: <city>=<render>, comma-separated, one painting a city (Paul, 2026-12-07: no A/B; decision 110). Each ships
+    to dist/places/<city>.jpg, then the navy point and the blocking raster test."""
+    import subprocess
+    root = pathlib.Path(__file__).resolve().parents[2]
+    written = []
+    for c, pick in (p.split("=") for p in picks.split(",")):
+        out = root / "dist" / "places" / f"{c}.jpg"
+        out.write_bytes(_city_jpeg(f"{c}-{pick}", c))
+        written.append(str(out))
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "navy_point.py"), *written], check=True)
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "check_ink.py"), "--raster", "--block", *written], check=True)
+
+
 # The name alone, composited after (decision 37: no text inside the art; decision 46: no tagline, no on-image chip).
 # Aileron ships with FIBO 2.0's own files. The AI-made label and the photo credit travel in the IPTC packet
 # (with_provenance); full credits with links: dist/README.md.
@@ -1159,13 +1251,14 @@ PHOTO_CREDIT = {  # rides in csart:Source; CC BY 2.0 and 2.5 4(b) allow credit "
     "boulder": "public-domain photo by Jimbo Herndan",
     "golden": "photo by James St. John, CC BY 2.0",
     "denver": "photo by Rich Keen / DPRA for USFWS Mountain-Prairie, CC BY 2.0",
-    "springs": "photo by Huttarl, CC BY 2.5",
+    "springs": "CC0 photo by Thomson200",  # Cheyenne Mountain (decision 110); the Pikes Peak photo by Huttarl, CC BY 2.5, is no longer used
     "fortcollins": "photo by Charles Willgren, CC BY 2.0",
 }
 
 
 def photo_source(place: str) -> str:
-    return f"edit of a {PHOTO_CREDIT[place]} (art/render/src/{EDITS[place]['photo']})"
+    photo = SOLARPUNK_CITIES[place][0] if place in SOLARPUNK_CITIES else EDITS[place]["photo"]  # decision 110
+    return f"edit of a {PHOTO_CREDIT[place]} (art/render/src/{photo})"
 
 
 @app.function(image=image, volumes={"/cache": weights}, secrets=[modal.Secret.from_name("fibo-hf")], timeout=600)
@@ -1590,7 +1683,7 @@ def logo_export_light(crest: str = LIGHT_FINALS["crest"], banner: str = LIGHT_FI
     subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--dir", str(dest)], check=True)
 
 
-ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_export": solarpunk_export,
+ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_export": solarpunk_export, "solarpunk_fibo": solarpunk_fibo, "solarpunk_fibo_export": solarpunk_fibo_export,
            "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "finalists_board": finalists_board, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     LANE = "space"
