@@ -210,5 +210,12 @@
 {"card": "seal-outdoor-mesa", "seed": 9, "mode": "seal", "photo": "dist/crests/outdoor-mesa-1024.png", "attribution_status": 200, "attribution": "3385102107d542c7a9879a09e65fd1d3", "seconds": {"vgl": 4.7, "space": 5.7}},
 {"card": "seal-aerospace-ridge", "seed": 9, "mode": "seal", "photo": "dist/crests/aerospace-ridge-1024.png", "attribution_status": 200, "attribution": "123eb321d6674c8e9dbee25d4ad39dbb", "seconds": {"vgl": 4.6, "space": 5.4}},
 {"card": "seal-bioscience-basin", "seed": 9, "mode": "seal", "photo": "dist/crests/bioscience-basin-1024.png", "attribution_status": 200, "attribution": "97fa953b8af34e6a99daf17dfa4b7a1a", "seconds": {"vgl": 4.2, "space": 5.6}},
-{"card": "icons-startups", "seed": 9, "mode": "icon-sheet", "attribution_status": 200, "attribution": "d3bb568f48a04169a1294c984a2cc71f", "seconds": {"vgl": 0.0, "space": 44.0}}
+{"card": "icons-startups", "seed": 9, "mode": "icon-sheet", "attribution_status": 200, "attribution": "d3bb568f48a04169a1294c984a2cc71f", "seconds": {"vgl": 0.0, "space": 44.0}},
+{"card": "statue-colorado-startups", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 37.5}, "attribution_status": 200, "attribution": "e1784139a03446f0a31cb6b066d198e8"},
+{"card": "statue-photon-mountain", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.6}, "attribution_status": 200, "attribution": "d06544f6bb5648f3b67b27f72adca907"},
+{"card": "statue-fusion-canyon", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.8}, "attribution_status": 200, "attribution": "e746c20a015949eca01494e7c798fcf0"},
+{"card": "statue-space-peak", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.8}, "attribution_status": 200, "attribution": "ad1685e753e7439cb77fd683f4c9c141"},
+{"card": "statue-outdoor-mesa", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.7}, "attribution_status": 200, "attribution": "56248c2dbdd049828986f5c4cf558a6d"},
+{"card": "statue-aerospace-ridge", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.8}, "attribution_status": 200, "attribution": "bab73548ec21490a9f7d5ccc85799a7f"},
+{"card": "statue-bioscience-basin", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.7}, "attribution_status": 200, "attribution": "c923bc4fbfee4195b3365427da5e9fdb"}
 ]
