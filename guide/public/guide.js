@@ -365,7 +365,9 @@ function regions(d) {
 let photoRows = null;
 function photosOf(d) {
   if (!photoRows) photoRows = shelf(d).has("photos/credits.json")
-    ? fetch(href("photos/credits.json")).then((r) => (r.ok ? r.json() : {})).then((c) => rowsOf(c, ["photos"]).filter((p) => p.file && p.credit_line)).catch(() => [])
+    ? fetch(href("photos/credits.json")).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then((c) => rowsOf(c, ["photos"]).filter((p) => p.file && p.credit_line))
+      .catch((e) => { console.error("photos/credits.json", e); return []; })
     : Promise.resolve([]);
   return photoRows;
 }
@@ -399,7 +401,7 @@ function places(d) {
       side.replaceChildren(...(mine.length ? mine.map((r) => el("figure", { class: "city-photo" }, pic(photoSrc(r), `${r.place}. Photo.`, r.width, r.height),
         el("figcaption", {}, credit(r)))) : [slot("Photo", "U29")]),
         band ? el("figure", { class: "city-band" }, pic(band, `The ${p.town} town band`, 256, 256), el("figcaption", { text: "Town band" })) : slot("Town band", "U22"));
-    });
+    }).catch((e) => console.error("places", e));
   });
 }
 
@@ -418,7 +420,7 @@ function photos(d) {
         on: { click: (e) => feature(p, e.currentTarget) } }, pic(photoSrc(p), "", p.width, p.height))));
       grid.firstChild.click();
     });
-  });
+  }).catch((e) => console.error("photos", e));
 }
 
 // Templates: each kit row, statewide or a region's version. A region's file is the statewide name with the
