@@ -144,9 +144,21 @@ Muted ambient loops for the website's region panels, LTX-2.5 image-to-video of a
 
 Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still (decision 62).
 
-## Photos (`photos/`, decision 104)
+## Photos (`photos/`, decisions 104 and 108)
 
-Real photographs of Colorado, each credited in its metadata and in `photos/credits.json`; see `photos/README.md`. Empty until the owner approves the first download.
+Real photographs of Colorado, graded with the navy point and credited in their IPTC metadata and in `photos/credits.json`; the rules and status are in `photos/README.md`. 9 ship, 10.8 MB in all. Show each credit line where the photo appears.
+
+| File | Shot | Place | Credit | Licence | Pixels |
+|---|---|---|---|---|---|
+| `mount-zion-m.jpg` | PM-04 | The M on Mount Zion, Golden | Photo: Nolabob, own work, Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:Mount_Zion_near_Golden,_Colorado.jpg)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2400 × 1600 |
+| `denver-from-orbit.jpg` | PM-08 | Denver and the Front Range, from orbit | Image: NASA Earth Observatory, from Landsat 7 and SRTM data ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(4801).jpg)) | [Public domain (US federal work)](https://www.nasa.gov/nasa-brand-center/images-and-media/) | 2400 × 1600 |
+| `horsetooth-trail.jpg` | FC-07 | Horsetooth Mountain trail, Fort Collins | Photo: Jamesmartin111, own work, Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:Horsetooth_mtn6.jpg)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2400 × 1834 |
+| `cheyenne-mountain.jpg` | SP-01 | Cheyenne Mountain, Colorado Springs | Photo: Thomson200, own work, Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), cropped | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2400 × 1167 |
+| `usopc-training-center.jpg` | SP-04 | U.S. Olympic and Paralympic Training Center, Colorado Springs | Photo: Carol M. Highsmith, Library of Congress, Prints and Photographs Division ([source](https://commons.wikimedia.org/wiki/File:The_U.S._Olympic_Training_Center_in_Colorado_Springs,_Colorado_LCCN2015633979.jpg)), cropped | [Public domain](https://www.loc.gov/pictures/item/2015633979/) | 2400 × 1600 |
+| `aspens-autumn.jpg` | SW-01 | Aspens in autumn, Colorado | Photo: Mshuang2, own work, Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:Yellow_Aspen_trees_in_Fall.jpg)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2400 × 1800 |
+| `colorado-columbine.jpg` | SW-02 | Colorado columbine, Great Sand Dunes | Photo: Patrick Myers, National Park Service, Great Sand Dunes National Park and Preserve ([source](https://commons.wikimedia.org/wiki/File:Colorado_Columbine_(43424374962).jpg)) | [Public domain (US federal work)](https://www.nps.gov/aboutus/disclaimer.htm) | 2400 × 1800 |
+| `bighorn-sheep-medano.jpg` | SW-04 | Rocky Mountain bighorn sheep, Medano Pass | Photo: National Park Service, Great Sand Dunes National Park and Preserve ([source](https://commons.wikimedia.org/wiki/File:Bighorn_Sheep_(53647694548).jpg)) | [Public domain (US federal work)](https://www.nps.gov/aboutus/disclaimer.htm) | 2400 × 1843 |
+| `great-sand-dunes-alpenglow.jpg` | SW-06 | Great Sand Dunes and the Sangre de Cristo Mountains | Photo: Patrick Myers, National Park Service, Great Sand Dunes National Park and Preserve ([source](https://commons.wikimedia.org/wiki/File:Alpenglow_on_Dunes_and_Sangre_de_Cristo_Mountains_(33885689791).jpg)) | [Public domain (US federal work)](https://www.nps.gov/aboutus/disclaimer.htm) | 2400 × 1250 |
 
 ## Places (`places/`, 1440×720 JPEG)
 

@@ -2,10 +2,11 @@
 """Photos of real Colorado: grade one, credit it, record it (unit U29, decision 104).
 
   photo_grade.py ingest ID FILE [--out DIR] [--date YYYY-MM-DD]
-      FILE is a photo the owner has approved and downloaded for candidate ID in art/photos/starter-set.json.
-      Writes DIR/ID.jpg (default dist/photos/), with its credit in the IPTC fields and the XMP provenance packet,
-      and one row in DIR/credits.json.
-        no people:  the toe of tools/navy_point.py, settled, long edge at most 2400 px, quality 92, EXIF dropped
+      FILE is a photo the owner has approved and downloaded for candidate ID in art/photos/starter-set.json; the
+      candidate's "approved" field holds the date of that yes. Writes DIR/ID.jpg (default dist/photos/), with its
+      credit in the IPTC fields and the XMP provenance packet, and one row in DIR/credits.json.
+        no people:  the candidate's "crop" box if it has one, the toe of tools/navy_point.py, settled, long edge at
+                    most 2400 px, quality 92, EXIF dropped
         people:     NOT graded and NOT re-encoded (decision 98): the compressed scan data is copied byte for byte.
                     Only the metadata segments change. A people photo needs a release on file (art/direction/13)
   photo_grade.py --check       the candidate list and the credits file against each other, the files and the rules
@@ -170,6 +171,13 @@ def refuse_unless_allowed(c):
         raise Refused(f"{c['id']}: an id is lowercase words joined by hyphens")
     if not str(c["file_url"]).startswith("https://") or not str(c["source_page"]).startswith("https://"):
         raise Refused(f"{c['id']}: the source page and file URL are https links")
+    if "crop" in c:
+        box = c["crop"]
+        if c["people"]:
+            raise Refused(f"{c['id']}: a photo of people is kept exactly as taken, so it is never cropped")
+        if not (isinstance(box, list) and len(box) == 4 and all(isinstance(v, int) for v in box)
+                and 0 <= box[0] < box[2] <= c["width"] and 0 <= box[1] < box[3] <= c["height"]):
+            raise Refused(f"{c['id']}: crop is [left, top, right, bottom] in the file's pixels, inside the file")
 
 
 def load_set(path=None):
@@ -205,6 +213,8 @@ def grade_photo(raw, c, curve):
             img = ImageCms.profileToProfile(img, src, ImageCms.createProfile("sRGB"), outputMode="RGB")
         except (ImageCms.PyCMSError, OSError) as exc:
             raise Refused(f"{c['id']}: color profile not readable ({exc})")
+    if c.get("crop"):
+        img = img.crop(tuple(c["crop"]))
     if max(img.size) > LONG_EDGE:
         scale = LONG_EDGE / max(img.size)
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
@@ -218,6 +228,8 @@ def ingest(c, raw, out_dir, today, curve=None):
     """Write out_dir/ID.jpg and its credits row from candidate c and the downloaded bytes. Returns the row."""
     from PIL import Image
     refuse_unless_allowed(c)
+    if not c.get("approved"):
+        raise Refused(f"{c['id']}: no approved date: the owner says yes to each download first")
     try:
         with Image.open(io.BytesIO(raw)) as img:
             fmt, size = img.format, img.size
@@ -251,6 +263,8 @@ def ingest(c, raw, out_dir, today, curve=None):
            "licence_url": c.get("licence_url", ""), "source_page": c["source_page"], "people": people,
            "graded": not people, "width": width, "height": height, "bytes": len(out), "sha256": sha256(out),
            "source_sha256": sha256(raw), "added": today}
+    if c.get("crop"):
+        row["crop"] = c["crop"]
     if people:
         row["release_on_file"] = c.get("release_on_file", "")
     credits_path = os.path.join(out_dir, "credits.json")
@@ -385,7 +399,7 @@ def _candidate(**kw):
          "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Test.jpg",
          "creator": "A. Photographer", "credit_line": "Photo: A. Photographer, National Park Service",
          "licence": "us-federal", "licence_evidence": "Commons category PD US NPS", "width": 640, "height": 480,
-         "bytes": 1, "people": False, "sacred": False}
+         "bytes": 1, "people": False, "sacred": False, "approved": "2026-12-07"}
     c.update(kw)
     return c
 
@@ -441,6 +455,9 @@ def self_test():
         big, _ = _synthetic(size=(3000, 1200))
         row = ingest(_candidate(id="test-wide", width=3000, height=1200), big, tmp, "2026-12-07", curve)
         expect(row["width"] == LONG_EDGE and row["height"] == 960, "long edge is cut to 2400")
+        # A crop box: cut first, then graded and sized.
+        row = ingest(_candidate(id="test-crop", crop=[40, 0, 600, 280]), raw, tmp, "2026-12-07", curve)
+        expect((row["width"], row["height"]) == (560, 280) and row["crop"] == [40, 0, 600, 280], "crop box applied")
         # People: bytes of the scan are untouched, nothing is graded.
         praw, _ = _synthetic(exif=True)
         c = _candidate(id="test-people", people=True, release_on_file="2026-12-01")
@@ -455,7 +472,7 @@ def self_test():
         expect(not row["graded"] and row["people"] and row["release_on_file"], "record, people")
         # The credits file and the check.
         rows = json.load(open(os.path.join(tmp, "credits.json")))["photos"]
-        expect([r["id"] for r in rows] == ["test-people", "test-ridge", "test-wide"], "credits rows sorted")
+        expect([r["id"] for r in rows] == ["test-crop", "test-people", "test-ridge", "test-wide"], "credits rows sorted")
         # Refusals.
         refused(lambda: ingest(_candidate(licence="cc-by-sa"), raw, tmp, "d", curve), "CC BY-SA")
         refused(lambda: ingest(_candidate(licence="cc-by-nc"), raw, tmp, "d", curve), "CC BY-NC")
@@ -475,6 +492,10 @@ def self_test():
         Image.new("RGB", (640, 480), (200, 200, 200)).save(buf, "PNG")
         refused(lambda: ingest(_candidate(people=True), buf.getvalue(), tmp, "d", curve), "a people PNG")
         refused(lambda: ingest(_candidate(), b"not an image", tmp, "d", curve), "bytes that are not an image")
+        refused(lambda: ingest(_candidate(approved=""), raw, tmp, "d", curve), "a candidate the owner has not approved")
+        refused(lambda: ingest(_candidate(crop=[0, 0, 641, 480]), raw, tmp, "d", curve), "a crop outside the file")
+        refused(lambda: ingest(_candidate(people=True, release_on_file="2026-12-01", crop=[0, 0, 320, 240]), raw, tmp,
+                               "d", curve), "a cropped people photo")
         # --check on a tree: a clean one, then three broken copies.
         root = os.path.join(tmp, "tree")
         os.makedirs(os.path.join(root, "art", "photos"))
@@ -512,7 +533,7 @@ def self_test():
         for b in bad:
             print("  -", b)
         return 1
-    print("photo_grade: self-test passed (graded and people paths, 12 refusals, 5 check cases)")
+    print("photo_grade: self-test passed (graded, crop and people paths, 15 refusals, 5 check cases)")
     return 0
 
 
