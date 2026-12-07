@@ -18,6 +18,8 @@ Region crests on light grounds (decision 89): R ... region_crest --seeds 5,9,13 
 The new regions (decision 107): R ... region_crest --regions outdoor-mesa,aerospace-ridge,bioscience-basin --ground light
 (retries light2, light3); Claude's picks (REGION_FINALS) ship with R ... crest_export --picks <region>=<render>,..., then
 R ... sheet --symbol <region> --dest docs/brand-update/units/U21b-sheets.
+Seals and icons (decision 90, U22): R ... seal --seed 9 (one flat navy seal a region, an edit of its shipped crest);
+R ... icon_sheet --seed 9 (two text-to-image sheets of six icons); both ship with R ... symbols_export.
 Raw renders and art/render/out/runs.json (every call's Bria attribution id and, since decision 88, its seconds) land in
 art/render/out/.
 """
@@ -244,8 +246,9 @@ def fibo_map(method, args):
                                                       handle_file(mask) if mask else None, edit, "", seed,
                                                       *size, EDIT_STEPS, EDIT_GUIDANCE, api_name="/edit")
         else:
-            prompt, seed, *rest = a
-            png, status, attribution = client.predict(prompt, NEGATIVE, seed, *(rest[0] if rest else SIZE), STEPS, GUIDANCE, api_name="/render")
+            prompt, seed, *rest = a  # rest: the size, then a negative in place of NEGATIVE (the icon sheets)
+            png, status, attribution = client.predict(prompt, rest[1] if len(rest) > 1 else NEGATIVE, seed,
+                                                      *(rest[0] if rest else SIZE), STEPS, GUIDANCE, api_name="/render")
         t2 = time.monotonic()
         return {"png": pathlib.Path(png).read_bytes(), "attribution_status": int(status), "attribution": attribution,
                 "seconds": {"vgl": round(t1 - t0, 1), "space": round(t2 - t1, 1)}}
@@ -1805,9 +1808,152 @@ def logo_export_light(crest: str = LIGHT_FINALS["crest"], banner: str = LIGHT_FI
     subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--dir", str(dest)], check=True)
 
 
+# U22 (decision 90): the flat one-color navy seals and the icon set. Paul's standing yes for this plan (plan-r4 section
+# 3, approved 2026-11-28) lists "Flat seals" 8 and "Icon set sheets" 6; the unit's cap is 12. One render each, no A/B
+# (decision 111): seed 9, the seed of the shipped flat icon B (icon-winged-9, decision 88).
+SEAL_CHARGE = {  # each region's charge (REGION_CREST_LIGHT), cut out of the navy shield in white
+    "photon-mountain": "the dragon's head and long neck in profile, with its curled ram's horns",
+    "fusion-canyon": "the phoenix rising with its wings spread wide and its tail fanned",
+    "space-peak": "the griffin rampant, rearing on its hind legs with its wings raised",
+    "outdoor-mesa": "the long-necked brachiosaur in side profile, its neck rising high toward the top of the shield",
+    "aerospace-ridge": "the winged horse leaping upward with its wings raised",
+    "bioscience-basin": "the unicorn rampant, rearing on its hind legs, with its long horn",
+}
+SEAL = ("Simplify this crest into a flat one-color icon, like the flat Alliance faction icon in World of Warcraft's "
+        "interface: one solid navy (#001970) silhouette of the shield with its two spread wings, on plain pure white "
+        "(#FFFFFF) across the whole frame. Draw each wing as four bold, simple feather shapes. Cut {charge} out of the "
+        "shield in pure white as one bold, simple silhouette that fills most of the shield. Leave out the rim, the "
+        "keyline, the field's color and all detail. Use only two flat colors, navy and white: no gradients, no texture, "
+        "no gold, no shadow, no thin lines, no text.")
+
+
+def seal(regions: str = ",".join(SEAL_CHARGE), seed: int = 9):
+    """One flat navy seal a region, an edit of dist/crests/<region>-1024.png (flattened onto white by fibo_map) with
+    decision 88's icon style; writes out/seal-<region>-<seed>.png."""
+    here = pathlib.Path(__file__).parent
+    out = here / "out"; out.mkdir(exist_ok=True)
+    rs = regions.split(",")
+    prompt = lambda r: json.dumps({"edit_instruction": SEAL.format(charge=SEAL_CHARGE[r]), "style": ICON_LIGHT_STYLE}, ensure_ascii=False)
+    src = lambda r: f"dist/crests/{r}-1024.png"
+    args = [((here.parent.parent / src(r)).read_bytes(), (0, 0, 1, 1), prompt(r), int(seed), None, None, LOGO_SIZE) for r in rs]
+    for r, res in zip(rs, fibo_map("edit", args)):
+        (out / f"seal-{r}-{seed}.png").write_bytes(res["png"])
+        log_runs(out, [{"card": f"seal-{r}", "seed": int(seed), "mode": "seal", "photo": src(r), "attribution_status": res["attribution_status"],
+                        "attribution": res["attribution"], "seconds": res.get("seconds")}])
+        print("seal", r, seed, "attribution", res["attribution_status"], "seconds", res.get("seconds"))
+
+
+ICON_SHEET_SIZE, ICON_GRID = (1440, 960), (3, 2)  # six cells of 480 px, read left to right, top to bottom
+ICON_SHEETS = {  # name: (what it means, what to draw); the meanings follow data/emoji.yaml's `use` list
+    "events": [("calendar", "An event: a date to hold", "a wall calendar page with two rings at the top and a grid of square days, one day filled"),
+               ("pin", "Where: a town or a venue", "a map pin: a teardrop pointing down with a round hole in its head"),
+               ("ticket", "Registration is open", "an admission ticket, a rectangle with a round notch cut from each short side"),
+               ("megaphone", "An announcement", "a megaphone pointing right, with three short sound lines in front of it"),
+               ("people", "Members of the community", "two people side by side, each a round head over rounded shoulders"),
+               ("chat", "A discussion or a thread", "a rounded speech bubble with a small tail at the lower left")],
+    "startups": [("rocket", "A launch", "a rocket pointing up and to the right, with a round window and two fins"),
+                 ("sprout", "Early stage", "a sprout: one short stem with two round leaves"),
+                 ("briefcase", "A job opening", "a briefcase with a handle on top and a band across its middle"),
+                 ("handshake", "A partner or a sponsor", "two hands clasped in a handshake"),
+                 ("compass", "A guide or a resource", "a round compass with a four-pointed star needle"),
+                 ("lightbulb", "An idea or a tip", "a light bulb with a rounded glass and a ribbed base")],
+}
+ICON_NEGATIVE = json.dumps({"short_description": "", "objects": [], "background_setting": "a colored, textured or gradient background, scenery",
+                            "lighting": {}, "aesthetics": {"artifacts": ["visible text", "letters", "numbers", "words", "watermark",
+                            "gradients", "shading", "drop shadow", "3D", "texture", "gold", "black", "thin lines", "outlines only"]},
+                            "photographic_characteristics": {}, "style_medium": "photograph, 3D render, painting", "context": "",
+                            "artistic_style": "realistic, detailed, painterly"})
+CELLS = ["top left", "top center", "top right", "bottom left", "bottom center", "bottom right"]
+
+
+def icon_sheet(sheets: str = "events,startups", seed: int = 9):
+    """One text-to-image sheet of six flat navy icons a call, on white, in a 3 x 2 grid; writes
+    out/icons-<sheet>-<seed>.png."""
+    here = pathlib.Path(__file__).parent
+    out = here / "out"; out.mkdir(exist_ok=True)
+    names = sheets.split(",")
+    def prompt(n):
+        icons = ICON_SHEETS[n]
+        return json.dumps({
+            "short_description": "A sheet of six flat one-color navy icons on a plain white background, in a grid of three "
+                                 "columns and two rows, evenly spaced, each icon alone and centred in its cell: "
+                                 + "; ".join(d for _, _, d in icons) + ". Each icon is one bold, solid navy (#001970) "
+                                 "silhouette with white cut-outs, simple enough to read at 24 pixels, like the flat faction "
+                                 "icons of World of Warcraft's interface.",
+            "objects": [{"description": d, "location": c, "relative_size": "about half of its cell",
+                         "shape_and_color": "one bold solid navy (#001970) shape with white cut-outs, no outline"}
+                        for (_, _, d), c in zip(icons, CELLS)],
+            "background_setting": "plain pure white (#FFFFFF), nothing else",
+            "lighting": {"conditions": "flat, even", "direction": "none", "shadows": "none"},
+            "aesthetics": {"composition": "a grid of three columns and two rows with wide white space between icons",
+                           "color_scheme": "navy (#001970) and white only", "mood_atmosphere": "clean, bold, friendly"},
+            "style_medium": "flat vector illustration", "artistic_style": "flat, bold, one-color, minimal",
+            "context": "an icon set for a community website and chat; no text, no letters, no numbers", "text_render": []},
+            ensure_ascii=False)
+    args = [(prompt(n), int(seed), ICON_SHEET_SIZE, ICON_NEGATIVE) for n in names]
+    for n, res in zip(names, fibo_map("render", args)):
+        (out / f"icons-{n}-{seed}.png").write_bytes(res["png"])
+        log_runs(out, [{"card": f"icons-{n}", "seed": int(seed), "mode": "icon-sheet", "attribution_status": res["attribution_status"],
+                        "attribution": res["attribution"], "seconds": res.get("seconds")}])
+        print("icons", n, seed, "attribution", res["attribution_status"], "seconds", res.get("seconds"))
+
+
+SYMBOL_PICKS = {"seal": 9, "icons": 9}  # one render each (decision 111)
+
+
+def symbols_export(seal_seed: int = SYMBOL_PICKS["seal"], icon_seed: int = SYMBOL_PICKS["icons"]):
+    """The seals to dist/crests/<region>-seal-1024.png and -512.png, and the icons to dist/icons/<name>-256.png and
+    -64.png, each keyed to navy #001970 and white on a transparent ground (key_icon), squared with ICON_MARGIN, with the
+    AI-made label in the XMP; then tools/navy_point.py --flat on every file and the raster test, blocking. Writes
+    dist/icons/icons.json. An icon is cut from its sheet's cell, so a sheet that strays from the grid fails loudly."""
+    import subprocess
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    here = pathlib.Path(__file__).parent
+    root = here.parent.parent
+    def save(img, path, prov):
+        info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _two_tone(img).save(path, "PNG", optimize=True, pnginfo=info)
+        return path
+    written = []
+    for r in SEAL_CHARGE:
+        mark = _square(key_icon(Image.open(here / "out" / f"seal-{r}-{seal_seed}.png")), ICON_MARGIN)
+        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": seal_seed,
+                "source": f"edit of dist/crests/{r}-1024.png (decisions 89 and 107), flattened to one color; recolored to "
+                          "navy #001970 and white"}
+        for s in (1024, 512):
+            written.append(save(mark.resize((s, s), Image.LANCZOS), root / "dist" / "crests" / f"{r}-seal-{s}.png", prov))
+    rows = []
+    for n, icons in ICON_SHEETS.items():
+        sheet_img = Image.open(here / "out" / f"icons-{n}-{icon_seed}.png").convert("RGB")
+        cw, ch = sheet_img.width // ICON_GRID[0], sheet_img.height // ICON_GRID[1]
+        for i, (name, meaning, _) in enumerate(icons):
+            x, y = (i % ICON_GRID[0]) * cw, (i // ICON_GRID[0]) * ch
+            keyed = key_icon(sheet_img.crop((x, y, x + cw, y + ch)))
+            box = keyed.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+            if not box or box[0] == 0 or box[1] == 0 or box[2] == cw or box[3] == ch:
+                raise SystemExit(f"symbols_export: {n} cell {i + 1} ({name}) is empty or runs past its cell: {box}")
+            mark = _square(keyed, ICON_MARGIN)
+            prov = {"type": "trainedAlgorithmicMedia", "seed": icon_seed,
+                    "source": f"cell {i + 1} of the FIBO 2.0 icon sheet {n!r}; recolored to navy #001970 and white"}
+            for s in (256, 64):
+                written.append(save(mark.resize((s, s), Image.LANCZOS), root / "dist" / "icons" / f"{name}-{s}.png", prov))
+            rows.append({"id": name, "meaning": meaning, "files": [f"icons/{name}-256.png", f"icons/{name}-64.png"]})
+    (root / "dist" / "icons" / "icons.json").write_text(json.dumps({
+        "note": "The flat navy icon set (decision 90): one meaning each, as data/emoji.yaml. Paths are under dist/. "
+                "Navy #001970 and white on a transparent ground; legible at 24 px.", "icons": rows}, indent=1, ensure_ascii=False) + "\n")
+    tools = root / "tools"
+    subprocess.run([sys.executable, "-I", str(tools / "navy_point.py"), "--flat", *map(str, written)], check=True)
+    for f in written:
+        print(f.relative_to(root), f.stat().st_size // 1024, "KB")
+    subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--block", *map(str, written)], check=True)
+
+
 ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_export": solarpunk_export, "solarpunk_fibo": solarpunk_fibo, "solarpunk_fibo_export": solarpunk_fibo_export,
-           "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "finalists_board": finalists_board, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export}
+           "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "finalists_board": finalists_board, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export,
+           "seal": seal, "icon_sheet": icon_sheet, "symbols_export": symbols_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     LANE = "space"
     kw = {k.lstrip("-").replace("-", "_"): v for k, v in zip(sys.argv[2::2], sys.argv[3::2])}
-    ENTRIES[sys.argv[1]](**{k: int(v) if k == "seed" else v for k, v in kw.items()})
+    ENTRIES[sys.argv[1]](**{k: int(v) if k == "seed" or k.endswith("_seed") else v for k, v in kw.items()})

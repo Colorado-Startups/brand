@@ -1,0 +1,86 @@
+{
+ "note": "Which file goes on which channel (decision 90). Paths are under dist/. The master's avatar and LinkedIn cover are Paul's channel kit in dist/templates/ (decisions 96 and 102); the region avatars are its square recipe on each region crest; no region has a channel of its own yet.",
+ "read": "2026-12-07",
+ "channels": [
+  {
+   "channel": "LinkedIn",
+   "avatar": "templates/square-512.png",
+   "banner": "templates/linkedin-cover-1128x191.png",
+   "rule": "Logo 400 x 400 recommended, 268 x 268 minimum; cover 4200 x 700 recommended; PNG or JPEG, 3 MB at most",
+   "source": "https://www.linkedin.com/help/linkedin/answer/a563309"
+  },
+  {
+   "channel": "Slack",
+   "avatar": "templates/square-512.png",
+   "banner": null,
+   "rule": "Workspace icon: cropped square on upload; no banner. Custom emoji: square, under 128 KB, transparent",
+   "source": "https://slack.com/help/articles/204379773-Upload-a-Slack-icon"
+  },
+  {
+   "channel": "Luma",
+   "avatar": "templates/square-512.png",
+   "banner": "channels/luma-cover-1400x400.png",
+   "rule": "Calendar cover drawn at 3.5:1 (1250 x 357 on the live calendar page); event covers are square, 800 x 800 or more",
+   "source": "https://help.luma.com/p/event-cover-images"
+  },
+  {
+   "channel": "GitHub",
+   "avatar": "templates/square-512.png",
+   "banner": null,
+   "rule": "Organization picture about 500 x 500, under 1 MB and 3000 x 3000; no banner",
+   "source": "https://docs.github.com/en/account-and-profile/reference/profile-reference"
+  }
+ ],
+ "regions": {
+  "photon-mountain": {
+   "avatar": "channels/photon-mountain-avatar-512.png",
+   "favicons": "favicons/photon-mountain/",
+   "emoji": "emoji/photon-mountain.png",
+   "seal": "crests/photon-mountain-seal-512.png"
+  },
+  "fusion-canyon": {
+   "avatar": "channels/fusion-canyon-avatar-512.png",
+   "favicons": "favicons/fusion-canyon/",
+   "emoji": "emoji/fusion-canyon.png",
+   "seal": "crests/fusion-canyon-seal-512.png"
+  },
+  "space-peak": {
+   "avatar": "channels/space-peak-avatar-512.png",
+   "favicons": "favicons/space-peak/",
+   "emoji": "emoji/space-peak.png",
+   "seal": "crests/space-peak-seal-512.png"
+  },
+  "outdoor-mesa": {
+   "avatar": "channels/outdoor-mesa-avatar-512.png",
+   "favicons": "favicons/outdoor-mesa/",
+   "emoji": "emoji/outdoor-mesa.png",
+   "seal": "crests/outdoor-mesa-seal-512.png"
+  },
+  "aerospace-ridge": {
+   "avatar": "channels/aerospace-ridge-avatar-512.png",
+   "favicons": "favicons/aerospace-ridge/",
+   "emoji": "emoji/aerospace-ridge.png",
+   "seal": "crests/aerospace-ridge-seal-512.png"
+  },
+  "bioscience-basin": {
+   "avatar": "channels/bioscience-basin-avatar-512.png",
+   "favicons": "favicons/bioscience-basin/",
+   "emoji": "emoji/bioscience-basin.png",
+   "seal": "crests/bioscience-basin-seal-512.png"
+  }
+ },
+ "master": {
+  "seal": "logo/icon-512.png",
+  "favicons": "logo/",
+  "icons": "icons/icons.json"
+ },
+ "emoji": {
+  "colorado-startups": "emoji/colorado-startups.png",
+  "photon-mountain": "emoji/photon-mountain.png",
+  "fusion-canyon": "emoji/fusion-canyon.png",
+  "space-peak": "emoji/space-peak.png",
+  "outdoor-mesa": "emoji/outdoor-mesa.png",
+  "aerospace-ridge": "emoji/aerospace-ridge.png",
+  "bioscience-basin": "emoji/bioscience-basin.png"
+ }
+}

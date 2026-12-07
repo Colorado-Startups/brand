@@ -1,0 +1,67 @@
+# data/emoji.yaml: the emoji the brand uses, one meaning each, and the crest emoji for Slack (unit U22, decision 90;
+# issue #85). templates/symbols.py builds dist/emoji/emoji.json from this file and the crest emoji PNGs beside it,
+# and refuses a listed emoji that is also in `never`.
+#
+#   crests   the crest emoji: a Slack name, its PNG in dist/emoji/, and the plain emoji that stands in where custom
+#            emoji are not available (LinkedIn, Luma, email)
+#   use      everyday emoji for posts and Slack, each with one meaning
+#   never    black glyphs: navy #001970 is the darkest color anywhere (decision 68), and data/voice.yaml bans black emoji
+#
+# The six "state of" pillars keep their emoji in data/strategy.yaml (state_of.pillars); they are not repeated here.
+meta:
+  version: 1.0.0
+  owner: U22 symbols
+  date: "2026-12-07"
+  decided_by: Claude, under decision 4 (decision 90)
+  rule: One meaning per emoji. An emoji not on this list may be used; one on `never` may not.
+
+crests:
+  - {id: colorado-startups, slack: ":colorado-startups:", file: emoji/colorado-startups.png, stand_in: "🏔️", meaning: "Colorado Startups, statewide"}
+  - {id: photon-mountain, slack: ":photon-mountain:", file: emoji/photon-mountain.png, stand_in: "🐉", meaning: "Photon Mountain"}
+  - {id: fusion-canyon, slack: ":fusion-canyon:", file: emoji/fusion-canyon.png, stand_in: "🐦‍🔥", meaning: "Fusion Canyon"}
+  - {id: space-peak, slack: ":space-peak:", file: emoji/space-peak.png, stand_in: "🦅", meaning: "Space Peak"}
+  - {id: outdoor-mesa, slack: ":outdoor-mesa:", file: emoji/outdoor-mesa.png, stand_in: "🦕", meaning: "Outdoor Mesa"}
+  - {id: aerospace-ridge, slack: ":aerospace-ridge:", file: emoji/aerospace-ridge.png, stand_in: "🪽", meaning: "Aerospace Ridge"}
+  - {id: bioscience-basin, slack: ":bioscience-basin:", file: emoji/bioscience-basin.png, stand_in: "🦄", meaning: "Bioscience Basin"}
+
+use:
+  - {emoji: "🌈", meaning: "Light breaking into color: the brand's idea"}
+  - {emoji: "📅", meaning: "An event: a date to hold"}
+  - {emoji: "📍", meaning: "Where: a town or a venue"}
+  - {emoji: "🎟️", meaning: "Registration is open"}
+  - {emoji: "📣", meaning: "An announcement"}
+  - {emoji: "🚀", meaning: "A launch: a product, a company or a round goes live"}
+  - {emoji: "🌱", meaning: "Early stage: an idea, a first customer, a first hire"}
+  - {emoji: "💼", meaning: "A job opening"}
+  - {emoji: "🤝", meaning: "A partner or a sponsor"}
+  - {emoji: "🧭", meaning: "A guide, a how-to or a resource"}
+  - {emoji: "💡", meaning: "An idea or a tip"}
+  - {emoji: "🛠️", meaning: "Something built: a demo, a tool, open source"}
+  - {emoji: "🎉", meaning: "A win to celebrate"}
+  - {emoji: "🙌", meaning: "Thanks to a person or a team"}
+  - {emoji: "👋", meaning: "Welcome to a new member"}
+  - {emoji: "👥", meaning: "Members of the community"}
+  - {emoji: "💬", meaning: "A discussion or a thread"}
+  - {emoji: "❓", meaning: "A question for the community"}
+  - {emoji: "✅", meaning: "Done or confirmed"}
+
+never:
+  - {emoji: "⚫", name: black circle}
+  - {emoji: "⬛", name: black large square}
+  - {emoji: "◼️", name: black medium square}
+  - {emoji: "◾", name: black medium-small square}
+  - {emoji: "▪️", name: black small square}
+  - {emoji: "🔲", name: black square button}
+  - {emoji: "🖤", name: black heart}
+  - {emoji: "♠️", name: spade suit}
+  - {emoji: "♣️", name: club suit}
+  - {emoji: "♟️", name: chess pawn}
+  - {emoji: "🏴", name: black flag}
+  - {emoji: "🏴‍☠️", name: pirate flag}
+  - {emoji: "🐈‍⬛", name: black cat}
+  - {emoji: "🐦‍⬛", name: black bird}
+  - {emoji: "🌑", name: new moon}
+  - {emoji: "🎱", name: pool 8 ball}
+  - {emoji: "✒️", name: black nib}
+  - {emoji: "🕶️", name: sunglasses}
+  - {emoji: "🎩", name: top hat}

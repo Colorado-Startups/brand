@@ -71,6 +71,9 @@ run python3 -I tools/build_kits.py --self-test
 # gh workflow run cloud-test.yml --ref <branch> -f script=templates
 run python3 -I templates/qr.py --self-test
 run python3 -I templates/build.py --self-test
+# The symbol kit (decision 90): dist/favicons, dist/emoji, dist/channels and dist/crests/towns match a rebuild, and
+# data/emoji.yaml holds no black glyph in use. Needs Pillow, numpy and PyYAML: exit 3 is a note.
+run python3 -I templates/symbols.py --check
 # The partner and sponsor lockups (decision 97): the self-test, then dist/lockups/ rebuilt in memory and diffed. Both
 # need Pillow and PyYAML; without them each exits 3, a note. The cloud builds: cloud-test's lockups entry.
 run python3 -I templates/lockups.py --self-test
