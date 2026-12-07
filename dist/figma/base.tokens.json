@@ -486,7 +486,7 @@
     "link": {
       "$type": "color",
       "$value": "{spectrum.bluebird.ink}",
-      "$description": "Links: Bluebird ink, underlined at rest so color is never the only cue; red now means Fusion Canyon or danger, never a link. Visited links take Columbine ink, --cs-columbine-ink."
+      "$description": "Links: Bluebird ink, underlined at rest so color is never the only cue; red now means Aerospace Ridge or danger, never a link. Visited links take Columbine ink, --cs-columbine-ink."
     },
     "community": {
       "$type": "color",
@@ -496,7 +496,7 @@
     "fire": {
       "$type": "color",
       "$value": "{spectrum.red-rocks.ink}",
-      "$description": "Warm accent for decoration and large text: Red Rocks ink, State Red."
+      "$description": "Warm accent for decoration and large text: Red Rocks ink, State Red. On a map, red is Aerospace Ridge's alone (decision 109)."
     },
     "focus": {
       "$type": "color",
@@ -506,7 +506,7 @@
     "danger": {
       "$type": "color",
       "$value": "{spectrum.red-rocks.ink}",
-      "$description": "Form errors: Red Rocks ink, State Red, always shown with words or an icon."
+      "$description": "Form errors: Red Rocks ink, State Red, always shown with words or an icon, so an error never reads as Aerospace Ridge's red."
     },
     "brand-teal": {
       "$type": "color",
@@ -617,12 +617,42 @@
     "region-fusion-canyon": {
       "$type": "color",
       "$value": "{spectrum.alpenglow.glow}",
-      "$description": "Fusion Canyon's fill: Alpenglow glow, its slice of the spectrum (Red Rocks and Alpenglow)."
+      "$description": "Fusion Canyon's fill: Alpenglow glow, its slice of the spectrum (Alpenglow alone since decision 109)."
     },
     "on-region-fusion-canyon": {
       "$type": "color",
       "$value": "{spectrum.navy}",
       "$description": "Navy text on Fusion Canyon's fill."
+    },
+    "region-outdoor-mesa": {
+      "$type": "color",
+      "$value": "{spectrum.meadow.glow}",
+      "$description": "Outdoor Mesa's fill: Meadow glow, its slice of the spectrum (Meadow)."
+    },
+    "on-region-outdoor-mesa": {
+      "$type": "color",
+      "$value": "{spectrum.navy}",
+      "$description": "Navy text on Outdoor Mesa's fill."
+    },
+    "region-aerospace-ridge": {
+      "$type": "color",
+      "$value": "{spectrum.red-rocks.glow}",
+      "$description": "Aerospace Ridge's fill: Red Rocks glow, its slice of the spectrum (Red Rocks)."
+    },
+    "on-region-aerospace-ridge": {
+      "$type": "color",
+      "$value": "{spectrum.navy}",
+      "$description": "Navy text on Aerospace Ridge's fill."
+    },
+    "region-bioscience-basin": {
+      "$type": "color",
+      "$value": "{spectrum.hanging-lake.glow}",
+      "$description": "Bioscience Basin's fill: Hanging Lake glow, its slice of the spectrum (Hanging Lake)."
+    },
+    "on-region-bioscience-basin": {
+      "$type": "color",
+      "$value": "{spectrum.navy}",
+      "$description": "Navy text on Bioscience Basin's fill."
     }
   },
   "space": {

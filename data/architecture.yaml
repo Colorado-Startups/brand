@@ -30,7 +30,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-11-28: the joint line on all three regions, each creature crest as its site's logo, partner logos as sent (decision 84)"
+  updated: "2026-12-07: six regions; Outdoor Mesa, Aerospace Ridge and Bioscience Basin added with no site yet (decisions 105, 106 and 109)"
   decided_by: Claude, under decision 4 (Claude makes every design call and logs it)
   sources_note: >-
     "Read 2026-11-02" means the session opened the page or file that day. Local files
@@ -177,7 +177,7 @@ nodes:
     rules:
       - A person organizes each region; the keepers never do (baseline/v2/lore.md).
       - A town gets its own region lockup only where a person runs Colorado Startups gatherings there.
-      - Places outside the three regions show as "Elsewhere in Colorado", with the master mark and no crest (website decision 45).
+      - Places outside the six regions show as "Elsewhere in Colorado", with the master mark and no crest (website decision 45).
       - Each region's creature crest is its site's logo (decision 72).
       - >-
         Every region site carries the joint line "Built jointly by Colorado Startups and
@@ -251,6 +251,41 @@ nodes:
     source: >-
       Area: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15.
       Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
+
+  # The three regions of decision 105. Each is a region only, with no project hat and no site yet, so no joint line
+  # (decision 76 puts it on region sites). Their towns are corridor towns, with no town band (decision 106).
+  - id: region-outdoor-mesa
+    name: Outdoor Mesa
+    plain_label: the Colorado Startups chapter for Grand Junction and the Grand Valley
+    parent: regions
+    aaker: branded-house
+    reason: A region only, named for its industry and its landform (decision 105). See naming.region-names.
+    lockups: [region]
+    towns: [grand-junction, fruita, palisade]
+    logo: the sky brachiosaur crest, to come from unit U21b (decisions 106 and 107)
+    source: decisions.md, decisions 105, 106 and 109, read 2026-12-07
+
+  - id: region-aerospace-ridge
+    name: Aerospace Ridge
+    plain_label: the Colorado Startups chapter for Centennial, Littleton and Lone Tree
+    parent: regions
+    aaker: branded-house
+    reason: A region only, named for its industry and its landform (decision 105). See naming.region-names.
+    lockups: [region]
+    towns: [centennial, littleton, lone-tree]
+    logo: the pegasus crest, to come from unit U21b (decisions 106 and 107)
+    source: decisions.md, decisions 105, 106 and 109, read 2026-12-07
+
+  - id: region-bioscience-basin
+    name: Bioscience Basin
+    plain_label: the Colorado Startups chapter for Aurora
+    parent: regions
+    aaker: branded-house
+    reason: A region only, named for its industry and its landform (decision 105). See naming.region-names.
+    lockups: [region]
+    towns: [aurora]
+    logo: the dawn unicorn crest, to come from unit U21b (decisions 106 and 107)
+    source: decisions.md, decisions 105, 106 and 109, read 2026-12-07
 
   - id: projects
     name: Colorado Startups projects
@@ -641,7 +676,7 @@ lockups:
     rules:
       - Each logo keeps its own look; never merge the marks.
       - >-
-        On the three region sites the tie is the joint line "Built jointly by Colorado
+        On every region site the tie is the joint line "Built jointly by Colorado
         Startups and Colorado Compute.", in type only, in this order (decision 76). It
         replaces "Supported by" (decision 66) and "A joint effort with".
       - >-
