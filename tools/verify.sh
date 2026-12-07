@@ -35,6 +35,10 @@ run python3 -I tools/check_ink.py --raster --dir dist --block
 # credits file against the rules. Needs Pillow; without it each exits 3, a note.
 run python3 -I tools/photo_grade.py --self-test
 run python3 -I tools/photo_grade.py --check
+# The 3D crests (decision 92): each dist/3d/*.glb parses as glTF 2.0, stays under the web size goal, and no texel its
+# mesh shows is darker than navy. Needs Pillow; without it each exits 3, a note.
+run python3 -I tools/check_glb.py --self-test
+run python3 -I tools/check_glb.py
 # The clips (decision 99): the clip grade's tables against navy_point and check_ink, then the raster test on every
 # frame of dist/clips/. Needs numpy and Pillow; the frames also need ffmpeg, used only where CI is set, so on the Mac
 # and on runners without ffmpeg the check exits 3, a note. cloud-test's clip-check runs it with ffmpeg.
