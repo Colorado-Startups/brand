@@ -11,10 +11,10 @@
                                           a crest cut from its ground as a transparent PNG, for a print vendor
 
 Inputs are committed files only: dist/tokens.json (the Prism and region mode, decision 80), the crest slot
-(templates/kit.yaml `crest_slot`: dist/logo/emblem-1024.png and dist/crests/), the paintings in dist/places/,
-art/render/solarpunk-cover-master.png and art/render/linkedin-cover-master.png (decision 101), the CC0 Aileron and the
-OFL Atkinson Hyperlegible in guide/public/fonts/, data/ and research/color/state.yaml for copy and print inks. No
-network and no model call. Needs Pillow and PyYAML (pinned in tools/requirements.txt, decision 99).
+(templates/kit.yaml `crest_slot`: dist/logo/emblem-1024.png and dist/crests/), the paintings in dist/regions/ and
+dist/places/, art/render/solarpunk-cover-master.png and art/render/linkedin-cover-master.png (decision 101), the CC0
+Aileron and the OFL Atkinson Hyperlegible in guide/public/fonts/, data/ and research/color/state.yaml for copy and
+print inks. No network and no model call. Needs Pillow and PyYAML (pinned in tools/requirements.txt, decision 99).
 
 The channel kit is Paul's: the square avatar (decision 96, the alpha.5 and alpha.6 avatar rules), the LinkedIn cover
 and the statewide title and closing slides (decisions 100 and 101). square(), linkedin_cover() and slides() run here
@@ -60,7 +60,8 @@ import qr  # noqa: E402
 
 NAVY_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)))
 
-REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak")
+REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak", "outdoor-mesa", "aerospace-ridge",
+           "bioscience-basin")  # decision 105: statewide and the six regions
 SPECTRUM = ("red-rocks", "alpenglow", "aspen-gold", "meadow", "hanging-lake", "bluebird", "columbine")
 DRIFT_LEVELS, DRIFT_SHARE = 8, 0.001  # --check: a cross-platform rasterizer may move a few pixels a few levels
 
@@ -117,6 +118,7 @@ class Brand:
         self.regions = {}
         for rid in REGIONS:
             self.regions[rid] = Region(self, rid, nodes.get(f"region-{rid}"))
+        self.sites = [rid for rid in REGIONS if self.regions[rid].own_site]  # one QR code each
 
     def ref(self, r):
         """A token reference such as {spectrum.navy} or {color.text-dim}, resolved to RGB."""
@@ -147,8 +149,12 @@ class Region:
         self.ground = brand.mode("region-ground", rid)
         self.on_fill = brand.mode("on-region-fill", rid)
         self.name = "Colorado Startups" if self.statewide else node["name"]
-        self.site = "coloradostartups.org" if self.statewide else node["site"].split("//", 1)[1]
-        self.joint = None if self.statewide else node["joint_line"]
+        # A region with no site of its own yet (decision 109) points to the statewide site and has no QR code. The
+        # joint line belongs to region sites (decision 76), so it has none either.
+        url = None if self.statewide else node.get("site")
+        self.own_site = self.statewide or bool(url)
+        self.site = url.split("//", 1)[1] if url else "coloradostartups.org"
+        self.joint = node.get("joint_line") if url else None
         self.crest = os.path.join(DIST, kit["crest_slot"][rid])
         art = kit["art"][rid]["file"]
         self.art = os.path.join(DIST, art) if art else None
@@ -724,26 +730,31 @@ def swag_sheet(c):
     # Stickers: each crest with a white die-cut edge and a navy shadow, on a mist panel so the edge shows.
     c.fill((1960, 240, 2300, 1000), b.ref("{spectrum.bluebird.mist}"), 36)
     c.text((1990, 270), "Stickers", "atkinson-bold", 30)
-    y = 320
-    for rid in REGIONS:
+    # Two columns of 120 px stickers; an odd last one sits centered. Each crest sits in an 8 px clear margin, so the
+    # die-cut edge rounds the wing tips instead of stopping at the image's border.
+    pad = 8
+    for i, rid in enumerate(REGIONS):
         reg = b.regions[rid]
         src = cutout(reg.crest)
-        k = 150 / src.width
-        small = src.convert("RGBa").resize((150, round(src.height * k)), Image.LANCZOS).convert("RGBA")
+        k = 120 / src.width
+        crest = src.convert("RGBa").resize((120, round(src.height * k)), Image.LANCZOS).convert("RGBA")
+        small = Image.new("RGBA", (crest.width + 2 * pad, crest.height + 2 * pad), (255, 255, 255, 0))
+        small.paste(crest, (pad, pad))
         edge = small.getchannel("A").point(lambda v: 255 if v > 40 else 0).filter(ImageFilter.MaxFilter(13))
         edge = edge.filter(ImageFilter.GaussianBlur(1))
         white = Image.new("RGBA", small.size, b.white + (255,))
         white.putalpha(edge)
         sh = Image.new("RGBA", small.size, b.navy + (255,))
         sh.putalpha(edge.filter(ImageFilter.GaussianBlur(5)).point(lambda v: v * 32 // 255))
-        at = (2055, y)
+        last_alone = i == len(REGIONS) - 1 and i % 2 == 0
+        at = (2062 if last_alone else 1987 + (i % 2) * 150, 312 + (i // 2) * 165)
         c.img.alpha_composite(sh, (at[0], at[1] + 5))
         c.img.alpha_composite(white, at)
         c.img.alpha_composite(finish(b, small), at)
-        c.crests.append({"box": [at[0], at[1], at[0] + 150, at[1] + small.height], "slot": f"crest_slot.{rid}",
+        c.crests.append({"box": [at[0] + pad, at[1] + pad, at[0] + pad + crest.width, at[1] + pad + crest.height],
+                         "slot": f"crest_slot.{rid}",
                          "source": "dist/" + os.path.relpath(reg.crest, DIST).replace(os.sep, "/")})
         c.sources.append(reg.crest)
-        y += 170
     # The inks, from the State's published values.
     state = {p["name"]: p for p in b.state["primary"]}
     rows = [("Ink", "Pantone", "CMYK", "Hex", "Use")]
@@ -791,7 +802,7 @@ def qr_style(c):
         c.text((100, y), rule, "atkinson", 30)
         y += 46
     x = 100
-    for rid in REGIONS:
+    for rid in b.sites:
         reg = b.regions[rid]
         code = qr_image(b, "https://" + reg.site, fit_px=300)
         tile = (x, 470, x + 330, 800)
@@ -1171,7 +1182,7 @@ def outputs(brand):
                        "crest": c.crests, "art": c.arts, "slots": c.slots}
                 return img, xmp_merge(list(dict.fromkeys(c.sources))), ppi, rec
             items.append((file_name(tid, rid, size), "png", build))
-    for rid in REGIONS:
+    for rid in brand.sites:
         site = brand.regions[rid].site
         items.append((f"qr-{site}.png", "png", lambda site=site: (qr_image(brand, "https://" + site), None, None,
                                                                    {"template": "qr", "text": "https://" + site})))
@@ -1208,21 +1219,24 @@ def same_png(path, img, xmp, ppi):
         old.load()
         oxmp = old.info.get("XML:com.adobe.xmp")
         odpi = old.info.get("dpi")
-        if old.mode != img.mode or old.size != img.size:
-            return False, f"mode or size {old.mode} {old.size} -> {img.mode} {img.size}"
+        # Every test runs and reports, so a changed XMP or density never hides the pixels (issue #185).
+        notes = []
         if (oxmp or None) != (xmp or None):
-            return False, "XMP differs"
+            notes.append("XMP differs")
         if ppi and (not odpi or round(odpi[0]) != ppi):
-            return False, f"density {odpi} -> {ppi}"
+            notes.append(f"density {odpi} -> {ppi}")
+        if old.mode != img.mode or old.size != img.size:
+            return False, "; ".join(notes + [f"mode or size {old.mode} {old.size} -> {img.mode} {img.size}"])
         if old.tobytes() == img.tobytes():
-            return True, "same"
+            return not notes, "; ".join(notes + ["pixels same"]) if notes else "same"
         diff = ImageChops.difference(old.convert("RGBA"), img.convert("RGBA"))
         hist = diff.convert("L").histogram()
         moved = sum(hist[1:])
         far = sum(hist[DRIFT_LEVELS + 1:])
         worst = max(e[1] for e in diff.getextrema())
-        detail = f"{moved} px moved, {far} by more than {DRIFT_LEVELS} levels, worst {worst}"
-        return far <= DRIFT_SHARE * img.width * img.height, detail
+        drift_ok = far <= DRIFT_SHARE * img.width * img.height
+        detail = "; ".join(notes + [f"{moved} px moved, {far} by more than {DRIFT_LEVELS} levels, worst {worst}"])
+        return not notes and drift_ok, detail
 
 
 def check_kit(brand, names):
@@ -1381,10 +1395,21 @@ def self_test():
     x = xmp_merge(paths) or ""
     if "TrainedAlgorithmicMedia" not in x or x.count("dist/") < 2:
         errors.append("xmp merge lost the label or a source")
-    # The joint line is the data's, word for word (decision 76).
+    # The joint line is the data's, word for word, on a region with a site (decision 76); one with no site has none.
     for rid in REGIONS[1:]:
-        if brand.regions[rid].joint != "Built jointly by Colorado Startups and Colorado Compute.":
-            errors.append(f"joint line for {rid}: {brand.regions[rid].joint!r}")
+        reg = brand.regions[rid]
+        want = "Built jointly by Colorado Startups and Colorado Compute." if reg.own_site else None
+        if reg.joint != want:
+            errors.append(f"joint line for {rid}: {reg.joint!r}")
+    # The diff compares pixels even when the XMP differs, and reports both (issue #185).
+    path = os.path.join(tempfile.mkdtemp(), "d.png")
+    with open(path, "wb") as fh:
+        fh.write(png_bytes(Image.new("RGB", (40, 40), (255, 255, 255)), "<x:xmpmeta>old</x:xmpmeta>", None))
+    for img, want_same, want_text in ((Image.new("RGB", (40, 40), navy), False, "1600 px moved"),
+                                      (Image.new("RGB", (40, 40), (255, 255, 255)), False, "pixels same")):
+        same, detail = same_png(path, img, "<x:xmpmeta>new</x:xmpmeta>", None)
+        if same != want_same or "XMP differs" not in detail or want_text not in detail:
+            errors.append(f"diff with a new XMP: {same}, {detail!r}")
     # The HTML is light only, and every link sets its own color and underline (the rendered audit's rules).
     for label, html in (("email-signature.html", email_signature(brand)), ("newsletter.html", newsletter(brand))):
         for want in ('<meta name="color-scheme" content="only light">', "color-scheme: only light;",
