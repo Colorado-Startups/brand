@@ -911,4 +911,29 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | `check_ink.py --raster --block` on `dist/templates/` and the sheet | 0 findings |
 
     - Built on the Mac in 22 s: the cloud-test allowlist is read from main, and its `templates` entry diffs but returns no files. The cloud `templates` diff proves the committed files.
+
+114. **2026-12-07, Claude (S10, Tooling and gates), under decision 4. The rendered audit builds and walks the Quality and Process pages and reads every iframe; blocking waits for the Process page.** Issues #130, #98, #170 and #172; reserved by decision 111.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Build `quality/dist/` before the audit with the Git Crafter pages action's own steps in mode all, at the commit and with the inputs `pages.yml` names, read from `pages.yml` | `tools/render-audit/audit.mjs` `buildQuality` | The audit walked 4 of the 6 pages `pages.yml` publishes (#130) | Restore the empty folder and its note |
+    | The step is read wherever `uses:` and `with:` sit in it, quoted values unquoted. `pages` is checked as the action checks it: a block scalar or an unknown page stops the run at exit 3 | `audit.mjs` `gitCrafterStep` | Review of #200: a value the reader misread built the wrong pages with no error | Read `uses:` as the first key only |
+    | A page that did not load, or a walk pass that failed in the page or a frame, makes the run exit 3, "could not check". It was a note, so `--block` could pass a page it never read | `audit.mjs` `verdict` | Review of #200 | Make it a note again |
+    | In `audit.mjs`, not in the `before` list of `.github/cloud-test.json` | Same | The shared workflow reads that list from `main` on every dispatch, so a branch can test only code | Move the steps to the entry |
+    | No token: the metrics that read GitHub's API read "could not check", and the collect's gate exit (3) is a note | Same | The shared cloud-test workflow passes no token to the run step. Both pages build and draw every panel either way | Pass `GH_TOKEN` to the run |
+    | A frames pass: each iframe, nested ones too, walked light and dark, focused, its dialogs and canvases read. No clicks inside a frame | `audit.mjs` `frames`; `fixtures/bad.html` | #98. A click there could navigate the frame | Delete the pass and its sample |
+    | What the audit cannot reach, listed with what covers it instead: closed shadow roots, `:hover`, `::selection`, `::first-line`, scrollbars, clicks in frames | `tools/README.md` | #98 | Delete the table |
+    | The Quality page's tap flash is navy at 14%, and an SVG `<use>` fills with `currentColor` | `tools/build_exports.py`; `dist/quality-tokens.css` | They were its 24 findings: browser defaults, set as decision 103 set the guide's | Delete the two lines |
+    | `--block` stays off | `.github/cloud-test.json` unchanged | `quality/process.html` holds every remaining finding. Git Crafter's `pages/build.mjs` inlines its own `tokens.css` and never reads `tokens_css`, at the pin `feedd40` and on its `main` at `0719662`. #196 carries the fix and the switch | Add `--block` once #196 closes |
+    | One whole QR matrix pinned as a sha256 | `templates/qr.py --self-test` | #170. macOS CoreImage drew the same 29 by 29 modules and read the text back: version 3, level M, mask 2. Each of the other 7 masks gives another hash | Delete the vector |
+    | The plan exemption covers one file | `tools/check_ink_exempt.json` | #172: `docs/brand-update/plan-r4.md` alone holds the heading | Restore the glob |
+    | The Voice dial fallback from #98 moves to #197 | Issue #197 | #98 closes with this decision | |
+
+    | Rendered audit | Run | Pages | Findings | Raster files over |
+    |---|---|---|---|---|
+    | Before, `main` | [47877067322](https://github.com/Colorado-Startups/brand/actions/runs/47877067322) | 4; quality pages skipped | 0 | 0 |
+    | Quality pages built | [47921470174](https://github.com/Colorado-Startups/brand/actions/runs/47921470174) | 6 | 718: process 694, quality 24 | 6, all process |
+    | After | [47922527307](https://github.com/Colorado-Startups/brand/actions/runs/47922527307) | 6 | 694, all process | 6, all process |
+
+    - Measured: self-test 19 bad samples caught, the iframe one included, and 1 clean page; `check_ink.py --check-exempt` 7 rows, 0 stale; `qr.py --self-test` PASS.
     - Reverse: revert this decision's PR.
