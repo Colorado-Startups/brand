@@ -35,33 +35,44 @@
   "photon-mountain": {
    "avatar": "channels/photon-mountain-avatar-512.png",
    "favicons": "favicons/photon-mountain/",
-   "emoji": "emoji/photon-mountain.png"
+   "emoji": "emoji/photon-mountain.png",
+   "seal": "crests/photon-mountain-seal-512.png"
   },
   "fusion-canyon": {
    "avatar": "channels/fusion-canyon-avatar-512.png",
    "favicons": "favicons/fusion-canyon/",
-   "emoji": "emoji/fusion-canyon.png"
+   "emoji": "emoji/fusion-canyon.png",
+   "seal": "crests/fusion-canyon-seal-512.png"
   },
   "space-peak": {
    "avatar": "channels/space-peak-avatar-512.png",
    "favicons": "favicons/space-peak/",
-   "emoji": "emoji/space-peak.png"
+   "emoji": "emoji/space-peak.png",
+   "seal": "crests/space-peak-seal-512.png"
   },
   "outdoor-mesa": {
    "avatar": "channels/outdoor-mesa-avatar-512.png",
    "favicons": "favicons/outdoor-mesa/",
-   "emoji": "emoji/outdoor-mesa.png"
+   "emoji": "emoji/outdoor-mesa.png",
+   "seal": "crests/outdoor-mesa-seal-512.png"
   },
   "aerospace-ridge": {
    "avatar": "channels/aerospace-ridge-avatar-512.png",
    "favicons": "favicons/aerospace-ridge/",
-   "emoji": "emoji/aerospace-ridge.png"
+   "emoji": "emoji/aerospace-ridge.png",
+   "seal": "crests/aerospace-ridge-seal-512.png"
   },
   "bioscience-basin": {
    "avatar": "channels/bioscience-basin-avatar-512.png",
    "favicons": "favicons/bioscience-basin/",
-   "emoji": "emoji/bioscience-basin.png"
+   "emoji": "emoji/bioscience-basin.png",
+   "seal": "crests/bioscience-basin-seal-512.png"
   }
+ },
+ "master": {
+  "seal": "logo/icon-512.png",
+  "favicons": "logo/",
+  "icons": "icons/icons.json"
  },
  "emoji": {
   "colorado-startups": "emoji/colorado-startups.png",

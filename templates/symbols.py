@@ -6,9 +6,10 @@
 
 What it writes, and from what:
 
-  dist/favicons/<region>/       favicon.ico (16, 32, 48), cut to the shield so the field and creature read at 16 px;
+  dist/favicons/<region>/       favicon.ico (16, 32, 48) from the region's flat navy seal, as the master's is its flat
+                                icon (decision 88; data/world.yaml crests.sizes: below 32 px, the flat seal);
                                 icon-192.png and icon-512.png, the whole crest, transparent; apple-touch-icon.png (180) on
-                                a white tile, as dist/logo/ has for the master (decision 88). From dist/crests/
+                                a white tile, as dist/logo/ has for the master. From dist/crests/
   dist/crests/towns/<town>-1024.png, -512.png
                                 the region's crest with its town band: a ledge under the field in the region ink, the
                                 town's real name in white Aileron (data/world.yaml crests.parts band; the five cities)
@@ -24,7 +25,8 @@ What it writes, and from what:
   dist/channels/channels.json   which file goes on which channel, with each channel's own size rule
 
 Inputs are committed files only: dist/crests/, dist/logo/emblem-1024.png, art/render/linkedin-cover-master.png
-(decision 101), dist/tokens.json (the region ink), data/world.yaml (towns and the band rule), data/emoji.yaml,
+(decision 101), dist/crests/<region>-seal-1024.png (the seals, art/render/fibo_cards.py symbols_export),
+dist/tokens.json (the region ink), data/world.yaml (towns and the band rule), data/emoji.yaml,
 data/strategy.yaml (the pillar emoji), Aileron (CC0). No model
 call and no network: every picture is a FIBO 2.0 render or a decision 101 still, resized, cut or set with type
 (decision 73's finishing steps). The navy point runs on every picture before it is written (decision 82); each PNG
@@ -79,6 +81,7 @@ CHANNELS = [  # each channel's own rule, read 2026-12-07; the files are filled i
 ]
 
 NAVY_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)))
+FLAT_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)), flat=True)  # the clamp, for the flat seal
 
 
 def load_yaml(rel):
@@ -216,6 +219,8 @@ def emoji_list(regions):
     listed = {c["id"] for c in lst["crests"]}
     problems = [f"data/emoji.yaml: crest {i} has no crest emoji built" for i in sorted(listed - built)]
     problems += [f"data/emoji.yaml: {i} has no entry in crests" for i in sorted(built - listed)]
+    problems += [f"data/emoji.yaml: crest {c['id']} names {c['file']}, not emoji/{c['id']}.png" for c in lst["crests"]
+                 if c["file"] != f"emoji/{c['id']}.png"]
     used = [c["stand_in"] for c in lst["crests"]] + [u["emoji"] for u in lst["use"]] + [p["emoji"] for p in pillars]
     never = {bare(n["emoji"]) for n in lst["never"]}
     problems += [f"data/emoji.yaml: {e} is in use and on the never list" for e in used if bare(e) in never]
@@ -246,7 +251,8 @@ def build():
     for r in regions:
         crest, xmp = rgba(crests[r]), xmp_of(crests[r])
         sq, cut = square(crest, 1024, ICON_MARGIN), shield(crest)
-        out[f"favicons/{r}/favicon.ico"] = ({s: resize(cut, (s, s)) for s in (16, 32, 48)}, None)
+        seal = square(rgba(DIST / "crests" / f"{r}-seal-1024.png"), 1024, ICON_MARGIN)
+        out[f"favicons/{r}/favicon.ico"] = ({s: resize(seal, (s, s)) for s in (16, 32, 48)}, None)
         for s in (192, 512):
             out[f"favicons/{r}/icon-{s}.png"] = (resize(sq, (s, s)), xmp)
         out[f"favicons/{r}/apple-touch-icon.png"] = (tile(crest, 180), xmp)
@@ -270,7 +276,8 @@ def build():
         "read": "2026-12-07",
         "channels": CHANNELS,
         "regions": {r: {"avatar": f"channels/{r}-avatar-512.png", "favicons": f"favicons/{r}/",
-                        "emoji": f"emoji/{r}.png"} for r in regions},
+                        "emoji": f"emoji/{r}.png", "seal": f"crests/{r}-seal-512.png"} for r in regions},
+        "master": {"seal": "logo/icon-512.png", "favicons": "logo/", "icons": "icons/icons.json"},
         "emoji": crest_emoji,
     }, indent=1, ensure_ascii=False) + "\n", None)
     return out, problems
@@ -288,7 +295,7 @@ def encode(rel, item):
         return data.encode("utf-8")
     buf = io.BytesIO()
     if rel.endswith(".ico"):
-        frames = {s: graded(f) for s, f in data.items()}
+        frames = {s: FLAT_CURVE.image(f) for s, f in data.items()}  # every ICO here is a flat seal
         sizes = sorted(frames)
         frames[sizes[-1]].save(buf, "ICO", sizes=[(s, s) for s in sizes], append_images=[frames[s] for s in sizes[:-1]])
         return buf.getvalue()
@@ -333,6 +340,8 @@ def main(argv):
     files = {rel: encode(rel, item) for rel, item in built.items()}
     for rel, raw in sorted(files.items()):
         path = DIST / rel
+        if rel.endswith(".png") and not built[rel][1]:
+            bad.append(f"{rel}: its source has no XMP, so it would ship without the AI-made label")
         if rel.startswith("emoji/") and len(raw) > EMOJI_MAX:
             bad.append(f"{rel}: {len(raw)} bytes, over Slack's 128 KB")
         if check:

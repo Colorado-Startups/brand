@@ -202,5 +202,13 @@
 {"card": "region-aerospace-ridge", "seed": 7, "mode": "region-art", "photo": "roxborough-fins-ccby.jpg", "attribution_status": 200, "attribution": "b6e1a956e24b42e5a4500811d56ba141", "seconds": {"vgl": 7.7, "space": 6.2}},
 {"card": "region-aerospace-ridge", "seed": 11, "mode": "region-art", "photo": "roxborough-fins-ccby.jpg", "attribution_status": 200, "attribution": "cb6a549daca34863847e6cdebc00571f", "seconds": {"vgl": 7.3, "space": 6.1}},
 {"card": "region-bioscience-basin", "seed": 7, "mode": "region-art", "photo": "plains-bison-usfws-pd.jpg", "attribution_status": 200, "attribution": "854484cd9d0340cab9d81c43f94a937a", "seconds": {"vgl": 7.7, "space": 6.1}},
-{"card": "region-bioscience-basin", "seed": 11, "mode": "region-art", "photo": "plains-bison-usfws-pd.jpg", "attribution_status": 200, "attribution": "9cbc8ff8a4e14f70ac89857fc9eb10aa", "seconds": {"vgl": 6.6, "space": 6.1}}
+{"card": "region-bioscience-basin", "seed": 11, "mode": "region-art", "photo": "plains-bison-usfws-pd.jpg", "attribution_status": 200, "attribution": "9cbc8ff8a4e14f70ac89857fc9eb10aa", "seconds": {"vgl": 6.6, "space": 6.1}},
+{"card": "seal-photon-mountain", "seed": 9, "mode": "seal", "photo": "dist/crests/photon-mountain-1024.png", "attribution_status": 200, "attribution": "f1c39c4f1dfc4db3b356d7166e253080", "seconds": {"vgl": 4.9, "space": 12.8}},
+{"card": "seal-fusion-canyon", "seed": 9, "mode": "seal", "photo": "dist/crests/fusion-canyon-1024.png", "attribution_status": 200, "attribution": "5f9850e3f5ca4f61bc7480d8b64a0b10", "seconds": {"vgl": 6.2, "space": 5.6}},
+{"card": "seal-space-peak", "seed": 9, "mode": "seal", "photo": "dist/crests/space-peak-1024.png", "attribution_status": 200, "attribution": "4fa95cc3cabc4f0193f2942848c82172", "seconds": {"vgl": 6.1, "space": 5.4}},
+{"card": "icons-events", "seed": 9, "mode": "icon-sheet", "attribution_status": 200, "attribution": "99b1447761e04a8a9ad1010b2ce1f5d1", "seconds": {"vgl": 0.0, "space": 48.2}},
+{"card": "seal-outdoor-mesa", "seed": 9, "mode": "seal", "photo": "dist/crests/outdoor-mesa-1024.png", "attribution_status": 200, "attribution": "3385102107d542c7a9879a09e65fd1d3", "seconds": {"vgl": 4.7, "space": 5.7}},
+{"card": "seal-aerospace-ridge", "seed": 9, "mode": "seal", "photo": "dist/crests/aerospace-ridge-1024.png", "attribution_status": 200, "attribution": "123eb321d6674c8e9dbee25d4ad39dbb", "seconds": {"vgl": 4.6, "space": 5.4}},
+{"card": "seal-bioscience-basin", "seed": 9, "mode": "seal", "photo": "dist/crests/bioscience-basin-1024.png", "attribution_status": 200, "attribution": "97fa953b8af34e6a99daf17dfa4b7a1a", "seconds": {"vgl": 4.2, "space": 5.6}},
+{"card": "icons-startups", "seed": 9, "mode": "icon-sheet", "attribution_status": 200, "attribution": "d3bb568f48a04169a1294c984a2cc71f", "seconds": {"vgl": 0.0, "space": 44.0}}
 ]

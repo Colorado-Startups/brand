@@ -1,0 +1,101 @@
+{
+ "note": "The flat navy icon set (decision 90): one meaning each, as data/emoji.yaml. Paths are under dist/. Navy #001970 and white on a transparent ground; legible at 24 px.",
+ "icons": [
+  {
+   "id": "calendar",
+   "meaning": "An event: a date to hold",
+   "files": [
+    "icons/calendar-256.png",
+    "icons/calendar-64.png"
+   ]
+  },
+  {
+   "id": "pin",
+   "meaning": "Where: a town or a venue",
+   "files": [
+    "icons/pin-256.png",
+    "icons/pin-64.png"
+   ]
+  },
+  {
+   "id": "ticket",
+   "meaning": "Registration is open",
+   "files": [
+    "icons/ticket-256.png",
+    "icons/ticket-64.png"
+   ]
+  },
+  {
+   "id": "megaphone",
+   "meaning": "An announcement",
+   "files": [
+    "icons/megaphone-256.png",
+    "icons/megaphone-64.png"
+   ]
+  },
+  {
+   "id": "people",
+   "meaning": "Members of the community",
+   "files": [
+    "icons/people-256.png",
+    "icons/people-64.png"
+   ]
+  },
+  {
+   "id": "chat",
+   "meaning": "A question or a discussion",
+   "files": [
+    "icons/chat-256.png",
+    "icons/chat-64.png"
+   ]
+  },
+  {
+   "id": "rocket",
+   "meaning": "A launch",
+   "files": [
+    "icons/rocket-256.png",
+    "icons/rocket-64.png"
+   ]
+  },
+  {
+   "id": "sprout",
+   "meaning": "Early stage",
+   "files": [
+    "icons/sprout-256.png",
+    "icons/sprout-64.png"
+   ]
+  },
+  {
+   "id": "briefcase",
+   "meaning": "A job opening",
+   "files": [
+    "icons/briefcase-256.png",
+    "icons/briefcase-64.png"
+   ]
+  },
+  {
+   "id": "handshake",
+   "meaning": "A partner or a sponsor",
+   "files": [
+    "icons/handshake-256.png",
+    "icons/handshake-64.png"
+   ]
+  },
+  {
+   "id": "compass",
+   "meaning": "A guide or a resource",
+   "files": [
+    "icons/compass-256.png",
+    "icons/compass-64.png"
+   ]
+  },
+  {
+   "id": "lightbulb",
+   "meaning": "An idea or a tip",
+   "files": [
+    "icons/lightbulb-256.png",
+    "icons/lightbulb-64.png"
+   ]
+  }
+ ]
+}
