@@ -289,12 +289,16 @@ const isHex = (h) => /^#[0-9A-F]{6}$/.test(h);
 // A dashed placeholder for a file still in work: what it is and which unit makes it.
 const slot = (what, unit, extra) => el("div", { class: "slot", "data-unit": unit }, el("b", { text: what }), el("span", { text: `In work: ${unit}` }), extra || null);
 const pic = (f, alt, w, h, cls) => el("img", { src: href(f), alt, width: w || null, height: h || null, loading: "lazy", decoding: "async", class: cls || null });
+// One file per asset, the 512 px one when it ships in sizes, so boulder-512.png and boulder-1024.png show once.
+const SIZE = /-\d+(x\d+)?(?=\.\w+$)/;
+const oneEach = (files) => Object.values(files.reduce((m, f) => { const k = f.replace(SIZE, ""); if (!m[k] || /-512\./.test(f)) m[k] = f; return m; }, {}));
+const stemName = (f) => f.split("/").pop().replace(SIZE, "").replace(/\.\w+$/, "").split("-").map(cap1).join(" ");
 
 // The crest family: the master crest and each region's, read at the size picked, on white or its own mist.
 const SLOTS = [
   { what: "Seals", unit: "U22", re: /^(logo|crests|seals)\/[^/]*seal[^/]*\.(png|webp)$/i, show: "img" },
   { what: "Icons", unit: "U22", re: /^icons\/[^/]+\.(png|webp)$/i, show: "icon" },
-  { what: "Town bands", unit: "U22", re: /^(crests|bands|towns)\/(boulder|denver|golden|fort-collins|colorado-springs)[-.][^/]*\.(png|webp)$/i, show: "img" },
+  { what: "Town bands", unit: "U22", re: /^(crests\/towns|crests|bands|towns)\/(boulder|denver|golden|fort-collins|colorado-springs)[-.][^/]*\.(png|webp)$/i, show: "img" },
   { what: "Crest loops", unit: "U25", re: /^clips\/[^/]*crest[^/]*\.(webm|mp4)$/i, show: "video" },
   { what: "3D crests", unit: "U24", re: /^3d\/[^/]+\.glb$/i, show: "link" },
 ];
@@ -330,7 +334,7 @@ function crests(d) {
     if (!files.length) return slot(k.what, k.unit);
     const shown = k.show === "video" ? loops(files)
       : k.show === "link" ? files.map((f) => el("a", { href: href(f), download: "", text: f.split("/").pop() }))
-        : files.slice(0, 24).map((f) => pic(f, "", k.show === "icon" ? 48 : 96, k.show === "icon" ? 48 : 96));
+        : oneEach(files).slice(0, 24).map((f) => pic(f, stemName(f), k.show === "icon" ? 48 : 96, k.show === "icon" ? 48 : 96));
     return el("div", { class: `filled ${k.show}` }, el("b", { text: k.what }), el("div", {}, shown));
   }));
 }
@@ -386,7 +390,7 @@ function places(d) {
   chips($("#place-picks"), d.places, (p) => p.town, (p) => {
     picked = p;
     const town = slug(p.town), region = slug(p.region || "");
-    const band = s.find(new RegExp(`^(crests|bands|towns)/${town}[-.][^/]*\\.(png|webp)$`, "i"))[0];
+    const band = oneEach(s.find(new RegExp(`^(crests/towns|crests|bands|towns)/${town}[-.][^/]*\\.(png|webp)$`, "i")))[0];
     const side = el("div", { class: "city-side" });
     box.replaceChildren(
       el("figure", { class: "city-art", "data-region": region || null }, pic(p.file, `${p.town}: ${p.caption}. AI-made painting.`, 1440, 720),
