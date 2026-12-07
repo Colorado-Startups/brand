@@ -850,3 +850,16 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Measured: 7 FIBO calls of the 9 allowed (2 a city and 1 rejected style-reference test), each with attribution 200; raster test 0 findings on all three shipped files; ZeroGPU minutes are in the evidence file.
     - Reverse: revert this decision's PR.
+
+111. **2026-12-07, Paul. No A/B testing: Claude picks one version of each asset and ships it.** Paul, in the orchestrator chat, after the region painting sheet: "Stop doing A/B testing just pick the one and go. You're wasting credits by A/B testing. Get everything up then we will cahnge from there." Recorded by Claude (orchestrator).
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | One render per asset. A retry only when a hard check fails: raster gate, sacred rule, franchise gate, unreadable at 32 px | Every worker brief; the render tools | Paul's words above | Paul asks for options again |
+    | Claude picks every final and ships it; no pick sheets for Paul. This ends the "Paul picks every final" line of decision 105 | `docs/brand-update-plan.md` | Same | Same |
+    | Paul changes an asset once it is live | The guide | "Get everything up then we will cahnge from there." | |
+    | Paul still answers money, downloads and sign-ins | House rules | `~/.claude/rules/delegation.md` | |
+    | U26b added: templates for the three new regions and a rebuild for Alpenglow ink | Plan, progress, board 5 | The asset matrix's Templates column (decision 105) | Fold back into U26 |
+    | Numbers reserved: 112 U26b, 113 fix sweep, 114 CI gates, 115 U30, 116 U31 | `docs/brand-update/progress.md` | Workers run in parallel | |
+
+    - Measured: units 29 done, 8 doing, 9 to do of 46, read from the plan's unit table on 2026-12-07.
