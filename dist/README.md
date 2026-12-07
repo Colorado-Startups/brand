@@ -214,3 +214,18 @@ One hero painting per region: the real place first and largest, the region's cre
 | `outdoor-mesa.jpg` | Outdoor Mesa: the Colorado National Monument with Grand Mesa beyond, sky brachiosaurs, gentle giants building a trail | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
 | `aerospace-ridge.jpg` | Aerospace Ridge: the red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn | Photo by Thomas Shahan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg)), cropped and edited |
 | `bioscience-basin.jpg` | Bioscience Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
+
+## 3D crests (`3d/`, glTF binary, decision 92)
+
+One model per symbol: the master crest and each region's creature, standing on a round plinth. Each is Meshy's image-to-3D model of a FIBO 2.0 statue (`art/render/statues.py`), remeshed to 30,000 triangles, its maps at most 1024 px, the base color map graded with the navy point. The AI-made label rides in `asset.extras.coloradoStartups`, beside Meshy's own asset fields. `tools/check_glb.py` checks that each loads, stays under 8 MB and shows no tone darker than navy. The guide draws them with `guide/public/turntable.js`.
+
+| File | Model |
+|---|---|
+| `colorado-startups.glb` | The winged shield crest |
+| `photon-mountain.glb` | The white dragon of light |
+| `fusion-canyon.glb` | The phoenix rising |
+| `space-peak.glb` | The griffin rampant |
+| `outdoor-mesa.glb` | The sky brachiosaur |
+| `aerospace-ridge.glb` | The pegasus rearing |
+| `bioscience-basin.glb` | The dawn unicorn |
+| `<symbol>-poster.jpg` | The graded statue the model was made from, 512 px, AI-made label in its XMP: the still a page shows while the model loads or where WebGL2 is missing |

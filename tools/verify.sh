@@ -35,6 +35,10 @@ run python3 -I tools/check_ink.py --raster --dir dist --block
 # credits file against the rules. Needs Pillow; without it each exits 3, a note.
 run python3 -I tools/photo_grade.py --self-test
 run python3 -I tools/photo_grade.py --check
+# The 3D crests (decision 92): each dist/3d/*.glb parses as glTF 2.0, stays under the web size goal, and no texel its
+# mesh shows is darker than navy. Needs Pillow; without it each exits 3, a note.
+run python3 -I tools/check_glb.py --self-test
+run python3 -I tools/check_glb.py
 # The clips (decision 99): the clip grade's tables against navy_point and check_ink, then the raster test on every
 # frame of dist/clips/, decoded as BT.709 and as BT.601 (decision 93). Needs numpy and Pillow; the frames also need
 # ffmpeg, used only where CI is set, so on the Mac and on runners without ffmpeg the check exits 3, a note. With ffmpeg
@@ -58,6 +62,10 @@ run python3 -I tools/build_guide_data.py --check
 # The brand skill, its CLAUDE.md block and its plugin (decision 87) match data/ and dist/. Also needs PyYAML: exit 3 is a note.
 run python3 -I tools/build_skill.py --self-test
 run python3 -I tools/build_skill.py --check
+# The release kits (decision 116): the rules on a made-up dist/, then the three kits from today's dist/ in a scratch
+# folder, each file checked against its row in dist/brand.json. The release workflow (.github/workflows/release.yml)
+# builds them again at each tag and attaches them.
+run python3 -I tools/build_kits.py --self-test
 # The templates (decision 102). The QR encoder's self-test needs nothing; build.py's needs Pillow and PyYAML, and
 # without them exits 3, a note. The rebuild-and-diff of dist/templates/ runs in the cloud:
 # gh workflow run cloud-test.yml --ref <branch> -f script=templates
