@@ -5,6 +5,7 @@ Part 2 of 3 of [`releases.md`](../releases.md).
 ## Release steps
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   A[main green] --> B[Confirm dist/ is current]
   B --> C[Run the checks]
