@@ -587,7 +587,7 @@ lockups:
     label_type:
       family: Atkinson Hyperlegible   # Core type: tokens/type.yaml body
       size: 0.16                      # the font size, in x
-      gap: 0.08                       # the label's line to the top of the logo box, in x
+      gap: 0.08                       # the label's line (ascent and descent) to the top of the logo's white plate, in x
       color: the text-dim role in tokens/brand_tokens.yaml
       source: Spec set here (decision 97); reverse by editing this file.
     group_row_gap: 0.5   # between two logo boxes in a group row, in x
@@ -730,8 +730,8 @@ lockups:
       the navy point.
     plate:
       color: "#FFFFFF"
-      pad: 0.125       # in x, round the logo box on every side
-      radius: 0.0625   # in x, the plate's corners
+      pad: 0.0625      # in x (x/16), round the logo box on every side
+      radius: 0.03125  # in x (x/32), the plate's corners
       why: >-
         On white the plate disappears; on a mist it keeps the partner's logo on white, as plan
         section 6 sets ("A partner's own logo, shown as sent on a white plate").

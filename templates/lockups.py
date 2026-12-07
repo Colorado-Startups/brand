@@ -120,8 +120,10 @@ def layout(rule, kind, x, slots=None):
     stroke = max(1, round(rule.stroke * x))
     bh, bw, pad = bh * x, bw * x, rule.pad * x
     ls, lg = rule.label_size * x, rule.label_gap * x
+    lb = sum(build.font("atkinson", round(ls)).getmetrics()) if label else 0  # the label's line: ascent and descent
+    above = lb + lg + pad if label else pad  # the stack's top to the logo box: the label, its gap, the plate's edge
     row_w = n * bw + (n - 1) * rule.row_gap * x
-    stack_h = (ls + lg if label else 0) + bh
+    stack_h = above + bh + pad  # what shows: the label over the white plate
     parts = []
     if not stacked:
         cy = x / 2
@@ -132,8 +134,8 @@ def layout(rule, kind, x, slots=None):
         sx = dx + stroke + rule.div_gap * x
         top = cy - stack_h / 2
         if label:
-            parts.append({"part": "label", "text": label, "box": [sx, top, sx + row_w, top + ls], "size": ls, "align": "left"})
-        y0 = top + (ls + lg if label else 0)
+            parts.append({"part": "label", "text": label, "box": [sx, top, sx + row_w, top + lb], "size": ls, "align": "left"})
+        y0 = top + above
         boxes = [[sx + i * (bw + rule.row_gap * x), y0, sx + i * (bw + rule.row_gap * x) + bw, y0 + bh] for i in range(n)]
     else:
         mid = max(cs_w, row_w + 2 * pad) / 2
@@ -143,8 +145,8 @@ def layout(rule, kind, x, slots=None):
         parts.append({"part": "divider", "box": [mid - rule.div_len * x / 2, dy, mid + rule.div_len * x / 2, dy + stroke]})
         top = dy + stroke + rule.div_gap * x
         if label:
-            parts.append({"part": "label", "text": label, "box": [mid - row_w / 2, top, mid + row_w / 2, top + ls], "size": ls, "align": "center"})
-        y0 = top + (ls + lg if label else 0)
+            parts.append({"part": "label", "text": label, "box": [mid - row_w / 2, top, mid + row_w / 2, top + lb], "size": ls, "align": "center"})
+        y0 = top + above
         boxes = [[mid - row_w / 2 + i * (bw + rule.row_gap * x), y0, mid - row_w / 2 + i * (bw + rule.row_gap * x) + bw, y0 + bh]
                  for i in range(n)]
     slot_list = [{"box": b, "plate": [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad]} for b in boxes]
@@ -232,6 +234,19 @@ def draw(brand, rule, lay, logos=None):
     img = Image.new("RGBA", tuple(lay["size"]), (255, 255, 255, 0))
     d = ImageDraw.Draw(img)
     x = lay["x"]
+    word = KINDS[lay["kind"]][3]
+    for s in lay["slots"]:
+        rounded(img, s["plate"], rule.radius * x, rule.plate)
+        if logos is None:  # the empty slot: a surface tint, a dashed border, its word
+            b = s["box"]
+            rounded(img, b, rule.radius * x / 2, brand.surface)
+            dashed(d, b, border(brand), max(1, round(x / 100)), max(4, round(x / 20)))
+            size = round(0.14 * x)
+            f = build.font("atkinson", size)
+            while f.getlength(word) > (b[2] - b[0]) * 0.8 and size > 8:
+                size -= 1
+                f = build.font("atkinson", size)
+            d.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), word, font=f, fill=brand.text_dim + (255,), anchor="mm")
     for p in lay["parts"]:
         b = p["box"]
         if p["part"] == "crest":
@@ -246,19 +261,6 @@ def draw(brand, rule, lay, logos=None):
                 d.text((b[0], b[1]), p["text"], font=f, fill=brand.text_dim + (255,), anchor="la")
             else:
                 d.text(((b[0] + b[2]) / 2, b[1]), p["text"], font=f, fill=brand.text_dim + (255,), anchor="ma")
-    word = KINDS[lay["kind"]][3]
-    for s in lay["slots"]:
-        rounded(img, s["plate"], rule.radius * x, rule.plate)
-        if logos is None:  # the empty slot: a surface tint, a dashed border, its word
-            b = s["box"]
-            rounded(img, b, rule.radius * x / 2, brand.surface)
-            dashed(d, b, border(brand), max(1, round(x / 100)), max(4, round(x / 20)))
-            size = round(0.14 * x)
-            f = build.font("atkinson", size)
-            while f.getlength(word) > (b[2] - b[0]) * 0.8 and size > 8:
-                size -= 1
-                f = build.font("atkinson", size)
-            d.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), word, font=f, fill=brand.text_dim + (255,), anchor="mm")
     img = build.finish(brand, img, min_alpha=1)
     notes = []
     for s, path in zip(lay["slots"], logos or []):
@@ -344,7 +346,7 @@ def example(brand, rule):
 
     # The boxes, to scale beside the crest at x = 100 px, bottom-aligned.
     xs, base = 100, 975
-    t((96, 745), "Logo boxes, beside the crest at x", 30, fill=dim)
+    t((96, 800), "Logo boxes, beside the crest at x", 30, fill=dim)
     (crest, cbox), _ = marks()
     cw = xs * (cbox[2] - cbox[0]) / (cbox[3] - cbox[1])
     cx0 = 96
@@ -518,6 +520,11 @@ def self_test():
         axis = (1, 3) if KINDS[kind][2] else (0, 2)
         if not part["wordmark"][axis[1]] <= part["divider"][axis[0]] < part["divider"][axis[1]] <= first[axis[0]]:
             errors.append(f"{kind}: order broken")
+        # The label sits clear of the white plate, which would hide it.
+        if "label" in part and label_box({"text": [p for p in lay["parts"] if p["part"] == "label"][0]["text"],
+                                          "box": part["label"], "size": rule.label_size * X_PX,
+                                          "align": "center" if KINDS[kind][2] else "left"})[3] > first[1]:
+            errors.append(f"{kind}: the label runs into the plate")
         # Smaller and second: each slot's area under the Colorado Startups lockup's.
         cs = (part["wordmark"][2] - part["crest"][0]) * (part["crest"][3] - part["crest"][1])
         for s in lay["slots"]:
