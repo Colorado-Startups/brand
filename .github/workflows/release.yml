@@ -3,8 +3,9 @@ name: release
 # The release workflow (unit U31, decision 116). When a release is published, prereleases included, it builds the three
 # kits from dist/ at the release's tag and attaches them with their checksums: brand-kit.zip, organizer-kit.zip,
 # press-kit.zip and SHA256SUMS. tools/build_kits.py holds every rule and checks each file against its sha256 in
-# dist/brand.json first, so a stale dist/ attaches nothing. A failed run is re-run from its page; --clobber replaces
-# what a run attached before. governance/releases/02-release-steps.md, step 5, says what to check.
+# dist/brand.json first, so a file that disagrees with its row attaches nothing. A failed run is re-run from its page;
+# --clobber replaces what a run attached before. governance/releases/02-release-steps.md says what to check (step 5) and
+# keeps dist/ current with its sources (step 2).
 on:
   release:
     types: [published]

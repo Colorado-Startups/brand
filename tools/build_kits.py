@@ -6,7 +6,7 @@
 
 Every kit fills from the downloads rows in dist/brand.json, so a file that lands in dist/ later joins with no change
 here: loops and 3D join the brand kit, and seals join all three through logo/. Each file is checked against its row's
-size and sha256 before it goes in, the check brand_pull.py makes on a pin (decision 10), so a stale dist/ never ships.
+size and sha256 before it goes in, the check brand_pull.py makes on a pin (decision 10), so a file that disagrees with brand.json never ships.
 
   brand-kit.zip      The asset library (plan deliverable 27): every downloads row, and brand.json itself
   organizer-kit.zip  Region organizers (deliverable 23): logos, every template, the photos, the painted place and region art
