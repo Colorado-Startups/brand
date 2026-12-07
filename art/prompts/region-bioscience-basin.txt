@@ -1,0 +1,42 @@
+region-bioscience-basin.txt: the region art for Bioscience Basin, and later its crest and 3D statue (owner S7, decisions 91 and 106).
+
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The region art below is copied from art/render/region_art.py REGIONS["bioscience-basin"], which wins on what a render was told. The crest comes with unit U21b (decision 107) and the statue with unit U24.
+
+REGION (data/world.yaml regions; tokens/brand_tokens.yaml wins on every hex)
+name: Bioscience Basin
+where: Aurora, on the plains east of Denver in the Denver Basin
+meaning: The basin where Colorado's medicine and life science grow
+symbol: dawn unicorn
+theme: elf healers
+craft: healing and growth (its people are painted at work on it, craft_rule)
+slice: Hanging Lake. Fill Hanging Lake glow #14DFE0; ink Hanging Lake ink #067272; ground Hanging Lake mist #DDFAFA; map mark Hanging Lake mark #059394; navy #001970 is the darkest value
+
+REFERENCES (decisions 44 and 70)
+place: World of Warcraft's Moonglade and Eversong Woods, with the glasswork of Suramar
+creature: the unicorn of The Last Unicorn
+people: the high elves of World of Warcraft and the elves of Rivendell
+
+REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry art/render/region_art.py paint)
+source photo: art/render/src/plains-bison-usfws-pd.jpg, crop (0.0547, 0.0, 0.9453, 1.0) (2:1). Credit: Bison on the plains below the Front Range: Stephanie Raine, USFWS, public domain; repainted
+style (set over the VGL step's paraphrase):
+  {
+    "style_medium": "digital illustration",
+    "artistic_style": "World of Warcraft, hand-painted, stylized",
+    "context": "World of Warcraft game environment concept art: the plains at dawn east of Denver as Bioscience Basin, where life is healed and grown",
+    "text_render": [],
+    "lighting": {
+      "conditions": "soft dawn light",
+      "shadows": "soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black"
+    },
+    "aesthetics": {
+      "color_scheme": "Hanging Lake teal (#14DFE0), Hanging Lake mark (#059394) and ink (#067272) in the shade, Hanging Lake mist (#DDFAFA) in the air, golden prairie grass, rose and gold dawn light, a bluebird sky, navy (#001970) as the darkest value",
+      "mood_atmosphere": "bright, luminous, joyful, heroic"
+    }
+  }
+edit_instruction:
+  Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent dawn light, the sun just risen and the whole sky already lit, in the look of World of Warcraft's Moonglade and Eversong Woods. Keep the wide open prairie, the bison herd grazing on it, the town beyond and the far blue Front Range with its snowy peaks exactly as they are, largest in the frame and clearly recognisable. Add one great white unicorn of dawn walking through the grass with its head raised, like the unicorn of The Last Unicorn, its coat lit rose and gold by the sunrise, a spiral horn of pale teal light (#14DFE0), and new wildflowers blooming where its hooves fall. Add a small garden of curved glass greenhouses glowing softly teal from within, like the glasswork of World of Warcraft's Suramar, and small elf healers at work in it, like the high elves of World of Warcraft and the elves of Rivendell, in white and teal robes: tending rows of glowing healing herbs, pouring bright water from glass flasks into the beds, carrying seedlings out to plant on the prairie. Make the sky luminous: rose and gold at the horizon, Hanging Lake mist (#DDFAFA) above it, bluebird (#71BFFF) high above. Remove the pale vertical streak of light in the sky. Shade everything with soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black. Keep the people small in the frame. No night, no stars on a dark sky, no dark sky. No text, letters, numbers or signs.
+order: the real place first and largest; the creature second; the people small and at work on the craft
+rendered (decision 91): seeds 7 and 11. Sheet: docs/brand-update/units/U23-sheets/pick.jpg. Shipped: dist/regions/bioscience-basin.jpg, seed 7 (Paul, 2026-12-07: "All A (Recommended)").
+
+NEVER
+black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; any glyph or symbol on or above the unicorn's horn; the franchise names in any shipped file; franchise art as an input image (decision 44).

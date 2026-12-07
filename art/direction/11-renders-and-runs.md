@@ -44,7 +44,7 @@ The third tile, `night-stone`, retires with the night roles: there is no night a
 | `art/LICENSES.md` | The license register: model, route, verdict and duties |
 | `art/render-queue.yaml` | Every render the brand needs, by status |
 | `art/render/` | The render client, the Space's source and the run log |
-| `dist/places/`, `dist/social/`, `dist/logo/`, `dist/crests/` | The shipped place art, cards, logo and crests |
+| `dist/places/`, `dist/regions/`, `dist/social/`, `dist/logo/`, `dist/crests/` | The shipped place art, region art, cards, logo and crests |
 | `dist/3d/`, `dist/rive/`, `dist/photos/` | Planned: the Meshy models, the Rive files and the photo starter set (plan section 8) |
 
 ## Sources
