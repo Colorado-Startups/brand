@@ -528,6 +528,31 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - The icon at small sizes: at 32 px the winged shield and the C read, and the peak inside the C turns to a navy smudge. At 16 px the C is a pale ring about 4 px across and the peak is gone; on the white tile at 16 px the C is a grey smudge. Not redrawn (decision 73).
     - Reverse: restore `dist/logo/` from this PR's parent, or revert this decision's PR. The raw renders of decision 59 are gone, so `logo_export` cannot rebuild its files.
 
+89. **2026-12-07, Claude (U21), under decision 4, applying decisions 70, 72, 73, 86 and 88. The region crests, rendered on light grounds as edits of crest A; two finalists per region for Paul's pick.** Plan section 7, "Symbol direction", and section 12, row U21 ("Sheet posted; Paul picks"). Evidence: `docs/brand-update/units/U21.md`; sheets in `docs/brand-update/units/U21-sheets/`.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Each region crest edits the light master crest, crest A (`dist/logo/emblem-1024.png`, flattened on white), not decision 60's navy crests | `region_crest --ground light` (now the default); `REGION_LIGHT_STYLE`, `REGION_LIGHT_KEEP` | One family: the same gold rim, wings, haze and white ground as the site logo (decision 72) | `region_crest --ground navy` runs decision 60's method |
+    | The charge texts are `art/prompts/region-*.txt`'s, references named, with "remove the C, its disc and the snowy mountains" made explicit | `REGION_CREST_LIGHT` | Decision 70; the VGL step keeps what the edit does not name | Edit the texts |
+    | A retry for two regions: Photon Mountain asks for one gold field with gold rays, never white, the dragon the only white thing, with a thick navy outline; Fusion Canyon asks for one plain Alpenglow mist field, no sky, no blue, navy for the outline only | `REGION_CREST_LIGHT2`, `--ground light2` | Round 1's white rays merged with the white dragon at 32 px (0.25 to 0.38 of the field near-white; the retry 0.04 to 0.05). Round 1's phoenix fields came back as a grey or blue sky. Space Peak's three held | Drop the retry |
+    | Finalists by legibility at 32 px first, then the slice and the real Colorado tie | `REGION_FINALISTS` | Plan section 7 step 2 | Paul picks others from the region sheets |
+    | `sheet` takes per-sheet references, decision, finalist labels and exact files; a new `finalists_board` writes one screen, `pick.png` | `sheet`, `SHEETS`, `finalists_board` | Paul's visual-first rule: the sheet is the deliverable | Delete the entries |
+
+    | Region | A | B |
+    |---|---|---|
+    | Photon Mountain | `light2-9`: tight bighorn curl, one gold field (32 px: 9) | `light2-13`: larger head, open jaw (8) |
+    | Fusion Canyon | `light2-5`: Alpenglow peach field `#FDD8B2`, phoenix on field 5.14:1 (8) | `light-9`: the cleanest silhouette, on a pale sky (7) |
+    | Space Peak | `light-13`: violet keyline, the largest griffin (8) | `light-9`: the brightest field (8) |
+
+    - Calls: 15 of the 18 the plan allows (9 in round 1, 6 in the retry), each attributed by Bria at 200. Ledger: `art/fibo-calls.yaml` 2026-12 from 0 to 15 of 1,950. The standing yes for FIBO (plan section 3): 27 of 120 used, computed here from U20's 12 and these 15.
+    - Time, measured per call: 313.5 s of wall time, of which 85.2 s was Bria's VGL step and 201.7 s our Space. At 2x of wall the estimate was 10.5 minutes; the billing page counted 3.4.
+    - Billing (huggingface.co/settings/billing, read in Chrome): 09:11 MT, ZeroGPU 0 of 40 minutes, credit $2.00, recharge off, period usage $0.00. After round 1, 2.4 minutes. After the retry, 3.4 minutes, credit $2.00, recharge off, period usage $0.00, December total $0.00.
+    - Raster test (decision 82): the raw renders are 2.47% to 6.24% under the floor, in the navy outlines. After the navy point all 15 candidates and the five sheets have 0 pixels under it.
+    - Paul's pick: "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (logged with his other calls of that day in #179). Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` (`REGION_FINALS`).
+    - Exported with `crest_export`: `dist/crests/<region>-1024.png` and `-512.png`, the white ground keyed out like decision 88's emblem (`key_white`, 49 to 61% transparent), the AI-made label in the XMP, then the navy point's toe on every file. Raster test, blocking: 0 px under the floor. `dist/brand.json` rebuilt.
+    - `data/world.yaml` crests (S2's file) still says the shipped crests sit on navy: a `REQUEST:` to U33, which edits that file next.
+    - Reverse: revert this decision's PR. `dist/crests/` returns to decision 60's navy-ground crests.
+
 91. **2026-12-07, Claude (U23), under decision 4, applying decisions 43, 44, 70, 86 and 106. One hero painting per region, six in all, rendered as FIBO 2.0 edits of credited real photos; finalists A and B wait for Paul's pick.** Plan section 12, row U23. Evidence: `docs/brand-update/units/U23.md`; sheet `docs/brand-update/units/U23-sheets/pick.jpg`.
 
     - Paul's yes to the source photos, in the orchestrator chat on 2026-12-07, relayed by the orchestrator: "Yes, download 6 (Recommended)". Six files from Wikimedia Commons, each checked against the Commons API (licence, author, aspect) and viewed at full size: no identifiable person; one event logo, cropped away before the copy was stored. Credits: `art/render/src/SOURCES.md`.
@@ -536,8 +561,9 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     |---|---|---|---|
     | One credited real photo per region, repainted whole (decision 43): Flatirons (CC BY 3.0), Poudre Canyon (public domain), Cheyenne Mountain (public domain), Colorado National Monument (public domain), Roxborough's fins (CC BY 2.0), a bison herd under the Front Range (public domain) | `REGIONS` in `art/render/region_art.py` | Colorado first, theme second (`data/world.yaml` regions). No Pikes Peak (the Tava rule), no sacred place, no Ute story | Render text to image |
     | Copies at 1920 px, not the 2400 px Paul's yes named | `art/render/src/` | Commons now serves thumbnails only at its standard widths and returns 400 for 2400. 1920 is the nearest under it, smaller than asked, above the 1440 px render | Fetch 3840 after a new yes |
+    | Camera metadata dropped from the copies: EXIF, XMP and IPTC segments cut, pixels byte for byte the same | `art/render/src/` | Three carried GPS, which `export_scan.py` blocks in a public tree | None needed |
     | Each crop is cut at exactly 2:1, the render's shape | `crop` per region | `fibo_map` resizes the crop to 1440 x 720, so any other shape stretches | None needed |
-    | A separate module that imports `fibo_cards.py` | `art/render/region_art.py` | U21 and U34 edit `fibo_cards.py` in open PRs; a new file cannot conflict | Move the entries into `fibo_cards.py` |
+    | A separate module that imports `fibo_cards.py` | `art/render/region_art.py` | U21 and U34 edit `fibo_cards.py` in parallel; a new file cannot conflict | Move the entries into `fibo_cards.py` |
     | Every prompt: the place first and largest, the creature second, the people small and at work on the region's craft; Part 12's light and shadow words and the region's decision 106 hue set directly over the VGL paraphrase; "No text, letters, numbers or signs" | `instruction`, `style` | The brief's order, and decision 88's finding that style fields set directly hold | Edit the words |
     | References named in the prompts (art/ only): World of Warcraft zones, Al'ar, the Wildhammer gryphons, the Light Fury, the Kyrian, the Shire, Jurassic Park's Brachiosaurus, the BFG, Thor: Ragnarok's Valkyries, The Last Unicorn | `REGIONS` | Decisions 44 and 70; `tools/franchise_gate.py` passes, and no shipped file names them | Name others |
     | The new module writes `out/region-<region>-<seed>.png` one call at a time and stops on any attribution but 200 | `paint` | Other sessions render today; one call at a time leaves the quota check between calls | None needed |
@@ -545,7 +571,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | The REGION ART prompts in `art/prompts/region-*.txt` point to the module, which wins | the three files | One home per fact | Copy the words back |
 
     - Recommended A picks: Photon Mountain 7, Fusion Canyon 7, Space Peak 7, Outdoor Mesa 11, Aerospace Ridge 7, Bioscience Basin 7. Paul picks every final; the orchestrator asks.
-    - Calls: 12 reserved, 12 rendered, no retries; Bria attribution 200 on all 12. Ledger: `art/fibo-calls.yaml` 2026-12 at 12 on this branch (U21's 15 land with #169).
+    - Calls: 12 reserved, 12 rendered, no retries; Bria attribution 200 on all 12. Ledger: `art/fibo-calls.yaml` 2026-12 at 27 of 1,950, with U21's 15 (decision 89).
     - Time, measured per call: 161.5 s of wall time in all (11.4 to 18.7 s a call): 80.8 s in Bria's VGL step, 80.7 s in our Space.
     - Billing, read at huggingface.co/settings/billing: before, ZeroGPU 7.4 of 40 minutes, credit $2.00, recharge off, period $0.00; after, ZeroGPU 10.8 of 40, credit $2.00, recharge off, period $0.00. Other sessions shared the quota in that window. Bria's own usage page was not readable: platform.bria.ai is not signed in.
     - Raster test (decision 82): the raw renders are 2.2% to 8.5% under the floor, in deep shadow. After the navy point all 12 candidates and the sheet have 0 findings.
@@ -703,4 +729,35 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: self-test passes with Pillow 13.0.0 (graded path, people path, 12 refusals, 5 check cases) and fails when the grade is switched off.
     - Not here: no photo is downloaded, so `dist/photos/` holds `credits.json` with no rows. A people photo needs its own `tools/check_ink_exempt.json` row from the unit that ships it.
     - Found: `dist/places/denver.jpg`'s credit says public domain, but its Commons page carries both CC BY 2.0 and PD-USGov-FWS and names a contractor as photographer (Rich Keen, DPRA). Treat it as CC BY 2.0 until the orchestrator decides; a `REQUEST:` is in the PR.
+    - Reverse: revert this decision's PR.
+
+105. **2026-12-07, Paul. The finish line: Colorado Startups, five cities and six regions, finalized and visual.** Asked one question at a time in the orchestrator chat, each with research, a recommended option and others. His scope, in his words: "With this session all we're trying to do is get the Colorado Startups brand, assets, and art finalized for Colorado Startups, each city (Boulder, Denver, Golden, Fort Collins, Colorado Springs), each region". He added: "complete, thorough, simple, and concise as possible without over complexity or engineering", and every doc, page, app and file as visual as possible.
+
+    | Call | Paul's answer | Changes |
+    |---|---|---|
+    | Three new regions, named "Industry" + "Type of Geography" with no repeated word | "Outdoor Mesa"; "Aerospace Ridge (Recommended)"; "Bioscience Basin?" | 3 regions become 6 |
+    | Where they are | "Grand Juction area, and then Two parts of Denver one for Aerospace and one for health"; "Suburbs split, Denver stays (Recommended)" | Outdoor Mesa: Grand Junction, Fruita, Palisade. Aerospace Ridge: Centennial, Littleton, Lone Tree. Bioscience Basin: Aurora. Denver stays in Photon Mountain |
+    | Crest creatures | "Sky Brachiosaur (Recommended)", "Pegasus (Recommended)", "Dawn unicorn (Recommended)" | Outdoor Mesa, Aerospace Ridge, Bioscience Basin |
+    | Peoples | "Gentle giants (Recommended)", "Valkyries", "Elf healers (Recommended)" | Same order |
+    | What "finalized" means | "That set (Recommended)" | The asset matrix in `docs/brand-update-plan.md`: per region a crest, hue, painting, templates, crest loop and 3D crest; per city a painting, a photo and its town band |
+    | Region crest finals (#169) | "A, A, A (Recommended)" | Photon Mountain `light2-9`, Fusion Canyon `light2-5`, Space Peak `light-13` |
+    | City painting style | "All Solarpunk (Recommended)" | Denver, Colorado Springs and Fort Collins get the Solarpunk Frontier pass that Boulder and Golden had (decision 101). Ends decision 71 ("City designs stay for now; the work is the regions."). Creatures and peoples live in the region paintings, never in city paintings |
+    | Photo downloads, 11 files, 55.6 MB by the `bytes` fields of `art/photos/starter-set.json`, Wikimedia Commons | "Download all 11 (Recommended)" | U29 downloads, grades and credits them |
+    | Renders on the free lanes | "Yes, run all of it (Recommended)" | Up to 42 FIBO 2.0 calls, retries included: 15 for 3 crests, 18 for 6 region paintings, 9 for 3 city repaints. Then 7 LTX-V 2.5 crest loops. Paul picks every final |
+
+    - Correction, owned: the first city question offered fantasy "places-v2" for all five and did not say Boulder and Golden were already Solarpunk. The second question fixed it before any render.
+    - Reverse: Paul's word in chat.
+
+106. **2026-12-07, Claude (orchestrator), under decision 4. The new regions' hues, crafts and units.** Applies decision 105.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Outdoor Mesa takes Meadow, Bioscience Basin takes Hanging Lake, Aerospace Ridge takes Red Rocks | `tokens/brand_tokens.yaml` regions (U33) | One Prism hue marks one region's map. Red Rocks for the tilted red Fountain Formation sandstone of Roxborough State Park near Littleton (en.wikipedia.org/wiki/Roxborough_State_Park, read 2026-12-07), and for rocket fire. Neighbors on the metro map (gold, red, teal, blue) stay far apart in hue | Swap hues |
+    | Fusion Canyon becomes Alpenglow alone: its ink and map mark move from Red Rocks to Alpenglow (`#9A4901` ink, `#D26600` mark) | same | Otherwise two regions share a red map mark. Its crest finalist A has an Alpenglow peach field, `#FDD8B2` (#169) | Restore `red-rocks.ink` and `red-rocks.mark` |
+    | Space Peak keeps Bluebird and Columbine | same | No conflict | None |
+    | Crafts: Outdoor Mesa "trails and the open land", Aerospace Ridge "wings and launch", Bioscience Basin "healing and growth" | `data/world.yaml` regions (U33) | Each region's people are painted at work on its craft (craft_rule) | Edit `craft` |
+    | Sacred subjects stay out: no Grand Mesa thunderbird, no Ute story in any new crest or painting | U21b, U23 briefs | The Tava rule (decision 84) applied to the Western Slope | None |
+    | Town bands go to the five cities only; the new regions' towns are corridor towns, like Arvada | `data/world.yaml` | Paul's city list | Add a band |
+    | Units and their reserved decision numbers: U21 exports A, A, A (89); U21b three new crests (107); U23 six region paintings (91); U24 seven 3D crests after Meshy (92); U25 seven crest loops (93); U29 downloads (108); U33 new regions' data and tokens (109); U34 city Solarpunk pass (110) | `docs/brand-update-plan.md` | Parallel sessions never take the same number | Renumber |
+
     - Reverse: revert this decision's PR.

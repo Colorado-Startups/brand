@@ -74,6 +74,9 @@ done:
   - {id: icon-light, what: "A flat one-color navy icon on white; shield and winged treatments at seeds 5 and 9", entry: icon, calls: 4, output: "dist/logo/favicon.ico, icon-192.png and icon-512.png (transparent); apple-touch-icon.png, icon-192-tile.png, icon-512-tile.png and favicon-tile.ico (white tile); all from icon-winged-9 in navy #001970 and white", decision: 88}
 
 in_progress:
+  # Region crests on light grounds (decision 89): seeds 5, 9 and 13, plus one retry round for two regions.
+  - {id: region-crests-light, what: "One crest per region, a FIBO 2.0 edit of crest A: the white dragon (Photon Mountain), the plasma phoenix (Fusion Canyon), the griffin rampant (Space Peak)", entry: region_crest, calls: 15, status: "Shipped: Paul picked A, A, A (decision 89); crest_export keyed them into dist/crests/", decision: 89}
+
   # Region art (decision 91): six regions, seeds 7 and 11, FIBO 2.0 edits of credited photos; waits on Paul's A or B.
   - {id: region-art, what: "One hero painting per region, six in all: the white dragon and angels over the Flatirons; the phoenix over Poudre Canyon; griffins and dwarves' flying machines over Cheyenne Mountain; brachiosaurs and gentle giants in the Colorado National Monument; pegasi and Valkyries on Roxborough's fins; the dawn unicorn and elf healers on the plains", entry: "art/render/region_art.py paint, then sheet", calls: 12, status: "Finalists on docs/brand-update/units/U23-sheets/pick.jpg; the picks ship to dist/regions/", decision: 91}
 
