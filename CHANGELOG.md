@@ -4,6 +4,17 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+Photos of real Colorado ship: 10 in `dist/photos/`, graded with the navy point and credited (decision 108).
+
+### Consumers must
+- Show each photo's credit line from `dist/photos/credits.json` wherever the photo appears.
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| PR_NUMBER (U29, decision 108) | `dist/photos/`, `tools/photo_grade.py`, `art/photos/starter-set.json` | 10 photos, 11.5 MB. The tool takes a crop box and needs the date of Paul's yes. `horsetooth-reservoir` is held for a person. Three Boulder candidates wait for Paul's download approval |
+
 ## [5.0.0-alpha.7] - 2026-12-07
 
 Gate A1 passes: the guide clears the rendered audit (decision 103). `dist/templates/` gains 59 light-only files (decision 102). The Denver photo is credited as CC BY 2.0. Photos of real Colorado get a first pass (decision 104).

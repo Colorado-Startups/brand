@@ -146,7 +146,7 @@ Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still 
 
 ## Photos (`photos/`, decisions 104 and 108)
 
-Real photographs of Colorado, graded with the navy point and credited in their IPTC metadata and in `photos/credits.json`; the rules and status are in `photos/README.md`. 9 ship, 10.8 MB in all. Show each credit line where the photo appears.
+Real photographs of Colorado, graded with the navy point and credited in their IPTC metadata and in `photos/credits.json`; the rules and status are in `photos/README.md`. 10 ship, 11.5 MB in all. Show each credit line where the photo appears.
 
 | File | Shot | Place | Credit | Licence | Pixels |
 |---|---|---|---|---|---|
@@ -158,6 +158,7 @@ Real photographs of Colorado, graded with the navy point and credited in their I
 | `aspens-autumn.jpg` | SW-01 | Aspens in autumn, Colorado | Photo: Mshuang2, own work, Wikimedia Commons ([source](https://commons.wikimedia.org/wiki/File:Yellow_Aspen_trees_in_Fall.jpg)) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2400 × 1800 |
 | `colorado-columbine.jpg` | SW-02 | Colorado columbine, Great Sand Dunes | Photo: Patrick Myers, National Park Service, Great Sand Dunes National Park and Preserve ([source](https://commons.wikimedia.org/wiki/File:Colorado_Columbine_(43424374962).jpg)) | [Public domain (US federal work)](https://www.nps.gov/aboutus/disclaimer.htm) | 2400 × 1800 |
 | `bighorn-sheep-medano.jpg` | SW-04 | Rocky Mountain bighorn sheep, Medano Pass | Photo: National Park Service, Great Sand Dunes National Park and Preserve ([source](https://commons.wikimedia.org/wiki/File:Bighorn_Sheep_(53647694548).jpg)) | [Public domain (US federal work)](https://www.nps.gov/aboutus/disclaimer.htm) | 2400 × 1843 |
+| `golden-eagle-arsenal.jpg` | SW-05 | Golden eagle, Rocky Mountain Arsenal National Wildlife Refuge | Photo: Vic Schendel, U.S. Fish and Wildlife Service, Mountain-Prairie Region ([source](https://commons.wikimedia.org/wiki/File:Vic_Schendel-_Golden_eagle_(48804576076).jpg)) | [Public domain (US federal work)](https://www.usa.gov/government-works) | 2400 × 1464 |
 | `great-sand-dunes-alpenglow.jpg` | SW-06 | Great Sand Dunes and the Sangre de Cristo Mountains | Photo: Patrick Myers, National Park Service, Great Sand Dunes National Park and Preserve ([source](https://commons.wikimedia.org/wiki/File:Alpenglow_on_Dunes_and_Sangre_de_Cristo_Mountains_(33885689791).jpg)) | [Public domain (US federal work)](https://www.nps.gov/aboutus/disclaimer.htm) | 2400 × 1250 |
 
 ## Places (`places/`, 1440×720 JPEG)

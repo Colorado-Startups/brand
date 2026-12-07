@@ -736,3 +736,20 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Units and their reserved decision numbers: U21 exports A, A, A (89); U21b three new crests (107); U23 six region paintings (91); U24 seven 3D crests after Meshy (92); U25 seven crest loops (93); U29 downloads (108); U33 new regions' data and tokens (109); U34 city Solarpunk pass (110) | `docs/brand-update-plan.md` | Parallel sessions never take the same number | Renumber |
 
     - Reverse: revert this decision's PR.
+
+108. **2026-12-07, Claude (unit U29), under decisions 4 and 105. The approved photos ship: 10 graded and credited in `dist/photos/`, one held for a person, two cropped, three Boulder candidates.** Paul approved all 11 downloads (decision 105). Evidence: `docs/brand-update/units/U29.md`.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Each file is checked against the Commons API before it is graded: bytes and sha1 equal. The API publishes sha1, not sha256, so sha256 is recorded as `source_sha256` | `dist/photos/credits.json` | Proves each file is the one Paul approved | None |
+    | `horsetooth-reservoir` is held and never ships | `art/photos/starter-set.json` `held` | Seen at full size, a man in a cap stands mid-frame as the subject, with no release. Its moody teal grade and vignette also break part 13's light rule. The first pass checked the title only | Ingest it with a crop left of the man, about x 0 to 3000 |
+    | `cheyenne-mountain` is cropped to its top 1680 px | its `crop` | A road worker, two people at a bus stop and a readable licence plate sit in the bottom quarter. The crop keeps the mountain, clouds and signals | Drop the crop |
+    | `usopc-training-center` is cropped from x 2600 | its `crop` | It leaves out the Olympic rings monument: 36 U.S.C. 220506 reserves the rings to the USOPC, and this kit is used to promote. The building, flags and lawn stay | Drop the crop |
+    | `photo_grade.py` takes a `crop` box and needs an `approved` date | `tools/photo_grade.py` | The source must stay the reviewed file, so the crop rides in the candidate row. A candidate with no date of Paul's yes cannot ship | Delete both fields |
+    | Three Boulder candidates, not downloaded: `chautauqua-flatirons` (PM-01), `jila-tower` (PM-03), `ncar-mesa-lab` (PM-09) | `starter-set.json` | Boulder had none. Each is CC BY, checked on its page; each download waits for Paul | Delete the rows |
+    | PM-09, the NCAR Mesa Laboratory, joins the shot list | `art/direction/13-photography.md` | Boulder's research labs had no shot | Delete the row |
+    | Credits show in `dist/photos/README.md`, `dist/README.md` and `LICENSING.md`, beside IPTC and `credits.json` | those files | Part 13: the credit rides in the file and in its sources list | None |
+
+    - Measured: see the U29 evidence table. Pillow is not installed on this Mac, so the tools ran under `uv run --with` the pins in `tools/requirements.txt`.
+    - Not here: FC-02 (Horsetooth Reservoir) is open again. City photos: Golden, Denver (from orbit) and Fort Collins ship one each, Colorado Springs two; Boulder waits for Paul's pick.
+    - Reverse: revert this decision's PR.
