@@ -10,7 +10,7 @@ R is uv run --no-project --with gradio_client==2.7.2 python3:
   R art/render/ltx_clips.py export photonics --seed 11        loop, WebM and MP4 with no audio -> dist/clips/
 The seven crest loops (decision 93) take the cinemagraph step on a still made here, the crest on its white ground,
 so R also needs --with Pillow==13.0.0 for them. Every clip's frames step ends with the frame check that decides a retry,
-which needs Pillow and numpy; export refuses a clip without a passing one (decisions 93 and 118).
+which needs Pillow and numpy; export refuses a clip without a passing one (decisions 93 and 119).
 frames and export run ffmpeg on the clip Space paul-co-startups/brand-clips (art/render/clip-space/, free CPU tier),
 because the deny rules keep ffmpeg off the Mac (rules/compute.md). export writes each file's bytes and sha256 only;
 tools/grade_clips.py --records fills in the rest from the graded files, which are the ones that ship (decision 99).
