@@ -36,6 +36,8 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import check_ink  # noqa: E402  (the floor rule lives there; this reuses it rather than restating it)
 
 HERE = os.path.join(ROOT, "art", "rive")
+sys.path.insert(0, HERE)
+from sidecars import project_sha256  # noqa: E402  (the same hash the sidecars check)
 FLASH_DELTA, GRID, EDGE_POINTS = 0.1, 4, 0.02
 
 
@@ -112,7 +114,7 @@ def check(name, floor):
     project = os.path.join(HERE, name)
     w, h = size_of(project)
     tmp = tempfile.mkdtemp(prefix=f"frame-check-{name}-")
-    out = {"scene": name, "states": {}, "pass": True}
+    out = {"scene": name, "project_sha256": project_sha256(project), "states": {}, "pass": True}
     try:
         grounded = os.path.join(tmp, "scene")
         with_ground(project, grounded, w, h)

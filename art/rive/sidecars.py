@@ -6,6 +6,7 @@
 For each art/rive/<name> project with a dist/rive/<name>.riv, it reads the scene (artboard, state machine, view model,
 provenance), the source still and its XMP label, the textures, the .riv's bytes and sha256, and that scene's results
 from art/rive/frame_check.py --json. A scene with no .riv yet is skipped and named, so nothing describes a missing file.
+It stops on a scene that failed its frame check, or whose project files changed since (project_sha256).
 """
 import hashlib
 import json
@@ -30,6 +31,17 @@ USE = {
 def sha(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()
+
+
+def project_sha256(project):
+    """One hash over a project's files (name and bytes, sorted), so a frame check result is tied to what it rendered."""
+    h = hashlib.sha256()
+    for fn in sorted(os.listdir(project)):
+        p = os.path.join(project, fn)
+        if os.path.isfile(p):
+            h.update(fn.encode() + b"\0")
+            h.update(sha(p).encode())
+    return h.hexdigest()
 
 
 def xmp_fields(path):
@@ -81,6 +93,10 @@ def main(argv):
             continue
         if name not in results:
             raise SystemExit(f"sidecars: {name} has no frame check result in {argv[0]}")
+        if results[name].get("pass") is not True:
+            raise SystemExit(f"sidecars: {name} failed its frame check; no sidecar is written")
+        if results[name].get("project_sha256") != project_sha256(os.path.join(HERE, name)):
+            raise SystemExit(f"sidecars: {name} changed since its frame check; run art/rive/frame_check.py again")
         f = scene_facts(name)
         src = os.path.join(ROOT, f["source"])
         kind = name.split("-")[0]

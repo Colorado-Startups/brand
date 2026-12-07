@@ -66,6 +66,7 @@
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
+  "project_sha256": "87623796b23a7342a81f1a41fe4bd356f60974f25c31b05276c0ad973e7ffb25",
   "scene": "keeper-communitas",
   "states": {
    "celebrate": {

@@ -56,6 +56,7 @@
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
+  "project_sha256": "9f0abbfb998aedd282492193657acb723483211140226edc7dfccd3ca6f4df32",
   "scene": "hero-golden",
   "states": {
    "idle": {

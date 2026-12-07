@@ -1014,6 +1014,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Measured: the self-test takes 0.4 s on this Mac. It fails on a wrong press list, on a zip whose bytes change between builds, and on a skipped hash check, each tried once by hand.
     - Not here: the guide's Files section does not link the kits yet (`guide/`, U30).
+    - Reverse: revert this decision's PR.
 
 117. **2026-12-07, Claude (unit U25, its Rive part), under decision 4. The crests, the keepers and the Golden hero move in Rive: eleven files in `dist/rive/`.** Applies decisions 64 and 73, and plan-r4 §7 step 8 (deliverable 13), on the Rive Cadet seat Paul confirmed active on 2026-12-07 (decision 78 records it). Board 5's B1, B2 and B3. Part of #83.
 
