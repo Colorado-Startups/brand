@@ -17,9 +17,9 @@ Nothing waits on these; each has a default. The orchestrator lists them once, wi
 | 7 | Confirm once a year that revenue stays under the FIBO 2 Free plan's and LTX-2.5 licence's lines (`art/LICENSES.md`) | No renders |
 | 8 | Decide on the Anima-made art already on the website (decision 37 makes all artwork FIBO 2.0) | The art stays until FIBO 2.0 replacements render, then it is swapped out |
 | 9 | Proposed by S11: read access to Slack analytics, Kit and the Luma calendar, if a KPI reading needs a sign-in (`data/kpis.yaml`) | Those KPIs stay `current: null` |
-| 10 | The brand update (decisions 67 to 78): subscribe to Meshy Pro, monthly, $20, and sign in to Meshy in Chrome. Cancel once the 3D ships | 3D waits; everything else ships |
-| 11 | The brand update: subscribe to Rive Cadet ($17 a month, approved 2026-11-16) and sign in | Motion ships as LTX loops |
-| 12 | The brand update: pick the master and region crest finals from each contact sheet, and look at one graded portrait | Everything else continues; `v5.0.0-beta.1` waits for the picks |
+| 10 | Done 2026-12-07: Paul subscribed to Meshy Pro, monthly, $20, and signed in to Meshy in Chrome. It stays on after the 3D ships (decision 118) | Shipped: seven 3D crests (decision 92) |
+| 11 | Done 2026-12-07: Paul's Rive Cadet seat ($17 a month, approved 2026-11-16) is active. It stays on after the rigs ship (decision 118) | Shipped: eleven Rive files (decision 117) |
+| 12 | Done: Paul picked the master crest (decision 88) and the region crests A, A, A (decision 105); a real person's photo is never regraded (decision 98) | `v5.0.0-beta.1` tagged after the picks |
 | 13 | Run `/design-login` so the Claude Design connector signs in | The Design System artifact still ships |
 | 14 | Optional: store a `BOARD_TOKEN` so missed Quality metrics file their own issues | Misses show on the page and in the weekly Quality read |
 
