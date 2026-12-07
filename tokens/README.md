@@ -52,7 +52,7 @@ flowchart LR
 | `dist/chart-theme.json` | The series with hex, pattern, dash in px and marker; chrome, status and the ramp as hex; the checks |
 | `dist/tokens.tailwind.css` | Tailwind v4: one `@theme` that resets the default palette (`--color-*: initial`), then `--color-<hue>-<step>`, `--color-light`, `--color-navy`, `--color-white`, `--color-<role>` (35 live roles) and the statewide region mode; then one `[data-region]` block per region (decision 95) |
 | `dist/tailwind.preset.js` | Tailwind v3: the same colors as a preset in plain CommonJS; its plugin sets `--cs-region-*` on `:root` and per region |
-| `dist/figma/` | DTCG 2025.10, one file per Figma mode: `base.tokens.json` (the Prism, the live roles as aliases, space, radius, line, size and type in px) for a collection named "Colorado Startups", then `statewide`, `photon-mountain`, `fusion-canyon` and `space-peak` for one "Region" collection with four modes, each value aliased to the base by `com.figma.aliasData` |
+| `dist/figma/` | DTCG 2025.10, one file per Figma mode: `base.tokens.json` (the Prism, the live roles as aliases, space, radius, line, size and type in px) for a collection named "Colorado Startups", then `statewide`, `photon-mountain`, `fusion-canyon`, `space-peak`, `outdoor-mesa`, `aerospace-ridge` and `bioscience-basin` for one "Region" collection with seven modes, each value aliased to the base by `com.figma.aliasData` |
 | `dist/quality-tokens.css` | Git Crafter's Quality page colors: every name its `quality/render/tokens.css` defines at v7.2.0, from a brand role or step. `--c-night` is navy there, the page's strong fill, since the brand's night band is light |
 
 Region mode in use:
