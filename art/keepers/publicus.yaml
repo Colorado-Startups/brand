@@ -23,7 +23,7 @@
 #   portrait               FIXED for the portrait template: background and crops
 #   alt_text               alt text for any picture of this keeper; it says the keeper is an AI agent
 #   continuity             the shipped picture this sheet follows, what changed, and why
-#   restyle                the game-style restyle is deferred (decision 48)
+#   restyle                the game-style restyle and where it moves (decisions 53 and 117)
 #   craft_notes            what keeps a picture reading as this keeper
 
 id: publicus
@@ -34,7 +34,7 @@ title: Herald of Colorado Startups
 disclosure: Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything.
 disclosure_source: baseline/v2/dwarves.yaml, entry publicus, field disclosure (website data/team/dwarves.yaml at 18b65a6)
 
-restyle: Deferred (decision 48). The keeper keeps this sheet until the game-style restyle. The color words describe the pick that shipped on the website, and the restyle replaces them with words that follow the roles in tokens/brand_tokens.yaml.
+restyle: Done (decisions 53 and 117). The game-look render of decision 53 (FIBO 2.0, seed 3, dist/website/publicus.png) is the restyle. Decision 117 cuts it from its ground into one layer and rigs it in Rive (dist/rive/keeper-publicus.riv). The color words below still describe the website's first pick; the next render of this keeper sets them by the roles in tokens/brand_tokens.yaml.
 
 sheet:
   kind: dwarf man

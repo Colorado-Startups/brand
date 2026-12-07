@@ -75,6 +75,8 @@ done:
   - {id: icon-light, what: "A flat one-color navy icon on white; shield and winged treatments at seeds 5 and 9", entry: icon, calls: 4, output: "dist/logo/favicon.ico, icon-192.png and icon-512.png (transparent); apple-touch-icon.png, icon-192-tile.png, icon-512-tile.png and favicon-tile.ico (white tile); all from icon-winged-9 in navy #001970 and white", decision: 88}
   # Region art (decision 91): six regions, seeds 7 and 11; Paul picked all six A's (2026-12-07), and only they ship.
   - {id: region-art, what: "One hero painting per region, six in all: the white dragon and angels over the Flatirons; the phoenix over Poudre Canyon; griffins and dwarves' flying machines over Cheyenne Mountain; brachiosaurs and gentle giants in the Colorado National Monument; pegasi and Valkyries on Roxborough's fins; the dawn unicorn and elf healers on the plains", entry: "art/render/region_art.py paint, then sheet", calls: 12, output: "dist/regions/<region>.jpg, six files", picks: "seed 7 for all but Outdoor Mesa, seed 11", record: docs/brand-update/units/U23-sheets/pick.jpg, decision: 91}
+  # Keepers (decision 117): decision 53's game-look renders are the restyle, so no new render; cut and rigged in Rive.
+  - {id: keepers-restyle, what: "Communitas, Resourcus and Publicus in the game style, cut from their ground into one layer each for Rive (board 5, B1)", entry: "art/rive/build.py keeper-<id>", calls: 0, output: "dist/rive/keeper-communitas.riv, keeper-resourcus.riv and keeper-publicus.riv", decision: 117}
 
 in_progress:
   # Region crests on light grounds (decision 89): seeds 5, 9 and 13, plus one retry round for two regions.
@@ -84,10 +86,6 @@ deferred:
   - id: place-heroes
     what: "Each place's giant hero creature, kept out of the place art for now"
     decision: 44
-  - id: keepers-restyle
-    what: "Communitas, Resourcus and Publicus restyled in the game style, from their sheets in art/keepers/"
-    note: "Comes before any Rive rigging: no keeper is rigged until its restyle is approved (decision 64). Website plan step B1, then B2"
-    decision: 48
   - id: clips
     what: "LTX-2.5 ambient loops from approved stills (art/motion.md). Regraded photonics, fusion and space loops shipped (decisions 61, 62, 99); new LTX-V 2.5 loops wait on approved region paintings (decision 73)"
     status: "Shipped regraded v5 clips; next region loops queued behind region art"
