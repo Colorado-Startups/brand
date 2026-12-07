@@ -962,7 +962,7 @@ PLACE_ART = {"boulder": "boulder-qwen-23", "golden": "golden-qwen-37", "denver":
 PHOTO_CREDIT = {  # rides in csart:Source; CC BY 2.0 and 2.5 4(b) allow credit "in any reasonable manner"
     "boulder": "public-domain photo by Jimbo Herndan",
     "golden": "photo by James St. John, CC BY 2.0",
-    "denver": "public-domain photo by USFWS Mountain-Prairie",
+    "denver": "photo by Rich Keen / DPRA for USFWS Mountain-Prairie, CC BY 2.0",
     "springs": "photo by Huttarl, CC BY 2.5",
     "fortcollins": "photo by Charles Willgren, CC BY 2.0",
 }
