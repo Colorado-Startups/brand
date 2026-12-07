@@ -667,7 +667,9 @@ real_places:
 # The shipped art the guide shows, in generic words (tools/franchise_gate.py scans data/). Files are in
 # dist/; credits link to each photo's source in art/render/src/SOURCES.md. Decisions 43 to 46. `people`,
 # `creature` and `mount` translate decision 44's table: art/ names the influences, and this file says what
-# a viewer sees, so the gate passes and the meaning stays.
+# a viewer sees, so the gate passes and the meaning stays. All five cities are Solarpunk Frontier and carry
+# no creature: creatures and peoples live in the region paintings (decision 105). Denver, Colorado Springs
+# and Fort Collins are the FIBO 2.0 pass (decision 110).
 place_art:
   - file: places/boulder.jpg
     town: Boulder
@@ -688,11 +690,10 @@ place_art:
   - file: places/denver.jpg
     town: Denver
     region: Photon Mountain
-    caption: The skyline behind a walled castle town, with knights on white horses and white griffins
+    caption: The downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail and photonic energy arcs
     credit: Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, CC BY 2.0, edited
-    people: knights and horse lords of the plains, with dwarves
-    creature: white griffins with bald-eagle heads
-    mount: white horses glowing with holy light
+    people: Colorado founders, engineers and builders
+    mount: electric light rail
   - file: places/springs.jpg
     town: Colorado Springs
     region: Space Peak
@@ -704,11 +705,10 @@ place_art:
   - file: places/fortcollins.jpg
     town: Fort Collins
     region: Fusion Canyon
-    caption: Poudre Canyon as a gnome workshop village of water wheels and round-door homes, with small dragons and mechanical striders
+    caption: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass, with a water-powered turbine house and photonic energy arcs
     credit: Photo by Charles Willgren, CC BY 2.0, edited
-    people: tinkering gnomes and barefoot halflings
-    creature: mechanical dragonlings
-    mount: mechanical bird-legged striders
+    people: energy researchers, founders and makers
+    mount: timber footbridges and river paths
 
 # Each project repo's character, shown on its social card (decisions 39 and 40). AI-made, no copyright claimed;
 # nothing in the names and likenesses is reserved (TRADEMARKS.md, decision 65). Decision 64: each may appear on the website's AI agents

@@ -680,3 +680,17 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Not here: no photo is downloaded, so `dist/photos/` holds `credits.json` with no rows. A people photo needs its own `tools/check_ink_exempt.json` row from the unit that ships it.
     - Found: `dist/places/denver.jpg`'s credit says public domain, but its Commons page carries both CC BY 2.0 and PD-USGov-FWS and names a contractor as photographer (Rich Keen, DPRA). Treat it as CC BY 2.0 until the orchestrator decides; a `REQUEST:` is in the PR.
     - Reverse: revert this decision's PR.
+
+110. **2026-12-07, Claude (unit U34), under decision 4, applying Paul's "All Solarpunk (Recommended)" (decision 105). Denver, Colorado Springs and Fort Collins in the Solarpunk Frontier style of Boulder and Golden, on FIBO 2.0.** Evidence: `docs/brand-update/units/U34.md`. Closes brand#71.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | FIBO 2.0 edits of photos we hold, Bria's method (its VGL step, then edit-turbo) on our ZeroGPU Space, two seeds a city | `art/render/fibo_cards.py` `solarpunk_fibo` | Decision 73: maintainer stills are FIBO 2.0. Boulder and Golden came from the contributor lane (decision 101); the look is matched in words: ink linework, watercolor wash, pale sky, sandstone and solar glass, three thin gold and sky-blue arcs | Another lane from `art/LICENSES.md` |
+    | Words only, no style reference | same | One test call sent the shipped Golden painting as `<image_2>`: Denver came back with Golden's mesas and campus. The words-only call kept the skyline | `--ref golden` |
+    | Colorado Springs is Cheyenne Mountain. Pikes Peak and Garden of the Gods never appear | `SOLARPUNK_CITIES` | A sacred place is never a backdrop or repainted (`art/direction/13-photography.md`); this pass takes up that rule, as its "Never repainted" row asks. Today's `springs.jpg` builds towers on Tava | None |
+    | No creatures, castles or peoples; a few small founders and engineers | prompts; `data/world.yaml` `place_art` drops `creature` for the three cities | Decision 105. The guide hides an empty field | Add `creature` back |
+    | A ships to `dist/places/`; B waits, graded and labelled, in `U34-sheets/<city>-b.jpg` | `solarpunk_fibo_export` | Paul picks every final; a swap costs no call | Swap the two files |
+    | `places-v2` dropped from the render queue | `art/render-queue.yaml` | The Solarpunk pass replaces it | Restore the row |
+
+    - Measured: raster test 0 findings on every shipped file; FIBO calls and ZeroGPU minutes are in the evidence file.
+    - Reverse: revert this decision's PR.
