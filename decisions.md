@@ -553,6 +553,27 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - `data/world.yaml` crests (S2's file) still says the shipped crests sit on navy: a `REQUEST:` to U33, which edits that file next.
     - Reverse: revert this decision's PR. `dist/crests/` returns to decision 60's navy-ground crests.
 
+90. **2026-12-07, Claude (unit U22), under decision 4, applying decisions 73, 82, 88, 101, 105 and 111. The symbol kit's no-render half: region favicons, crest emoji and the emoji list, the channel kit and the five town bands, cut from the shipped crests with no new render. The region seals and the flat icon set wait for a FIBO call cap.** Plan section 12, row U22. Evidence: `docs/brand-update/units/U22.md`. Refs brand#147 and brand#85.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Every file is cut, resized or set with type from shipped FIBO 2.0 renders and decision 101 stills; no model call | `templates/symbols.py`; 50 files in `dist/favicons/`, `dist/emoji/`, `dist/channels/`, `dist/crests/towns/` | Decision 73's finishing steps; the navy point runs last on each picture (decision 82) and each PNG keeps its source's XMP | Delete the files and the script |
+    | `favicon.ico` (16, 32, 48) and the crest emoji are cut to the shield; `icon-192` and `icon-512` keep the whole crest | `shield()` | At 16 px the whole crest is a gold smudge; the shield cut shows the field and the creature (read by eye at 16, 32 and 48 px) | `square()` at every size |
+    | `apple-touch-icon.png` on a white tile, the mark 140 of 180 px | `tile()` | iOS fills a transparent touch icon with black; the master's tile of decision 88 | A transparent icon |
+    | The town band: a ledge under the field in the region's `region-ink`, a white keyline, the town's name in white Aileron, 13% of the crest's height | `band()`; `data/world.yaml` crests.parts `band` | The ink ties each town to its region; white on the three inks used is 5.98:1 to 6.47:1; the keyline parts the ledge from the gold rim | Edit `band()` and rerun |
+    | The master's seal is the shipped flat icon B | `dist/logo/icon-512.png` | Decision 88 made it a flat navy and white mark | A FIBO seal |
+    | Region avatars use `templates/build.py` `square()` on each region crest; the master keeps Paul's `square-512.png` | `dist/channels/<region>-avatar-512.png` | One recipe for every avatar (decision 96) | Delete them |
+    | A Luma calendar cover at 3.5:1, 1400 × 400: the Flatirons master, the emblem and the wordmark on the sky, the lower left clear for Luma's avatar | `dist/channels/luma-cover-1400x400.png` | Luma draws the calendar cover at 1250 × 357 on the live page, read 2026-12-07 | Delete it |
+    | No region banners | `dist/channels/channels.json` | No region has a channel of its own | Add one when a region does |
+    | Each channel's size rule with its source, read 2026-12-07 | `dist/channels/channels.json` | LinkedIn help a563309, Slack help 204379773 and 206870177, Luma's event cover help, GitHub's profile reference | None |
+    | The emoji list: 7 crest emoji with Slack names and stand-ins, 17 emoji with one meaning each, the pillars by reference to `data/strategy.yaml`, 19 black glyphs on `never`. `symbols.py --check` reports a `never` glyph in use or an emoji listed twice | `data/emoji.yaml`, `dist/emoji/emoji.json` | Issue #85; decision 68; `data/voice.yaml` bans black emoji | Delete the file |
+    | No seal or icon rendered | none | No Paul yes in this file names a cap for U22's FIBO calls. QUESTION sent to the orchestrator: 8 calls (6 seals, 2 icon sheets), 12 with hard-check retries | Render once a cap is set |
+
+    - Measured: `templates/symbols.py --check` 50 files, 0 findings; raster test, blocking, 0 findings; franchise gate 0; dashes 0; crest emoji 36,511 to 40,883 bytes, under Slack's 128 KB.
+    - Spend: 0 FIBO calls; `art/fibo-calls.yaml` 2026-12 reads 55 of 1,950 before and after; $0.
+    - Findings: LinkedIn now recommends a 4200 × 700 cover, and Paul's shipped cover is 1128 × 191 (Paul's kit, not changed). Luma event covers are square; `dist/templates/event-cover-1600x800.png` is 2:1.
+    - Reverse: revert this decision's PR.
+
 91. **2026-12-07, Claude (U23), under decision 4, applying decisions 43, 44, 70, 86 and 106. One hero painting per region, six in all, rendered as FIBO 2.0 edits of credited real photos; Paul picked all six A's, which ship in `dist/regions/`.** Plan section 12, row U23. Evidence: `docs/brand-update/units/U23.md`; sheet `docs/brand-update/units/U23-sheets/pick.jpg`.
 
     - Paul's yes to the source photos, in the orchestrator chat on 2026-12-07, relayed by the orchestrator: "Yes, download 6 (Recommended)". Six files from Wikimedia Commons, each checked against the Commons API (licence, author, aspect) and viewed at full size: no identifiable person; one event logo, cropped away before the copy was stored. Credits: `art/render/src/SOURCES.md`.

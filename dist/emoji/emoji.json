@@ -1,0 +1,229 @@
+{
+ "note": "The brand's emoji, one meaning each (decision 90). Built from data/emoji.yaml and the pillar emoji of data/strategy.yaml by templates/symbols.py; edit those, not this file. Crest files are under dist/.",
+ "rule": "One meaning per emoji. An emoji not on this list may be used; one on `never` may not.",
+ "crests": [
+  {
+   "id": "colorado-startups",
+   "slack": ":colorado-startups:",
+   "file": "emoji/colorado-startups.png",
+   "stand_in": "🏔️",
+   "meaning": "Colorado Startups, statewide"
+  },
+  {
+   "id": "photon-mountain",
+   "slack": ":photon-mountain:",
+   "file": "emoji/photon-mountain.png",
+   "stand_in": "🐉",
+   "meaning": "Photon Mountain"
+  },
+  {
+   "id": "fusion-canyon",
+   "slack": ":fusion-canyon:",
+   "file": "emoji/fusion-canyon.png",
+   "stand_in": "🐦‍🔥",
+   "meaning": "Fusion Canyon"
+  },
+  {
+   "id": "space-peak",
+   "slack": ":space-peak:",
+   "file": "emoji/space-peak.png",
+   "stand_in": "🦅",
+   "meaning": "Space Peak"
+  },
+  {
+   "id": "outdoor-mesa",
+   "slack": ":outdoor-mesa:",
+   "file": "emoji/outdoor-mesa.png",
+   "stand_in": "🦕",
+   "meaning": "Outdoor Mesa"
+  },
+  {
+   "id": "aerospace-ridge",
+   "slack": ":aerospace-ridge:",
+   "file": "emoji/aerospace-ridge.png",
+   "stand_in": "🪽",
+   "meaning": "Aerospace Ridge"
+  },
+  {
+   "id": "bioscience-basin",
+   "slack": ":bioscience-basin:",
+   "file": "emoji/bioscience-basin.png",
+   "stand_in": "🦄",
+   "meaning": "Bioscience Basin"
+  }
+ ],
+ "use": [
+  {
+   "emoji": "🌈",
+   "meaning": "Light breaking into color: the brand's idea"
+  },
+  {
+   "emoji": "📅",
+   "meaning": "An event: a date to hold"
+  },
+  {
+   "emoji": "📍",
+   "meaning": "Where: a town or a venue"
+  },
+  {
+   "emoji": "🎟️",
+   "meaning": "Registration is open"
+  },
+  {
+   "emoji": "📣",
+   "meaning": "An announcement"
+  },
+  {
+   "emoji": "🚀",
+   "meaning": "A launch: a product, a company or a round goes live"
+  },
+  {
+   "emoji": "🌱",
+   "meaning": "Early stage: an idea, a first customer, a first hire"
+  },
+  {
+   "emoji": "💼",
+   "meaning": "A job opening"
+  },
+  {
+   "emoji": "🤝",
+   "meaning": "A partner or a sponsor"
+  },
+  {
+   "emoji": "🧭",
+   "meaning": "A guide, a how-to or a resource"
+  },
+  {
+   "emoji": "💡",
+   "meaning": "An idea or a tip"
+  },
+  {
+   "emoji": "🛠️",
+   "meaning": "Something built: a demo, a tool, open source"
+  },
+  {
+   "emoji": "🎉",
+   "meaning": "A win to celebrate"
+  },
+  {
+   "emoji": "🙌",
+   "meaning": "Thanks to a person or a team"
+  },
+  {
+   "emoji": "👋",
+   "meaning": "Welcome to a new member"
+  },
+  {
+   "emoji": "❓",
+   "meaning": "A question for the community"
+  },
+  {
+   "emoji": "✅",
+   "meaning": "Done or confirmed"
+  }
+ ],
+ "pillars": [
+  {
+   "id": "light",
+   "emoji": "☀️"
+  },
+  {
+   "id": "open-weight",
+   "emoji": "⚖️"
+  },
+  {
+   "id": "open-source",
+   "emoji": "🔓"
+  },
+  {
+   "id": "solar",
+   "emoji": "🌞"
+  },
+  {
+   "id": "geothermal",
+   "emoji": "♨️"
+  },
+  {
+   "id": "fusion",
+   "emoji": "⭐"
+  }
+ ],
+ "never": [
+  {
+   "emoji": "⚫",
+   "name": "black circle"
+  },
+  {
+   "emoji": "⬛",
+   "name": "black large square"
+  },
+  {
+   "emoji": "◼️",
+   "name": "black medium square"
+  },
+  {
+   "emoji": "◾",
+   "name": "black medium-small square"
+  },
+  {
+   "emoji": "▪️",
+   "name": "black small square"
+  },
+  {
+   "emoji": "🔲",
+   "name": "black square button"
+  },
+  {
+   "emoji": "🖤",
+   "name": "black heart"
+  },
+  {
+   "emoji": "♠️",
+   "name": "spade suit"
+  },
+  {
+   "emoji": "♣️",
+   "name": "club suit"
+  },
+  {
+   "emoji": "♟️",
+   "name": "chess pawn"
+  },
+  {
+   "emoji": "🏴",
+   "name": "black flag"
+  },
+  {
+   "emoji": "🏴‍☠️",
+   "name": "pirate flag"
+  },
+  {
+   "emoji": "🐈‍⬛",
+   "name": "black cat"
+  },
+  {
+   "emoji": "🐦‍⬛",
+   "name": "black bird"
+  },
+  {
+   "emoji": "🌑",
+   "name": "new moon"
+  },
+  {
+   "emoji": "🎱",
+   "name": "pool 8 ball"
+  },
+  {
+   "emoji": "✒️",
+   "name": "black nib"
+  },
+  {
+   "emoji": "🕶️",
+   "name": "sunglasses"
+  },
+  {
+   "emoji": "🎩",
+   "name": "top hat"
+  }
+ ]
+}
