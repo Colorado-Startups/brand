@@ -22,7 +22,8 @@
 // except the site's own public address, which is served from the build. What stays out of reach is listed in
 // tools/README.md, "What the rendered audit does not cover".
 //
-// Exit: 0 ran (warn mode) or clean, 1 a finding under --block or a self-test failure, 2 usage, 3 could not check.
+// Exit: 0 ran (warn mode) or clean, 1 a finding under --block or a self-test failure, 2 usage, 3 could not check,
+// which includes a page that did not load or a walk pass that failed, in the page or a frame.
 // Cloud only (decision 16: no Playwright browsers on the Mac): gh workflow run cloud-test.yml --ref <branch>
 // -f script=rendered-audit, which runs npm ci, the Chromium install and the self-test first (.github/cloud-test.json).
 import { spawnSync } from "node:child_process";
@@ -89,25 +90,34 @@ function assembleBlock() {
 }
 
 // pages.yml's Git Crafter pages step: the action's repo and pinned commit, and its plain inputs (pages, config,
-// quality-config). An input set by an Actions expression, such as admin-read-token, is left out.
-const PAGES_ACTION = /^(\s*)-?\s*uses:\s*([\w.-]+\/[\w.-]+)\/actions\/pages@([0-9a-f]{40})\b/;
+// quality-config), wherever uses: and with: sit in the step. A value may be quoted. An input set by an Actions
+// expression, such as admin-read-token, is left out. pages is checked as the action checks it, so a value this reader
+// cannot take (a block scalar, an unknown page) stops the audit instead of building the wrong pages.
+const PAGES_ACTION = /^\s*(?:-\s+)?uses:\s*([\w.-]+\/[\w.-]+)\/actions\/pages@([0-9a-f]{40})\b/;
 
 function gitCrafterStep() {
   const lines = fs.readFileSync(PAGES_YML, "utf8").split("\n");
   const indent = (l) => l.length - l.trimStart().length;
   const at = lines.findIndex((l) => PAGES_ACTION.test(l));
   if (at < 0) throw new Infra(`${path.relative(ROOT, PAGES_YML)} has no Git Crafter pages step (uses: OWNER/REPO/actions/pages@SHA)`);
-  const [, lead, repo, sha] = lines[at].match(PAGES_ACTION);
+  const [, repo, sha] = lines[at].match(PAGES_ACTION);
+  const key = lines[at].indexOf("uses:"); // the step's keys sit at this column
+  let start = at;
+  while (start > 0 && !(/^\s*- /.test(lines[start]) && indent(lines[start]) < key)) start--;
   const inputs = {};
   let w = -1;
-  for (let k = at + 1; k < lines.length && (!lines[k].trim() || indent(lines[k]) > lead.length); k++) {
-    if (w < 0 && /^\s*with:\s*$/.test(lines[k])) w = indent(lines[k]);
+  for (let k = start; k < lines.length && (k === start || !lines[k].trim() || indent(lines[k]) >= key); k++) {
+    if (/^\s*(?:-\s+)?with:\s*$/.test(lines[k])) w = key;
     else if (w >= 0 && indent(lines[k]) > w) {
-      const m = lines[k].match(/^\s*([\w-]+):\s*(.*?)\s*(?:#.*)?$/);
-      if (m && m[2] && !m[2].includes("${{")) inputs[m[1]] = m[2];
-    } else if (lines[k].trim()) w = -2;
+      const m = lines[k].match(/^\s*([\w-]+):\s*(?:"([^"]*)"|'([^']*)'|([^#]*?))\s*(?:#.*)?$/);
+      const v = m && (m[2] ?? m[3] ?? m[4]);
+      if (v && !v.includes("${{")) inputs[m[1]] = v;
+    } else if (lines[k].trim() && indent(lines[k]) <= key) w = -1;
   }
-  return { repo, sha, inputs };
+  const pages = (inputs.pages ?? "process").split(/[\s,]+/).filter(Boolean); // the action's default
+  const bad = pages.filter((p) => !["process", "quality"].includes(p));
+  if (!pages.length || bad.length) throw new Infra(`pages.yml's Git Crafter pages step: pages takes process and quality, not "${inputs.pages}"`);
+  return { repo, sha, inputs, want: new Set(pages) };
 }
 
 // quality/dist/, built as pages.yml builds it: the Git Crafter pages action in mode all, its own steps
@@ -117,8 +127,7 @@ function gitCrafterStep() {
 // main to remove. A hosted cloud-test run has no token, so the metrics that read GitHub's API read "could not check";
 // GH_TOKEN, when set, reaches the collectors as in CI. The pages still draw every panel the audit reads.
 function buildQuality(notes) {
-  const { repo, sha, inputs } = gitCrafterStep();
-  const want = new Set((inputs.pages || "process").split(/[\s,]+/).filter(Boolean));
+  const { repo, sha, inputs, want } = gitCrafterStep();
   const made = ["quality/data", "quality/dist", "quality/process/data"].filter((p) => !fs.existsSync(path.join(ROOT, p)));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "render-audit-gc-"));
   const gc = path.join(tmp, "git-crafter");
@@ -596,6 +605,7 @@ async function audit({ site, base, out, port, notes, pages, label }) {
   const records = [];
   const media = [];
   const refused = new Set();
+  const unchecked = []; // a page or frame the audit could not read: never reported clean
   const add = (pageRel, result) => {
     for (const e of result.entries) {
       const key = `${pageRel}|${e.kind}|${e.hex || e.value}|${e.alpha}|${e.group}`;
@@ -644,6 +654,7 @@ async function audit({ site, base, out, port, notes, pages, label }) {
             return res;
           } catch (err) {
             notes.push(`${rel}: ${args.mode} pass${label ? ` in ${label}` : ""} at ${width} px failed: ${err.message.split("\n")[0]}`);
+            if (args.mode === "walk") unchecked.push(`${rel}${label ? ` ${label}` : ""}: walk at ${args.where} failed`);
             if (page.url() !== url) await settle(page, url).catch(() => {});
             return null;
           }
@@ -687,6 +698,7 @@ async function audit({ site, base, out, port, notes, pages, label }) {
           if (n && width === WIDTHS[0]) console.log(`render-audit: ${rel}: ${n} frame(s) walked`);
         } catch (err) {
           notes.push(`${rel}: could not load at ${width} px: ${err.message.split("\n")[0]}`);
+          unchecked.push(`${rel}: did not load at ${width} px`);
         }
         await context.close();
         console.log(`render-audit: ${rel} at ${width} px: ${merged.size} colors so far`);
@@ -720,7 +732,14 @@ async function audit({ site, base, out, port, notes, pages, label }) {
     widths: WIDTHS, pages: records, media, notes: [...new Set(notes)], entries }, null, 1) + "\n");
   console.log(`render-audit: ${entries.length} colors from ${pages.length} page(s) in ${path.relative(ROOT, file)}`);
   console.log(`render-audit: ${fs.readdirSync(shots).length} screenshot and poster file(s) in ${path.relative(ROOT, shots)}`);
-  return file;
+  return { file, unchecked };
+}
+
+// Run judge.py; a page or frame the audit could not read makes the run "could not check" (3), whatever judge says.
+function verdict({ file, unchecked }, block) {
+  const rc = judge(file, block);
+  for (const u of unchecked) console.log(`render-audit: could not check: ${u}`);
+  return unchecked.length ? 3 : rc;
 }
 
 function judge(file, block) {
@@ -756,8 +775,8 @@ async function selfTest(opts) {
   fs.rmSync(out, { recursive: true, force: true });
   fs.mkdirSync(out, { recursive: true });
   const notes = [];
-  const file = await audit({ site, base: BASE, out, port: opts.port, notes, pages: ["bad.html", "clean.html"], label: "fixtures/" });
-  const rc = judge(file, false);
+  const { file, unchecked } = await audit({ site, base: BASE, out, port: opts.port, notes, pages: ["bad.html", "clean.html"], label: "fixtures/" });
+  const rc = verdict({ file, unchecked }, false);
   if (rc !== 0) return rc === 1 ? 1 : 3;
   const found = JSON.parse(fs.readFileSync(path.join(out, "findings.json"), "utf8")).findings;
   const colors = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -803,8 +822,7 @@ async function main(argv) {
     if (!pages.length) throw new Infra(`no HTML pages in ${site}`);
     console.log(`render-audit: ${pages.length} page(s): ${pages.join(", ")}`);
     fs.mkdirSync(opts.out, { recursive: true });
-    const file = await audit({ site: fs.realpathSync(site), base: opts.base, out: opts.out, port: opts.port, notes, pages, label });
-    return judge(file, opts.block);
+    return verdict(await audit({ site: fs.realpathSync(site), base: opts.base, out: opts.out, port: opts.port, notes, pages, label }), opts.block);
   } catch (err) {
     if (err instanceof Usage) {
       console.error(err.message);
