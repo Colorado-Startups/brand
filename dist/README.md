@@ -114,16 +114,23 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 The keepers are AI agents: every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
-## Templates (`templates/`, decisions 54, 100, and 101)
+## Templates (`templates/`, decisions 54, 96, 100, 101 and 102)
 
-Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `dist/logo/`, `dist/places/`) in seconds (no model call). The guide's Files section lists them from `templates/kit.yaml`.
+Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the three regions, from the region mode roles, and region pieces carry the joint line (decision 102). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
 
-| File | Size | Where it goes |
+| Files | Size | Where it goes |
 |---|---|---|
 | `square-512.png` | 512 × 512 | Slack workspace icon, LinkedIn Page logo, LinkedIn Group logo, GitHub org avatar (opaque `#FFFFFF` ground so uploaders never turn transparency black) |
 | `linkedin-cover-1128x191.png` | 1128 × 191 | LinkedIn Page cover (Solarpunk Frontier Flatirons, safe-zone mark and wordmark) |
 | `slide-title-1920x1080.png`, `slide-closing-1920x1080.png` | 1920 × 1080 | Light-only deck backgrounds with Solarpunk Frontier art |
-| `email-signature.html` | 600 px wide | Mail client signature; replace NAME and ROLE |
+| `email-signature.html` | 600 px wide | Mail client signature; replace NAME and ROLE. Light only: navy text, underlined Bluebird links |
+| `social-square-*`, `social-landscape-*`, `social-story-*` | 1080 × 1080, 1200 × 630, 1080 × 1920 | Posts, link posts and stories |
+| `event-cover-*`, `event-poster-*`, `event-signage-*`, `event-table-card-*` | 1600 × 800; print at 100, 75 and 300 ppi | Event pages, posters, signs and tent cards |
+| `slide-section-*`, `slide-content-*`; `slide-title-<region>-*`, `slide-closing-<region>-*` | 1920 × 1080 | Deck backgrounds: section and content slides, and each region's title and closing |
+| `name-badge-*`, `member-badge-*` | 4 × 3 in and 3 in round at 300 ppi | Badges, stickers and profile badges |
+| `swag-sheet-2400x1600.png`, `qr-style-1700x1000.png`, `qr-<site>.png` | | Merch print specs; the QR style and one code per site |
+| `newsletter.html`, `newsletter-crest-192.png` | 600 px wide | The Startupers email, light only |
+| `slots.json` | | Every file's text slots, crest slot and art box |
 
 ## Clips (`clips/`, decisions 61, 62, 99)
 

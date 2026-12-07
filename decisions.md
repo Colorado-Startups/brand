@@ -615,6 +615,35 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - **Places and social cards (`dist/places/boulder.jpg`, `dist/places/golden.jpg`, `dist/social/coloradostartups.org.jpg`, `dist/social/brand.jpg`)**: Generated matching full-bleed architectural ink-and-wash Boulder Flatirons and Golden North/South Table Mountains renders via Gemini Image Generation (`1440 x 720`), graded via `tools/navy_point.py`, and rebuilt `coloradostartups.org.jpg` (open mist wordmark over master art) and `brand.jpg` (light plate over Golden architectural campus).
     - **Licensing (`art/LICENSES.md`, `tools/build_skill.py`, `dist/README.md`)**: Approved `Gemini Image Generation (Google)` ($0 included contributor plan) as a documented contributor Solarpunk Frontier still lane while leaving `art/fibo-calls.yaml` `2026-12` at `0` of `1,950` and touching zero `paul-co-startups` secrets.
     - Reverse: revert this PR and restore `v5.0.0-alpha.3` renders.
+102. **2026-12-07, Claude (unit U26), under decision 4. Templates for the land of light, built around Paul's channel kit.** Extends decision 96. Keeps decisions 100 and 101 and the alpha.5 and alpha.6 avatar rules. Plan section 8, rows 20 and 21. Evidence: `docs/brand-update/units/U26.md`. Closes brand#127.
+
+    ![The templates filled with their slot samples; the bottom row starts with Paul's channel kit](docs/brand-update/units/U26-sheet.jpg)
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Paul's channel kit is main's code line for line: `square()`, `linkedin_cover()` and `slides()`, graded by the navy point's toe. `channel_kit()` runs them into a scratch folder, so `--check` diffs them like every file. It shapes their text with Pillow's BASIC layout, as on the Mac | `templates/build.py` | Decisions 96, 100 and 101 and the alpha.5 and alpha.6 avatar rules are Paul's calls. A runner's raqm moved 0.2% to 0.8% of the cover's and slides' pixels (cloud run 47866166265) | Drop the layout pin |
+    | 15 image templates. 11 come statewide and in each region, from the region mode roles. Title and closing slides come for the regions only; decision 101 made the statewide pair. The swag sheet and QR sheet are statewide | `build.py` `TEMPLATES`, `kit.yaml` | One layout serves all four regions, as region mode intends | Edit a row's regions in `TEMPLATES` |
+    | Statewide bands are the seven glows; a region's band is its glow. The statewide halo and section panel take Hanging Lake | `build.py`, `kit.yaml` `statewide_halo` | Statewide `region-fill` is navy, which fills controls only (plan section 6) | Edit `band()` or `statewide_halo` |
+    | `kit.yaml` `crest_slot` names each crest. `build.py` cuts it from its ground, and `slots.json` records every crest box | `build.py` `cutout()` | A new crest drops in with a rebuild | Place the files as they are |
+    | After a resize, any pixel failing `Floor.under` becomes navy: the flat clamp, kept off the type | `build.py` `finish()` | Resampling rings below the floor; the toe would lift navy type | Delete the `finish()` calls |
+    | A painting sits beside the words, never behind them. Golden (decision 101) is statewide, Denver is Photon Mountain and Fort Collins is Fusion Canyon. Space Peak shows its crest | `kit.yaml` `art` | A picture is not a ground. Tava is never a backdrop. The city paintings wait for brand#71 (decision 71) | Point `art` at another file |
+    | The joint line, word for word from `data/architecture.yaml`, sits on every region piece but the member badge | `build.py` `footer_line()` | Decision 76. On a 3 in badge it would fall under 6 pt | Call it in `member_badge()` |
+    | Backgrounds ship with empty text slots; `slots.json` and `build.py fill` set the text. No tagline (decision 46) | `build.py`, `slots.json` | A background works in any tool | Bake the samples |
+    | Every output is PNG | `build.py` | JPEG at quality 90 put 16,617 of 720,000 navy-type pixels under the floor (measured in U26); PNG puts none | Encode JPEG with a settle pass |
+    | QR codes come from `templates/qr.py`: byte mode, level M, navy on white, four-module quiet zone | `templates/qr.py` | No new dependency; zxing-cpp read 72 of 72 | Use a library |
+    | Both HTML pages are light only: `color-scheme: only light` in the root and both metas, navy on every text, underlined Bluebird `#0568A4` links, a navy focus outline and a navy tap highlight. The signature's table carries its own colors, since a mail client drops the head | `email_signature()`, `newsletter()` | Rendered audit run 47861535890 found 3 problems in the signature: tap highlight `#000000`, outline `#101010`, scheme `normal` (brand#127) | Restore main's snippet |
+    | Print inks come from `research/color/state.yaml`: navy PMS 2748 C, State Red 200 C, State Yellow 109 C. Garments are white, natural or sky | `kit.yaml` `print` | One source for figures; never black ink | Edit `print` |
+    | `--check` rebuilds in memory and diffs pixels, XMP, density and text. It runs in the cloud as script `templates` and passes a file when at most 0.1% of pixels move more than 8 levels | `.github/cloud-test.json` | A rasterizer drifts between machines | Delete the entry |
+
+    | Measured on the merge with main `fc12f58` | Result |
+    |---|---|
+    | `templates/build.py --check` | 64 files, 0 differ; the 4 channel-kit files are identical to main's |
+    | Pixels under navy (`Floor.under`, every PNG) | 0 in 61 |
+    | `check_ink.py --raster --dir dist/templates --block` | 0 findings |
+    | Signature and newsletter in a browser, dark scheme emulated; every computed color through `tools/render-audit/judge.py` | scheme "light only"; 0 findings |
+    | `--check` on a hosted runner, head `0db3c83` merged with main `493bc28` ([run 47868206172](https://github.com/Colorado-Startups/brand/actions/runs/47868206172)) | 64 files, 0 differ |
+
+    - Reverse: revert this decision's PR. Main's channel kit stays as main built it.
 
 103. **2026-12-07, Claude (unit U12b), under decision 4. The guide sets the colors the browser would draw itself, and clears the rendered audit.** Applies decisions 69 and 81 to browser defaults. Issue #126. Evidence: `docs/brand-update/units/U12b.md`.
 
