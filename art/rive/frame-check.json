@@ -1,0 +1,381 @@
+{
+ "crest-aerospace-ridge": {
+  "pass": true,
+  "project_sha256": "2474626ba6d79e1ec73594a5f2217c0c611e9b07554818113ce78f2e7c7291ce",
+  "scene": "crest-aerospace-ridge",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0511,
+    "frames": 120,
+    "motion_share_max": 0.0497,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 2e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0218,
+    "frames": 360,
+    "motion_share_max": 0.0011,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 2e-05
+   }
+  }
+ },
+ "crest-bioscience-basin": {
+  "pass": true,
+  "project_sha256": "a6f8c11ed97ed1f0a5832055e5c69246621a9b800812c1f11edd922e4a5d0126",
+  "scene": "crest-bioscience-basin",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0521,
+    "frames": 120,
+    "motion_share_max": 0.0468,
+    "pass": true,
+    "under_floor_patch_max": 2,
+    "under_floor_share_max": 8e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.022,
+    "frames": 360,
+    "motion_share_max": 0.0011,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 6e-05
+   }
+  }
+ },
+ "crest-fusion-canyon": {
+  "pass": true,
+  "project_sha256": "347d414e7046984aa7d477bc2c1a088c9d7760c403d9f528036d1f773790e474",
+  "scene": "crest-fusion-canyon",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.052,
+    "frames": 120,
+    "motion_share_max": 0.0463,
+    "pass": true,
+    "under_floor_patch_max": 2,
+    "under_floor_share_max": 6e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0223,
+    "frames": 360,
+    "motion_share_max": 0.0011,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 2,
+    "under_floor_share_max": 5e-05
+   }
+  }
+ },
+ "crest-master": {
+  "pass": true,
+  "project_sha256": "4fa434a6d0468d3779a8ec164c4e84b976e8bac0c28a92a9912128bba22ee567",
+  "scene": "crest-master",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0512,
+    "frames": 120,
+    "motion_share_max": 0.0425,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 2e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0227,
+    "frames": 360,
+    "motion_share_max": 0.0008,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 2e-05
+   }
+  }
+ },
+ "crest-outdoor-mesa": {
+  "pass": true,
+  "project_sha256": "fb46a6510c80f5c037af3e0125b5eeb8f6c9f6816158c77e09796d9234a560fd",
+  "scene": "crest-outdoor-mesa",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.05,
+    "frames": 120,
+    "motion_share_max": 0.0438,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 0.0
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0216,
+    "frames": 360,
+    "motion_share_max": 0.0009,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   }
+  }
+ },
+ "crest-photon-mountain": {
+  "pass": true,
+  "project_sha256": "80e21dc54c596be833b9bb989b1f79496888bde6483319bf83111f6b83a7d88c",
+  "scene": "crest-photon-mountain",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0508,
+    "frames": 120,
+    "motion_share_max": 0.0497,
+    "pass": true,
+    "under_floor_patch_max": 4,
+    "under_floor_share_max": 0.0001
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.022,
+    "frames": 360,
+    "motion_share_max": 0.001,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 2,
+    "under_floor_share_max": 7e-05
+   }
+  }
+ },
+ "crest-space-peak": {
+  "pass": true,
+  "project_sha256": "a2a72a3ddf891f2b95cd74521ddc623802c6bde5c10e47f30bf514ec669ac3f3",
+  "scene": "crest-space-peak",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0502,
+    "frames": 120,
+    "motion_share_max": 0.0456,
+    "pass": true,
+    "under_floor_patch_max": 2,
+    "under_floor_share_max": 3e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0223,
+    "frames": 360,
+    "motion_share_max": 0.0008,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 2,
+    "under_floor_share_max": 3e-05
+   }
+  }
+ },
+ "hero-golden": {
+  "pass": true,
+  "project_sha256": "9f0abbfb998aedd282492193657acb723483211140226edc7dfccd3ca6f4df32",
+  "scene": "hero-golden",
+  "states": {
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0064,
+    "frames": 360,
+    "motion_share_max": 0.0,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "uncovered_px_max": 10,
+    "under_floor_patch_max": 3,
+    "under_floor_share_max": 0.00031
+   },
+   "paused": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.001,
+    "frames": 90,
+    "motion_share_max": 0.0,
+    "pass": true,
+    "uncovered_px_max": 10,
+    "under_floor_patch_max": 3,
+    "under_floor_share_max": 0.00031
+   },
+   "pointer": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0309,
+    "frames": 108,
+    "motion_share_max": 0.192,
+    "pass": true,
+    "uncovered_px_max": 10,
+    "under_floor_patch_max": 3,
+    "under_floor_share_max": 0.00031
+   }
+  }
+ },
+ "keeper-communitas": {
+  "pass": true,
+  "project_sha256": "87623796b23a7342a81f1a41fe4bd356f60974f25c31b05276c0ad973e7ffb25",
+  "scene": "keeper-communitas",
+  "states": {
+   "celebrate": {
+    "edge_drift_max": 0.0125,
+    "flash_swing_max": 0.0869,
+    "frames": 150,
+    "motion_share_max": 0.0271,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "eyes follow": {
+    "edge_drift_max": 0.0021,
+    "flash_swing_max": 0.045,
+    "frames": 108,
+    "motion_share_max": 0.0277,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 0.0
+   },
+   "greet": {
+    "edge_drift_max": 0.0021,
+    "flash_swing_max": 0.0483,
+    "frames": 120,
+    "motion_share_max": 0.0086,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 0.0
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0157,
+    "frames": 360,
+    "motion_share_max": 0.0001,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 0.0
+   },
+   "think": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0329,
+    "frames": 300,
+    "motion_share_max": 0.0035,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 0.0
+   }
+  }
+ },
+ "keeper-publicus": {
+  "pass": true,
+  "project_sha256": "071d29f9c3151496027bb52df7efc1b6f88e587949287d1df44596b1a181c902",
+  "scene": "keeper-publicus",
+  "states": {
+   "celebrate": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0702,
+    "frames": 150,
+    "motion_share_max": 0.0552,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "eyes follow": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0292,
+    "frames": 108,
+    "motion_share_max": 0.0212,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "greet": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0309,
+    "frames": 120,
+    "motion_share_max": 0.0126,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0156,
+    "frames": 360,
+    "motion_share_max": 0.0004,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 0.0
+   },
+   "think": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0264,
+    "frames": 300,
+    "motion_share_max": 0.0044,
+    "pass": true,
+    "under_floor_patch_max": 2,
+    "under_floor_share_max": 2e-05
+   }
+  }
+ },
+ "keeper-resourcus": {
+  "pass": true,
+  "project_sha256": "3ffed0699b440c7302b0f378640e04e6454cde60c18de5bd27090b68f4175042",
+  "scene": "keeper-resourcus",
+  "states": {
+   "celebrate": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0587,
+    "frames": 150,
+    "motion_share_max": 0.0399,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "eyes follow": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0291,
+    "frames": 108,
+    "motion_share_max": 0.0332,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "greet": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0305,
+    "frames": 120,
+    "motion_share_max": 0.0083,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0215,
+    "frames": 360,
+    "motion_share_max": 0.001,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   },
+   "think": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0314,
+    "frames": 300,
+    "motion_share_max": 0.0078,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 1e-05
+   }
+  }
+ }
+}

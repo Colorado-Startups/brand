@@ -1,0 +1,2156 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:8" viewModelId="0:4" viewModelInstanceId="0:7" styleId="0:3" width="512" height="512" name="Crest Fusion Canyon" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:3"/>
+        <CustomPropertyGroup name="Provenance">
+            <CustomPropertyString propertyValue="AI-made: FIBO 2.0 art (Bria), cut into layers and animated in Rive (Colorado Startups brand, decision 117)" name="label"/>
+            <CustomPropertyString propertyValue="dist/crests/fusion-canyon-1024.png" name="source"/>
+        </CustomPropertyGroup>
+        <RootBone x="256" y="260" length="0" name="Lift" id="0:11">
+        <RootBone x="0" y="0" length="0" name="Core" id="0:12">
+            <RootBone x="-111" y="-50" rotation="3.1416" length="0" name="Wing L hover" id="0:13">
+                <Bone length="0" name="Wing L" id="0:14"/>
+            </RootBone>
+            <RootBone x="111" y="-50" length="0" name="Wing R hover" id="0:15">
+                <Bone length="0" name="Wing R" id="0:16"/>
+            </RootBone>
+        </RootBone>
+        </RootBone>
+        <Image x="256" y="256" scaleX="0.6667" scaleY="0.6667" assetId="0:19" name="Crest" id="0:17">
+            <Mesh triangleIndexBytes="AAEDAQIDAQQFAQUCBAYFBgcFBggJBgkHCAoJCgsJCgwNCg0LDA4NDg8NDhARDhEPEBIREhMREhQVEhUTFBYVFhcVFhgZFhkXGBoZGhsZGhwdGh0bHB4dHh8dHiAhHiEfICIhIiMhIiQlIiUjJCYlJiclJigpJiknKCopKispKiwtKi0rLC4tLi8tLjAxLjEvAwIyAzIzAgUyBTQyBQc1BTU0Bwk1CTY1CQs3CTc2Cw03DTg3DQ85DTk4DxE5ETo5ERM7ETs6ExU7FTw7FRc9FT08GRs+GT4/Gx0+HUA+HR9BHUFAHyFBIUJBISNDIUNCIyVDJURDJylGKUVGKStHKUdFKy1HLUhHLS9JLUlILzFJMUpJMzJMMktMMjRNMk1LNDVNNU5NNTZPNU9ONjdPN1BPNzhRN1FQODlROVJROTpTOVNSOjtTO1RTOzxVO1VUPD1VPVZVPT9XPVdWPz5XPlhXPkBZPllYQEFZQVpZQUJbQVtaQkNbQ1xbQ0RdQ11cREZdRl5dRkVfRl9eRUdfR2BfR0hhR2FgSElhSWJhSUpjSWNiTEtkTGRlS01kTWZkTU5nTWdmTk9nT2hnT1BpT2loUFFpUWppUVJrUWtqUlNrU2xrU1RtU21sVFVtVW5tVVZvVW9uVldvV3BvV1hxV3FwWFlxWXJxWVpzWXNyWltzW3RzW1x1W3V0XF11XXZ1XV53XXd2Xl93X3h3YGF6YXl6YWJ7YXt5YmN7Y3x7ZWR+ZH1+ZGZ/ZH99Zmd/Z4ABf2dogQFngQGAAWhpgQFpggGBAWlqgwFpgwGCAWprgwFrhAGDAWtshQFrhQGEAWxthQFthgGFAW1uhwFthwGGAW5vhwFviAGHAW9wiQFviQGIAXBxiQFxigGJAXFyiwFxiwGKAXJziwFzjAGLAXN0jQFzjQGMAXR1jQF1jgGNAXV2jwF1jwGOAXZ3jwF3kAGPAXd4kQF3kQGQAXh6kQF6kgGRAXp5kwF6kwGSAXl7kwF7lAGTAXt8lQF7lQGUAX59lgF+lgGXAX1/lgF/mAGWAX+AAZkBf5kBmAGAAYEBmQGBAZoBmQGBAYIBmwGBAZsBmgGCAYMBmwGDAZwBmwGDAYQBnQGDAZ0BnAGEAYUBnQGFAZ4BnQGFAYYBnwGFAZ8BngGGAYcBnwGHAaABnwGHAYgBoQGHAaEBoAGIAYkBoQGJAaIBoQGJAYoBowGJAaMBogGKAYsBowGLAaQBowGLAYwBpQGLAaUBpAGMAY0BpQGNAaYBpQGNAY4BpwGNAacBpgGOAY8BpwGPAagBpwGPAZABqQGPAakBqAGQAZEBqQGRAaoBqQGRAZIBqwGRAasBqgGSAZMBqwGTAawBqwGTAZQBrQGTAa0BrAGUAZUBrQGVAa4BrQGXAZYBsAGWAa8BsAGWAZgBsQGWAbEBrwGYAZkBsQGZAbIBsQGZAZoBswGZAbMBsgGaAZsBswGbAbQBswGbAZwBtQGbAbUBtAGcAZ0BtQGdAbYBtQGdAZ4BtwGdAbcBtgGeAZ8BtwGfAbgBtwGfAaABuQGfAbkBuAGgAaEBuQGhAboBuQGhAaIBuwGhAbsBugGiAaMBuwGjAbwBuwGjAaQBvQGjAb0BvAGkAaUBvQGlAb4BvQGlAaYBvwGlAb8BvgGmAacBvwGnAcABvwGnAagBwQGnAcEBwAGoAakBwQGpAcIBwQGpAaoBwwGpAcMBwgGqAasBwwGrAcQBwwGrAawBxQGrAcUBxAGsAa0BxQGtAcYBxQGtAa4BxwGtAccBxgGwAa8ByAGwAcgByQGvAbEByAGxAcoByAGxAbIBywGxAcsBygGyAbMBywGzAcwBywGzAbQBzQGzAc0BzAG0AbUBzQG1Ac4BzQG1AbYBzwG1Ac8BzgG2AbcBzwG3AdABzwG3AbgB0QG3AdEB0AG4AbkB0QG5AdIB0QG5AboB0wG5AdMB0gG6AbsB0wG7AdQB0wG7AbwB1QG7AdUB1AG8Ab0B1QG9AdYB1QG9Ab4B1wG9AdcB1gG+Ab8B1wG/AdgB1wG/AcAB2QG/AdkB2AHAAcEB2QHBAdoB2QHBAcIB2wHBAdsB2gHCAcMB2wHDAdwB2wHDAcQB3QHDAd0B3AHEAcUB3QHFAd4B3QHFAcYB3wHFAd8B3gHGAccB3wHHAeAB3wHJAcgB4gHIAeEB4gHIAcoB4wHIAeMB4QHKAcsB4wHLAeQB4wHLAcwB5QHLAeUB5AHMAc0B5QHNAeYB5QHNAc4B5wHNAecB5gHOAc8B5wHPAegB5wHPAdAB6QHPAekB6AHQAdEB6QHRAeoB6QHRAdIB6wHRAesB6gHSAdMB6wHTAewB6wHTAdQB7QHTAe0B7AHUAdUB7QHVAe4B7QHVAdYB7wHVAe8B7gHWAdcB7wHXAfAB7wHXAdgB8QHXAfEB8AHYAdkB8QHZAfIB8QHZAdoB8wHZAfMB8gHaAdsB8wHbAfQB8wHbAdwB9QHbAfUB9AHcAd0B9QHdAfYB9QHdAd4B9wHdAfcB9gHeAd8B9wHfAfgB9wHfAeAB+QHfAfkB+AHiAeEB+gHiAfoB+wHhAeMB+gHjAfwB+gHjAeQB/QHjAf0B/AHkAeUB/QHlAf4B/QHlAeYB/wHlAf8B/gHmAecB/wHnAYAC/wHnAegBgQLnAYECgALoAekBgQLpAYICgQLpAeoBgwLpAYMCggLqAesBgwLrAYQCgwLrAewBhQLrAYUChALsAe0BhQLtAYYChQLtAe4BhwLtAYcChgLuAe8BhwLvAYgChwLvAfABiQLvAYkCiALwAfEBiQLxAYoCiQLxAfIBiwLxAYsCigLyAfMBiwLzAYwCiwLzAfQBjQLzAY0CjAL0AfUBjQL1AY4CjQL1AfYBjwL1AY8CjgL2AfcBjwL3AZACjwL3AfgBkQL3AZECkAL4AfkBkQL5AZICkQL7AfoBlAL6AZMClAL6AfwBlQL6AZUCkwL8Af0BlQL9AZYClQL9Af4BlwL9AZcClgL+Af8BlwL/AZgClwL/AYACmQL/AZkCmAKAAoECmQKBApoCmQKBAoICmwKBApsCmgKCAoMCmwKDApwCmwKDAoQCnQKDAp0CnAKEAoUCnQKFAp4CnQKFAoYCnwKFAp8CngKGAocCnwKHAqACnwKHAogCoQKHAqECoAKIAokCoQKJAqICoQKJAooCowKJAqMCogKKAosCowKLAqQCowKLAowCpQKLAqUCpAKMAo0CpQKNAqYCpQKNAo4CpwKNAqcCpgKOAo8CpwKPAqgCpwKPApACqQKPAqkCqAKQApECqQKRAqoCqQKRApICqwKRAqsCqgKUApMCrAKUAqwCrQKTApUCrAKVAq4CrAKVApYCrwKVAq8CrgKWApcCrwKXArACrwKXApgCsQKXArECsAKYApkCsQKZArICsQKZApoCswKZArMCsgKaApsCswKbArQCswKbApwCtQKbArUCtAKcAp0CtQKdArYCtQKdAp4CtwKdArcCtgKeAp8CtwKfArgCtwKfAqACuQKfArkCuAKgAqECuQKhAroCuQKhAqICuwKhArsCugKiAqMCuwKjArwCuwKjAqQCvQKjAr0CvAKkAqUCvQKlAr4CvQKlAqYCvwKlAr8CvgKmAqcCvwKnAsACvwKnAqgCwQKnAsECwAKoAqkCwQKpAsICwQKpAqoCwwKpAsMCwgKqAqsCwwKrAsQCwwKtAqwCxgKsAsUCxgKsAq4CxwKsAscCxQKuAq8CxwKvAsgCxwKvArACyQKvAskCyAKwArECyQKxAsoCyQKxArICywKxAssCygKyArMCywKzAswCywKzArQCzQKzAs0CzAK0ArUCzQK1As4CzQK1ArYCzwK1As8CzgK2ArcCzwK3AtACzwK3ArgC0QK3AtEC0AK4ArkC0QK5AtIC0QK5AroC0wK5AtMC0gK6ArsC0wK7AtQC0wK7ArwC1QK7AtUC1AK8Ar0C1QK9AtYC1QK9Ar4C1wK9AtcC1gK+Ar8C1wK/AtgC1wK/AsAC2QK/AtkC2ALAAsEC2QLBAtoC2QLBAsIC2wLBAtsC2gLCAsMC2wLDAtwC2wLDAsQC3QLDAt0C3ALGAsUC3gLGAt4C3wLHAsgC4ALHAuAC4QLIAskC4ALJAuIC4ALJAsoC4wLJAuMC4gLKAssC4wLLAuQC4wLLAswC5QLLAuUC5ALMAs0C5QLNAuYC5QLNAs4C5wLNAucC5gLOAs8C5wLPAugC5wLPAtAC6QLPAukC6ALQAtEC6QLRAuoC6QLRAtIC6wLRAusC6gLSAtMC6wLTAuwC6wLTAtQC7QLTAu0C7ALUAtUC7QLVAu4C7QLVAtYC7wLVAu8C7gLWAtcC7wLXAvAC7wLXAtgC8QLXAvEC8ALYAtkC8QLZAvIC8QLZAtoC8wLZAvMC8gLaAtsC8wLbAvQC8wLbAtwC9QLbAvUC9ALcAt0C9QLdAvYC9QLfAt4C+ALeAvcC+ALeAuEC+QLeAvkC9wLhAuAC+QLgAvoC+QLgAuIC+wLgAvsC+gLiAuMC+wLjAvwC+wLjAuQC/QLjAv0C/ALkAuUC/QLlAv4C/QLlAuYC/wLlAv8C/gLmAucC/wLnAoAD/wLnAugCgQPnAoEDgAPoAukCgQPpAoIDgQPpAuoCgwPpAoMDggPqAusCgwPrAoQDgwPrAuwChQPrAoUDhAPsAu0ChQPtAoYDhQPtAu4ChwPtAocDhgPuAu8ChwPvAogDhwPvAvACiQPvAokDiAPwAvECiQPxAooDiQPxAvICiwPxAosDigPyAvMCiwPzAowDiwPzAvQCjQPzAo0DjAP0AvUCjQP1Ao4DjQP1AvYCjwP1Ao8DjgP4AvcCkAP4ApADkQP3AvkCkAP5ApIDkAP5AvoCkwP5ApMDkgP6AvsCkwP7ApQDkwP7AvwClQP7ApUDlAP8Av0ClQP9ApYDlQP9Av4ClwP9ApcDlgP+Av8ClwP/ApgDlwP/AoADmQP/ApkDmAOAA4EDmQOBA5oDmQOBA4IDmwOBA5sDmgOCA4MDmwODA5wDmwODA4QDnQODA50DnAOEA4UDnQOFA54DnQOFA4YDnwOFA58DngOGA4cDnwOHA6ADnwOHA4gDoQOHA6EDoAOIA4kDoQOJA6IDoQOJA4oDowOJA6MDogOKA4sDowOLA6QDowOLA4wDpQOLA6UDpAOMA40DpQONA6YDpQONA44DpwONA6cDpgOOA48DpwOPA6gDpwORA5ADqgOQA6kDqgOQA5IDqwOQA6sDqQOSA5MDqwOTA6wDqwOTA5QDrQOTA60DrAOUA5UDrQOVA64DrQOVA5YDrwOVA68DrgOWA5cDrwOXA7ADrwOXA5gDsQOXA7EDsAOYA5kDsQOZA7IDsQOZA5oDswOZA7MDsgOaA5sDswObA7QDswObA5wDtQObA7UDtAOcA50DtQOdA7YDtQOdA54DtwOdA7cDtgOeA58DtwOfA7gDtwOfA6ADuQOfA7kDuAOgA6EDuQOhA7oDuQOhA6IDuwOhA7sDugOiA6MDuwOjA7wDuwOjA6QDvQOjA70DvAOlA6YDvgOlA74DvwOmA6cDvgOnA8ADvgOnA6gDwQOnA8EDwAOqA6kDwgOqA8IDwwOpA6sDwgOrA8QDwgOrA6wDxQOrA8UDxAOsA60DxQOtA8YDxQOtA64DxwOtA8cDxgOuA68DxwOvA8gDxwOvA7ADyQOvA8kDyAOwA7EDyQOxA8oDyQOxA7IDywOxA8sDygOyA7MDywOzA8wDywOzA7QDzQOzA80DzAO0A7UDzQO1A84DzQO1A7YDzwO1A88DzgO2A7cDzwO3A9ADzwO3A7gD0QO3A9ED0AO4A7kD0QO5A9ID0QO5A7oD0wO5A9MD0gO6A7sD0wO7A9QD0wO7A7wD1QO7A9UD1AO8A70D1QO9A9YD1QO/A74D2AO+A9cD2AO+A8AD2QO+A9kD1wPAA8ED2QPBA9oD2QPDA8ID3APCA9sD3APCA8QD3QPCA90D2wPEA8UD3QPFA94D3QPFA8YD3wPFA98D3gPGA8cD3wPHA+AD3wPHA8gD4QPHA+ED4APIA8kD4QPJA+ID4QPJA8oD4wPJA+MD4gPKA8sD4wPLA+QD4wPLA8wD5QPLA+UD5APMA80D5QPNA+YD5QPNA84D5wPNA+cD5gPOA88D5wPPA+gD5wPPA9AD6QPPA+kD6APQA9ED6QPRA+oD6QPRA9ID6wPRA+sD6gPSA9MD6wPTA+wD6wPTA9QD7QPTA+0D7APUA9UD7QPVA+4D7QPVA9YD7wPVA+8D7gPZA9oD8APZA/AD8QPcA9sD8gPcA/ID8wPbA90D8gPdA/QD8gPdA94D9QPdA/UD9APeA98D9QPfA/YD9QPfA+AD9wPfA/cD9gPgA+ED9wPhA/gD9wPhA+ID+QPhA/kD+APiA+MD+QPjA/oD+QPjA+QD+wPjA/sD+gPkA+UD+wPlA/wD+wPlA+YD/QPlA/0D/APmA+cD/QPnA/4D/QPnA+gD/wPnA/8D/gPoA+kD/wPpA4AE/wPpA+oDgQTpA4EEgATqA+sDgQTrA4IEgQTrA+wDgwTrA4MEggTsA+0DgwTtA4QEgwTtA+4DhQTtA4UEhATuA+8DhQTvA4YEhQTvA4cEiATvA4gEhgTxA/ADigTwA4kEigTzA/IDjATyA4sEjATyA/QDjQTyA40EiwT1A/YDjgT1A44EjwT2A/cDjgT3A5AEjgT3A/gDkQT3A5EEkAT5A/oDkgT5A5IEkwT7A/wDlAT7A5QElQT8A/0DlAT9A5YElAT9A/4DlwT9A5cElgT+A/8DlwT/A5gElwT/A4AEmQT/A5kEmASABIEEmQSBBJoEmQSBBIIEmwSBBJsEmgSCBIMEmwSDBJwEmwSDBIQEnQSDBJ0EnASEBIUEnQSFBJ4EnQSFBIYEnwSFBJ8EngSGBIgEnwSIBKAEnwSIBKEEogSIBKIEoAShBIoEogSKBKMEogSKBIkEpASKBKQEowSMBIsEpQSMBKUEpgSLBI0EpQSNBKcEpQSNBI8EqASNBKgEpwSPBI4EqASOBKkEqASOBJAEqgSOBKoEqQSQBJEEqgSRBKsEqgSTBJIErQSSBKwErQSSBJUErgSSBK4ErASUBJYErwSUBK8EsASWBJcErwSXBLEErwSXBJgEsgSXBLIEsQSYBJkEsgSZBLMEsgSZBJoEtASZBLQEswSaBJsEtASbBLUEtASbBJwEtgSbBLYEtQScBJ0EtgSdBLcEtgSdBJ4EuASdBLgEtwSeBJ8EuASfBLkEuASgBKIEuwSiBLoEuwSiBKMEvASiBLwEugSjBKQEvASkBL0EvASmBKUEvwSlBL4EvwSlBKcEwASlBMAEvgSnBKgEwASoBMEEwASoBKkEwgSoBMIEwQSpBKoEwgSqBMMEwgStBKwExAStBMQExQSwBK8ExwSvBMYExwSxBLIEyQSyBMgEyQSyBLMEygSyBMoEyASzBLQEygS0BMsEygS0BLUEzAS0BMwEywS1BLYEzAS2BM0EzAS2BLcEzgS2BM4EzQS3BLgEzgS4BM8EzgS4BLkE0AS4BNAEzwS7BLoE0QS7BNEE0gS8BL0E0wS8BNME1AS/BL4E1QS/BNUE1gS+BMAE1QTABNcE1QTABMEE2ATABNgE1wTBBMIE2ATCBNkE2ATCBMME2gTCBNoE2QTDBNsE2gTbBNwE2gTbBMUE3QTbBN0E3ATFBMQE3QTEBN4E3QTEBN8E4ATEBOAE3gTfBMcE4ATHBOEE4ATHBMYE4gTHBOIE4QTGBMkE4gTJBOME4gTJBMgE5ATJBOQE4wTIBMoE5ATKBOUE5ATKBMsE5gTKBOYE5QTLBMwE5gTMBOcE5gTMBM0E6ATMBOgE5wTNBM4E6ATOBOkE6ATOBM8E6gTOBOoE6QTPBNAE6gTQBOsE6gTQBNIE7ATQBOwE6wTSBNEE7ATRBO0E7ATRBNQE7gTRBO4E7QTUBNME7gTTBO8E7gQ=" name="Mesh" id="0:18">
+                <MeshVertex x="-384" y="-384" u="0" v="0">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-384" u="0.0417" v="0">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-352" u="0.0417" v="0.0417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-352" u="0" v="0.0417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-384" u="0.0833" v="0">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-352" u="0.0833" v="0.0417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-384" u="0.125" v="0">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-352" u="0.125" v="0.0417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-384" u="0.1667" v="0">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-352" u="0.1667" v="0.0417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-384" u="0.2083" v="0">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-352" u="0.2083" v="0.0417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-384" u="0.25" v="0">
+                    <Weight values="10455" indices="513"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-352" u="0.25" v="0.0417">
+                    <Weight values="14535" indices="513"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-384" u="0.2917" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-352" u="0.2917" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-384" u="0.3333" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-352" u="0.3333" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-384" u="0.375" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-352" u="0.375" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-384" u="0.4167" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-352" u="0.4167" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-384" u="0.4583" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-352" u="0.4583" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-384" u="0.5" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-352" u="0.5" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-384" u="0.5417" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-352" u="0.5417" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-384" u="0.5833" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-352" u="0.5833" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-384" u="0.625" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-352" u="0.625" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-384" u="0.6667" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-352" u="0.6667" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-384" u="0.7083" v="0">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-352" u="0.7083" v="0.0417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-384" u="0.75" v="0">
+                    <Weight values="10455" indices="769"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-352" u="0.75" v="0.0417">
+                    <Weight values="14535" indices="769"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-384" u="0.7917" v="0">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-352" u="0.7917" v="0.0417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-384" u="0.8333" v="0">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-352" u="0.8333" v="0.0417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-384" u="0.875" v="0">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-352" u="0.875" v="0.0417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-384" u="0.9167" v="0">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-352" u="0.9167" v="0.0417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-384" u="0.9583" v="0">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-352" u="0.9583" v="0.0417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-384" u="1" v="0">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-352" u="1" v="0.0417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-320" u="0.0417" v="0.0833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-320" u="0" v="0.0833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-320" u="0.0833" v="0.0833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-320" u="0.125" v="0.0833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-320" u="0.1667" v="0.0833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-320" u="0.2083" v="0.0833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-320" u="0.25" v="0.0833">
+                    <Weight values="19125" indices="513"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-320" u="0.2917" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-320" u="0.3333" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-320" u="0.375" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-320" u="0.4167" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-320" u="0.4583" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-320" u="0.5417" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-320" u="0.5" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-320" u="0.5833" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-320" u="0.625" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-320" u="0.6667" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-320" u="0.7083" v="0.0833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-320" u="0.75" v="0.0833">
+                    <Weight values="19125" indices="769"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-320" u="0.8333" v="0.0833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-320" u="0.7917" v="0.0833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-320" u="0.875" v="0.0833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-320" u="0.9167" v="0.0833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-320" u="0.9583" v="0.0833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-320" u="1" v="0.0833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-288" u="0.0417" v="0.125">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-288" u="0" v="0.125">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-288" u="0.0833" v="0.125">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-288" u="0.125" v="0.125">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-288" u="0.1667" v="0.125">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-288" u="0.2083" v="0.125">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-288" u="0.25" v="0.125">
+                    <Weight values="23970" indices="513"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-288" u="0.2917" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-288" u="0.3333" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-288" u="0.375" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-288" u="0.4167" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-288" u="0.4583" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-288" u="0.5" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-288" u="0.5417" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-288" u="0.5833" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-288" u="0.625" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-288" u="0.6667" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-288" u="0.7083" v="0.125">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-288" u="0.75" v="0.125">
+                    <Weight values="23970" indices="769"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-288" u="0.7917" v="0.125">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-288" u="0.8333" v="0.125">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-288" u="0.875" v="0.125">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-288" u="0.9167" v="0.125">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-288" u="0.9583" v="0.125">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-288" u="1" v="0.125">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-256" u="0.0417" v="0.1667">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-256" u="0" v="0.1667">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-256" u="0.0833" v="0.1667">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-256" u="0.125" v="0.1667">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-256" u="0.1667" v="0.1667">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-256" u="0.2083" v="0.1667">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-256" u="0.25" v="0.1667">
+                    <Weight values="29070" indices="513"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-256" u="0.2917" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-256" u="0.3333" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-256" u="0.375" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-256" u="0.4167" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-256" u="0.4583" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-256" u="0.5" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-256" u="0.5417" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-256" u="0.5833" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-256" u="0.625" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-256" u="0.6667" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-256" u="0.7083" v="0.1667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-256" u="0.75" v="0.1667">
+                    <Weight values="29070" indices="769"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-256" u="0.7917" v="0.1667">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-256" u="0.8333" v="0.1667">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-256" u="0.9167" v="0.1667">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-256" u="0.875" v="0.1667">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-256" u="0.9583" v="0.1667">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-256" u="1" v="0.1667">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-224" u="0.0417" v="0.2083">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-224" u="0" v="0.2083">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-224" u="0.0833" v="0.2083">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-224" u="0.125" v="0.2083">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-224" u="0.1667" v="0.2083">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-224" u="0.2083" v="0.2083">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-224" u="0.25" v="0.2083">
+                    <Weight values="31365" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-224" u="0.2917" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-224" u="0.3333" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-224" u="0.375" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-224" u="0.4167" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-224" u="0.4583" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-224" u="0.5" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-224" u="0.5417" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-224" u="0.5833" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-224" u="0.625" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-224" u="0.6667" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-224" u="0.7083" v="0.2083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-224" u="0.75" v="0.2083">
+                    <Weight values="31365" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-224" u="0.7917" v="0.2083">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-224" u="0.8333" v="0.2083">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-224" u="0.875" v="0.2083">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-224" u="0.9167" v="0.2083">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-224" u="0.9583" v="0.2083">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-224" u="1" v="0.2083">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-192" u="0.0417" v="0.25">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-192" u="0" v="0.25">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-192" u="0.0833" v="0.25">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-192" u="0.125" v="0.25">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-192" u="0.1667" v="0.25">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-192" u="0.2083" v="0.25">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-192" u="0.25" v="0.25">
+                    <Weight values="26265" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-192" u="0.2917" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-192" u="0.3333" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-192" u="0.375" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-192" u="0.4167" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-192" u="0.4583" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-192" u="0.5" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-192" u="0.5417" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-192" u="0.5833" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-192" u="0.625" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-192" u="0.6667" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-192" u="0.7083" v="0.25">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-192" u="0.75" v="0.25">
+                    <Weight values="26265" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-192" u="0.7917" v="0.25">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-192" u="0.8333" v="0.25">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-192" u="0.875" v="0.25">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-192" u="0.9167" v="0.25">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-192" u="0.9583" v="0.25">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-192" u="1" v="0.25">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-160" u="0.0417" v="0.2917">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-160" u="0" v="0.2917">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-160" u="0.0833" v="0.2917">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-160" u="0.125" v="0.2917">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-160" u="0.1667" v="0.2917">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-160" u="0.2083" v="0.2917">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-160" u="0.25" v="0.2917">
+                    <Weight values="21420" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-160" u="0.2917" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-160" u="0.3333" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-160" u="0.375" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-160" u="0.4167" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-160" u="0.4583" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-160" u="0.5" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-160" u="0.5417" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-160" u="0.5833" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-160" u="0.625" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-160" u="0.6667" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-160" u="0.7083" v="0.2917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-160" u="0.75" v="0.2917">
+                    <Weight values="21420" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-160" u="0.7917" v="0.2917">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-160" u="0.8333" v="0.2917">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-160" u="0.875" v="0.2917">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-160" u="0.9167" v="0.2917">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-160" u="0.9583" v="0.2917">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-160" u="1" v="0.2917">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-128" u="0.0417" v="0.3333">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-128" u="0" v="0.3333">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-128" u="0.0833" v="0.3333">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-128" u="0.125" v="0.3333">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-128" u="0.1667" v="0.3333">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-128" u="0.2083" v="0.3333">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-128" u="0.25" v="0.3333">
+                    <Weight values="16575" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-128" u="0.2917" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-128" u="0.3333" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-128" u="0.375" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-128" u="0.4167" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-128" u="0.4583" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-128" u="0.5" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-128" u="0.5417" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-128" u="0.5833" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-128" u="0.625" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-128" u="0.6667" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-128" u="0.7083" v="0.3333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-128" u="0.75" v="0.3333">
+                    <Weight values="16575" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-128" u="0.7917" v="0.3333">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-128" u="0.8333" v="0.3333">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-128" u="0.875" v="0.3333">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-128" u="0.9167" v="0.3333">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-128" u="0.9583" v="0.3333">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-128" u="1" v="0.3333">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-96" u="0.0417" v="0.375">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-96" u="0" v="0.375">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-96" u="0.0833" v="0.375">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-96" u="0.125" v="0.375">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-96" u="0.1667" v="0.375">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-96" u="0.2083" v="0.375">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-96" u="0.25" v="0.375">
+                    <Weight values="12240" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-96" u="0.2917" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-96" u="0.3333" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-96" u="0.375" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-96" u="0.4167" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-96" u="0.4583" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-96" u="0.5" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-96" u="0.5417" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-96" u="0.5833" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-96" u="0.625" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-96" u="0.6667" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-96" u="0.7083" v="0.375">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-96" u="0.75" v="0.375">
+                    <Weight values="12240" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-96" u="0.7917" v="0.375">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-96" u="0.8333" v="0.375">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-96" u="0.875" v="0.375">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-96" u="0.9167" v="0.375">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-96" u="0.9583" v="0.375">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-96" u="1" v="0.375">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-64" u="0.0417" v="0.4167">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-64" u="0" v="0.4167">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-64" u="0.0833" v="0.4167">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-64" u="0.125" v="0.4167">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-64" u="0.1667" v="0.4167">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-64" u="0.2083" v="0.4167">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-64" u="0.25" v="0.4167">
+                    <Weight values="8415" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-64" u="0.2917" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-64" u="0.3333" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-64" u="0.375" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-64" u="0.4167" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-64" u="0.4583" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-64" u="0.5" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-64" u="0.5417" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-64" u="0.5833" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-64" u="0.625" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-64" u="0.6667" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-64" u="0.7083" v="0.4167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-64" u="0.75" v="0.4167">
+                    <Weight values="8415" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-64" u="0.7917" v="0.4167">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-64" u="0.8333" v="0.4167">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-64" u="0.875" v="0.4167">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-64" u="0.9167" v="0.4167">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-64" u="0.9583" v="0.4167">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-64" u="1" v="0.4167">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="-32" u="0.0417" v="0.4583">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="-32" u="0" v="0.4583">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="-32" u="0.0833" v="0.4583">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="-32" u="0.125" v="0.4583">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="-32" u="0.1667" v="0.4583">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="-32" u="0.2083" v="0.4583">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="-32" u="0.25" v="0.4583">
+                    <Weight values="5100" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="-32" u="0.2917" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="-32" u="0.3333" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="-32" u="0.375" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="-32" u="0.4167" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="-32" u="0.4583" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="-32" u="0.5" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="-32" u="0.5417" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="-32" u="0.5833" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="-32" u="0.625" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="-32" u="0.6667" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="-32" u="0.7083" v="0.4583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="-32" u="0.75" v="0.4583">
+                    <Weight values="5100" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="-32" u="0.7917" v="0.4583">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="-32" u="0.8333" v="0.4583">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="-32" u="0.875" v="0.4583">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="-32" u="0.9167" v="0.4583">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="-32" u="0.9583" v="0.4583">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="-32" u="1" v="0.4583">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="0" u="0.0417" v="0.5">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="0" u="0" v="0.5">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="0" u="0.0833" v="0.5">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="0" u="0.125" v="0.5">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="0" u="0.1667" v="0.5">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="0" u="0.2083" v="0.5">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="0" u="0.25" v="0.5">
+                    <Weight values="2550" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="0" u="0.2917" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="0" u="0.3333" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="0" u="0.375" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="0" u="0.4167" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="0" u="0.4583" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="0" u="0.5" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="0" u="0.5417" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="0" u="0.5833" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="0" u="0.625" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="0" u="0.6667" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="0" u="0.7083" v="0.5">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="0" u="0.75" v="0.5">
+                    <Weight values="2550" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="0" u="0.7917" v="0.5">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="0" u="0.8333" v="0.5">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="0" u="0.875" v="0.5">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="0" u="0.9167" v="0.5">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="0" u="0.9583" v="0.5">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="0" u="1" v="0.5">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="32" u="0.0417" v="0.5417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="32" u="0" v="0.5417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="32" u="0.0833" v="0.5417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="32" u="0.125" v="0.5417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="32" u="0.1667" v="0.5417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="32" u="0.2083" v="0.5417">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="32" u="0.25" v="0.5417">
+                    <Weight values="1020" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="32" u="0.2917" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="32" u="0.3333" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="32" u="0.375" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="32" u="0.4167" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="32" u="0.4583" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="32" u="0.5" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="32" u="0.5417" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="32" u="0.5833" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="32" u="0.625" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="32" u="0.6667" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="32" u="0.7083" v="0.5417">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="32" u="0.75" v="0.5417">
+                    <Weight values="1020" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="32" u="0.7917" v="0.5417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="32" u="0.8333" v="0.5417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="32" u="0.875" v="0.5417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="32" u="0.9167" v="0.5417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="32" u="0.9583" v="0.5417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="32" u="1" v="0.5417">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="64" u="0.0417" v="0.5833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="64" u="0" v="0.5833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="64" u="0.125" v="0.5833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="64" u="0.0833" v="0.5833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="64" u="0.1667" v="0.5833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="64" u="0.2083" v="0.5833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="64" u="0.25" v="0.5833">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="64" u="0.2917" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="64" u="0.3333" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="64" u="0.375" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="64" u="0.4167" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="64" u="0.4583" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="64" u="0.5" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="64" u="0.5417" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="64" u="0.5833" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="64" u="0.625" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="64" u="0.6667" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="64" u="0.7083" v="0.5833">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="64" u="0.75" v="0.5833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="64" u="0.7917" v="0.5833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="64" u="0.8333" v="0.5833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="64" u="0.875" v="0.5833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="64" u="0.9167" v="0.5833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="64" u="0.9583" v="0.5833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="64" u="1" v="0.5833">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="96" u="0.0417" v="0.625">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="96" u="0" v="0.625">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="96" u="0.0833" v="0.625">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="96" u="0.125" v="0.625">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="96" u="0.1667" v="0.625">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="96" u="0.2083" v="0.625">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="96" u="0.25" v="0.625">
+                    <Weight values="255" indices="2"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="96" u="0.2917" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="96" u="0.3333" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="96" u="0.375" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="96" u="0.4167" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="96" u="0.4583" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="96" u="0.5" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="96" u="0.5417" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="96" u="0.5833" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="96" u="0.625" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="96" u="0.6667" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="96" u="0.7083" v="0.625">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="96" u="0.75" v="0.625">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="96" u="0.7917" v="0.625">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="96" u="0.8333" v="0.625">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="96" u="0.875" v="0.625">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="96" u="0.9167" v="0.625">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="96" u="0.9583" v="0.625">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="96" u="1" v="0.625">
+                    <Weight values="255" indices="3"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="128" u="0.0417" v="0.6667">
+                    <Weight values="21165" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="128" u="0" v="0.6667">
+                    <Weight values="21165" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="128" u="0.0833" v="0.6667">
+                    <Weight values="21165" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="128" u="0.125" v="0.6667">
+                    <Weight values="21165" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="128" u="0.1667" v="0.6667">
+                    <Weight values="21165" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="128" u="0.2083" v="0.6667">
+                    <Weight values="21165" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="128" u="0.25" v="0.6667">
+                    <Weight values="21165" indices="258"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="128" u="0.2917" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="128" u="0.3333" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="128" u="0.375" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="128" u="0.4167" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="128" u="0.4583" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="128" u="0.5" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="128" u="0.5417" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="128" u="0.5833" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="128" u="0.625" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="128" u="0.6667" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="128" u="0.7083" v="0.6667">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="128" u="0.75" v="0.6667">
+                    <Weight values="21165" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="128" u="0.7917" v="0.6667">
+                    <Weight values="21165" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="128" u="0.8333" v="0.6667">
+                    <Weight values="21165" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="128" u="0.875" v="0.6667">
+                    <Weight values="21165" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="128" u="0.9167" v="0.6667">
+                    <Weight values="21165" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="128" u="0.9583" v="0.6667">
+                    <Weight values="21165" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="128" u="1" v="0.6667">
+                    <Weight values="21165" indices="259"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="160" u="0.0417" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="160" u="0" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="160" u="0.0833" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="160" u="0.125" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="160" u="0.1667" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="160" u="0.2083" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="160" u="0.25" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="160" u="0.2917" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="160" u="0.3333" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="160" u="0.375" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="160" u="0.4167" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="160" u="0.4583" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="160" u="0.5" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="160" u="0.5417" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="160" u="0.5833" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="160" u="0.625" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="160" u="0.6667" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="160" u="0.7083" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="160" u="0.75" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="160" u="0.7917" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="160" u="0.8333" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="160" u="0.9167" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="160" u="0.875" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="160" u="0.9583" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="160" u="1" v="0.7083">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="192" u="0.0417" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="192" u="0" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="192" u="0.0833" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="192" u="0.125" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="192" u="0.1667" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="192" u="0.2083" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="192" u="0.25" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="192" u="0.2917" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="192" u="0.3333" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="192" u="0.375" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="192" u="0.4167" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="192" u="0.4583" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="192" u="0.5" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="192" u="0.5417" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="192" u="0.5833" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="192" u="0.625" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="192" u="0.6667" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="192" u="0.7083" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="192" u="0.75" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="192" u="0.7917" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="192" u="0.8333" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="192" u="0.9167" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="192" u="0.875" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="192" u="0.9583" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="192" u="1" v="0.75">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="224" u="0.0417" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="224" u="0" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="224" u="0.0833" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="224" u="0.125" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="224" u="0.1667" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="224" u="0.2083" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="224" u="0.25" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="224" u="0.2917" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="224" u="0.3333" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="224" u="0.375" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="224" u="0.4167" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="224" u="0.4583" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="224" u="0.5" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="224" u="0.5417" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="224" u="0.5833" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="224" u="0.625" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="224" u="0.6667" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="224" u="0.7083" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="224" u="0.75" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="224" u="0.7917" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="224" u="0.8333" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="224" u="1" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="224" u="0.9583" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="256" u="0.0417" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="256" u="0" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="256" u="0.0833" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="256" u="0.125" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="256" u="0.1667" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="256" u="0.2083" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="256" u="0.25" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="256" u="0.2917" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="256" u="0.3333" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="256" u="0.375" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="256" u="0.4167" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="256" u="0.4583" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="256" u="0.5" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="256" u="0.5417" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="256" u="0.5833" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="256" u="0.625" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="256" u="0.6667" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="256" u="0.7083" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="256" u="0.75" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="256" u="0.7917" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="256" u="0.8333" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="224" u="0.875" v="0.7917">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="256" u="0.875" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="256" u="1" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="256" u="0.9583" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="288" u="0.0417" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="288" u="0" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="288" u="0.0833" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="288" u="0.1667" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="288" u="0.125" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="288" u="0.2083" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="288" u="0.25" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="288" u="0.3333" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="288" u="0.2917" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="288" u="0.4167" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="288" u="0.375" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="288" u="0.4583" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="288" u="0.5" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="288" u="0.5417" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="288" u="0.5833" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="288" u="0.625" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="288" u="0.6667" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="288" u="0.7083" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="288" u="0.75" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="288" u="0.7917" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="288" u="0.8333" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="288" u="0.875" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="256" u="0.9167" v="0.8333">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="288" u="0.9167" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="288" u="0.9583" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="288" u="1" v="0.875">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="320" u="0.0417" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="320" u="0" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="320" u="0.0833" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="320" u="0.125" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="320" u="0.1667" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="320" u="0.2083" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="320" u="0.25" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="320" u="0.3333" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="320" u="0.2917" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="320" u="0.375" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="320" u="0.4583" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="320" u="0.4167" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="320" u="0.5" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="320" u="0.5417" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="320" u="0.5833" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="320" u="0.625" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="320" u="0.6667" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="320" u="0.7083" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="320" u="0.75" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="320" u="0.7917" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="320" u="0.8333" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="320" u="0.9167" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="320" u="0.875" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="320" u="0.9583" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="320" u="1" v="0.9167">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="352" u="0.0417" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="352" u="0" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="352" u="0.0833" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="352" u="0.125" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="352" u="0.1667" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="352" u="0.2083" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="352" u="0.3333" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="352" u="0.2917" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="352" u="0.4583" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="352" u="0.4167" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="352" u="0.5417" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="352" u="0.5" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="352" u="0.5833" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="352" u="0.625" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="352" u="0.6667" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="352" u="0.7083" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="352" u="0.75" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="352" u="0.7917" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="352" u="0.8333" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="352" u="0.9167" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="352" u="0.875" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="352" u="1" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="352" u="0.9583" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-352" y="384" u="0.0417" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-384" y="384" u="0" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-320" y="384" u="0.0833" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-288" y="384" u="0.125" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-256" y="384" u="0.1667" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-224" y="384" u="0.2083" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="352" u="0.25" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-192" y="384" u="0.25" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-160" y="384" u="0.2917" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-128" y="384" u="0.3333" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="352" u="0.375" v="0.9583">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-96" y="384" u="0.375" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-64" y="384" u="0.4167" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="-32" y="384" u="0.4583" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="0" y="384" u="0.5" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="32" y="384" u="0.5417" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="64" y="384" u="0.5833" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="96" y="384" u="0.625" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="128" y="384" u="0.6667" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="160" y="384" u="0.7083" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="192" y="384" u="0.75" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="224" y="384" u="0.7917" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="256" y="384" u="0.8333" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="288" y="384" u="0.875" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="320" y="384" u="0.9167" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="352" y="384" u="0.9583" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <MeshVertex x="384" y="384" u="1" v="1">
+                    <Weight values="255" indices="1"/>
+                </MeshVertex>
+                <Skin xx="0.6667" yy="0.6667" tx="256" ty="256" name="Skin">
+                    <Tendon boneId="0:12" tx="256" ty="260" name="Core"/>
+                    <Tendon boneId="0:14" xx="-1" yy="-1" tx="145" ty="210" name="Wing L"/>
+                    <Tendon boneId="0:16" tx="367" ty="210" name="Wing R"/>
+                </Skin>
+            </Mesh>
+        </Image>
+        <Shape x="256" y="248" name="Hit area" id="0:20">
+            <Rectangle width="490" height="370" originX="0.5" originY="0.5" name="Path"/>
+            <Fill name="Fill"><SolidColor colorValue="00FFFFFF" name="Clear"/></Fill>
+        </Shape>
+        <StateMachine name="Crest" id="0:8">
+            <StateMachineLayer name="Idle" id="0:9">
+                <AnyState x="160" y="-120">
+                    <StateTransition stateToId="0:24">
+                        <TransitionViewModelCondition>
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyTrigger>
+                                    <DataBindContext sourcePathIds="0:4-0:6" propertyKey="686"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator value="0"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnyState>
+                <ExitState x="480" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:24"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:21" reset="true" id="0:24"/>
+            </StateMachineLayer>
+            <StateMachineLayer name="Hover" id="0:10">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="480" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:25"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:22" id="0:25">
+                    <StateTransition stateToId="0:26" duration="260" interpolationType="cubic" enableEarlyExit="true">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:5" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="320" y="0" animationId="0:23" id="0:26">
+                    <StateTransition stateToId="0:25" duration="320" interpolationType="cubic" enableEarlyExit="true">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:4-0:5" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+            <StateMachineListenerSingle targetId="0:20" listenerTypeValue="enter" name="Pointer in" id="0:27">
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="true">
+                        <DataBindContext sourcePathIds="0:4-0:5" propertyKey="634" direction="true"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+            <StateMachineListenerSingle targetId="0:20" listenerTypeValue="exit" name="Pointer out" id="0:28">
+                <ListenerViewModelChange>
+                    <BindablePropertyBoolean propertyValue="false">
+                        <DataBindContext sourcePathIds="0:4-0:5" propertyKey="634" direction="true"/>
+                    </BindablePropertyBoolean>
+                </ListenerViewModelChange>
+            </StateMachineListenerSingle>
+        </StateMachine>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="240" name="Idle" id="0:21">
+            <KeyedObject objectId="0:12">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="-2" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="180" value="-2" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:14">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="1.035" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="180" value="1.035" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="0.022" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="180" value="0.022" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="1.035" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="180" value="1.035" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="-0.022" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="120" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="180" value="-0.022" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble frame="240" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Hover off" id="0:22">
+            <KeyedObject objectId="0:11">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="260" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:13">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="3.1416" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:15">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Hover on" id="0:23">
+            <KeyedObject objectId="0:11">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1.015" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="1.015" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="257" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:13">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="3.2116" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:15">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="-0.07" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+    <ImageAsset file="crest.webp" name="crest" id="0:19"/>
+    <ViewModel defaultInstanceId="0:7" name="Crest" id="0:4">
+        <ViewModelPropertyBoolean name="hover" id="0:5"/>
+        <ViewModelPropertyTrigger name="replay" id="0:6"/>
+        <ViewModelInstance exports="true" name="Default" id="0:7">
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:5"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:6"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>
