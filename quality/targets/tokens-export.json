@@ -1,0 +1,53 @@
+[
+  {
+    "id": "tokens-export.tailwind_colors_failed",
+    "tab": "tokens-export",
+    "kind": "quality",
+    "group": "Exports",
+    "label": "Export colors that do not compile",
+    "means": "Colors in the Tailwind 3 and 4 exports that fail to compile into a utility class.",
+    "unit": "colors",
+    "goal": 0,
+    "near": 3,
+    "direction": "lower",
+    "goal_source": "Decision 95 (decisions.md, 2026-11-28): every color in both Tailwind exports compiles, so the rule's own number is zero. Near, 3, is a brand goal: a list one unit can clear",
+    "source": "Not measured here. The compile runs in the cloud: gh workflow run cloud-test.yml -f script=tailwind-exports, which installs Tailwind 3 and 4 from npm. A state read at the last run",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-07"
+  },
+  {
+    "id": "tokens-export.build_seconds",
+    "tab": "tokens-export",
+    "kind": "speed",
+    "group": "Exports",
+    "label": "Export build time",
+    "means": "Seconds tools/build_exports.py takes to build the Tailwind, Figma and Quality page files.",
+    "unit": "s",
+    "goal": 1,
+    "near": 10,
+    "direction": "lower",
+    "goal_source": "Nielsen Norman Group, Response Times: The 3 Important Limits (1993-01-01, read 2026-11-28): 1 s keeps a person's flow of thought, 10 s their attention",
+    "source": "Not measured here. The export build runs inside the token build that color.token_build_seconds already times; a second reading would count the same run twice. A state read now once split out",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-07"
+  },
+  {
+    "id": "tokens-export.quality_tokens_css_bytes",
+    "tab": "tokens-export",
+    "kind": "consumption",
+    "group": "Exports",
+    "label": "Quality page colors size",
+    "means": "Bytes of dist/quality-tokens.css, which the Quality page inlines before its own CSS.",
+    "unit": "bytes",
+    "goal": 14000,
+    "near": 28000,
+    "direction": "lower",
+    "goal_source": "web.dev, Extract critical CSS (no date shown, read 2026-11-28): keep above-the-fold content under 14 KB compressed, what the first round trip carries. The goal counts raw bytes, stricter than the compressed size; near is two round trips",
+    "source": "Not measured here. The collector reads no file yet; a size read now of dist/quality-tokens.css as checked out comes with the tab's first reading",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-07"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "ideal": "Every export color compiles, the exports build inside the token build's second, and the Quality page's colors stay small.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decision 95, the Tailwind, Figma and Quality page exports",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    },
+    {
+      "title": "web.dev: Extract critical CSS",
+      "url": "https://web.dev/articles/extract-critical-css",
+      "date": "2026-11-28"
+    }
+  ],
+  "quality": "Every color in the Tailwind 3 and 4 exports compiles into a utility class.",
+  "speed": "The exports build within the token build's one second.",
+  "consumption": "The Quality page's color file stays under 14,000 bytes before compression."
+}
