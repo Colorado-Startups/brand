@@ -171,7 +171,8 @@ details { margin: .8rem 0; } summary { cursor: pointer; color: var(--link); }
 .filled.glb > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
 .model { position: relative; margin: 0; }
 .model img, .model canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: .8rem; }
-.model canvas { position: absolute; top: 0; left: 0; opacity: 0; transition: opacity .3s; touch-action: pan-y; cursor: grab; }
+.model canvas { opacity: 0; transition: opacity .3s; touch-action: pan-y; cursor: grab; }
+.model img + canvas { position: absolute; top: 0; left: 0; } /* over its poster; with no poster it keeps its own place */
 .model.live canvas { opacity: 1; }
 .model figcaption { margin-top: .4rem; font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) { .model canvas { transition: none; } }
