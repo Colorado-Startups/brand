@@ -53,6 +53,7 @@
 {"file":"logo/wordmark-blue.png","bytes":25454,"sha256":"051838d9c2fc02b9fcd5dceacec2defe8270a261b0baa41a2352ee157cd56509"},
 {"file":"logo/wordmark-white.png","bytes":23846,"sha256":"461a228929f1fbb20d0196a348df10647c8f0441026104b717a19299706f79be"},
 {"file":"map-style.json","bytes":5031,"sha256":"be9686a80bed14d00361783380e563e9b6044b9672cc2d41f59cf71434e2cf23"},
+{"file":"photos/credits.json","bytes":196,"sha256":"1342a840481602e0f41a7633dc36f85d2481800adc8ae834ae6de64d144e838c"},
 {"file":"places/boulder.jpg","bytes":257792,"sha256":"8acfdcfc6b5375ba4d31aa23a1220cc9f4eda0015e714d5e251bd0abae2d7efb"},
 {"file":"places/denver.jpg","bytes":406285,"sha256":"870f52d136f8cb99118e80cd73d9878f14028409d2dff467472c3a462b784c3d"},
 {"file":"places/fortcollins.jpg","bytes":457115,"sha256":"b1462867ebd3fa3e36eb9cb7a5d376a02c005c23a8ae160fc3f4f76a184a131a"},

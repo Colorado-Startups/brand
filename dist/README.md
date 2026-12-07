@@ -144,6 +144,10 @@ Muted ambient loops for the website's region panels, LTX-2.5 image-to-video of a
 
 Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still (decision 62).
 
+## Photos (`photos/`, decision 104)
+
+Real photographs of Colorado, each credited in its metadata and in `photos/credits.json`; see `photos/README.md`. Empty until the owner approves the first download.
+
 ## Places (`places/`, 1440×720 JPEG)
 
 Each real Colorado landmark in welcoming daylight; Boulder and Golden lead the Solarpunk Frontier shift with Colorado first, technology second, and real-world strategy clarity on top (decisions 43 to 46, 100, and 101). Boulder and Golden (`1440×720`) are rendered in the architectural ink-and-wash Solarpunk Frontier style via `Gemini Image Generation (Google)` under contributor tooling (decision 101), and the remaining stills use FIBO 2.0, with no text on the image; the AI-made label and photo credit are in each file's IPTC metadata (decision 46).
