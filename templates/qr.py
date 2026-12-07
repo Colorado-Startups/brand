@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """templates/qr.py: a QR code encoder in the standard library, for the brand's QR style (plan section 6, "QR codes").
 
-  python3 templates/qr.py --self-test    known codewords and format bits, and every mask on a sample
+  python3 templates/qr.py --self-test    known codewords, format bits and one whole known matrix
 
 Byte mode, versions 1 to 10, error correction M (about 15% of codewords recoverable), the mask with the lowest
 penalty (ISO/IEC 18004 section 7.8.3). matrix(text) returns rows of booleans, True for a dark module, with no
 quiet zone; templates/build.py draws them in navy on white with the four-module quiet zone the standard requires.
 No dependency, so the build needs nothing beyond Pillow and PyYAML.
 """
+import hashlib
 import sys
 
 # Version: (total codewords, EC codewords per block, [(blocks, data codewords per block), ...]) at level M.
@@ -250,6 +251,12 @@ def self_test():
         m = matrix(text)
         if len(m) != 17 + 4 * version or any(len(row) != len(m) for row in m):
             errors.append(f"matrix size for {len(text)} bytes")
+    # One whole matrix, so data placement, interleaving and masking have a guard too (#170). The vector was checked
+    # outside this file on 2026-12-07: macOS CoreImage's CIQRCodeGenerator (level M) drew the same 29 by 29 modules,
+    # and its CIDetector read the text back as version 3, level M, mask 2.
+    rows = "\n".join("".join("1" if x else "0" for x in row) for row in matrix("https://coloradostartups.org"))
+    if hashlib.sha256(rows.encode()).hexdigest() != "f5a61db6a4683b592bd5dcc188e849c451d74f9a0c1db57a7d97c6378816de03":
+        errors.append("the whole matrix for https://coloradostartups.org")
     try:
         codewords("x" * 400)
         errors.append("400 bytes should not fit version 10-M")

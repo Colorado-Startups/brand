@@ -4,7 +4,8 @@
 // colors, web manifest colors and video posters. This file only collects. judge.py, beside it, judges every color
 // with tools/check_ink.py's own functions, so the navy floor keeps one definition (decision 79).
 //
-//   node audit.mjs                assemble the site as pages.yml does, audit every page, write out/
+//   node audit.mjs                build quality/dist/ and assemble the site as pages.yml does, audit every page,
+//                                 write out/
 //   node audit.mjs --site DIR     audit a site built elsewhere instead (a consumer repo's build)
 //   node audit.mjs --base PATH    the path the site is served under (default /brand/, as on GitHub Pages)
 //   node audit.mjs --block        exit 1 on any finding; the default is warn mode, exit 0
@@ -14,10 +15,12 @@
 // background, border, outline, fill, stroke, shadow, gradient and pseudo-element colors are read with light and
 // with dark preferred; then each focusable element focused, each button and tab clicked (at 1280 px), each dialog
 // and popover opened for its ::backdrop, the theme-color and manifest colors read, and each canvas's WebGL clear
-// color. out/colors.json holds every color with its selector, out/findings.json the judged findings, out/shots/
-// the full-page screenshots, in strips of at most 8000 px. When check_ink.py gains raster mode (unit U13), judge.py
-// runs it on the screenshots; until then it says "raster not checked". Requests to other hosts are refused and
-// listed, except the site's own public address, which is served from the build.
+// color. Each iframe's document, nested ones too, is walked light and dark, focused, and has its dialogs and canvases
+// read. out/colors.json holds every color with its selector, out/findings.json the judged findings, out/shots/ the
+// full-page screenshots, in strips of at most 8000 px. When check_ink.py gains raster mode (unit U13), judge.py runs
+// it on the screenshots; until then it says "raster not checked". Requests to other hosts are refused and listed,
+// except the site's own public address, which is served from the build. What stays out of reach is listed in
+// tools/README.md, "What the rendered audit does not cover".
 //
 // Exit: 0 ran (warn mode) or clean, 1 a finding under --block or a self-test failure, 2 usage, 3 could not check.
 // Cloud only (decision 16: no Playwright browsers on the Mac): gh workflow run cloud-test.yml --ref <branch>
@@ -62,9 +65,8 @@ function parseArgs(argv) {
 }
 
 // The site, built by the very commands pages.yml runs in its "Assemble the site" step, read from that file so the
-// two cannot drift. They run in a scratch folder whose entries link to the repo's, so nothing is written in the repo.
-// quality/dist/ is built by the Git Crafter pages action in pages.yml, which needs GitHub's API; when it is absent an
-// empty folder stands in and a note says so.
+// two cannot drift. They run in a scratch folder whose entries link to the repo's, so nothing is written in the repo
+// but quality/ (below).
 function assembleBlock() {
   const lines = fs.readFileSync(PAGES_YML, "utf8").split("\n");
   const indent = (l) => l.length - l.trimStart().length;
@@ -86,21 +88,106 @@ function assembleBlock() {
   return text;
 }
 
+// pages.yml's Git Crafter pages step: the action's repo and pinned commit, and its plain inputs (pages, config,
+// quality-config). An input set by an Actions expression, such as admin-read-token, is left out.
+const PAGES_ACTION = /^(\s*)-?\s*uses:\s*([\w.-]+\/[\w.-]+)\/actions\/pages@([0-9a-f]{40})\b/;
+
+function gitCrafterStep() {
+  const lines = fs.readFileSync(PAGES_YML, "utf8").split("\n");
+  const indent = (l) => l.length - l.trimStart().length;
+  const at = lines.findIndex((l) => PAGES_ACTION.test(l));
+  if (at < 0) throw new Infra(`${path.relative(ROOT, PAGES_YML)} has no Git Crafter pages step (uses: OWNER/REPO/actions/pages@SHA)`);
+  const [, lead, repo, sha] = lines[at].match(PAGES_ACTION);
+  const inputs = {};
+  let w = -1;
+  for (let k = at + 1; k < lines.length && (!lines[k].trim() || indent(lines[k]) > lead.length); k++) {
+    if (w < 0 && /^\s*with:\s*$/.test(lines[k])) w = indent(lines[k]);
+    else if (w >= 0 && indent(lines[k]) > w) {
+      const m = lines[k].match(/^\s*([\w-]+):\s*(.*?)\s*(?:#.*)?$/);
+      if (m && m[2] && !m[2].includes("${{")) inputs[m[1]] = m[2];
+    } else if (lines[k].trim()) w = -2;
+  }
+  return { repo, sha, inputs };
+}
+
+// quality/dist/, built as pages.yml builds it: the Git Crafter pages action in mode all, its own steps
+// (actions/pages/action.yml at the pinned commit) with the inputs pages.yml gives it, both read from pages.yml so they
+// cannot drift (#130). The action's code and packs go to a scratch folder. Its steps run in the repo, as in CI, and
+// write quality/data/, quality/dist/ and quality/process/data/; returns the ones that were not there before, for
+// main to remove. A hosted cloud-test run has no token, so the metrics that read GitHub's API read "could not check";
+// GH_TOKEN, when set, reaches the collectors as in CI. The pages still draw every panel the audit reads.
+function buildQuality(notes) {
+  const { repo, sha, inputs } = gitCrafterStep();
+  const want = new Set((inputs.pages || "process").split(/[\s,]+/).filter(Boolean));
+  const made = ["quality/data", "quality/dist", "quality/process/data"].filter((p) => !fs.existsSync(path.join(ROOT, p)));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "render-audit-gc-"));
+  const gc = path.join(tmp, "git-crafter");
+  const env = { ...process.env, CODE_OS_PACKS: path.join(tmp, "packs") };
+  const tail = (s) => (s || "").trim().split("\n").slice(-12).join("\n");
+  const run = (what, args, ok = [0]) => {
+    const r = spawnSync(args[0], args.slice(1), { cwd: ROOT, env, encoding: "utf8", maxBuffer: 256 << 20 });
+    console.log(`render-audit: quality: ${what}: exit ${r.status}`);
+    if (!ok.includes(r.status)) throw new Infra(`quality/dist/ not built: ${what} failed (exit ${r.status}):\n${tail(r.stderr)}\n${tail(r.stdout)}`);
+    return r;
+  };
+  const checkout = (what, slug, commit, dir) => {
+    run(`${what}: git init`, ["git", "init", "-q", dir]);
+    run(`${what}: fetch ${slug}@${commit}`, ["git", "-C", dir, "fetch", "-q", "--depth", "1", `https://github.com/${slug}`, commit]);
+    run(`${what}: checkout`, ["git", "-C", dir, "checkout", "-q", "--detach", "FETCH_HEAD"]);
+  };
+  try {
+    checkout("Git Crafter", repo, sha, gc);
+    run("install Git Crafter's packages", ["npm", "ci", "--prefix", gc, "--ignore-scripts", "--no-audit", "--no-fund", "--loglevel=error"]);
+    const qconfig = inputs["quality-config"] ? ["--config", inputs["quality-config"]] : [];
+    const fields = run("list the packs", ["node", path.join(gc, "quality", "pack-checkouts.mjs"), ...qconfig]).stdout.split("\0");
+    for (let i = 0; i + 2 < fields.length; i += 3) {
+      const [slug, commit, dir] = fields.slice(i, i + 3);
+      if (!/^[\w.-]+\/[\w.-]+$/.test(slug) || !/^[0-9a-f]{40}$/.test(commit)) throw new Infra(`quality/dist/ not built: pack ${slug}@${commit} is not owner/repo at a full SHA`);
+      checkout("pack", slug, commit, dir);
+    }
+    if (want.has("quality")) {
+      // Exit 3: the run is written, but a gate metric missed its goal. The action builds the page, then fails a pull request.
+      if (run("collect the Quality data", ["node", path.join(gc, "quality", "collect.mjs"), ...qconfig], [0, 3]).status === 3) {
+        notes.push("Git Crafter's quality collect: a gate metric missed its goal (pages.yml fails a pull request on it); the page is audited as built");
+      }
+      run("build the Quality page", ["node", path.join(gc, "quality", "build.mjs"), ...qconfig]);
+    }
+    if (want.has("process")) {
+      if (!inputs.config) throw new Infra("quality/dist/ not built: pages.yml's Git Crafter pages step builds the Process page with no config");
+      run("collect the Process data", ["node", path.join(gc, "tools", "collect_org.mjs"), "--config", inputs.config]);
+      run("build the Process page", ["node", path.join(gc, "pages", "build.mjs"), "--config", inputs.config]);
+    }
+  } catch (err) {
+    removeMade(made);
+    throw err;
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  console.log(`render-audit: quality/dist/ built by ${repo}/actions/pages@${sha.slice(0, 12)} (pages: ${[...want].join(" ")})`);
+  return made;
+}
+
+// Only the fixed folders buildQuality made, so nothing else in the repo can be reached.
+function removeMade(made) {
+  for (const p of made) fs.rmSync(path.join(ROOT, p), { recursive: true, force: true });
+}
+
 function assemble(notes) {
   const block = assembleBlock();
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), "render-audit-"));
-  for (const name of fs.readdirSync(ROOT)) {
-    if (![".git", "node_modules", "quality", "site"].includes(name)) fs.symlinkSync(path.join(ROOT, name), path.join(work, name));
+  const made = fs.existsSync(path.join(ROOT, "quality", "dist")) ? [] : buildQuality(notes);
+  try {
+    const work = fs.mkdtempSync(path.join(os.tmpdir(), "render-audit-"));
+    for (const name of fs.readdirSync(ROOT)) {
+      if (![".git", "node_modules", "site"].includes(name)) fs.symlinkSync(path.join(ROOT, name), path.join(work, name));
+    }
+    const run = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", block], { cwd: work, encoding: "utf8" });
+    if (run.status !== 0) throw new Infra(`pages.yml "${STEP}" failed (exit ${run.status}): ${(run.stderr || "").trim()}`);
+    console.log(`render-audit: site assembled by pages.yml "${STEP}":\n${block.replace(/^/gm, "  ")}`);
+    return { site: path.join(work, "site"), work, made };
+  } catch (err) {
+    removeMade(made);
+    throw err;
   }
-  if (fs.existsSync(path.join(ROOT, "quality", "dist"))) fs.symlinkSync(path.join(ROOT, "quality"), path.join(work, "quality"));
-  else {
-    fs.mkdirSync(path.join(work, "quality", "dist"), { recursive: true });
-    notes.push("quality/ pages not audited: the Git Crafter pages action in pages.yml builds quality/dist/, which this run does not have");
-  }
-  const run = spawnSync("bash", ["--noprofile", "--norc", "-eo", "pipefail", "-c", block], { cwd: work, encoding: "utf8" });
-  if (run.status !== 0) throw new Infra(`pages.yml "${STEP}" failed (exit ${run.status}): ${(run.stderr || "").trim()}`);
-  console.log(`render-audit: site assembled by pages.yml "${STEP}":\n${block.replace(/^/gm, "  ")}`);
-  return { site: path.join(work, "site"), work };
 }
 
 const TYPES = {
@@ -548,16 +635,34 @@ async function audit({ site, base, out, port, notes, pages, label }) {
         page.on("pageerror", (e) => rec.errors.push(`${width} px: ${e.message}`));
         page.on("response", (r) => r.status() >= 400 && r.url().startsWith(origin) && rec.missing.push(`${r.status()} ${r.url().slice(origin.length)}`));
         page.on("dialog", (d) => d.dismiss().catch(() => {}));
-        const pass = async (args) => {
+        // One pass in the page, or in a frame with that frame named in front of each selector.
+        const pass = async (args, frame = page.mainFrame(), label = "") => {
           try {
-            const res = await page.evaluate(inPage, { max: 0, ...args });
+            const res = await frame.evaluate(inPage, { max: 0, ...args });
+            if (label) for (const e of res.entries) [e.sel, e.group] = [`${label} ${e.sel}`, `${label} ${e.group}`];
             add(rel, res);
             return res;
           } catch (err) {
-            notes.push(`${rel}: ${args.mode} pass at ${width} px failed: ${err.message.split("\n")[0]}`);
+            notes.push(`${rel}: ${args.mode} pass${label ? ` in ${label}` : ""} at ${width} px failed: ${err.message.split("\n")[0]}`);
             if (page.url() !== url) await settle(page, url).catch(() => {});
             return null;
           }
+        };
+        // The frames pass (#98): every frame below the page, nested ones too, walked light and dark, focused, its
+        // dialogs opened and its canvases read, as the page is. Clicks stay in the page, so a frame never navigates it.
+        const frames = async () => {
+          const list = page.frames().filter((f) => f !== page.mainFrame());
+          for (const [i, f] of list.entries()) {
+            const label = `iframe#${i + 1}(${f.name() || f.url().replace(origin + base, "")}) >>>`;
+            await pass({ mode: "walk", where: `${width} light frame` }, f, label);
+            await page.emulateMedia({ colorScheme: "dark" });
+            await pass({ mode: "walk", where: `${width} dark frame` }, f, label);
+            await page.emulateMedia({ colorScheme: "light" });
+            await pass({ mode: "focus", where: `${width} focus frame`, max: MAX_FOCUS }, f, label);
+            await pass({ mode: "dialog", where: `${width} dialog frame` }, f, label);
+            await pass({ mode: "media", where: `${width} light frame` }, f, label);
+          }
+          return list.length;
         };
         try {
           await settle(page, url);
@@ -578,6 +683,8 @@ async function audit({ site, base, out, port, notes, pages, label }) {
           await pass({ mode: "dialog", where: `${width} dialog` });
           const m = await pass({ mode: "media", where: `${width} light` });
           if (m && width === WIDTHS[0]) media.push({ page: rel, ...m.extra });
+          const n = await frames();
+          if (n && width === WIDTHS[0]) console.log(`render-audit: ${rel}: ${n} frame(s) walked`);
         } catch (err) {
           notes.push(`${rel}: could not load at ${width} px: ${err.message.split("\n")[0]}`);
         }
@@ -640,6 +747,7 @@ const EXPECT = [
   ["theme-color", "meta", ["black"], "a black theme-color"],
   ["manifest background_color", "link", ["floor"], "a near-black manifest color"],
   ["color-scheme", "html", ["scheme"], "no color-scheme: only light"],
+  ["color", "p#inframe", ["black"], "browser-default text inside an iframe, read by the frames pass"],
 ];
 
 async function selfTest(opts) {
@@ -681,13 +789,14 @@ async function main(argv) {
     throw err;
   }
   let work = null;
+  let made = [];
   try {
     if (opts.selfTest) return await selfTest(opts);
     const notes = [];
     let site = opts.site;
     let label = site;
     if (!site) {
-      ({ site, work } = assemble(notes));
+      ({ site, work, made } = assemble(notes));
       label = `pages.yml "${STEP}"`;
     } else if (!fs.existsSync(site)) throw new Usage(`no such site folder: ${site}`);
     const pages = listPages(site);
@@ -709,6 +818,7 @@ async function main(argv) {
       for (const name of fs.readdirSync(work)) if (fs.lstatSync(path.join(work, name)).isSymbolicLink()) fs.unlinkSync(path.join(work, name));
       fs.rmSync(work, { recursive: true, force: true });
     }
+    removeMade(made);
   }
 }
 
