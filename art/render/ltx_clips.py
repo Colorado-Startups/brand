@@ -205,7 +205,7 @@ def render(clip, seed):
 
 def cinemagraph(clip, seed, strength=CINE_STRENGTH, pins=""):
     """One GPU call on our own Space: the distilled model with the Cinemagraph LoRA, camera still, only the named parts move.
-    pins: latent frames after the first where the Space pins the still again, such as "8,-1" (decision 118)."""
+    pins: latent frames after the first where the Space pins the still again, such as "8,-1" (decision 119)."""
     from gradio_client import Client, handle_file
     OUT.mkdir(parents=True, exist_ok=True)
     c, started = {**CLIPS, **CRESTS}[clip], datetime.datetime.now(datetime.timezone.utc)
@@ -312,7 +312,7 @@ def check(clip, seed):
 
 def frames(clip, seed, picks="0,60,96,120"):
     """A contact sheet of every 8th frame, picked frames at 960 px, and per-frame brightness and change (for flashes),
-    made on the clip Space. Every clip then gets the frame check, logged in runs.json beside its render (decision 118)."""
+    made on the clip Space. Every clip then gets the frame check, logged in runs.json beside its render (decision 119)."""
     from gradio_client import Client, handle_file
     grid, four, stats = Client(ENCODER).predict(handle_file(str(raw(clip, seed))), picks, api_name="/sheet")
     for got, name in ((grid, "sheet"), (four, "picks")):
@@ -379,7 +379,7 @@ if __name__ == "__main__":
     p.add_argument("--webm-crf", type=int, default=40)
     p.add_argument("--mp4-crf", type=int, default=28)
     p.add_argument("--strength", type=float, default=None, help=f"{CINE_STRENGTH}, or {CREST_STRENGTH} for a crest")
-    p.add_argument("--pins", default="", help='latent frames to pin the still at again, such as "8,-1" (decision 118)')
+    p.add_argument("--pins", default="", help='latent frames to pin the still at again, such as "8,-1" (decision 119)')
     p.add_argument("--approved", default="")
     p.add_argument("--spend", default="")
     a = p.parse_args()

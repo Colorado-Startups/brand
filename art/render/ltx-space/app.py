@@ -5,7 +5,7 @@ Follows Lightricks' own public Space `Lightricks/LTX-2.5` (two-stage distilled: 
 (`CINEMAGRAPH_MOTION`, strength 0.5 to 1.5, sweet spot 1.0 to 1.2 on its model card). The client sends the prompt, negative,
 size, frames, seed and LoRA strength, so the brand's values live in art/render/ltx_clips.py. Audio is not decoded.
 
-`pins` (decision 118): latent frames, after the first, where the still is pinned again with `LTX2ConditionPipeline`'s
+`pins` (decision 119): latent frames, after the first, where the still is pinned again with `LTX2ConditionPipeline`'s
 keyframe conditions, such as "8,-1" for the middle and the last of 121 frames' 16. The clip must come back to the still,
 so the camera cannot drift in. Empty keeps the image-to-video path that the crests use.
 """

@@ -1098,7 +1098,21 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Spend: 0 FIBO calls. Rive Cadet's flat seat; `--publish=local` spends no agent credits.
     - Not here: the LTX crest loops, which shipped in #204 (decision 93).
     - Reverse: revert this decision's PR.
-118. **2026-12-07, Paul and Claude (unit U25, the place clips), under decision 4, applying decisions 62, 84, 93 and 111. The place clips are rendered again from the new paintings. The frame check gates them, and the Space can pin the still. None ships yet.** Paul answered in the orchestrator chat on 2026-12-07, relayed by the orchestrator. The question was "Should U25 re-render the three place clips with 3 LTX calls at $0?" His words: "Yes, all three". The yes covers one call each for `space`, `fusion` and `photonics`, and a retry only when the frame check fails, with 6 calls in all. One render per clip (decision 111).
+
+118. **2026-12-07, Paul. Memberships that are a good deal stay: Meshy Pro and Rive Cadet run on after the work ships.** Paul, in the orchestrator chat: "Wait, don't cancel. Don't cancel subscriptions once the work ships." Then: "If it has membership and we get a good deal out of it, we keep it." Relayed by the orchestrator; recorded by Claude, who also logs the Meshy opt-out and the boards call.
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Meshy Pro and Rive Cadet stay on after the work ships. No one reminds Paul to cancel either | `art/LICENSES.md`, `art/direction/11-renders-and-runs.md`, `governance/owners/02-paul-s-queue.md` | Paul's words above. They override plan-r4's cancel lines: section 3's Rive Cadet row ("Claude reminds him to cancel") and section 14's row 1. They also end decision 74's "Paul subscribes and cancels" | Paul asks to cancel one |
+    | Work still stops at each plan's included credits and never buys more | `art/LICENSES.md` Meshy duties and lanes | The house money rule (`~/.claude/rules/compute.md`) and decision 74 | None |
+    | Meshy's training opt-out went to Meshy's support address, the one ToS section 2.9 names, on 2026-12-07, at Paul's "Yes, send it". Meshy's confirmation is pending | `art/LICENSES.md` duties | Decision 86 set the opt-out before the first upload. Decision 92 logs the send and its Gmail thread. The address is not written here: `export_scan` blocks email addresses in public files | Log Meshy's reply when it comes |
+    | Each repo keeps its own org board; Brand's is project 5. No org-wide roll-up board | GitHub org projects | A roll-up would duplicate every card | Create one if Paul asks |
+
+    - Measured: `gh project list --owner Colorado-Startups` on 2026-12-07 lists 18 open boards, numbers 2 to 19, each named for one repo or product. None rolls up the others. Brand, project 5, holds 55 items.
+    - Measured: `grep -rni cancel` over `.md`, `.yaml` and `.json` files found the Meshy and Rive cancel lines in the three files above. `plan-r4.md` keeps its lines as the approved plan; this decision wins over it.
+    - Reverse: revert this decision's PR.
+
+119. **2026-12-07, Paul and Claude (unit U25, the place clips), under decision 4, applying decisions 62, 84, 93 and 111. The place clips are rendered again from the new paintings. The frame check gates them, and the Space can pin the still. None ships yet.** Paul answered in the orchestrator chat on 2026-12-07, relayed by the orchestrator. The question was "Should U25 re-render the three place clips with 3 LTX calls at $0?" His words: "Yes, all three". The yes covers one call each for `space`, `fusion` and `photonics`, and a retry only when the frame check fails, with 6 calls in all. One render per clip (decision 111).
     - Why: each painting changed after its clip was made. `boulder.jpg` changed in #112 (2026-12-01); `fortcollins.jpg` and `springs.jpg` changed in #180 (2026-12-07). The shipped `space` clip still shows Pikes Peak, which decision 84's Tava rule keeps out (#207).
 
     | Change | Where | Why | Reverse |
