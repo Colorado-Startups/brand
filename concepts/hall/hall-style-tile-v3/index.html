@@ -1,0 +1,554 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hall style tile v3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Cinzel:wght@700;800&display=swap">
+<style>
+/* Layout: a style tile. One wide hero mock, then a two-column board of
+   materials (palette, type) beside the primitives they make. Single theme
+   by brand decision: the Hall is gold, fire and light (decision 21). */
+:root {
+  color-scheme: light;
+  /* Tokens copied from 01_doctrine/brand_tokens.yaml (L12, 2026-10-18). */
+  --ground: #FFFBF3;
+  --surface: #FDF1D8;
+  --surface-2: #F8E3B8;
+  --stone: #EFE3CC;
+  --stone-edge: #C9AD7F;
+  --rule: #E6D3AE;
+  --text: #2B1D12;
+  --text-dim: #5A4632;
+  --link: #A3400F;
+  --community: #1A5CA8;
+  --accent: #F0A92B;
+  --accent-deep: #D9921A;
+  --accent-ledge: #B0701A;
+  --molten: #FFD66E;
+  --brass: #B8862F;
+  --bronze: #7A4B24;
+  --bronze-deep: #5A3416;
+  --fire: #E2561C;
+  --night: #14223F;
+  --gold-on-night: #F0A92B;
+  --sky-wash: #E4EEF9;
+  --copper-wash: #FBE5D6;
+  --pine: #3E5A4A;
+  --pine-wash: #E3EEE6;
+
+  --font-display: "Cinzel", Georgia, Cambria, serif;
+  --font-body: "Alegreya Sans", system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--1: 0.9375rem;
+  --step-0: 1.125rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.5rem;
+  --step-3: 2.25rem;
+  --step-4: 3rem;
+  --step-6: 4.5rem;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin-inline: auto; }
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0;
+}
+h3 { margin: 0; font-size: var(--step-1); line-height: 1.25; }
+p { margin: 0; max-width: 62ch; }
+a { color: var(--link); text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid var(--community); outline-offset: 3px; }
+.meta { font-size: var(--step--1); color: var(--text-dim); }
+
+/* ---------- Masthead ---------- */
+.masthead {
+  padding-block: 28px 20px;
+  border-bottom: 2px solid var(--accent);
+}
+.masthead .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.masthead h1 { font-size: var(--step-2); }
+.masthead p { color: var(--text-dim); font-size: var(--step--1); }
+
+/* ---------- Hero mock ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--ground), var(--surface-2));
+  border-bottom: 4px solid var(--bronze);
+}
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero__copy {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding-block: 72px 96px;
+  max-width: 34rem;
+}
+.hero__copy h2 {
+  font-size: clamp(var(--step-4), 5.4vw + 0.5rem, var(--step-6));
+  font-weight: 800;
+}
+.hero__copy .lede { font-size: var(--step-1); line-height: 1.45; }
+.hero__note {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: 14px;
+  font-size: 0.8125rem;
+  color: var(--ground);
+  background: color-mix(in oklab, var(--bronze-deep) 80%, transparent);
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+@media (max-width: 760px) {
+  .hero { display: grid; }
+  .hero__copy { padding-block: 40px 24px; }
+  .hero__scene { position: static; height: auto; aspect-ratio: 16 / 10; }
+  .hero__note { position: static; justify-self: start; margin: 0 0 12px max(16px, env(safe-area-inset-left, 0px)); }
+}
+
+/* ---------- Buttons ---------- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.btn {
+  --hi: var(--ground); --face: var(--ground); --lo: var(--surface);
+  --rim: #8A7152; --ink: var(--text); --ledge: var(--stone-edge);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 8px 24px;
+  border: 2px solid var(--rim);
+  border-radius: 8px;
+  background: linear-gradient(to bottom, var(--hi), var(--face) 50%, var(--lo));
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ground) 60%, transparent), 0 4px 0 var(--ledge);
+  font: inherit; font-weight: 700; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+}
+.btn:active { box-shadow: inset 0 1px 0 transparent, 0 1px 0 var(--ledge); }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: translate 90ms ease-out, box-shadow 90ms ease-out; }
+  .btn:active { translate: 0 3px; }
+}
+.btn--gold {
+  --hi: var(--molten); --face: var(--accent); --lo: var(--accent-deep);
+  --rim: var(--accent-ledge); --ink: var(--text); --ledge: var(--accent-ledge);
+}
+.btn--gold:hover { --face: color-mix(in oklab, var(--accent) 65%, var(--molten)); }
+.btn--bronze {
+  --hi: color-mix(in oklab, var(--bronze) 82%, var(--molten)); --face: var(--bronze); --lo: var(--bronze-deep);
+  --rim: var(--bronze-deep); --ink: var(--ground); --ledge: var(--bronze-deep);
+  background:
+    radial-gradient(circle at 35% 35%, color-mix(in oklab, var(--molten) 16%, transparent), transparent 5px) 0 0 / 19px 15px,
+    radial-gradient(circle at 60% 65%, color-mix(in oklab, var(--bronze-deep) 30%, transparent), transparent 6px) 7px 4px / 23px 17px,
+    linear-gradient(to bottom, var(--hi), var(--face) 50%, var(--lo));
+}
+.btn--quiet {
+  min-height: 44px; padding-inline: 4px;
+  border: 0; background: none; box-shadow: none; color: var(--link);
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklab, var(--link) 45%, transparent);
+}
+.btn--lg { min-height: 56px; padding-inline: 32px; font-size: var(--step-1); }
+
+/* ---------- Board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  padding-block: 56px 72px;
+}
+@media (max-width: 900px) { .board { grid-template-columns: 1fr; gap: 48px; } }
+.col { display: grid; gap: 48px; align-content: start; }
+.block { display: grid; gap: 18px; }
+.block > h2 { font-size: var(--step-3); }
+.block > .meta { margin-top: -8px; }
+
+/* Palette */
+.materials { display: grid; gap: 20px; }
+.material h3 { font-size: var(--step-0); margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  display: grid; gap: 2px;
+  width: 7.25rem;
+  font-size: 0.8125rem; line-height: 1.3;
+}
+.chip i {
+  display: block; height: 48px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--c);
+}
+.chip b { font-size: var(--step--1); }
+.chip code { font-family: var(--font-mono); color: var(--text-dim); font-size: 0.75rem; }
+
+/* Type specimen */
+.specimen {
+  display: grid; gap: 14px;
+  padding: 24px;
+  background: var(--surface);
+  border: 2px solid var(--stone-edge);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ground) 60%, transparent), 0 4px 0 var(--stone-edge);
+  outline: 1px solid color-mix(in oklab, var(--stone-edge) 60%, transparent);
+  outline-offset: -7px;
+}
+.specimen .d1 { font-family: var(--font-display); font-weight: 800; font-size: var(--step-4); line-height: 1; letter-spacing: 0.02em; }
+.specimen .d2 { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: 1.1; letter-spacing: 0.02em; }
+.specimen .scale { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); }
+
+/* Contrast ledger */
+.ledger { width: 100%; border-collapse: collapse; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.ledger th, .ledger td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+.ledger td:nth-child(3) { text-align: right; }
+.ledger .s { display: inline-block; padding: 0 8px; border-radius: 4px; font-weight: 700; border: 1px solid var(--rule); }
+
+/* Banner */
+.banner { display: flex; filter: drop-shadow(0 5px 0 color-mix(in oklab, var(--bronze-deep) 28%, transparent)); }
+.banner__h { position: relative; margin: 0 14px; padding-top: 10px; font-size: var(--step-3); font-weight: 700; }
+.banner__h::before {
+  content: ""; position: absolute; top: 0; left: -14px; right: -14px; height: 12px; border-radius: 6px;
+  background:
+    radial-gradient(circle, var(--molten) 0 2px, var(--brass) 3px 5px, transparent 6px) left center / 12px 12px no-repeat,
+    radial-gradient(circle, var(--molten) 0 2px, var(--brass) 3px 5px, transparent 6px) right center / 12px 12px no-repeat,
+    linear-gradient(to bottom, var(--brass), var(--bronze) 55%, var(--bronze-deep));
+}
+.banner__cloth {
+  display: block;
+  padding: 12px 32px 34px;
+  background:
+    linear-gradient(90deg, transparent 7px, var(--accent-ledge) 7px 9px, transparent 9px calc(100% - 9px), var(--accent-ledge) calc(100% - 9px) calc(100% - 7px), transparent calc(100% - 7px)),
+    linear-gradient(to bottom, var(--molten), var(--accent) 35%, var(--accent-deep));
+  color: var(--text);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 18px), 0 100%);
+}
+
+/* Divider */
+.divider { display: flex; align-items: center; gap: 12px; }
+.divider span {
+  flex: 1; height: 6px; border-radius: 3px;
+  background: linear-gradient(to right, transparent, var(--accent) 55%, var(--molten));
+  box-shadow: inset 0 1px 1px color-mix(in oklab, var(--bronze-deep) 45%, transparent);
+}
+.divider span:last-child { background: linear-gradient(to left, transparent, var(--accent) 55%, var(--molten)); }
+.divider svg { width: 96px; height: 40px; flex: none; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 24px; align-items: start; }
+.card {
+  position: relative;
+  display: flex; flex-flow: row wrap;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--ground) 70%, transparent), transparent 40%), var(--surface);
+  border: 2px solid var(--stone-edge);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ground) 60%, transparent), 0 4px 0 var(--stone-edge);
+  overflow: clip;
+}
+.card--gilded {
+  border: 3px solid var(--accent);
+  box-shadow: inset 0 0 0 2px var(--molten), 0 4px 0 var(--accent-ledge), 0 10px 30px rgb(240 169 43 / 0.22);
+}
+.card__media { flex: 1 1 10rem; max-width: 14rem; padding: 18px 0 18px 18px; }
+.card__body { flex: 999 1 15rem; display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+.card__body a.stretch { color: inherit; text-decoration: none; }
+.card__body a.stretch::after { content: ""; position: absolute; inset: 0; }
+.card__body a.stretch:hover { text-decoration: underline 3px var(--accent); }
+.card--plain { flex-direction: column; }
+.card__strip { height: 120px; display: block; width: 100%; border-bottom: 3px solid var(--accent); }
+.wide { grid-column: 1 / -1; }
+
+/* Frame */
+.frame { display: grid; justify-items: center; gap: 12px; margin: 0; }
+.frame__mount {
+  position: relative; width: 100%;
+  padding: 14px 12px 12px;
+  border: 2px solid var(--bronze);
+  border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
+  background:
+    radial-gradient(circle, var(--molten) 0 1.5px, var(--brass) 2px 3.5px, var(--bronze-deep) 4px 4.5px, transparent 5px) left 0 bottom 0 / 12px 12px no-repeat,
+    radial-gradient(circle, var(--molten) 0 1.5px, var(--brass) 2px 3.5px, var(--bronze-deep) 4px 4.5px, transparent 5px) right 0 bottom 0 / 12px 12px no-repeat,
+    linear-gradient(145deg, var(--molten), var(--accent) 30%, var(--accent-ledge) 72%, var(--accent));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--molten) 70%, transparent), 0 4px 0 var(--bronze-deep);
+}
+.frame__mount::before {
+  content: ""; position: absolute; top: -10px; left: 50%; translate: -50% 0;
+  width: 26px; height: 20px;
+  background: linear-gradient(to bottom, var(--molten), var(--accent) 45%, var(--accent-ledge));
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+.frame__mount svg { display: block; width: 100%; height: auto; border-radius: 50% 50% 3px 3px / 30% 30% 3px 3px; box-shadow: 0 0 0 2px var(--bronze-deep); }
+.plaque {
+  position: relative; z-index: 1; margin-top: -26px;
+  padding: 4px 16px;
+  border: 1px solid var(--bronze-deep); border-radius: 4px;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--bronze) 82%, var(--molten)), var(--bronze) 50%, var(--bronze-deep));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--molten) 45%, transparent), 0 3px 0 var(--bronze-deep);
+  color: var(--ground); font-weight: 700;
+}
+
+/* Badges */
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge {
+  --wash: var(--stone); --ink: var(--text);
+  display: inline-flex; padding: 2px 12px;
+  border: 1px solid color-mix(in oklab, var(--ink) 40%, transparent);
+  border-radius: 6px;
+  background: var(--wash); color: var(--ink);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ground) 70%, transparent);
+  font-size: var(--step--1); font-weight: 700; line-height: 1.5; white-space: nowrap;
+}
+.badge--gold { --wash: var(--accent); --ink: var(--text); }
+.badge--copper { --wash: var(--copper-wash); --ink: var(--link); }
+.badge--sky { --wash: var(--sky-wash); --ink: var(--community); }
+.badge--pine { --wash: var(--pine-wash); --ink: var(--pine); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Notes on each decision */
+.why { font-size: var(--step--1); color: var(--text-dim); border-left: 3px solid var(--fire); padding-left: 12px; }
+
+/* Footer band */
+.night {
+  background: var(--night); color: var(--ground);
+  padding-block: 40px;
+}
+.night .wrap { display: grid; gap: 12px; }
+.night a { color: var(--gold-on-night); }
+.night__meta { color: #E9DCC0; }
+.night :focus-visible { outline-color: var(--gold-on-night); }
+
+@supports (corner-shape: bevel) {
+  .btn, .badge, .plaque { corner-shape: bevel; }
+  .card, .specimen { corner-shape: bevel; border-radius: 14px; }
+}
+</style>
+
+<header class="masthead gutter">
+  <div class="wrap">
+    <h1>Hall style tile v3</h1>
+    <p>coloradostartups.org, lane L12. Gold, fire and light, carved into the Front Range. 2026-10-18.</p>
+  </div>
+</header>
+
+<section class="hero" aria-label="Home hero treatment">
+  <svg class="hero__scene" viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Sketch of the home hero: a great hall carved into the foothills, its arched windows lit gold, with the Flatirons and a low sun behind">
+    <defs>
+      <radialGradient id="glow" cx="0.7" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#FFD66E" stop-opacity="0.75"/>
+        <stop offset="1" stop-color="#FFD66E" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="doorlight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFD66E"/>
+        <stop offset="1" stop-color="#E2561C"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="560" fill="url(#glow)"/>
+    <circle cx="860" cy="250" r="78" fill="#FFD66E"/>
+    <path d="M380 330 470 290 540 300 620 250 700 275 780 220 860 250 940 205 1020 240 1100 215 1200 250V560H380z" fill="#E6D3AE"/>
+    <path d="M620 330 700 200 730 330zM700 330 770 190 805 330zM780 330 850 210 880 330z" fill="#A3400F"/>
+    <path d="M700 330 730 330 715 250zM780 330 805 330 790 245z" fill="#7A4B24" opacity="0.45"/>
+    <path d="M520 560V400L600 350 700 330 820 335 900 300 1010 320 1100 300 1200 320V560z" fill="#7A4B24"/>
+    <path d="M760 560V460a60 60 0 0 1 120 0V560z" fill="url(#doorlight)"/>
+    <path d="M778 560V466a42 42 0 0 1 84 0V560z" fill="#FFD66E" opacity="0.5"/>
+    <path d="M640 430v-22a18 18 0 0 1 36 0v22zM960 420v-24a18 18 0 0 1 36 0v24zM1060 410v-22a16 16 0 0 1 32 0v22zM700 400v-18a14 14 0 0 1 28 0v18z" fill="#F0A92B"/>
+    <path d="M380 560V520L520 500 700 520 900 510 1200 525V560z" fill="#F8E3B8"/>
+    <g fill="#F0A92B"><circle cx="430" cy="535" r="3"/><circle cx="470" cy="540" r="2.5"/><circle cx="560" cy="530" r="3"/><circle cx="610" cy="538" r="2.5"/><circle cx="980" cy="540" r="3"/><circle cx="1040" cy="534" r="2.5"/><circle cx="1120" cy="542" r="3"/></g>
+  </svg>
+  <div class="wrap gutter">
+    <div class="hero__copy">
+      <h2>Colorado Startups</h2>
+      <p class="lede">An open community for anyone building, backing or curious about startups in Colorado. Come in, meet the people building here, and find what you need.</p>
+      <div class="btn-row">
+        <a class="btn btn--gold btn--lg" href="#buttons">Join the Slack</a>
+        <a class="btn btn--bronze" href="#buttons">Get the newsletter</a>
+      </div>
+    </div>
+  </div>
+  <p class="hero__note">Sketch. L7's Anima hero replaces it.</p>
+</section>
+
+<main class="gutter">
+  <div class="wrap board">
+    <div class="col">
+      <section class="block" aria-labelledby="palette">
+        <h2 id="palette">Palette</h2>
+        <p class="meta">Every role is a material in the Hall, so components name what a surface is made of.</p>
+        <div class="materials">
+          <div class="material">
+            <h3>Daylight and stone</h3>
+            <div class="chips">
+              <span class="chip"><i style="--c:#FFFBF3"></i><b>ground</b><code>#FFFBF3</code></span>
+              <span class="chip"><i style="--c:#FDF1D8"></i><b>surface</b><code>#FDF1D8</code></span>
+              <span class="chip"><i style="--c:#EFE3CC"></i><b>stone</b><code>#EFE3CC</code></span>
+              <span class="chip"><i style="--c:#C9AD7F"></i><b>stone-edge</b><code>#C9AD7F</code></span>
+            </div>
+          </div>
+          <div class="material">
+            <h3>Forge metals</h3>
+            <div class="chips">
+              <span class="chip"><i style="--c:#FFD66E"></i><b>molten</b><code>#FFD66E</code></span>
+              <span class="chip"><i style="--c:#F0A92B"></i><b>accent (gold)</b><code>#F0A92B</code></span>
+              <span class="chip"><i style="--c:#B8862F"></i><b>brass</b><code>#B8862F</code></span>
+              <span class="chip"><i style="--c:#7A4B24"></i><b>bronze</b><code>#7A4B24</code></span>
+            </div>
+          </div>
+          <div class="material">
+            <h3>Ink, fire and sky</h3>
+            <div class="chips">
+              <span class="chip"><i style="--c:#2B1D12"></i><b>text</b><code>#2B1D12</code></span>
+              <span class="chip"><i style="--c:#A3400F"></i><b>link (copper)</b><code>#A3400F</code></span>
+              <span class="chip"><i style="--c:#E2561C"></i><b>fire</b><code>#E2561C</code></span>
+              <span class="chip"><i style="--c:#1A5CA8"></i><b>community</b><code>#1A5CA8</code></span>
+            </div>
+          </div>
+          <div class="material">
+            <h3>Night, an accent band only</h3>
+            <div class="chips">
+              <span class="chip"><i style="--c:#14223F"></i><b>night</b><code>#14223F</code></span>
+              <span class="chip"><i style="--c:#F0A92B"></i><b>gold-on-night</b><code>#F0A92B</code></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="type">
+        <h2 id="type">Type</h2>
+        <div class="specimen">
+          <span class="d1">Hall of founders</span>
+          <span class="d2">Find your people</span>
+          <p>Alegreya Sans carries everything else: body, labels, buttons and cards. It is warm and humanist, and it reads well at 18 pixels on a phone.</p>
+          <span class="scale">Scale (Bringhurst): 15, 18, 21, 24, 36, 48, 60, 72 px. Cinzel for h1 and h2 only.</span>
+        </div>
+        <p class="why">Cinzel at weight 800 for the hero and banners gives the chunky, carved feel. It needs one more weight in the fonts block, which I propose for PR 2.</p>
+      </section>
+
+      <section class="block" aria-labelledby="contrast">
+        <h2 id="contrast">Contrast</h2>
+        <p class="meta">WCAG 2.2 ratios, recomputed by a unit test from the YAML on every run.</p>
+        <div style="overflow-x:auto">
+          <table class="ledger">
+            <thead><tr><th scope="col">Sample</th><th scope="col">Pairing</th><th scope="col">Ratio</th></tr></thead>
+            <tbody>
+              <tr><td><span class="s" style="color:#2B1D12;background:#FFFBF3">Aa</span></td><td>text on ground</td><td>15.81</td></tr>
+              <tr><td><span class="s" style="color:#2B1D12;background:#F0A92B">Aa</span></td><td>ink on gold</td><td>8.09</td></tr>
+              <tr><td><span class="s" style="color:#FFFBF3;background:#7A4B24">Aa</span></td><td>light on bronze</td><td>7.12</td></tr>
+              <tr><td><span class="s" style="color:#A3400F;background:#EFE3CC">Aa</span></td><td>copper link on stone</td><td>5.01</td></tr>
+              <tr><td><span class="s" style="color:#F0A92B;background:#14223F">Aa</span></td><td>gold focus ring on night</td><td>7.83</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="why">Fixed on the way: the blue focus ring was 2.36:1 on the night footer. Night bands now switch it to gold.</p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="block" aria-labelledby="buttons">
+        <h2 id="buttons">Buttons</h2>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="#buttons">Join the Slack</a>
+          <a class="btn btn--bronze" href="#buttons">Get the newsletter</a>
+          <a class="btn btn--quiet" href="#buttons">See all events</a>
+        </div>
+        <p class="why">Forged slabs on a solid ledge. Press one and it sinks into the ledge. Gold is the one main action in a view, hammered bronze sits beside it, and quiet is link weight.</p>
+      </section>
+
+      <section class="block" aria-labelledby="sections">
+        <h2 id="sections" class="visually-hidden">Section heading and divider</h2>
+        <div class="banner"><span class="banner__h"><span class="banner__cloth">Find your people</span></span></div>
+        <div class="divider" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 96 40"><path fill="#F0A92B" d="M8 20 16 13v5l-4 2 4 2v5zM20 20l8-7v5l-4 2 4 2v5z"/><path fill="#7A4B24" d="M48 1 67 20 48 39 29 20z"/><path fill="#F0A92B" d="M48 6 62 20 48 34 34 20z"/><path fill="#E2561C" d="M48 9c4 5 8 8 6 15-1 4-4 6-6 6s-5-2-6-6c-1-4 2-6 3-9 1 3 2 4 3 4 1-3 0-6 0-10z"/><path fill="#FFD66E" d="M48 18c2 3 4 5 3 8-1 2-2 3-3 3s-2-1-2.5-3c-.5-2 1-4 2.5-8z"/><path fill="#F0A92B" d="M88 20l-8-7v5l4 2-4 2v5zM76 20l-8-7v5l4 2-4 2v5z"/></svg>
+          <span></span>
+        </div>
+        <p class="why">A banner hangs over the one section that matters most on a page; most sections keep a plain heading. The divider is a molten-gold channel with original geometry: a hearth flame, the Front Range or a gnome's cogs.</p>
+      </section>
+
+      <section class="block" aria-labelledby="cards">
+        <h2 id="cards">Cards</h2>
+        <div class="cards">
+          <article class="card card--gilded wide">
+            <div class="card__media">
+              <figure class="frame">
+                <div class="frame__mount">
+                  <svg viewBox="0 0 120 150" role="img" aria-label="Placeholder for the Communitas portrait">
+                    <rect width="120" height="150" fill="#F8E3B8"/>
+                    <circle cx="60" cy="78" r="26" fill="#FFD66E"/>
+                    <path d="M0 104 26 80l14 10 22-24 18 18 14-10 26 22v54H0z" fill="#C9AD7F"/>
+                    <path d="M0 122 30 104l20 8 24-14 22 12 24-6v46H0z" fill="#7A4B24"/>
+                    <path d="M50 150v-22a10 10 0 0 1 20 0v22z" fill="#F0A92B"/>
+                  </svg>
+                </div>
+                <figcaption class="plaque">Communitas</figcaption>
+              </figure>
+            </div>
+            <div class="card__body">
+              <h3>Communitas</h3>
+              <div class="badges"><span class="badge badge--gold">AI agent</span></div>
+              <p><strong>Keeper of the Doors.</strong> Welcomes newcomers and points each one to the right room in the community.</p>
+              <p class="meta">Communitas is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.</p>
+            </div>
+          </article>
+
+          <article class="card card--plain">
+            <svg class="card__strip" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder art: plains and foothills north of Boulder">
+              <rect width="320" height="120" fill="#F8E3B8"/>
+              <circle cx="230" cy="70" r="26" fill="#FFD66E"/>
+              <path d="M0 80 60 52l40 18 60-34 50 30 50-20 60 26v48H0z" fill="#C9AD7F"/>
+              <path d="M0 100 90 86l70 8 80-10 80 6v30H0z" fill="#7A4B24"/>
+            </svg>
+            <div class="card__body">
+              <h3><a class="stretch" href="#cards">Northern Colorado</a></h3>
+              <div class="badges"><span class="badge">Region</span><span class="badge badge--sky">#noco</span></div>
+              <p>Fort Collins, Loveland, Greeley and the towns between.</p>
+              <p class="meta">Front Range, north</p>
+            </div>
+          </article>
+
+          <article class="card card--plain">
+            <div class="card__body">
+              <h3><a class="stretch" href="#cards">Founder office hours</a></h3>
+              <div class="badges"><span class="badge badge--copper">Launch</span><span class="badge">Denver</span><span class="badge badge--pine">Open</span></div>
+              <p>Sample resource card. One hour with an operator who has built a company here.</p>
+              <p class="meta">Monthly, in person</p>
+            </div>
+          </article>
+        </div>
+        <p class="why">Cards are carved stone tablets with cut corners and a solid ledge, not soft grey shadows. A keeper gets the gilded card and an arched portrait frame with a cast nameplate. Badge tones keep one meaning site-wide: stone for a place, copper for a stage, sky for a community space, pine for open.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="night gutter">
+  <div class="wrap">
+    <p>Night stays an accent band: the footer and city-lights rows, never the ground.</p>
+    <p class="meta night__meta">Primitives ship in PR 1, Colorado-Startups/coloradostartups-site#21. Header, footer, page textures and L7's art follow in PR 2. <a href="#palette">Back to the palette</a></p>
+  </div>
+</footer>
+
+</body></html>

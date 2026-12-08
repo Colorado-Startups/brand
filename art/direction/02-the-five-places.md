@@ -74,6 +74,20 @@ Decision 64 queues a second edit of each painting. Each place's own people are s
 | No place is a dark one. Photon Mountain is about light, so the Dark Iron dwarves and their forge city, and Moria, are left out | Decisions 39 and 40 |
 | Kept for later: each place's hero creature. Photon Mountain's region art (the white dragon and angels) is now in scope, in `art/prompts/region-photon-mountain.txt` | Decisions 44, 48 and 86 |
 
+### The heroes kept for later
+
+Each place also has one giant hero creature. Paul, 2026-11-14: "let's just keep it to the two mythical creatures / constructs and take the hero out for right now. We'll just keep a note about what the hero is going forward." The hero crowded the place art and pulled focus from the city and its two creatures. Leave heroes out of every place render until Paul brings them back.
+
+| Place | Hero | Influence (art/ only, never shipped) |
+|---|---|---|
+| Boulder | A giant green serpent dragon | The Jade Serpent |
+| Golden | A wyrm built of linked gold blocks | Onix's linked-block body, never its face or horn; Smaug the Golden was Paul's second choice. Paul found the seed-45 render too much like a Chinese dragon (2026-11-14), so that reference was removed |
+| Denver | The silver-white lord of the horses | Shadowfax, with a nod to the Denver Broncos |
+| Colorado Springs (Space Peak) | The Windlord, a colossal golden eagle | Gwaihir |
+| Fort Collins (Fusion Canyon) | The Fusion Phoenix: crimson and gold, a long golden tail, a fusion star in its chest | None named |
+
+Each hero was rendered once at seed 45 on the branch `claude/place-bestiary`, as `art/render/out/<place>-game-45.png`. Source: Paul, 2026-11-14.
+
 ## What binds
 
 | Law or term | What it means for a render |
