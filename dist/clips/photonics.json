@@ -18,9 +18,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 2.26,
-  "ordinary_median": 0.07,
-  "ordinary_max": 0.45
+  "seam_change": 2.24,
+  "ordinary_median": 0.05,
+  "ordinary_max": 0.37
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -124,14 +124,84 @@
  "raw_sha256": "cf19b4472f89eace58a8686397a05a72d4a50e7364d00d15d24db5814f24257e",
  "approved": "Paul, in the orchestrator chat on 2026-12-07, relayed by the orchestrator (decision 119): \"Yes, all three\" (3 LTX calls, a retry only on a failed frame check, 6 in all), then \"Yes, up to 4 more\" (10 in all); free ZeroGPU quota only, $0",
  "spend": "huggingface.co/settings/billing, read in Chrome before call 9 (17:31 MT) and after it (17:32 MT): ZeroGPU 33.3 to 34.2 of 40 min; credit $2.00 to $2.00; recharge none; period usage $0.00; December total $0.00",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47955282497",
+  "from_sha256": {
+   "photonics.mp4": "bf6e3054c6282b4e361de296a30112ced477f11fa0c76e01a68705085d650b80",
+   "photonics.webm": "5f9ae8275595f6c6d49a8eab0e11c25bcb536005e2ec39fcb55accf10bc83f2d"
+  },
+  "headroom": {
+   "photonics.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "photonics.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "photonics.mp4": 1,
+   "photonics.webm": 1
+  },
+  "worst_frame": {
+   "photonics.mp4": {
+    "under": "0.0825%",
+    "patch_px": 5,
+    "under_bt601": "0.0677%",
+    "patch_px_bt601": 5
+   },
+   "photonics.webm": {
+    "under": "0.0590%",
+    "patch_px": 6,
+    "under_bt601": "0.0510%",
+    "patch_px_bt601": 5
+   }
+  }
+ },
  "files": {
   "photonics.webm": {
-   "bytes": 190541,
-   "sha256": "5f9ae8275595f6c6d49a8eab0e11c25bcb536005e2ec39fcb55accf10bc83f2d"
+   "bytes": 174528,
+   "sha256": "1c8c08999e46aeda26b7ab66d54dbad55a72e9ec20f75fdc80eb82309984d084",
+   "seconds": 4.04,
+   "size": "1280x640",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "photonics.mp4": {
-   "bytes": 288880,
-   "sha256": "bf6e3054c6282b4e361de296a30112ced477f11fa0c76e01a68705085d650b80"
+   "bytes": 254490,
+   "sha256": "8579647dacdacbbcd987555299d86779b69173066e57da2738a9c2c22eecda5a",
+   "seconds": 4.04,
+   "size": "1280x640",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }
