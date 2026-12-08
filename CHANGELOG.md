@@ -11,7 +11,7 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 | PR | Where | What |
 |---|---|---|
-| #207 (U25, decision 119) | `dist/clips/` | The three place clips, rendered from the current paintings with the still pinned at latent frames 8 and -1 |
+| #218 (U25, decision 119, #207) | `dist/clips/` | The three place clips, rendered from the current paintings with the still pinned at latent frames 8 and -1 |
 
 ## [5.0.0-beta.1] - 2026-12-07
 
