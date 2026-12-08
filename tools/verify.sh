@@ -45,6 +45,9 @@ run python3 -I tools/check_glb.py
 # it runs in .github/workflows/clip-check.yml on every pull request that changes a clip, and on a cloud-test dispatch.
 run python3 -I tools/grade_clips.py --self-test
 run python3 -I tools/grade_clips.py --check
+# The clip script's runs.json rows (#214): a clip and seed rendered twice leave two rows, and frames, check and export
+# all act on the newest. Stand-ins for the frame check and the clip Space, so it needs nothing.
+run python3 -I art/render/ltx_clips.py --self-test
 # The rendered audit's judge (U14), which reuses check_ink's rules. The browser half runs in the cloud only:
 # gh workflow run cloud-test.yml --ref <branch> -f script=rendered-audit
 run python3 -I tools/render-audit/judge.py --self-test

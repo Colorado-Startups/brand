@@ -1,34 +1,143 @@
 name: release
 
-# The release workflow (unit U31, decision 116). When a release is published, prereleases included, it builds the three
-# kits from dist/ at the release's tag and attaches them with their checksums: brand-kit.zip, organizer-kit.zip,
-# press-kit.zip and SHA256SUMS. tools/build_kits.py holds every rule and checks each file against its sha256 in
-# dist/brand.json first, so a file that disagrees with its row attaches nothing. A failed run is re-run from its page;
-# --clobber replaces what a run attached before. governance/releases/02-release-steps.md says what to check (step 5) and
-# keeps dist/ current with its sources (step 2).
+# The release workflow (unit U31, decision 116; decision 122, #216). Pushing a signed v* tag runs it. It builds the three
+# kits from dist/ at the tag, brand-kit.zip, organizer-kit.zip and press-kit.zip, with SHA256SUMS beside them. Then it
+# creates the release as a draft, with the tag's CHANGELOG.md entry as notes, attaches the four files and publishes it.
+# Immutable releases are on, so a published release takes no new assets (HTTP 422 on beta.1): the kits go in while the
+# release is a draft. tools/build_kits.py holds every kit rule and checks each file against its sha256 in
+# dist/brand.json first, so a file that disagrees with its row stops the run before any release exists. A failed run is
+# re-run from its page: it finds its own draft and attaches again. governance/releases/02-release-steps.md, step 5, is
+# the maintainer's side: push the tag, nothing more.
+#
+# The dry run creates nothing. It fires on a pull request that changes this file or tools/build_kits.py, and waits for a
+# dispatch: gh workflow run release.yml --ref <branch> -f tag=<an existing signed tag>. Both build and check the kits
+# and read the notes. The pull request also runs actionlint on this file; the dispatch also checks the tag's signature.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths: [".github/workflows/release.yml", "tools/build_kits.py"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "An existing signed tag, such as v5.0.0-beta.1: the dry run checks its signature and reads its CHANGELOG.md entry"
+        required: true
+        type: string
 
 permissions:
   contents: read
+
+# A newer push cancels a pull request's dry run. A tag's run is never cancelled; a second run for the same tag waits.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   kits:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # gh release upload
+      contents: write # gh release create, upload and edit, in the last step, which runs on a tag push only
+    env:
+      GH_REPO: ${{ github.repository }}
     steps:
-      # A release event checks out its own tag, so the kits come from that tag's dist/ and tool.
+      # A tag push checks out its tag, so the kits come from that tag's dist/ and tool. A dry run checks out its branch.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Build the kits and attach them
+      # actionlint at a fixed version, checked against GitHub's sha256 for the file, as Colorado-Startups/legallas-pro's ci.yml.
+      - name: Lint this workflow
+        if: github.event_name == 'pull_request'
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          ACTIONLINT_URL: https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/actionlint.tar.gz" "$ACTIONLINT_URL"
+          echo "$ACTIONLINT_SHA256  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum --check --strict -
+          tar --extract --gzip --file "$RUNNER_TEMP/actionlint.tar.gz" --directory "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -verbose .github/workflows/release.yml
+
+      # The pushed tag; the dispatch's tag; on a pull request, the newest version in CHANGELOG.md, below [Unreleased].
+      - name: Name the tag
+        id: tag
+        env:
+          EVENT: ${{ github.event_name }}
+          PUSHED: ${{ github.ref_name }}
+          ASKED: ${{ inputs.tag }}
+        run: |
+          case $EVENT in
+            push) tag=$PUSHED ;;
+            workflow_dispatch) tag=$ASKED ;;
+            *) line=$(grep -m 1 -E '^## \[[0-9]' CHANGELOG.md); version=${line#'## ['}; tag=v${version%%]*} ;;
+          esac
+          if ! [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "::error::'$tag' is not a release tag, such as v5.0.0 or v5.0.0-rc.1"
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      # Every tag from v5.0.0-alpha.7 on is signed (#129). A trigger cannot filter on a signature, so this step does:
+      # a lightweight tag, or one GitHub does not verify, stops the run before anything is built.
+      - name: Check the tag is signed
+        if: github.event_name != 'pull_request'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          ref=$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.type + " " + .object.sha')
+          read -r kind sha <<< "$ref"
+          if [ "$kind" != tag ]; then
+            echo "::error::$TAG is a lightweight tag. Push a signed one: git tag -s $TAG -m $TAG"
+            exit 1
+          fi
+          verification=$(gh api "repos/$GH_REPO/git/tags/$sha" --jq '"\(.verification.verified) \(.verification.reason)"')
+          if [ "$verification" != "true valid" ]; then
+            echo "::error::GitHub does not verify the signature on $TAG: $verification"
+            exit 1
+          fi
+          echo "$TAG is tag object $sha; GitHub verifies its signature: $verification"
+
+      - name: Build and check the kits, and read the notes
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
           python3 -I tools/build_kits.py --out "$RUNNER_TEMP/kits" --tag "$TAG"
-          gh release upload "$TAG" "$RUNNER_TEMP"/kits/* --clobber --repo "$GITHUB_REPOSITORY"
+          (cd "$RUNNER_TEMP/kits" && sha256sum --check --strict SHA256SUMS)
+          ls -l "$RUNNER_TEMP/kits"
+          # The tag's CHANGELOG.md entry: its heading, down to the next version's heading.
+          awk -v head="## [${TAG#v}]" 'index($0, head) == 1 { on = 1; print; next } on && /^## \[/ { exit } on { print }' \
+            CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! tail -n +2 "$RUNNER_TEMP/notes.md" | grep -q '[^[:space:]]'; then
+            echo "::error::CHANGELOG.md has no entry for $TAG, or only its heading. Write it first (release step 4)"
+            exit 1
+          fi
+          echo "Notes: $(wc -l < "$RUNNER_TEMP/notes.md") lines of CHANGELOG.md, from: $(head -n 1 "$RUNNER_TEMP/notes.md")"
+
+      # Draft first, then the assets, then publish: the only order an immutable release allows. The publish sets the
+      # title, notes and prerelease flag again, so a draft an earlier run left ships this run's.
+      - name: Create the draft, attach the kits, publish
+        if: github.event_name == 'push'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pre=false
+          case $TAG in *-*) pre=true ;; esac
+          meta=(--title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$pre")
+          if state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>&1); then
+            if [ "$state" != true ]; then
+              echo "::error::$TAG is published already, and an immutable release takes no new assets"
+              exit 1
+            fi
+            echo "Re-run: attaching to the draft an earlier run created"
+          elif [[ $state == *"release not found"* ]]; then
+            gh release create "$TAG" --draft --verify-tag "${meta[@]}"
+          else
+            echo "::error::Could not read the release for $TAG: $state"
+            exit 1
+          fi
+          gh release upload "$TAG" "$RUNNER_TEMP"/kits/* --clobber
+          gh release edit "$TAG" --draft=false "${meta[@]}"
+          gh release view "$TAG" --json url,isDraft,isPrerelease,isImmutable,assets \
+            --jq '{url, isDraft, isPrerelease, isImmutable, assets: [.assets[] | {name, size}]}'

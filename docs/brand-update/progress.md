@@ -5,9 +5,9 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
 pie showData title 46 units on 2026-12-08
-  "✅ Done" : 37
+  "✅ Done" : 38
   "🔄 Doing" : 1
-  "⬜ To do" : 8
+  "⬜ To do" : 7
 ```
 
 ## Resume here
@@ -16,7 +16,7 @@ pie showData title 46 units on 2026-12-08
 2. Continue the first unblocked unit below whose needs (plan section 12) are done.
 3. Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
-## ✅ Done: 37
+## ✅ Done: 38
 
 | Unit, PR, sha | | |
 |---|---|---|
@@ -32,7 +32,7 @@ pie showData title 46 units on 2026-12-08
 | U33 [#181](https://github.com/Colorado-Startups/brand/pull/181) `5229386`: six regions in data and tokens | U34 [#180](https://github.com/Colorado-Startups/brand/pull/180) `b21b951`: three Solarpunk cities | U22 [#199](https://github.com/Colorado-Startups/brand/pull/199) `9ede114`: seals, icons, favicons, channel kit, town bands (decision 90) |
 | U23 [#183](https://github.com/Colorado-Startups/brand/pull/183) `5bc98fc`: six region paintings (decision 91) | U24 [#203](https://github.com/Colorado-Startups/brand/pull/203) `298ed2c`: seven 3D crests (decision 92) | U26b [#198](https://github.com/Colorado-Startups/brand/pull/198) `193c8f9`: templates in six regions (decision 112) |
 | U27 [#201](https://github.com/Colorado-Startups/brand/pull/201) `1e3bc9e`: partner and sponsor lockups (decision 97) | U30 [#195](https://github.com/Colorado-Startups/brand/pull/195) `ec8a4b7`: guide sections and slots (decision 115) | U31 [#194](https://github.com/Colorado-Startups/brand/pull/194) `b6f0af7`: three kits on every release (decision 116) |
-| U25 [#204](https://github.com/Colorado-Startups/brand/pull/204) `34fe4e8`, [#205](https://github.com/Colorado-Startups/brand/pull/205) `10d9cdd`, [#212](https://github.com/Colorado-Startups/brand/pull/212) `1585c30`, [#218](https://github.com/Colorado-Startups/brand/pull/218) `b1ccf9e`: crest loops, Rive states, three place clips (decisions 93, 117, 119) | | |
+| U25 [#204](https://github.com/Colorado-Startups/brand/pull/204) `34fe4e8`, [#205](https://github.com/Colorado-Startups/brand/pull/205) `10d9cdd`, [#212](https://github.com/Colorado-Startups/brand/pull/212) `1585c30`, [#218](https://github.com/Colorado-Startups/brand/pull/218) `b1ccf9e`: crest loops, Rive states, three place clips (decisions 93, 117, 119) | U32 no PR: [`units/U32.md`](units/U32.md); crest and covers on GitHub, Slack and Luma, 2026-12-07 | |
 
 ## 🔄 Doing: 1
 
@@ -40,11 +40,10 @@ pie showData title 46 units on 2026-12-08
 |---|---|---|
 | C1 | Space Peak session | space-peak on the v5 brand |
 
-## ⬜ To do: 8
+## ⬜ To do: 7
 
 | Waits for | Units |
 |---|---|
-| Nothing: U22 shipped | U32 channel uploads |
 | `rc.1` | C2, C3, C4, then C5 |
 | `v5.0.0` | U40, U41, U42 |
 
