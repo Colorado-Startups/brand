@@ -13,6 +13,7 @@ Every render the brand needs is in [`art/render-queue.yaml`](../render-queue.yam
 | 3. Bria's hosted credit | Not wired yet (decision 42) | $6.00 of the $7.00 free credit, enforced by `tools/fibo_budget.py reserve-bria` |
 
 - Money and lanes are in `art/LICENSES.md`. Run `python3 tools/fibo_budget.py reserve N` before each batch. The calls count against 1,950 a month.
+- A unit's call cap is Paul's dated yes in `decisions.md`, such as decision 105's 15 calls for three crests. Read that line before the first render. When a brief can be read two ways, take the lower cap, and if the brief and the decision disagree, ask the orchestrator first. Why: U21b read "at most 15 FIBO calls in total" as 15 retries and ran 21 calls against a cap of 15 ([`U21b.md`](../../docs/brand-update/units/U21b.md)).
 - The finish plan renders on one standing yes (decision 48): at most 60 FIBO calls on route 1, then stop, with $0 billed. Any other batch waits for Paul's yes in chat, with its estimate. Balances are read before and after each batch.
 - Nothing renders on this Mac. `~/.claude/rules/compute.md` sets cloud first.
 - Each render keeps a provenance record: model, route, seed, caption, date, who approved it, and the lane's balances before and after. `art/render/out/runs.json` logs every call.
