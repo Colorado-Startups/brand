@@ -10,6 +10,8 @@ R is uv run --no-project --with gradio_client==2.7.2 python3:
   R art/render/ltx_clips.py cinemagraph fusion --seed 11     one GPU call on our own Space with the Cinemagraph LoRA (decision 62)
   R art/render/ltx_clips.py frames photonics --seed 11        contact sheet, picked frames, brightness and change
   R art/render/ltx_clips.py export photonics --seed 11        loop, WebM and MP4 with no audio -> dist/clips/
+  python3 -I art/render/ltx_clips.py --self-test             frames, check and export act on the newest runs.json row
+                                                            for a clip and seed (#214); no network, no Pillow
 The seven crest loops (decision 93) take the cinemagraph step on a still made here, the crest on its white ground,
 so R also needs --with Pillow==13.0.0 for them. Every clip's frames step ends with the frame check that decides a retry,
 which needs Pillow and numpy; export refuses a clip without a passing one (decisions 93 and 119).
@@ -19,7 +21,7 @@ tools/grade_clips.py --records fills in the rest from the graded files, which ar
 The Space has no first-and-last-frame mode and stops at 5 s (121 frames), so export makes the loop: it dissolves the
 clip's last second into its first. The loop opens 1 s after the painting, so the painting still works as the poster.
 """
-import argparse, datetime, hashlib, json, pathlib, shutil
+import argparse, datetime, hashlib, json, pathlib, shutil, sys, tempfile, types
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent.parent
@@ -180,10 +182,20 @@ def raw(clip, seed):
     return OUT / f"{clip}-{seed}.mp4"
 
 
+def save(rows):
+    (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
+
+
 def log(row):
     runs = OUT / "runs.json"
-    rows = (json.loads(runs.read_text()) if runs.exists() else []) + [row]
-    runs.write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
+    save((json.loads(runs.read_text()) if runs.exists() else []) + [row])
+
+
+def newest(rows, clip, seed):
+    """The last runs.json row for a clip and seed, or None. A seed rendered twice, say without pins and then with them,
+    leaves two rows; frames, check and export all act on the last one, the newest render (#214)."""
+    found = [r for r in rows if r["clip"] == clip and r["seed"] == seed]
+    return found[-1] if found else None
 
 
 def render(clip, seed, lane="space"):
@@ -310,19 +322,18 @@ def frame_check(sheet_path, stats, side=CREST_SIDE, crest=True):
 
 
 def check(clip, seed):
-    """The frame check again, from the sheet and stats the frames step saved; logged in runs.json."""
+    """The frame check again, from the sheet and stats the frames step saved; logged on the newest row in runs.json."""
     rows = json.loads((OUT / "runs.json").read_text())
-    for r in rows:
-        if r["clip"] == clip and r["seed"] == seed:
-            r["frame_check"] = frame_check(OUT / f"{clip}-{seed}-sheet.jpg", r["stats"], r.get("width", CREST_SIDE),
-                                           clip in CRESTS)
-            (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(x) for x in rows) + "\n]\n")
-            fc = r["frame_check"]
-            print(clip, seed, "frame check:", "pass" if fc["pass"] else "FAIL", f"camera {fc['camera_px']} px, "
-                  f"scales {min(fc['scales'])} to {max(fc['scales'])}, correlation {fc['lowest_correlation']}, "
-                  f"crest box {fc['crest_box_moved_px']} px, luma step {fc['largest_luma_step']}")
-            return fc
-    raise SystemExit(f"{clip} seed {seed}: no frames step in runs.json")
+    r = newest(rows, clip, seed)
+    if not r or "stats" not in r:
+        raise SystemExit(f"{clip} seed {seed}: no frames step on its newest row in runs.json")
+    r["frame_check"] = frame_check(OUT / f"{clip}-{seed}-sheet.jpg", r["stats"], r.get("width", CREST_SIDE), clip in CRESTS)
+    save(rows)
+    fc = r["frame_check"]
+    print(clip, seed, "frame check:", "pass" if fc["pass"] else "FAIL", f"camera {fc['camera_px']} px, "
+          f"scales {min(fc['scales'])} to {max(fc['scales'])}, correlation {fc['lowest_correlation']}, "
+          f"crest box {fc['crest_box_moved_px']} px, luma step {fc['largest_luma_step']}")
+    return fc
 
 
 def frames(clip, seed, picks="0,60,96,120"):
@@ -334,10 +345,11 @@ def frames(clip, seed, picks="0,60,96,120"):
         shutil.copyfile(got, OUT / f"{clip}-{seed}-{name}.jpg")
     print(stats, OUT / f"{clip}-{seed}-sheet.jpg", OUT / f"{clip}-{seed}-picks.jpg")
     rows = json.loads((OUT / "runs.json").read_text())
-    for r in rows:
-        if r["clip"] == clip and r["seed"] == seed:
-            r["stats"] = json.loads(stats)
-    (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
+    r = newest(rows, clip, seed)
+    if not r:
+        raise SystemExit(f"{clip} seed {seed}: no render in runs.json")
+    r["stats"] = json.loads(stats)
+    save(rows)
     check(clip, seed)
 
 
@@ -347,8 +359,8 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
     from gradio_client import Client, handle_file
     crest = clip in CRESTS
     c, src = {**CLIPS, **CRESTS}[clip], raw(clip, seed)
-    run = [r for r in json.loads((OUT / "runs.json").read_text()) if r["clip"] == clip and r["seed"] == seed][-1]
-    if not run.get("frame_check", {}).get("pass"):
+    run = newest(json.loads((OUT / "runs.json").read_text()), clip, seed)
+    if not (run or {}).get("frame_check", {}).get("pass"):
         raise SystemExit(f"{clip} seed {seed}: no passing frame check in runs.json; run the frames step first")
     DIST.mkdir(parents=True, exist_ok=True)
     if crest:
@@ -385,6 +397,63 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
     (DIST / f"{clip}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({"seam": json.loads(seam), "files": files}, indent=1))
 
+
+def self_test():
+    """#214: a clip and seed run twice leave two rows. check() marks the newest, the row export() reads, so export()
+    accepts it; a pass on the oldest row alone is refused. A stand-in frame_check and encoder: no Pillow, no network."""
+    global OUT, DIST, frame_check
+    saved, client = (OUT, DIST, frame_check), sys.modules.get("gradio_client")
+    failed = 0
+
+    class Encoding(Exception):
+        """export() got past its frame check and called the clip Space."""
+
+    def encoder(*_):
+        raise Encoding
+
+    def case(name, ok):
+        nonlocal failed
+        failed += not ok
+        print("ok  " if ok else "FAIL", name)
+
+    def exported():
+        try:
+            export("photonics", 11, 40, 28, "", "")
+        except Encoding:
+            return True
+        except SystemExit:
+            return False
+        return False
+
+    fake = types.ModuleType("gradio_client")
+    fake.Client, fake.handle_file = encoder, str
+    old = {"clip": "photonics", "seed": 11, "stats": {"largest_luma_step": 0.3}}
+    new = {**old, "pins": "8,-1"}
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            OUT, DIST = pathlib.Path(tmp), pathlib.Path(tmp) / "dist"
+            frame_check = lambda *_: {"pass": True, "camera_px": 0.0, "scales": [1.0], "lowest_correlation": 1.0,
+                                      "crest_box_moved_px": None, "largest_luma_step": 0.3}
+            sys.modules["gradio_client"] = fake
+            save([old, new])
+            check("photonics", 11)
+            rows = json.loads((OUT / "runs.json").read_text())
+            case("check() marks the newest of two rows", "frame_check" not in rows[0] and "frame_check" in rows[1])
+            case("export() accepts the newest row's pass", exported())
+            save([{**old, "frame_check": {"pass": True}}, new])
+            case("export() refuses a pass on the oldest row alone", not exported())
+        finally:
+            OUT, DIST, frame_check = saved
+            if client is None:
+                sys.modules.pop("gradio_client", None)
+            else:
+                sys.modules["gradio_client"] = client
+    print("ltx_clips self-test:", "all passed" if not failed else f"{failed} failed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--self-test"]:
+    sys.exit(self_test())
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()

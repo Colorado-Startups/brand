@@ -1177,3 +1177,23 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Parity differences: the pixels differ from the Space's, since Comfy's sampler and noise are not diffusers', so a seed does not carry across lanes. The ticket comes out solid, without the Space's inner frame. A second local count, of pixels with every channel under 120, found they average (30, 43, 100), where #001970 is (0, 25, 112). `symbols_export` recolors to exact navy either way.
     - Parity verdict: lane 2 is fit for FIBO stills. The sheet is kept as `art/render/out/parity-comfy-icons-events-9.png`, which git ignores, and it ships nothing.
     - Reverse: revert this decision's PR and set `compute.comfy.standing_yes` back to none.
+
+122. **2026-12-07, Claude (the fix sweep before rc.1), under decision 4. A signed tag's push makes the release: a draft first, then the kits, then publish. Immutable releases stay on.** Fixes #216, which decision 116's trigger caused, and #214 in the same PR. This decision's first row replaces decision 116's trigger, `release: published`.
+
+    ```mermaid
+    flowchart LR
+      A("Maintainer pushes a signed v* tag") --> B("Signed?") --> C("Kits built and checked") --> D("CHANGELOG entry?") --> E("Draft release") --> F("4 assets") --> G("Publish")
+    ```
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | The workflow runs on the push of a `v*` tag. It creates the release as a draft, attaches the four assets, then publishes it. The maintainer pushes the tag and nothing more (release step 5) | `.github/workflows/release.yml`, `governance/releases/02-release-steps.md` | Immutable releases are on: `gh api repos/Colorado-Startups/brand/immutable-releases` read `{"enabled":true,"enforced_by_owner":false}` on 2026-12-07. A published release takes no assets. beta.1's run 47946880051 built all three kits, then its upload got HTTP 422, and beta.1 has 0 assets. A draft takes them | Trigger on `release: published` again, with immutable releases off |
+    | Immutable releases stay on | Repo settings, unchanged | A published tag or asset never changes under a pin, which is what `brand_pull.py` checks (decision 10) | Turn them off in the repo settings |
+    | A lightweight tag, or one GitHub does not verify, stops the run before anything is built | The step `Check the tag is signed` | Every tag from alpha.7 on is signed (#129), and a trigger cannot filter on a signature. On 2026-12-07 beta.1's tag object read `verified: true`, reason `valid`; alpha.6 is a lightweight tag | Drop the step |
+    | The notes are the tag's `CHANGELOG.md` entry, heading included. No entry stops the run before the draft | The step `Build and check the kits, and read the notes` | Release step 4 writes the entry before the tag. beta.1's notes held that entry, pasted by hand | Write the notes by hand on the draft |
+    | A re-run attaches to its own draft with `--clobber`. A release already published stops the run with an error that says why | The last step | Only a draft can change. A bare HTTP 422 named no cause | None |
+    | The dry run creates nothing. A pull request that changes the workflow or `tools/build_kits.py` runs actionlint 1.7.12 on the workflow, then the build, `sha256sum -c` and the newest entry's notes. A dispatch with an existing tag runs the signature check, the build and that tag's notes | `release.yml` triggers `pull_request` and `workflow_dispatch` | Proves every step short of the release with no new tag. actionlint is pinned by GitHub's sha256 for the file, as `Colorado-Startups/legallas-pro`'s `ci.yml` pins it. This Mac has no actionlint, and the house rules bar a private copy | Drop the two triggers |
+    | `frames`, `check` and `export` all act on the newest `runs.json` row for a clip and seed. `ltx_clips.py --self-test` runs in `verify.sh` | `art/render/ltx_clips.py`, `tools/verify.sh` | `check()` wrote the frame check to the oldest row and `export()` read the newest, so a seed rendered twice could not export (#214). The self-test seeds two rows and stands in for the frame check and the clip Space | Revert this decision's PR |
+
+    - Not here: beta.1 keeps no kits, since an immutable release cannot gain assets. rc.1 is the first release the workflow publishes, and its run is the live proof. `releases/latest/download/` serves full releases only, so no link breaks.
+    - Reverse: revert this decision's PR.
