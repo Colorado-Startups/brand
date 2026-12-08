@@ -12,19 +12,19 @@ pie showData title 46 units on 2026-12-08
 
 ## Resume here: the handoff
 
-State on 2026-12-08: `beta.1` is out; rc.1 waits on two open PRs.
+State on 2026-12-08: `beta.1` is out. [#223](https://github.com/Colorado-Startups/brand/pull/223) merged at `23e306d` (release on a signed tag push, decision 122). rc.1 waits on one open PR, #225.
 
 ```mermaid
-%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  A["#223 · #225<br/>merge"] --> B["rc.1 changelog<br/>and this page"] --> C(["push signed tag<br/>v5.0.0-rc.1"]) --> D["release.yml<br/>kits attach"] --> E["C2 to C5<br/>pin rc.1"]
+  A["#225<br/>merge"] --> B["rc.1 changelog<br/>and this page"] --> C(["push signed tag<br/>v5.0.0-rc.1"]) --> D["release.yml<br/>kits attach"] --> E["C2 to C5<br/>pin rc.1"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | [#225](https://github.com/Colorado-Startups/brand/pull/225) (posters, Rive, 3D; decision 121) and [#223](https://github.com/Colorado-Startups/brand/pull/223) (release on tag push, clip rows) belong to their sessions. A green PR with no live session is any orchestrator's (the `merging` skill) | `gh pr list --state open` |
-| 3 | One PR: the `[5.0.0-rc.1]` entry in `CHANGELOG.md` and this page, then the release steps in `governance/releases/02-release-steps.md` | CI `ci-ok` |
+| 2 | [#225](https://github.com/Colorado-Startups/brand/pull/225) (posters, Rive, 3D; decision 121) belongs to its session. A green PR with no live session is any orchestrator's (the `merging` skill) | `gh pr list --state open` |
+| 3 | One PR: `[Unreleased]` in `CHANGELOG.md` becomes `[5.0.0-rc.1]`, plus this page, then the release steps in `governance/releases/02-release-steps.md` | CI `ci-ok` |
 | 4 | Push the signed tag `v5.0.0-rc.1` on that merge. `release.yml` drafts the release, attaches the three kits and `SHA256SUMS`, then publishes | `gh release view v5.0.0-rc.1 --json assets`: 4 assets |
 | 5 | Start C2 to C5, one session per consumer repo, each pinned to `rc.1` | board 5 |
 | 6 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
@@ -87,7 +87,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | 90, 91, 92, 93, 97 · 112 to 117 | U22, U23, U24, U25, U27 · U26b, fix sweep, CI gates, U30, U31, U25 Rive |
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
-| 121 · 122 | Taken by #225 (rc.1 media) · free for #223 if it needs one |
+| 121 · 122 · 123 | #225 (rc.1 media), on its merge · #223 (release on a signed tag push) · next free |
 
 ## Spend
 

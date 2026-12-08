@@ -9,8 +9,8 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-08. Full text: [`plan-r
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  W["✅ W0 to W2<br/>38 units"] --> B1(["✅ beta.1"])
-  B1 --> F["🔄 rc.1 fixes<br/>#223 · #225"] --> RC(["⬜ rc.1"])
+  W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
+  B1 --> F["rc.1 fixes<br/>✅ #223 · 🔄 #225"] --> RC(["⬜ rc.1"])
   RC --> W3["W3 consumers<br/>✅ C6, C7 · 🔄 C1 · ⬜ C2 to C5"] --> R(["⬜ v5.0.0"])
   R --> W4["⬜ W4 · U40 to U42"]
 ```
@@ -32,8 +32,7 @@ flowchart LR
 | Unit | What | Waits for | Where |
 |---|---|---|---|
 | rc.1 fixes | Loop posters, Rive in the guide, 3D loads | Its session's merge | [#225](https://github.com/Colorado-Startups/brand/pull/225), closes #210, #219 |
-| rc.1 fixes | Release on a tag push; clip rows use the newest | Its session's merge | [#223](https://github.com/Colorado-Startups/brand/pull/223), closes #214, #216 |
-| rc.1 | Tag `v5.0.0-rc.1`; the release workflow attaches the kits | #223 and #225 | `progress.md` Resume here |
+| rc.1 | Tag `v5.0.0-rc.1`; the release workflow attaches the kits | #225 | `progress.md` Resume here |
 | C1 | space-peak, canary, live | Space Peak session | board 5 |
 | C2 to C5 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site | `rc.1` | board 5 |
 | U40 · U41 · U42 | Quality feature tabs · Claude, Figma, Canva templates · final scan | `v5.0.0` | #92 · #91, #151 · #149 |
