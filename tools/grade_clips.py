@@ -11,7 +11,11 @@ clip what tools/navy_point.py does for a still, with navy_point's own curve and 
                                        already graded, so they are encoded and settled again with no second curve. A
                                        clip graded in BT.709 is skipped
   grade_clips.py --check [FILE...]     the raster test on every frame of each clip as shipped (default: dist/clips/),
-                                       decoded as BT.709 and as BT.601; a file not tagged BT.709 fails
+                                       decoded as BT.709 and as BT.601; a file not tagged BT.709 fails. With no FILE,
+                                       each crest loop's poster must also be its MP4's frame 0, within POSTER_DIFF
+  grade_clips.py --posters [NAME...]   dist/clips/NAME-poster.jpg (default: every crest loop): frame 0 of the graded
+                                       MP4 through its BT.709 tag, JPEG settled as navy_point settles a still, with
+                                       provenance XMP (decision 121). One frame a clip: ffmpeg may run on any machine
   grade_clips.py --records REPORT      write a report's hashes, sizes and seam into dist/clips/*.json, once the graded
                                        files are copied there; no ffmpeg needed
   grade_clips.py --self-test           the curve, floor and patch tables against navy_point and check_ink; with ffmpeg,
@@ -581,6 +585,123 @@ def check(paths, tables):
     return 1 if bad else 0
 
 
+# Posters (decision 121): the still a page shows before a crest loop plays is that loop's own frame 0, so nothing but
+# the clip's first picture shows until it plays, and no box is drawn empty.
+
+POSTER = "-poster.jpg"
+POSTER_LICENCE = "LTX-2.x Community License (art/LICENSES.md)"
+POSTER_DIFF = 3.0  # the mean step, 0 to 255, a poster may keep from its clip's frame 0: JPEG at quality 92 and the settle
+XMP_HEAD = b"http://ns.adobe.com/xap/1.0/\x00"
+
+
+def have_decoder():
+    """A poster decodes one frame per clip, a short script that rules/compute.md lets run on any machine. Grading
+    and --check decode every frame, and stay where CI is set (have_ffmpeg)."""
+    return bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
+
+
+def crest_names():
+    return sorted(f[:-5] for f in os.listdir(CLIPS) if f.startswith("crest-") and f.endswith(".json"))
+
+
+def first_frame(path, info):
+    """Frame 0 as RGB, h x w x 3, through the file's own matrix and range: BT.709, limited, as shipped."""
+    import numpy as np
+    m, rng = matrix(info)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", path, "-map", "0:v:0", "-frames:v", "1", "-vf",
+                          f"scale=in_color_matrix={m}:in_range={rng},format=rgb24", "-f", "rawvideo", "-pix_fmt",
+                          "rgb24", "-"], check=True, capture_output=True).stdout
+    w, h = info["width"], info["height"]
+    if len(raw) != w * h * 3:
+        raise ValueError(f"{path}: frame 0 decoded to {len(raw)} bytes, not {w}x{h} RGB")
+    return np.frombuffer(raw, np.uint8).reshape(h, w, 3)
+
+
+def poster_xmp(rec, name):
+    """The poster's XMP: only the provenance fields tools/vendor/export_scan.py lets ship (IPTC AI disclosure and the
+    art namespace), with the clip's own model and seed."""
+    from xml.sax.saxutils import quoteattr
+    attrs = {"Iptc4xmpExt:DigitalSourceType": "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia",
+             "Iptc4xmpExt:AISystemUsed": rec["model"], "csart:Seed": str(rec["seed"]),
+             "csart:Source": f"frame 0 of dist/clips/{name}.mp4, image to video of {rec['still']}",
+             "csart:ModelLicense": POSTER_LICENCE}
+    return ('<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">'
+            '<rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" '
+            'xmlns:csart="https://coloradostartups.org/ns/art/1.0/" '
+            + " ".join(f"{k}={quoteattr(v)}" for k, v in attrs.items()) + "/></rdf:RDF></x:xmpmeta>").encode()
+
+
+def poster_bytes(frame, rec, name, floor):
+    """(JPEG bytes, encodes, check_ink.measure of the file as written). The frame is encoded at navy_point's quality
+    and settled as navy_point settles a still, so the encoder pushes no pixel under the floor; the XMP goes in after."""
+    import io
+    from PIL import Image
+    # 4:4:4: at 4:2:0 the chroma error on fine gold beside navy left a test frame 28 px under the floor after the settle
+    opts = {"quality": navy_point.JPEG_QUALITY, "optimize": True, "subsampling": 0}
+    jpg, rounds = navy_point.settle_jpeg(Image.fromarray(frame), opts, floor)
+    seg = XMP_HEAD + poster_xmp(rec, name)
+    app1 = b"\xff\xe1" + (len(seg) + 2).to_bytes(2, "big") + seg
+    jpg = navy_point.jpeg_with_meta(jpg, navy_point.jpeg_head(jpg)[0][:1] + [app1])  # JFIF, then the XMP
+    with Image.open(io.BytesIO(jpg)) as img:
+        return jpg, rounds, check_ink.measure(img, floor)
+
+
+def passes_raster(m):
+    return m["under"] / m["px"] <= check_ink.RASTER_SHARE and m["patch"] <= check_ink.RASTER_PATCH
+
+
+def poster_step(frame, path):
+    """The mean step between frame 0 and the poster as shipped, 0 to 255."""
+    import numpy as np
+    from PIL import Image
+    with Image.open(path) as img:
+        got = np.asarray(img.convert("RGB"), np.int16)
+    return float(np.abs(got - frame.astype(np.int16)).mean()) if got.shape == frame.shape else float("inf")
+
+
+def posters(names, floor):
+    """dist/clips/NAME-poster.jpg for each crest loop: its MP4's frame 0, graded already, as the page's poster."""
+    bad = 0
+    for name in names:
+        mp4, dest = os.path.join(CLIPS, f"{name}.mp4"), os.path.join(CLIPS, name + POSTER)
+        with open(os.path.join(CLIPS, f"{name}.json"), encoding="utf-8") as fh:
+            rec = json.load(fh)
+        info = probe(mp4)
+        if info["color"] != SHIP_COLOR:
+            print(f"grade_clips --posters: {name}.mp4 is tagged {info['color']}, not BT.709: grade it first")
+            bad += 1
+            continue
+        frame = first_frame(mp4, info)
+        jpg, rounds, m = poster_bytes(frame, rec, name, floor)
+        if not passes_raster(m):
+            print(f"grade_clips --posters: {name}: {m['under']} px under the floor, patch {m['patch']} px: FAIL, not written")
+            bad += 1
+            continue
+        with open(dest, "wb") as fh:
+            fh.write(jpg)
+        print(f"grade_clips --posters: {os.path.relpath(dest, ROOT)}: frame 0 of {name}.mp4, {info['width']}x"
+              f"{info['height']}, {len(jpg)} bytes, {rounds} encode(s), {m['under']} px under the floor, largest patch "
+              f"{m['patch']} px, mean step {poster_step(frame, dest):.2f} of {POSTER_DIFF}")
+    return 1 if bad else 0
+
+
+def check_posters():
+    """Each crest loop has its poster, and each poster is still its clip's frame 0 (a regraded clip leaves it stale)."""
+    bad = 0
+    for name in crest_names():
+        mp4, path = os.path.join(CLIPS, f"{name}.mp4"), os.path.join(CLIPS, name + POSTER)
+        if not os.path.exists(path):
+            print(f"grade_clips --check: {name} has no poster; run grade_clips.py --posters {name}: FAIL")
+            bad += 1
+            continue
+        step = poster_step(first_frame(mp4, probe(mp4)), path)
+        ok = step <= POSTER_DIFF
+        bad += not ok
+        print(f"grade_clips --check: {name + POSTER}: mean step {step:.2f} from frame 0 of {name}.mp4 (limit "
+              f"{POSTER_DIFF}): " + ("pass" if ok else "FAIL, stale; run grade_clips.py --posters"))
+    return bad
+
+
 def write_records(report_path):
     with open(report_path, encoding="utf-8") as fh:
         report = json.load(fh)
@@ -668,6 +789,7 @@ def self_test():
     errors += _spread_tests(tables)
     errors += _darker_tests(tables)
     errors += _headroom_tests(tables)
+    errors += _poster_tests(floor)
     for rgb in colors[:3000]:
         L, a, b, _ = (float(v[0]) for v in oklab(np.array([_pack1(rgb)]), tables.lin))
         back = tuple(oklab_to_rgb(np.array([L]), np.array([a]), np.array([b]))[0].tolist())
@@ -739,6 +861,30 @@ def _headroom_tests(tables):
     return []
 
 
+def _poster_tests(floor):
+    """The poster with no ffmpeg: a navy and white frame with fine yellow stripes comes back over the floor within
+    POSTER_DIFF, and its XMP holds only fields export_scan lets ship."""
+    import numpy as np
+    sys.path.insert(0, os.path.join(TOOLS, "vendor"))
+    import export_scan
+    errors, frame = [], np.full((96, 128, 3), 255, np.uint8)
+    frame[20:76, 16:112] = (0, 25, 112)
+    frame[40:56, 24:104:3] = (255, 209, 0)
+    rec = {"model": "self-test model", "seed": 7, "still": "dist/logo/emblem-1024.png"}
+    jpg, _, m = poster_bytes(frame, rec, "crest-self-test", floor)
+    if not passes_raster(m):
+        errors.append(f"poster: {m['under']} px under the floor, patch {m['patch']} px, after the settle")
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "p.jpg")
+        with open(path, "wb") as fh:
+            fh.write(jpg)
+        if poster_step(frame, path) > POSTER_DIFF:
+            errors.append(f"poster: mean step {poster_step(frame, path):.2f} from its frame, over {POSTER_DIFF}")
+    if jpg.find(b"<x:xmpmeta") < 0 or export_scan.image_metadata(jpg) is not None:
+        errors.append(f"poster: XMP missing, or export_scan reads it as a leak ({export_scan.image_metadata(jpg)})")
+    return errors
+
+
 def _clip_tests(tables):
     """A 12-frame synthetic clip in each codec, harsher than a painting: a black block moving across a bright gradient
     beside fine yellow stripes. It must keep its frames, size and tags through the encode, and come out tagged BT.709
@@ -768,6 +914,8 @@ def _clip_tests(tables):
                 errors.append(f"{codec}: round trip gave {len(first)} frames, {got['width']}x{got['height']}, {got['tags']}")
             if got["color"] != SHIP_COLOR:
                 errors.append(f"{codec}: the encode is tagged {got['color']}, not {SHIP_COLOR}")
+            if not (first_frame(src, got) == first[0]).all():
+                errors.append(f"{codec}: first_frame differs from frame 0 of the full decode")
             entry = grade_file(src, os.path.join(tmp, "out" + ext), tables, tmp)
             rounds, after = entry["rounds"], entry["after"]
             total = sum(u for u, _ in after["per_frame"])
@@ -807,15 +955,25 @@ def main(argv):
         return self_test()
     if len(args) == 2 and args[0] == "--records":
         return write_records(args[1])
-    if not args or args[0] not in ("--out", "--check") or (args[0] == "--out" and len(args) < 2):
-        print("usage: grade_clips.py --out DIR [NAME...] | --check [FILE...] | --records REPORT | --self-test",
-              file=sys.stderr)
+    if not args or args[0] not in ("--out", "--check", "--posters") or (args[0] == "--out" and len(args) < 2):
+        print("usage: grade_clips.py --out DIR [NAME...] | --check [FILE...] | --posters [NAME...] | --records REPORT"
+              " | --self-test", file=sys.stderr)
         return 2
     try:
         navy = check_ink.read_navy(ROOT)
     except (OSError, ValueError) as exc:
         print(f"grade_clips: could not read navy: {exc}")
         return 3
+    if args[0] == "--posters":
+        names = args[1:] or crest_names()
+        missing = [n for n in names if not os.path.exists(os.path.join(CLIPS, f"{n}.mp4"))]
+        if missing or not names:
+            print(f"grade_clips --posters: no clip named {', '.join(missing) or 'crest-*'} in dist/clips/")
+            return 2
+        if not have_decoder():
+            print("grade_clips --posters: no ffmpeg or ffprobe here; could not run")
+            return 3
+        return posters(names, check_ink.Floor(navy))
     tables = Tables(navy_point.NavyPoint(navy), check_ink.Floor(navy))
     if args[0] == "--check":
         paths = args[1:] or sorted(os.path.join(CLIPS, f) for f in os.listdir(CLIPS)
@@ -826,7 +984,8 @@ def main(argv):
         if not have_ffmpeg():
             print(f"grade_clips --check: no ffmpeg here (it runs where CI is set); could not check {len(paths)} clip file(s)")
             return 3
-        return check(paths, tables)
+        rc = check(paths, tables)
+        return 1 if (check_posters() if not args[1:] else 0) else rc
     names = args[2:] or sorted(os.path.splitext(f)[0] for f in os.listdir(CLIPS) if f.endswith(".json"))
     if not have_ffmpeg():
         print("grade_clips: no ffmpeg here (it runs where CI is set); could not run")

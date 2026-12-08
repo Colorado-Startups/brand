@@ -1,0 +1,204 @@
+{
+ "browser": "Chrome/158.0.0.0",
+ "dpr": 2,
+ "viewport": "1440x701",
+ "runtime": "@rive-app/canvas-lite 2.57.1 (guide/public/rive/)",
+ "rive": [
+  {
+   "scene": "crest-aerospace-ridge",
+   "stateMachine": "Crest",
+   "canvas": "409x409",
+   "buttons": "Hover Replay",
+   "action": "Hover",
+   "playing": true,
+   "restToAction": 15.93,
+   "others": {
+    "Replay": 7.69
+   }
+  },
+  {
+   "scene": "crest-bioscience-basin",
+   "stateMachine": "Crest",
+   "canvas": "409x409",
+   "buttons": "Hover Replay",
+   "action": "Hover",
+   "playing": true,
+   "restToAction": 15.26,
+   "others": {
+    "Replay": 7.11
+   }
+  },
+  {
+   "scene": "crest-fusion-canyon",
+   "stateMachine": "Crest",
+   "canvas": "409x409",
+   "buttons": "Hover Replay",
+   "action": "Hover",
+   "playing": true,
+   "restToAction": 16.12,
+   "others": {
+    "Replay": 7.81
+   }
+  },
+  {
+   "scene": "crest-master",
+   "stateMachine": "Crest",
+   "canvas": "409x409",
+   "buttons": "Hover Replay",
+   "action": "Hover",
+   "playing": true,
+   "restToAction": 14.89,
+   "others": {
+    "Replay": 6.95
+   }
+  },
+  {
+   "scene": "crest-outdoor-mesa",
+   "stateMachine": "Crest",
+   "canvas": "409x409",
+   "buttons": "Hover Replay",
+   "action": "Hover",
+   "playing": true,
+   "restToAction": 14.13,
+   "others": {
+    "Replay": 6.93
+   }
+  },
+  {
+   "scene": "crest-photon-mountain",
+   "stateMachine": "Crest",
+   "canvas": "409x409",
+   "buttons": "Hover Replay",
+   "action": "Hover",
+   "playing": true,
+   "restToAction": 16.51,
+   "others": {
+    "Replay": 7.94
+   }
+  },
+  {
+   "scene": "crest-space-peak",
+   "stateMachine": "Crest",
+   "canvas": "409x409",
+   "buttons": "Hover Replay",
+   "action": "Hover",
+   "playing": true,
+   "restToAction": 15.57,
+   "others": {
+    "Replay": 7.66
+   }
+  },
+  {
+   "scene": "hero-golden",
+   "stateMachine": "Hero",
+   "canvas": "2176x1088",
+   "buttons": "Paused Replay",
+   "action": "Replay",
+   "playing": true,
+   "restToAction": 10,
+   "others": {
+    "Paused": 0
+   }
+  },
+  {
+   "scene": "keeper-communitas",
+   "stateMachine": "Keeper",
+   "canvas": "409x511",
+   "buttons": "Greet Celebrate Replay Think",
+   "action": "Celebrate",
+   "playing": true,
+   "restToAction": 10.79,
+   "others": {
+    "Greet": 4.11,
+    "Replay": 1.69,
+    "Think": 5.48
+   }
+  },
+  {
+   "scene": "keeper-publicus",
+   "stateMachine": "Keeper",
+   "canvas": "409x511",
+   "buttons": "Greet Celebrate Replay Think",
+   "action": "Celebrate",
+   "playing": true,
+   "restToAction": 18.05,
+   "others": {
+    "Greet": 2.28,
+    "Replay": 2.23,
+    "Think": 4.33
+   }
+  },
+  {
+   "scene": "keeper-resourcus",
+   "stateMachine": "Keeper",
+   "canvas": "409x512",
+   "buttons": "Greet Celebrate Replay Think",
+   "action": "Celebrate",
+   "playing": true,
+   "restToAction": 12.82,
+   "others": {
+    "Greet": 1.04,
+    "Replay": 4.49,
+    "Think": 8.23
+   }
+  }
+ ],
+ "glb": [
+  {
+   "file": "dist/3d/aerospace-ridge.glb",
+   "live": true,
+   "canvas": "410x410",
+   "inkPct": 29.1,
+   "turnedIn1s": 18.54,
+   "note": ""
+  },
+  {
+   "file": "dist/3d/bioscience-basin.glb",
+   "live": true,
+   "canvas": "410x410",
+   "inkPct": 30.3,
+   "turnedIn1s": 12.35,
+   "note": ""
+  },
+  {
+   "file": "dist/3d/colorado-startups.glb",
+   "live": true,
+   "canvas": "410x410",
+   "inkPct": 45.7,
+   "turnedIn1s": 17.64,
+   "note": ""
+  },
+  {
+   "file": "dist/3d/fusion-canyon.glb",
+   "live": true,
+   "canvas": "410x410",
+   "inkPct": 31.3,
+   "turnedIn1s": 20.58,
+   "note": ""
+  },
+  {
+   "file": "dist/3d/outdoor-mesa.glb",
+   "live": true,
+   "canvas": "410x410",
+   "inkPct": 28.7,
+   "turnedIn1s": 15.4,
+   "note": ""
+  },
+  {
+   "file": "dist/3d/photon-mountain.glb",
+   "live": true,
+   "canvas": "410x410",
+   "inkPct": 29.8,
+   "turnedIn1s": 12.16,
+   "note": ""
+  },
+  {
+   "file": "dist/3d/space-peak.glb",
+   "live": true,
+   "canvas": "410x410",
+   "inkPct": 27.5,
+   "turnedIn1s": 18.73,
+   "note": ""
+  }
+ ]
+}

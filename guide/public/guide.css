@@ -167,10 +167,22 @@ details { margin: .8rem 0; } summary { cursor: pointer; color: var(--link); }
 .slot b { color: var(--ink); font-size: 1rem; }
 .filled { grid-column: 1 / -1; padding: .8rem 0; border-top: 1px solid var(--line); }
 .filled > div { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .4rem; }
-.filled video { border-radius: .8rem; background: var(--panel); max-width: 100%; height: auto; }
+/* The crest loops (U25, decision 121): white behind the clip, so the box is never dark before the poster draws. */
+.filled video { display: block; border-radius: .8rem; background: var(--ground); max-width: 100%; height: auto; cursor: pointer; }
+.loop, .scene { margin: 0; }
+.loop figcaption, .scene figcaption { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .4rem; font-size: .9rem; }
+/* The Rive scenes (U25): the first frame, then the runtime's canvas over it, white behind the art once it draws. */
+.scene .stage { position: relative; }
+.scene img, .scene canvas { display: block; width: 100%; height: auto; border-radius: .8rem; }
+.scene canvas { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .3s; touch-action: pan-y; }
+.scene.live canvas { opacity: 1; background: var(--ground); }
+.scene[data-scene^="hero-"] { grid-column: 1 / -1; } /* Golden is 2:1; it takes the row */
+.scene figcaption > a { flex-basis: 100%; } /* the download on its own line, the scene's buttons under it */
+.scene .acts { display: contents; }
+@media (prefers-reduced-motion: reduce) { .scene canvas { transition: none; } }
 /* The 3D crests (U24): the poster, then the turntable's canvas over it once the model has loaded. pan-y keeps a
    vertical swipe scrolling the page while a sideways drag turns the model. */
-.filled.glb > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
+.filled.glb > div, .filled.video > div, .filled.rive > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; }
 .model { position: relative; margin: 0; }
 .model img, .model canvas { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: .8rem; }
 .model canvas { opacity: 0; transition: opacity .3s; touch-action: pan-y; cursor: grab; }
