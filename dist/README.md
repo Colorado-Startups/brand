@@ -148,17 +148,17 @@ Built by `templates/lockups.py` from `logo/emblem-1024.png` and `logo/wordmark-b
 
 Fill a slot with the owner's file: `python3 templates/lockups.py fill sponsor-presenting --logo partner.png --out event.png`. The logo goes in as sent, scaled to fit its box. A file that ships a partner's logo needs that owner's permission and a third-party-logo row in `tools/check_ink_exempt.json` (decisions 75 and 98).
 
-## Clips (`clips/`, decisions 61, 62, 93, 99)
+## Clips (`clips/`, decisions 61, 62, 93, 99, 119)
 
 Muted ambient loops, LTX-2.5 image-to-video (decision 37): three of region paintings in `places/`, and seven of the crests. Each loop's last second dissolves into its first, so it repeats with no cut. WebM (VP9) first, MP4 (H.264) second, no audio, the AI-made label in each file's `comment` tag. Give a loop a pause control (`art/motion.md`). Built by `art/render/ltx_clips.py`, then every frame graded with the navy point and tested as shipped by `tools/grade_clips.py` (decisions 99 and 93). Every file is tagged BT.709, limited range, and every frame passes the raster test decoded as BT.709 and as BT.601, so no frame goes under navy in any player. `<clip>.json` beside each clip is its provenance record: source still, model, lane, prompt, seed, seam check, billing and the grade.
 
 | File | Region and theme | Size | Length |
 |---|---|---|---|
-| `photonics.webm`, `photonics.mp4` | Photon Mountain, light and lasers: Boulder's portals pulse, waterfalls fall, light motes rise | 1280 × 640; 505 KB and 499 KB | 4.04 s, 97 frames at 24 fps |
-| `fusion.webm`, `fusion.mp4` | Fusion Canyon, forge glow: Fort Collins' teal energy cores pulse, sparks drift up (camera and creatures still) | 1280 × 640; 379 KB and 434 KB | 4.04 s, 97 frames at 24 fps |
-| `space.webm`, `space.mp4` | Space Peak, stars: Colorado Springs' gryphon and gyrocopters hang in place, stars and clouds shimmer (camera still) | 1280 × 640; 221 KB and 294 KB | 4.04 s, 97 frames at 24 fps |
+| `photonics.webm`, `photonics.mp4` | Photon Mountain, light: thin arcs of blue and gold light shimmer over Boulder's Flatirons (camera still) | 1280 × 640; 175 KB and 254 KB | 4.04 s, 97 frames at 24 fps |
+| `fusion.webm`, `fusion.mp4` | Fusion Canyon, river light: ribbons of blue and gold light shimmer over Fort Collins' canyon river (camera still) | 1280 × 640; 684 KB and 748 KB | 4.04 s, 97 frames at 24 fps |
+| `space.webm`, `space.mp4` | Space Peak, sky light: thin arcs of gold and blue light shimmer over Colorado Springs' domes and dishes (camera still) | 1280 × 640; 359 KB and 478 KB | 4.04 s, 97 frames at 24 fps |
 
-Fusion and Space use Lightricks' Cinemagraph LoRA, which keeps the camera still (decision 62).
+All three use Lightricks' Cinemagraph LoRA (decision 62), with the still pinned again at latent frames 8 and -1. The camera holds at 0.0 px in each (decision 119).
 
 The crest loops (decision 93) are square, on a white ground, with the shield and the camera still. Use the crest's PNG as the poster. Each is 768 × 768, 4.04 s, 97 frames at 24 fps.
 

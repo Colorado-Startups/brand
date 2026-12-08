@@ -1112,7 +1112,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: `grep -rni cancel` over `.md`, `.yaml` and `.json` files found the Meshy and Rive cancel lines in the three files above. `plan-r4.md` keeps its lines as the approved plan; this decision wins over it.
     - Reverse: revert this decision's PR.
 
-119. **2026-12-07, Paul and Claude (unit U25, the place clips), under decision 4, applying decisions 62, 84, 93 and 111. The place clips are rendered again from the new paintings. The frame check gates them, and the Space can pin the still. None ships yet.** Paul answered in the orchestrator chat on 2026-12-07, relayed by the orchestrator. The question was "Should U25 re-render the three place clips with 3 LTX calls at $0?" His words: "Yes, all three". The yes covers one call each for `space`, `fusion` and `photonics`, and a retry only when the frame check fails, with 6 calls in all. One render per clip (decision 111).
+119. **2026-12-07, Paul and Claude (unit U25, the place clips), under decision 4, applying decisions 62, 84, 93 and 111. The place clips are rendered again from the new paintings. The frame check gates them, and the Space can pin the still. All three ship after calls 7 to 9 (Later, #207).** Paul answered in the orchestrator chat on 2026-12-07, relayed by the orchestrator. The question was "Should U25 re-render the three place clips with 3 LTX calls at $0?" His words: "Yes, all three". The yes covers one call each for `space`, `fusion` and `photonics`, and a retry only when the frame check fails, with 6 calls in all. One render per clip (decision 111).
     - Why: each painting changed after its clip was made. `boulder.jpg` changed in #112 (2026-12-01); `fortcollins.jpg` and `springs.jpg` changed in #180 (2026-12-07). The shipped `space` clip still shows Pikes Peak, which decision 84's Tava rule keeps out (#207).
 
     | Change | Where | Why | Reverse |
@@ -1134,7 +1134,18 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: every failure zooms in steadily across the clip. The check reads every 8th frame against frame 0, and each sheet confirms it by eye. The largest luma step stayed at 0.34 to 0.47, so nothing flashed (WCAG 2.3.1).
     - Strength is not the lever. At 1.5, the LoRA card's maximum, the camera pushed in as it did at 1.4. Decision 62's reading (1.1 pushed in, 1.4 held) came from the old paintings.
     - Spend: 6 calls; calls 1 to 5 took 25 to 27 s of wall time each. Per huggingface.co/settings/billing, ZeroGPU read 27.3 of 40 minutes at 15:54 MT before and 31.6 at 16:19 MT after. Credit stayed $2.00, recharge none, period usage $0.00, December total $0.00. Other sessions share the account, so 4.3 minutes is an upper bound.
-    - Not done: no place clip ships, and `dist/clips/` is unchanged. #207 stays open for all three clips. Paul has been asked for 6 more calls with the pins: one per clip and one retry each. At about 0.7 minutes a call, `art/LICENSES.md`'s stop at 35 minutes leaves room for 4 of them before the quota resets.
+    - Not done, as of call 6: no place clip ships, and `dist/clips/` is unchanged. #207 stays open for all three clips. Paul has been asked for 6 more calls with the pins: one per clip and one retry each. At about 0.7 minutes a call, `art/LICENSES.md`'s stop at 35 minutes leaves room for 4 of them before the quota resets.
+    - Later (#207): Paul answered again in the orchestrator chat on 2026-12-07, relayed by the orchestrator. The question was "Allow up to 4 more place-clip calls at $0?" His words: "Yes, up to 4 more". That raised the cap to 10 calls in all, counting calls 1 to 6. Calls 7 to 9 pinned the still at latent frames 8 and -1, one call per clip, and all three passed. Call 10 was not spent.
+
+    | Call | Clip | Seed | LoRA strength | Pins | Frame check | Seam change, graded | ZeroGPU, min of 40 (MT) |
+    |---|---|---|---|---|---|---|---|
+    | 7 | space | 17 | 1.4 | 8 and -1 | Pass: camera 0.0 px, correlation 0.991, largest luma step 0.3 | 3.67 | 31.6 at 17:29 to 32.5 at 17:30 |
+    | 8 | fusion | 13 | 1.4 | 8 and -1 | Pass: 0.0 px, 0.988, 0.4 | 5.63 | 32.5 at 17:30 to 33.3 at 17:31 |
+    | 9 | photonics | 12 | 1.4 | 8 and -1 | Pass: 0.0 px, 0.997, 0.3 | 2.24 | 33.3 at 17:31 to 34.2 at 17:32 |
+
+    - Shipped: the three clips replace the old ones in `dist/clips/`, graded and tagged BT.709 by cloud-test run 47955282497. By eye on each sheet, Space's light arcs shift, Fusion's ribbons of light move, and Photonics' arcs over the Flatirons brighten and fade. No sheet shows a warp.
+    - Spend: per huggingface.co/settings/billing, read in Chrome before and after each call. Credit stayed $2.00, recharge none, period usage $0.00, December total $0.00. ZeroGPU ended at 34.2 of 40 minutes, under the 35-minute stop in `art/LICENSES.md`.
+    - Export: each painting clip's record now carries its frame check, as the crest records did (`export` in `art/render/ltx_clips.py`).
     - Reverse: revert this decision's PR, and push the previous `art/render/ltx-space/app.py` to the Space.
 
 120. **2026-12-07, Paul and Claude (the Comfy lane session), under decision 4. Comfy Cloud is render lane 2: open-weight FIBO 2.0 and LTX-2.5 workflows on the Standard plan's credits, stopped at 210.** Paul, 2026-12-07, in chat: "Yes, lane 2" (asked "Make Comfy Cloud lane 2, capped at its monthly plan credits?"). The standing yes, stop and guard live in the account overlay (`Colorado-Startups/bastion-overlay` PR #36).
