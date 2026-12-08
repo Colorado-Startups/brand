@@ -4,14 +4,36 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-rc.1] - 2026-12-07
+
+Gate RC passes: rasters pass, the 3D crests load, and the clips pass the frame check. The three place clips pass with the still pinned (decision 119, #218). Every crest loop and Rive scene has a poster taken from its own file, the guide plays the 11 Rive scenes, and the 7 GLBs load (decision 121, #225). This is the first release the workflow publishes with its kits attached (decision 122, #223).
+
+| Measure | `beta.1` | `rc.1` |
+|---|---|---|
+| Files in `dist/` | 353 | 371 |
+| Posters: crest loops · Rive scenes | 0 · 0 | 7 · 11 |
+| Place clips that pass the frame check | not checked | 3 of 3 |
+| Kits on the release | 0 (#216) | 3, with `SHA256SUMS` |
+
 ### Consumers must
 - Re-pull `dist/clips/photonics.*`, `fusion.*` and `space.*`: each is rendered again from its current painting, with the camera held still (decision 119, #207). Each record's `files` gives the new bytes and sha256.
+- Show each crest loop with its `dist/clips/crest-*-poster.jpg` as the poster, so no dark box shows before the first frame (decision 121, #210).
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| #225 (decision 121; closes #210, #219) | `dist/clips/crest-*-poster.jpg`, `dist/rive/*-poster.jpg`, `guide/`, `tools/grade_clips.py`, `art/rive/posters.py` | Crest loop posters, 7 of 7, each its graded MP4's frame 0. Rive scene posters, 11 of 11. The guide plays the 11 `.riv` files in Rive's own web runtime, and the 7 GLBs load. Proof: `docs/brand-update/units/RC1.md` |
 
 ### Changed
 
 | PR | Where | What |
 |---|---|---|
 | #218 (U25, decision 119, #207) | `dist/clips/` | The three place clips, rendered from the current paintings with the still pinned at latent frames 8 and -1 |
+| #212 (U25, decision 119) | `art/render/ltx_clips.py`, `art/render/ltx-space/app.py` | The frame check reads 2:1 tiles and gates the place clips too; export refuses a clip with no passing check; the Space can pin the still |
+| #215 (decision 120), #222 (#217) | `art/render/comfy_lane.py`, `art/render/comfy/`, `art/render/space/app.py`, `art/LICENSES.md` | Comfy Cloud is render lane 2: open-weight FIBO 2.0 and LTX-2.5 on plan credits, stopped at 210. One parity icon sheet, 13 credits, nothing shipped |
+| #213 | `quality/config.json` | Pylon's Credits tab, the Consumption pack |
+| #220, #224, #228, #229, #230 | docs | Progress to 38 of 46 with U32 done, the wrap-up handoff, and progress and plan at `rc.1` |
 
 ### Fixed
 

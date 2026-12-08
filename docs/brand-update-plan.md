@@ -1,6 +1,6 @@
 # Brand update: the land of light, one screen
 
-Rev 4, approved by Paul on 2026-11-28; status on 2026-12-08. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
+Rev 4, approved by Paul on 2026-11-28; status on 2026-12-07. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
 
 **Core idea:** Colorado is the land of light; light makes color, so the brand has no black (decisions 68, 69, 77).
 
@@ -10,8 +10,8 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-08. Full text: [`plan-r
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
-  B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["⬜ rc.1, next"])
-  RC --> W3["W3 consumers<br/>✅ C6, C7 · 🔄 C1 · ⬜ C2 to C5"] --> R(["⬜ v5.0.0"])
+  B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["✅ rc.1"])
+  RC --> W3["W3 consumers<br/>✅ C6, C7 · 🔄 C1 · ⬜ C2 to C5, next"] --> R(["⬜ v5.0.0"])
   R --> W4["⬜ W4 · U40 to U42"]
 ```
 
@@ -19,21 +19,20 @@ flowchart LR
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done · doing · to do | 38 · 1 · 7 | 46 | `progress.md`, 2026-12-08 |
+| Units done · doing · to do | 38 · 1 · 7 | 46 | `progress.md`, 2026-12-07 |
 | FIBO calls, December | 71 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | crest loops 8 of 12 (decision 93); place clips 9 of 10 (decision 119) | | `progress.md` Spend |
 | Comfy Cloud credits | 4,175 after one 13-credit test render | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 1,340 credits · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 7: `alpha.2` to `alpha.7`, `beta.1` (`cd5a0cc`) | | `git tag -l 'v5.0.0-*'` |
+| Tags published | 8: `alpha.2` to `alpha.7`, `beta.1` (`cd5a0cc`), `rc.1` (this PR's merge, kits attached) | | `git tag -l 'v5.0.0-*'` |
 
 ## What is left
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
-| rc.1 | Tag `v5.0.0-rc.1`; the release workflow attaches the kits | Nothing: next up | `progress.md` Resume here |
 | C1 | space-peak, canary, live | Space Peak session | board 5 |
-| C2 to C5 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site | `rc.1` | board 5 |
+| C2 to C5 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, each pinned to `rc.1` | Nothing: next up | board 5; `progress.md` Resume here |
 | U40 · U41 · U42 | Quality feature tabs · Claude, Figma, Canva templates · final scan | `v5.0.0` | #92 · #91, #151 · #149 |
 | Follow-up | Luma social preview image | Paul's yes on the image | #226 |
 | Bug | Rive `replay` input does nothing; the guide's Replay uses the runtime's `reset` meanwhile | Not an rc.1 gate | #227 |
@@ -46,7 +45,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 |---|---|---|---|
 | A1 to A2 | `alpha.2` to `alpha.7` | Verify, contrast, rasters, rendered audit; builder and franchise gate | ✅ `984718f` to `0d7a0af` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
-| RC | `rc.1` | Rasters pass; 3D loads; clips pass the frame check | ✅ clips (#218); posters 18 of 18 and GLBs 7 of 7 (#225, `units/RC1.md`) |
+| RC | `rc.1` | Rasters pass; 3D loads; clips pass the frame check | ✅ clips (#218); posters 18 of 18 and GLBs 7 of 7 (#225, `units/RC1.md`); tagged on this PR's merge, kits attached (decision 122) |
 | R | `v5.0.0` | Every consumer green on `rc.1`; changelog lists "Consumers must" | ⬜ |
 | Done | | Plan section 15 | ⬜ |
 

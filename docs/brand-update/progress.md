@@ -4,7 +4,7 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
-pie showData title 46 units on 2026-12-08
+pie showData title 46 units on 2026-12-07
   "✅ Done" : 38
   "🔄 Doing" : 1
   "⬜ To do" : 7
@@ -12,22 +12,21 @@ pie showData title 46 units on 2026-12-08
 
 ## Resume here: the handoff
 
-State on 2026-12-08: `beta.1` is out, and both rc.1 fixes are on `main`: [#223](https://github.com/Colorado-Startups/brand/pull/223) `23e306d` (release on a signed tag push, decision 122) and [#225](https://github.com/Colorado-Startups/brand/pull/225) `862e8d7` (posters, Rive, 3D; decision 121). The rc.1 gate is met. Next: the rc.1 PR.
+State on 2026-12-07: `rc.1` is tagged on this PR's merge, and `release.yml` publishes it with its kits (decision 122). Gate RC passed: [#218](https://github.com/Colorado-Startups/brand/pull/218) for the clips, [#225](https://github.com/Colorado-Startups/brand/pull/225) for the posters and GLBs ([`units/RC1.md`](units/RC1.md)). Next: C2 to C5.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  B["rc.1 changelog<br/>and this page"] --> C(["push signed tag<br/>v5.0.0-rc.1"]) --> D["release.yml<br/>kits attach"] --> E["C2 to C5<br/>pin rc.1"]
+  A(["✅ rc.1<br/>4 assets"]) --> B["C2 to C5<br/>pin rc.1"] --> C["every consumer<br/>green on rc.1"] --> D(["v5.0.0"]) --> E["U40 to U42"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | Open bugs: [#227](https://github.com/Colorado-Startups/brand/issues/227) (Rive `replay` input) is not an rc.1 gate. A green PR with no live session is any orchestrator's (the `merging` skill) | `gh issue list --label bug`; `gh pr list --state open` |
-| 3 | One PR: add #225's row to `[Unreleased]` in `CHANGELOG.md`, rename it `[5.0.0-rc.1]`, update this page, then follow the release steps in `governance/releases/02-release-steps.md` | CI `ci-ok` |
-| 4 | Push the signed tag `v5.0.0-rc.1` on that merge. `release.yml` drafts the release, attaches the three kits and `SHA256SUMS`, then publishes | `gh release view v5.0.0-rc.1 --json assets`: 4 assets |
-| 5 | Start C2 to C5, one session per consumer repo, each pinned to `rc.1` | board 5 |
-| 6 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
+| 2 | Start C2 to C5, one session per consumer repo, each pinned to `rc.1`: photon-mountain, fusion-canyon, coloradostartups.org, then coloradostartups-site. Each takes the release by steps 7 and 8 of `governance/releases/02-release-steps.md`, and acts on every "Consumers must" line from `alpha.1` to `rc.1` in `CHANGELOG.md` | board 5; each consumer's CI |
+| 3 | Open bugs: [#227](https://github.com/Colorado-Startups/brand/issues/227) (Rive `replay` input) is not a gate. A green PR with no live session is any orchestrator's (the `merging` skill) | `gh issue list --label bug`; `gh pr list --state open` |
+| 4 | Gate R: every consumer green on `rc.1`. Then the `v5.0.0` PR, its changelog listing every "Consumers must" line, and the signed tag on its merge, as for `rc.1` | `gh release view v5.0.0 --json assets`: 4 assets |
+| 5 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
 
 Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
@@ -59,7 +58,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 
 | Waits for | Units |
 |---|---|
-| `rc.1` | C2, C3, C4, then C5 |
+| Nothing: next up | C2, C3, C4, then C5 |
 | `v5.0.0` | U40, U41, U42 |
 
 ## Tags
@@ -73,7 +72,8 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | `alpha.5` | `2882b4d` | White RGB behind transparent pixels in `dist/logo/`; social avatars use `square-512.png` |
 | `alpha.6` | `29caca3` | Option B avatar; brand#68, brand#69, brand#105 fixed |
 | `alpha.7` | `0d7a0af` | U12b, U26, U29 first pass; gate A1 passed; Denver credit fixed |
-| `beta.1` | `cd5a0cc` | Gate B1: Paul's picks (decisions 88, 105, 111); symbols pass rasters (decision 90, #208); templates rebuilt (decision 112). Kits attach (decision 116) |
+| `beta.1` | `cd5a0cc` | Gate B1: Paul's picks (decisions 88, 105, 111); symbols pass rasters (decision 90, #208); templates rebuilt (decision 112). No kits: immutable releases refused them (#216) |
+| `rc.1` | this PR's merge | Gate RC: rasters pass; 3D loads; clips pass the frame check (decisions 119 and 121). The first release `release.yml` publishes, with three kits and `SHA256SUMS` (decision 122) |
 
 ## Decision numbers
 
