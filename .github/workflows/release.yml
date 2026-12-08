@@ -27,6 +27,11 @@ on:
 permissions:
   contents: read
 
+# A newer push cancels a pull request's dry run. A tag's run is never cancelled; a second run for the same tag waits.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   kits:
     runs-on: ubuntu-latest
