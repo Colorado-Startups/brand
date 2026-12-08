@@ -300,18 +300,98 @@ const SLOTS = [
   { what: "Icons", unit: "U22", re: /^icons\/[^/]+\.(png|webp)$/i, show: "icon" },
   { what: "Town bands", unit: "U22", re: /^(crests\/towns|crests|bands|towns)\/(boulder|denver|golden|fort-collins|colorado-springs)[-.][^/]*\.(png|webp)$/i, show: "img" },
   { what: "Crest loops", unit: "U25", re: /^clips\/[^/]*crest[^/]*\.(webm|mp4)$/i, show: "video" },
+  { what: "Crests in Rive", unit: "U25", re: /^rive\/crest-[^/]+\.riv$/i, show: "rive" },
+  { what: "Keepers and the Golden hero in Rive", unit: "U25", re: /^rive\/(keeper|hero)-[^/]+\.riv$/i, show: "rive" },
   { what: "3D crests", unit: "U24", re: /^3d\/[^/]+\.glb$/i, show: "glb" },
 ];
+const still = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Runs `go` once the figure is near the screen, so what it loads is fetched only by a reader who scrolls here.
+function near(fig, go) {
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver((es, io) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    io.disconnect();
+    go();
+  }, { rootMargin: "200px" }).observe(fig);
+}
 function crestFamily(d) {
   const s = shelf(d);
   const master = { id: "", name: d.name, files: ["logo/emblem-512.png", "logo/emblem-1024.png"].filter(s.has) };
   return [master, ...regionsOf(d).map((r) => ({ ...r, files: [`crests/${r.id}-512.png`, `crests/${r.id}-1024.png`].filter(s.has) }))];
 }
-function loops(files) {
-  // One player per clip name, its WebM and MP4 as sources. No autoplay: the reader starts it (decision 14).
+function loops(files, s) {
+  // One player per clip name, its WebM and MP4 as sources, and its frame 0 as the poster (decision 121), so the box
+  // shows the crest on white before a byte of video loads. No autoplay: the reader starts and stops it (decision 14).
+  // The guide's own button replaces the browser's controls, whose bar is darker than navy.
   const stems = [...new Set(files.map((f) => f.replace(/\.(webm|mp4)$/i, "")))];
-  return stems.map((st) => el("video", { controls: true, muted: true, loop: true, playsinline: true, preload: "metadata", width: 240, height: 240,
-    "aria-label": st.split("/").pop() }, files.filter((f) => f.startsWith(st + ".")).map((f) => el("source", { src: href(f), type: `video/${f.split(".").pop()}` }))));
+  return stems.map((st) => {
+    const name = stemName(st), poster = `${st}-poster.jpg`;
+    const v = el("video", { muted: true, loop: true, playsinline: true, preload: "none", width: 240, height: 240,
+      poster: s.has(poster) ? href(poster) : null, "aria-label": `${name}, a looping clip, AI-made` },
+    files.filter((f) => f.startsWith(st + ".")).map((f) => el("source", { src: href(f), type: `video/${f.split(".").pop()}` })));
+    const btn = el("button", { type: "button", class: "chip", "aria-label": `Play ${name}`, text: "Play" });
+    const flip = () => (v.paused ? v.play().catch((e) => { console.warn(`Loop: ${name}`, e); btn.textContent = "Could not play"; }) : v.pause());
+    btn.addEventListener("click", flip);
+    v.addEventListener("click", flip);
+    v.addEventListener("play", () => { btn.textContent = "Pause"; btn.setAttribute("aria-label", `Pause ${name}`); });
+    v.addEventListener("pause", () => { btn.textContent = "Play"; btn.setAttribute("aria-label", `Play ${name}`); });
+    const file = files.find((f) => f === `${st}.mp4`) || files.find((f) => f.startsWith(st + "."));
+    return el("figure", { class: "loop" }, v, el("figcaption", {}, btn, " ", el("a", { href: href(file), download: "", text: name })));
+  });
+}
+// A Rive scene (U25, decisions 117 and 121): its first frame as the poster, then Rive's own web runtime, vendored in
+// rive/ by guide/rive_runtime.py, draws the .riv over it once the figure is near the screen. Idle plays once, 4 s,
+// and holds; under reduced motion nothing starts and Golden's `paused` is set. The sidecar's view model gives the
+// buttons: a trigger fires once, a boolean toggles. The pointer drives hover and the eyes by itself.
+let riveLib;
+const loadRive = () => riveLib || (riveLib = new Promise((ok, no) => {
+  document.head.append(el("script", { src: "rive/rive.js", on: {
+    load: () => {
+      const L = window.rive && window.rive.RuntimeLoader;
+      if (!L) { riveLib = null; no(new Error("rive.js")); return; }
+      L.setWasmUrl(new URL("rive/rive.wasm", document.baseURI).href); // this site's copy; never a CDN
+      if (L.setWasmFallbackUrl) L.setWasmFallbackUrl(null);
+      if (L.setWasmThreadsUrl) L.setWasmThreadsUrl(null);
+      ok(window.rive);
+    },
+    error: () => { riveLib = null; no(new Error("rive.js")); } } }));
+}));
+function scene(f, s) {
+  const name = stemName(f), poster = f.replace(/\.riv$/i, "-poster.jpg"), side = f.replace(/\.riv$/i, ".json");
+  const note = el("span", { role: "status" }), acts = el("span", { class: "acts" });
+  const canvas = el("canvas", { role: "img", "aria-label": `${name}, moving in Rive` });
+  const fig = el("figure", { class: "scene", "data-scene": f.split("/").pop().replace(/\.riv$/i, "") },
+    el("div", { class: "stage" }, s.has(poster) ? pic(poster, `${name}: its first frame, AI-made art`) : null, canvas),
+    el("figcaption", {}, el("a", { href: href(f), download: "", text: `${name}, RIV` }), " ", note, acts));
+  const fail = () => { note.textContent = "The scene could not load here. Download the RIV instead."; };
+  near(fig, () => Promise.all([loadRive(), fetch(href(side)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(side))))])
+    .then(([R, sc]) => new Promise((ok, no) => {
+      const r = new R.Rive({ src: href(f), canvas, artboard: sc.artboard.name, stateMachine: sc.state_machine.name, autoplay: !still(),
+        autoBind: true, layout: new R.Layout({ fit: R.Fit.Contain }), onLoad: () => ok([r, sc]), onLoadError: () => no(new Error(f)) });
+    }))
+    .then(([r, sc]) => {
+      r.resizeDrawingSurfaceToCanvas();
+      const vm = r.viewModelInstance, props = (sc.view_model && sc.view_model.properties) || [];
+      if (still() && vm && props.some((p) => p.name === "paused")) vm.boolean("paused").value = true;
+      if (!r.isPlaying) r.drawFrame();
+      fig.classList.add("live");
+      fig.riveScene = r; // for the rendered checks and the RC1 evidence
+      const go = () => { if (!r.isPlaying) r.play(); }, now = () => r.viewModelInstance;
+      const sync = () => acts.querySelectorAll("[data-prop]").forEach((b) => b.setAttribute("aria-pressed", String(!!now().boolean(b.dataset.prop).value)));
+      // The files' own `replay` trigger moves to the idle state that is already playing, which the web runtime skips
+      // (Golden's waits for `paused` too), so Replay resets the scene and plays it from its first frame.
+      const replay = () => { r.reset({ artboard: sc.artboard.name, stateMachine: sc.state_machine.name, autoplay: true, autoBind: true }); sync(); };
+      acts.replaceChildren(...(vm ? props : []).filter((p) => p.name !== "pointer").map((p) => {
+        if (p.type === "trigger") return el("button", { type: "button", class: "chip", text: cap1(p.name),
+          on: { click: () => (p.name === "replay" ? replay() : (go(), now().trigger(p.name).trigger())) } });
+        const b = el("button", { type: "button", class: "chip", "data-prop": p.name, "aria-pressed": String(!!vm.boolean(p.name).value), text: cap1(p.name) });
+        b.addEventListener("click", () => { go(); now().boolean(p.name).value = !now().boolean(p.name).value; sync(); });
+        return b;
+      }));
+      window.addEventListener("resize", () => r.resizeDrawingSurfaceToCanvas());
+    })
+    .catch((e) => { console.warn(`Rive: ${f}`, e); fig.classList.remove("live"); fail(); }));
+  return fig;
 }
 // A 3D crest (U24, decision 92): its poster, then the turntable over it once the figure is near the screen. The
 // viewer's script and the GLB load only then, so a reader who never scrolls here fetches neither.
@@ -326,13 +406,8 @@ function model(f, s) {
     s.has(poster) ? pic(poster, `${name}: the statue the model was made from, AI-made`, 512, 512) : null, canvas,
     el("figcaption", {}, el("a", { href: href(f), download: "", text: `${name}, GLB` }), " ", note));
   const fail = () => { note.textContent = "The model could not load here. Download the GLB instead."; };
-  if (!("IntersectionObserver" in window)) return fig;
-  new IntersectionObserver((es, io) => {
-    if (!es.some((e) => e.isIntersecting)) return;
-    io.disconnect();
-    loadViewer().then(() => window.csTurntable(canvas, href(f), (t) => { note.textContent = t; }))
-      .then((tt) => { if (tt) fig.classList.add("live"); }, fail);
-  }, { rootMargin: "200px" }).observe(fig);
+  near(fig, () => loadViewer().then(() => window.csTurntable(canvas, href(f), (t) => { note.textContent = t; }))
+    .then((tt) => { if (tt) fig.classList.add("live"); }, fail));
   return fig;
 }
 function crests(d) {
@@ -354,7 +429,8 @@ function crests(d) {
   $("#crest-slots").replaceChildren(...SLOTS.map((k) => {
     const files = s.find(k.re);
     if (!files.length) return slot(k.what, k.unit);
-    const shown = k.show === "video" ? loops(files)
+    const shown = k.show === "video" ? loops(files, s)
+      : k.show === "rive" ? files.map((f) => scene(f, s))
       : k.show === "glb" ? files.map((f) => model(f, s))
       : k.show === "link" ? files.map((f) => el("a", { href: href(f), download: "", text: f.split("/").pop() }))
         : oneEach(files).slice(0, 24).map((f) => pic(f, stemName(f), k.show === "icon" ? 48 : 96, k.show === "icon" ? 48 : 96));
