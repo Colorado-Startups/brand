@@ -10,7 +10,7 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-08. Full text: [`plan-r
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
-  B1 --> F["rc.1 fixes<br/>✅ #223 · 🔄 #225"] --> RC(["⬜ rc.1"])
+  B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["⬜ rc.1, next"])
   RC --> W3["W3 consumers<br/>✅ C6, C7 · 🔄 C1 · ⬜ C2 to C5"] --> R(["⬜ v5.0.0"])
   R --> W4["⬜ W4 · U40 to U42"]
 ```
@@ -31,12 +31,12 @@ flowchart LR
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
-| rc.1 fixes | Loop posters, Rive in the guide, 3D loads | Its session's merge | [#225](https://github.com/Colorado-Startups/brand/pull/225), closes #210, #219 |
-| rc.1 | Tag `v5.0.0-rc.1`; the release workflow attaches the kits | #225 | `progress.md` Resume here |
+| rc.1 | Tag `v5.0.0-rc.1`; the release workflow attaches the kits | Nothing: next up | `progress.md` Resume here |
 | C1 | space-peak, canary, live | Space Peak session | board 5 |
 | C2 to C5 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site | `rc.1` | board 5 |
 | U40 · U41 · U42 | Quality feature tabs · Claude, Figma, Canva templates · final scan | `v5.0.0` | #92 · #91, #151 · #149 |
 | Follow-up | Luma social preview image | Paul's yes on the image | #226 |
+| Bug | Rive `replay` input does nothing; the guide's Replay uses the runtime's `reset` meanwhile | Not an rc.1 gate | #227 |
 
 Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: plan section 12.
 
@@ -46,7 +46,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 |---|---|---|---|
 | A1 to A2 | `alpha.2` to `alpha.7` | Verify, contrast, rasters, rendered audit; builder and franchise gate | ✅ `984718f` to `0d7a0af` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
-| RC | `rc.1` | Rasters pass; 3D loads; clips pass the frame check | 🔄 clips pass (#218); rasters and 3D in #225 |
+| RC | `rc.1` | Rasters pass; 3D loads; clips pass the frame check | ✅ clips (#218); posters 18 of 18 and GLBs 7 of 7 (#225, `units/RC1.md`) |
 | R | `v5.0.0` | Every consumer green on `rc.1`; changelog lists "Consumers must" | ⬜ |
 | Done | | Plan section 15 | ⬜ |
 
