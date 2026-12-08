@@ -77,10 +77,22 @@ def poster(name, floor):
     return ok
 
 
+def safe(name, floor):
+    """One scene's poster; a missing sidecar or a CLI error fails that scene and the rest still run."""
+    try:
+        return poster(name, floor)
+    except (OSError, ValueError, KeyError, RuntimeError) as exc:  # RuntimeError: frame_check.run, a CLI failure
+        print(f"FAIL  dist/rive/{name}-poster.jpg  not written: {type(exc).__name__}: {exc}")
+        return False
+
+
 def main(argv):
     names = argv or sorted(f[:-4] for f in os.listdir(DIST) if f.endswith(".riv"))
+    if not names:
+        print("posters: no .riv in dist/rive/")
+        return 2
     floor = check_ink.Floor(check_ink.read_navy(ROOT))
-    bad = sum(not poster(n, floor) for n in names)
+    bad = sum(not safe(n, floor) for n in names)
     print(f"posters: {len(names) - bad} of {len(names)} scenes written")
     return 1 if bad else 0
 

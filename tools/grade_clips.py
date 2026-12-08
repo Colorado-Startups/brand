@@ -694,7 +694,12 @@ def check_posters():
             print(f"grade_clips --check: {name} has no poster; run grade_clips.py --posters {name}: FAIL")
             bad += 1
             continue
-        step = poster_step(first_frame(mp4, probe(mp4)), path)
+        try:
+            step = poster_step(first_frame(mp4, probe(mp4)), path)
+        except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+            print(f"grade_clips --check: {name + POSTER}: could not compare with frame 0 of {name}.mp4 ({exc}): FAIL")
+            bad += 1
+            continue
         ok = step <= POSTER_DIFF
         bad += not ok
         print(f"grade_clips --check: {name + POSTER}: mean step {step:.2f} from frame 0 of {name}.mp4 (limit "

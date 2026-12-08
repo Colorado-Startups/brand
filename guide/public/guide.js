@@ -330,7 +330,7 @@ function loops(files, s) {
       poster: s.has(poster) ? href(poster) : null, "aria-label": `${name}, a looping clip, AI-made` },
     files.filter((f) => f.startsWith(st + ".")).map((f) => el("source", { src: href(f), type: `video/${f.split(".").pop()}` })));
     const btn = el("button", { type: "button", class: "chip", "aria-label": `Play ${name}`, text: "Play" });
-    const flip = () => (v.paused ? v.play().catch(() => { btn.textContent = "Could not play"; }) : v.pause());
+    const flip = () => (v.paused ? v.play().catch((e) => { console.warn(`Loop: ${name}`, e); btn.textContent = "Could not play"; }) : v.pause());
     btn.addEventListener("click", flip);
     v.addEventListener("click", flip);
     v.addEventListener("play", () => { btn.textContent = "Pause"; btn.setAttribute("aria-label", `Pause ${name}`); });
@@ -390,7 +390,7 @@ function scene(f, s) {
       }));
       window.addEventListener("resize", () => r.resizeDrawingSurfaceToCanvas());
     })
-    .catch(fail));
+    .catch((e) => { console.warn(`Rive: ${f}`, e); fig.classList.remove("live"); fail(); }));
   return fig;
 }
 // A 3D crest (U24, decision 92): its poster, then the turntable over it once the figure is near the screen. The
