@@ -10,11 +10,26 @@ pie showData title 46 units on 2026-12-08
   "⬜ To do" : 7
 ```
 
-## Resume here
+## Resume here: the handoff
 
-1. Read the plan, this index, then `gh pr list --state open` in each repo the plan touches.
-2. Continue the first unblocked unit below whose needs (plan section 12) are done.
-3. Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
+State on 2026-12-08: `beta.1` is out. [#223](https://github.com/Colorado-Startups/brand/pull/223) merged at `23e306d` (release on a signed tag push, decision 122). rc.1 waits on one open PR, #225.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
+flowchart LR
+  A["#225<br/>merge"] --> B["rc.1 changelog<br/>and this page"] --> C(["push signed tag<br/>v5.0.0-rc.1"]) --> D["release.yml<br/>kits attach"] --> E["C2 to C5<br/>pin rc.1"]
+```
+
+| Step | Do | Check |
+|---|---|---|
+| 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
+| 2 | [#225](https://github.com/Colorado-Startups/brand/pull/225) (posters, Rive, 3D; decision 121) belongs to its session. A green PR with no live session is any orchestrator's (the `merging` skill) | `gh pr list --state open` |
+| 3 | One PR: `[Unreleased]` in `CHANGELOG.md` becomes `[5.0.0-rc.1]`, plus this page, then the release steps in `governance/releases/02-release-steps.md` | CI `ci-ok` |
+| 4 | Push the signed tag `v5.0.0-rc.1` on that merge. `release.yml` drafts the release, attaches the three kits and `SHA256SUMS`, then publishes | `gh release view v5.0.0-rc.1 --json assets`: 4 assets |
+| 5 | Start C2 to C5, one session per consumer repo, each pinned to `rc.1` | board 5 |
+| 6 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
+
+Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
 ## ✅ Done: 38
 
@@ -47,26 +62,6 @@ pie showData title 46 units on 2026-12-08
 | `rc.1` | C2, C3, C4, then C5 |
 | `v5.0.0` | U40, U41, U42 |
 
-## Also merged, 2026-12-07
-
-| PR | Sha | What |
-|---|---|---|
-| [#164](https://github.com/Colorado-Startups/brand/pull/164), [#174](https://github.com/Colorado-Startups/brand/pull/174) | `c8d3fbb`, `305f4e6` | Denver credit CC BY 2.0 in text and XMP; closes #162 |
-| [#175](https://github.com/Colorado-Startups/brand/pull/175) | `0d7a0af` | `alpha.7` changelog and progress |
-| [#179](https://github.com/Colorado-Startups/brand/pull/179) | `066194c` | Paul's calls: six regions, the asset matrix (decisions 105, 106) |
-| [#178](https://github.com/Colorado-Startups/brand/pull/178) | `9e17551` | Hosted `verify` installs `tools/requirements.txt`: 12 more checks run; closes #177 |
-| [#128](https://github.com/Colorado-Startups/brand/pull/128), [#138](https://github.com/Colorado-Startups/brand/pull/138) | `bff490b`, `8ba0d00` | Quality tokens-export tab; Dependabot pip |
-| [#156](https://github.com/Colorado-Startups/brand/pull/156), [#157](https://github.com/Colorado-Startups/brand/pull/157) | `cb61da9`, `430aa76` | `check_ink` exception kinds; `verify.sh` runs every collector test |
-| [#160](https://github.com/Colorado-Startups/brand/pull/160), [#163](https://github.com/Colorado-Startups/brand/pull/163), [#165](https://github.com/Colorado-Startups/brand/pull/165), [#166](https://github.com/Colorado-Startups/brand/pull/166), [#167](https://github.com/Colorado-Startups/brand/pull/167), [#168](https://github.com/Colorado-Startups/brand/pull/168) | `729e1dd`, `97932f4`, `5cabe0c`, `676e61a`, `8140028`, `2169148` | Visual pass |
-| [#191](https://github.com/Colorado-Startups/brand/pull/191) | `326223e` | Decision 111: no A/B testing; U26b added |
-| [#192](https://github.com/Colorado-Startups/brand/pull/192) | `c87aca7` | Fix sweep: six regions in live files, plan-r4 citations, signed tags from `alpha.7` (decision 113) |
-| [#193](https://github.com/Colorado-Startups/brand/pull/193), [#200](https://github.com/Colorado-Startups/brand/pull/200) | `62793a8`, `8c26962` | Cloud-test lockups entry; the rendered audit walks the Quality and Process pages (decision 114) |
-| [#208](https://github.com/Colorado-Startups/brand/pull/208) | `163b838` | `verify` runs one raster scan over every shipped folder (#206) |
-| [#171](https://github.com/Colorado-Startups/brand/pull/171) | `2d4505e` | Actions group bump |
-| [#209](https://github.com/Colorado-Startups/brand/pull/209) | `f21681e` | Fix sweep 2: the Process page in the brand's tokens, the rendered audit blocks, the dial fallback; fixes #196, #197 |
-| [#213](https://github.com/Colorado-Startups/brand/pull/213) | `dd83c3c` | Quality: Pylon's Credits tab, the Consumption pack |
-| [#215](https://github.com/Colorado-Startups/brand/pull/215), overlay [#36](https://github.com/Colorado-Startups/bastion-overlay/pull/36) | `f338a62`, `1fb58c2` | Comfy Cloud is render lane 2 on plan credits, stop 210 credits, `usage-guard` (decision 120) |
-
 ## Tags
 
 | `v5.0.0-` | Commit | Note |
@@ -92,22 +87,17 @@ pie showData title 46 units on 2026-12-08
 | 90, 91, 92, 93, 97 · 112 to 117 | U22, U23, U24, U25, U27 · U26b, fix sweep, CI gates, U30, U31, U25 Rive |
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
+| 121 · 122 · 123 | #225 (rc.1 media), on its merge · #223 (release on a signed tag push) · next free |
 
 ## Spend
 
-$0 billed on every lane.
+$0 billed on every lane. Each batch's before and after: its PR and `units/` file.
 
-| Lane | Before | After | Note |
+| Lane | Now | Cap | Source |
 |---|---|---|---|
-| FIBO calls, `2026-11` (`art/fibo-calls.yaml`) | 136 of 1,950 | 148 after U20 | Standing yes: 12 of 120 used |
-| FIBO calls, `2026-12` | 0 of 1,950 | 70: U21 15 (decision 89); U21b 21, U34 7 and U23 12 under decision 105's 42; U24 7 (decision 92); U22 8 (decision 90) | U21b went 6 over its 15 at $0 (#188, decision 107) |
-| Hugging Face, U20 batch | 13:37 MT: ZeroGPU 0 of 40 min, credit $1.72, period $0.28 | ZeroGPU 2.9 of 40 min, rest unchanged | Recharge off |
-| Hugging Face, U21 batch, 2026-12-07 | 09:11 MT: ZeroGPU 0 of 40 min, credit $2.00, period $0.00 | ZeroGPU 3.4 of 40 min, rest unchanged | Recharge off |
-| Hugging Face, U21b batch, 2026-12-07 | 11:43 MT: ZeroGPU 5.6 of 40 min, credit $2.00 | 11:59 MT: ZeroGPU 11.4 of 40 min, credit $2.00 | Recharge off |
-| Hugging Face, U23 · U25 · U22 · U24, 2026-12-07 | ZeroGPU 7.4 · 11.4 · 16.0 · 19.3 of 40 min; credit $2.00 | 10.8 · 16.0 · 19.8 · 27.3 of 40 min; credit $2.00 | Recharge off; shared quota; decisions 91, 93, 90, 92 |
-| LTX calls | 0 of 12 | 8 of 12: seven crest loops and one retry (decision 93) | Standing yes: 12 |
-| LTX calls, place clips (decision 119) | 0 of 10 | 9 of 10: three clips, all pass the frame check | Call 10 unspent |
-| Hugging Face, U25 place clips 7 to 9, 2026-12-07 | 17:29 MT: ZeroGPU 31.6 of 40 min, credit $2.00 | 17:32 MT: 34.2 of 40 min, credit $2.00 | Under the 35-minute stop; recharge off |
-| Comfy Cloud (decision 120) | 4,188 credits, guard go, stop 210 | One test render next | Standard plan; no top-up |
-| Meshy Pro | 1,400 credits | 1,340: 210 spent on 7 models, 150 from Meshy's task rewards; none bought (decision 92) | Stays on (decision 118) |
-| Rive Cadet | flat seat | 0 agent credits (decision 117) | Stays on (decision 118) |
+| FIBO calls (Bria Free plan count) | `2026-11` 148; `2026-12` 71 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
+| LTX calls | Crest loops 8 of 12; place clips 9 of 10 | Standing yeses (decisions 93, 119) | #204, #218 |
+| Hugging Face ZeroGPU | 34.2 of 40 min on 2026-12-07; credit $2.00 | 35-minute stop, recharge off (`art/LICENSES.md`) | huggingface.co billing, read in Chrome |
+| Comfy Cloud | 4,175 credits | Stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
+| Meshy Pro | 1,340 credits | 1,000 a month; stays on (decisions 92, 118) | Meshy account |
+| Rive Cadet | 0 agent credits | Flat seat; stays on (decisions 117, 118) | Rive account |
