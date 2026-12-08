@@ -5,6 +5,8 @@ signed-in account, so its HF PRO daily quota, the way the FIBO edit step calls B
 huggingface.co/settings/billing before and after every call; past the quota HF bills the included credit (decision 57).
 R is uv run --no-project --with gradio_client==2.7.2 python3:
   R art/render/ltx_clips.py render photonics --seed 11       one GPU call: raw clip and runs row in art/render/out/clips/
+  R art/render/ltx_clips.py render photonics --seed 11 --lane comfy   the same on Comfy Cloud plan credits, lane 2
+                                                            (art/render/comfy_lane.py, decision 120); render only
   R art/render/ltx_clips.py cinemagraph fusion --seed 11     one GPU call on our own Space with the Cinemagraph LoRA (decision 62)
   R art/render/ltx_clips.py frames photonics --seed 11        contact sheet, picked frames, brightness and change
   R art/render/ltx_clips.py export photonics --seed 11        loop, WebM and MP4 with no audio -> dist/clips/
@@ -184,11 +186,24 @@ def log(row):
     runs.write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
 
 
-def render(clip, seed):
+def render(clip, seed, lane="space"):
     from gradio_client import Client, handle_file
     OUT.mkdir(parents=True, exist_ok=True)
     c = CLIPS[clip]
     started = datetime.datetime.now(datetime.timezone.utc)
+    if lane == "comfy":  # lane 2: the open LTX-2.5 template's two distilled stages, the enhancer off, as the Space runs
+        import comfy_lane
+        files, info = comfy_lane.run(comfy_lane.ltx_graph(c["prompt"], seed, WIDTH, HEIGHT, SECONDS, FPS), {"395": ROOT / c["still"]})
+        video = [b for n, b in files if n.endswith(".mp4")]
+        if not video:
+            raise SystemExit(f"comfy lane: no MP4 among {[n for n, _ in files]}")
+        raw(clip, seed).write_bytes(video[0])
+        secs = (datetime.datetime.now(datetime.timezone.utc) - started).total_seconds()
+        log({"clip": clip, "seed": seed, "prompt": c["prompt"], "still": c["still"], "still_sha256": sha(ROOT / c["still"]),
+             "width": WIDTH, "height": HEIGHT, "frames": FRAMES, **info, "wall_seconds": round(secs, 1),
+             "at": started.isoformat(timespec="seconds"), "sha256": sha(raw(clip, seed))})
+        print(clip, seed, f"{secs:.0f} s wall", raw(clip, seed))
+        return
     client = Client(SPACE)  # the hf CLI's signed-in account, so its PRO quota
     video, used, _, length = client.predict(
         c["prompt"], handle_file(str(ROOT / c["still"])), HEIGHT, WIDTH, SECONDS, seed, DECODER,
@@ -382,6 +397,7 @@ if __name__ == "__main__":
     p.add_argument("--pins", default="", help='latent frames to pin the still at again, such as "8,-1" (decision 119)')
     p.add_argument("--approved", default="")
     p.add_argument("--spend", default="")
+    p.add_argument("--lane", choices=["space", "comfy"], default="space", help="comfy: lane 2, render only")
     a = p.parse_args()
     crest = a.clip in CRESTS
     if a.seed is None and not crest:
@@ -390,8 +406,10 @@ if __name__ == "__main__":
     a.strength = (CREST_STRENGTH if crest else CINE_STRENGTH) if a.strength is None else a.strength
     if crest and a.step == "render":
         p.error("a crest loop takes the cinemagraph step (decision 93)")
+    if a.lane == "comfy" and a.step != "render":
+        p.error("--lane comfy runs the render step only; the Cinemagraph LoRA is on Comfy for LTX-2.3 alone")
     if a.step == "render":
-        render(a.clip, a.seed)
+        render(a.clip, a.seed, a.lane)
     elif a.step == "cinemagraph":
         cinemagraph(a.clip, a.seed, a.strength, a.pins)
     elif a.step == "frames":
