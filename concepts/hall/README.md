@@ -5,7 +5,8 @@ The Hall was the look of coloradostartups.org in October 2026: a forge kingdom i
 | Rule | Detail |
 |---|---|
 | What they are | Self-contained HTML pages exported from claude.ai artifacts before the archive was deleted (2026-12-08). The site pages embed their fonts and pictures as base64; the four brand pages load fonts from Google Fonts |
-| Edits | Links between pages now point at the copies here. One dispatch's personal email became the address the live site uses. Nothing else changed |
+| Links | The site pages keep the site's own root links, such as `/team/`, which do not open here. A click on one shows the review copy's note, and its link to that page's copy now points here instead of claude.ai. The brand pages' links to each other are relative |
+| Edits | Those copy links, and one dispatch's personal email, now the address the live site uses. Nothing else changed |
 | Fonts | Cinzel and Alegreya Sans, both SIL Open Font License 1.1. Their notices and the licence are in [`OFL.txt`](OFL.txt) |
 | Pictures | AI-made textures, keepers and region art from the website's Anima batches, kept as the record in `Colorado-Startups/coloradostartups.org` `art/concepts/` |
 | People | Only names the live site already shows: Paul Foley, Ryan Shuken, Micah Mador and Lindsey Rohde |
