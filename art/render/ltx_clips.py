@@ -11,7 +11,8 @@ R is uv run --no-project --with gradio_client==2.7.2 python3:
   R art/render/ltx_clips.py frames photonics --seed 11        contact sheet, picked frames, brightness and change
   R art/render/ltx_clips.py export photonics --seed 11        loop, WebM and MP4 with no audio -> dist/clips/
 The seven crest loops (decision 93) take the cinemagraph step on a still made here, the crest on its white ground,
-so R also needs --with Pillow==13.0.0 for them; their frames step ends with the frame check that decides a retry.
+so R also needs --with Pillow==13.0.0 for them. Every clip's frames step ends with the frame check that decides a retry,
+which needs Pillow and numpy; export refuses a clip without a passing one (decisions 93 and 119).
 frames and export run ffmpeg on the clip Space paul-co-startups/brand-clips (art/render/clip-space/, free CPU tier),
 because the deny rules keep ffmpeg off the Mac (rules/compute.md). export writes each file's bytes and sha256 only;
 tools/grade_clips.py --records fills in the rest from the graded files, which are the ones that ship (decision 99).
@@ -43,45 +44,44 @@ CLIPS = {
     "photonics": {
         "still": "dist/places/boulder.jpg", "place": "Boulder (Photon Mountain)",
         "source_photo": "Photo by Jimbo Herndan, public domain (commons.wikimedia.org/wiki/File:Flatirons_2007.jpg)",
-        "prompt": "Boulder's Flatirons stand still as an elven city of light at dusk, in a bright, hand-painted fantasy "
-                  "game style. The round crystal portals set in the red rock glow pale blue and white, and their light "
-                  "ripples slowly inward like a calm pulse. Faint, steady threads of blue light shimmer between the "
-                  "portals like quiet lasers, never flashing. The waterfalls pour down between the rocks, the stars "
-                  "twinkle softly, and small motes of light drift up from the lanterns along the bridges. The robed "
-                  "elves stand in place, and only their capes and hair stir in a light breeze. The dragons stay where "
-                  "they are in the sky, their wings slowly rising and falling. The camera holds completely still, with "
-                  "no cuts."},
+        "prompt": "A cinemagraph of a bright, hand-painted painting of Boulder's Flatirons above a sandstone, timber and "
+                  "solar-glass campus. The picture stays frozen like a painting: the camera, the rocks, the buildings "
+                  "and the people do not move at all. Only a few small things are alive. Thin arcs of blue and gold light "
+                  "shimmer softly along their paths across the sky, the water in the pools and channels ripples gently, "
+                  "and the grass and pines stir in a light breeze."},
     "fusion": {
         "still": "dist/places/fortcollins.jpg", "place": "Fort Collins (Fusion Canyon)",
         "source_photo": "Photo by Charles Willgren, CC BY 2.0 (commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg), edited",
-        "prompt": "A cinemagraph of a bright, hand-painted fantasy game painting of Poudre Canyon as a gnome workshop "
-                  "village. The picture stays frozen like a painting: the camera, the houses, the gnomes, the riders, the "
-                  "metal striders and the two bronze dragonlings do not move at all. Only a few small things are alive. "
-                  "The big water wheel turns slowly, the waterfall and the creek flow, and soft white steam rises from "
-                  "the chimneys. The round teal energy cores in the workshop windows glow and pulse gently, and thin "
-                  "lines of teal light flow along the brass pipes like a small power grid."},
+        "prompt": "A cinemagraph of a bright, hand-painted painting of Poudre Canyon above a riverside campus of sandstone, "
+                  "timber and solar glass. The picture stays frozen like a painting: the camera, the canyon walls, the "
+                  "buildings, the bridge and the people do not move at all. Only a few small things are alive. The river "
+                  "flows and spills past the small water turbine, ribbons of blue and gold light shimmer softly across "
+                  "the sky, and the yellow shrubs and pines stir in a light breeze."},
     "space": {
         "still": "dist/places/springs.jpg", "place": "Colorado Springs (Space Peak)",
-        "source_photo": "Photo by Huttarl, CC BY 2.5 (commons.wikimedia.org/wiki/File:Pikes_Peak_from_CO_Springs.jpg), edited",
-        "prompt": "A cinemagraph of a bright, hand-painted fantasy game painting of Pikes Peak behind tall stone tower "
-                  "aeries. The picture stays frozen like a painting: the camera, the towers, the golden gryphon and the "
-                  "bodies of the gyrocopters do not move at all. Only a few small things are alive. The rotors on the "
-                  "brass gyrocopters spin, and thin white exhaust drifts up from them like a launch about to begin. The "
-                  "green banners on the towers sway gently, warm lantern light glows softly in the windows, and mist "
-                  "drifts slowly through the valley."},
+        "source_photo": "Photo by Thomson200, CC0 1.0 (commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg), edited",
+        "prompt": "A cinemagraph of a bright, hand-painted painting of Cheyenne Mountain above a sandstone and solar-glass "
+                  "aerospace campus with an observatory dome and satellite dishes. The picture stays frozen like a "
+                  "painting: the camera, the mountain, the buildings, the dishes, the glider and the people do not move at "
+                  "all. Only a few small things are alive. The arcs of gold and blue light shimmer softly along their "
+                  "paths across the sky, the white clouds drift slowly in place, and the pines stir in a light breeze."},
 }
 
 # The Cinemagraph LoRA's own prompt form (its model card): the trigger word, a locked-off camera, then what moves and that
 # everything else is frozen. Each names only what moves (decision 62).
 CINE = {
-    "fusion": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, the whole painting is a "
-              "frozen still image, the houses, gnomes, riders, striders, dragonlings, waterwheel and cliffs remain "
-              "completely still, only the teal glow of the round energy cores in the workshop windows gently pulses, "
-              "and a few tiny sparks drift slowly upward, everything else stays perfectly still, seamless natural loop",
-    "space": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, the whole painting is a "
-             "frozen still image, the towers, mountain, the golden gryphon with its wings spread and the brass "
-             "gyrocopters hang completely still in the air, only the small stars and the clouds softly shimmer, "
-             "everything else stays perfectly still, seamless natural loop",
+    "photonics": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, fixed "
+                 "framing, the whole painting is a frozen still image, the Flatirons, the glass buildings, the people, the "
+                 "trees and the sky remain completely still, only the thin arcs of blue and gold light softly shimmer and "
+                 "the water in the channel gently ripples, everything else stays perfectly still, seamless natural loop",
+    "fusion": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, fixed "
+              "framing, the whole painting is a frozen still image, the canyon walls, the glass buildings, the bridge, the "
+              "people, the trees and the sky remain completely still, only the river water gently flows and the ribbons of "
+              "blue and gold light softly shimmer, everything else stays perfectly still, seamless natural loop",
+    "space": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, fixed "
+             "framing, the whole painting is a frozen still image, the mountain, the domed buildings, the satellite "
+             "dishes, the glider, the people, the trees and the clouds remain completely still, only the thin arcs of "
+             "gold and blue light softly shimmer, everything else stays perfectly still, seamless natural loop",
 }
 
 # The seven crest loops (decision 93): one Cinemagraph call each on our own Space, the camera locked and the crest frozen,
@@ -218,20 +218,22 @@ def render(clip, seed, lane="space"):
     print(clip, seed, length, f"{secs:.0f} s wall", raw(clip, seed))
 
 
-def cinemagraph(clip, seed, strength=CINE_STRENGTH):
-    """One GPU call on our own Space: the distilled model with the Cinemagraph LoRA, camera still, only the named parts move."""
+def cinemagraph(clip, seed, strength=CINE_STRENGTH, pins=""):
+    """One GPU call on our own Space: the distilled model with the Cinemagraph LoRA, camera still, only the named parts move.
+    pins: latent frames after the first where the Space pins the still again, such as "8,-1" (decision 119)."""
     from gradio_client import Client, handle_file
     OUT.mkdir(parents=True, exist_ok=True)
     c, started = {**CLIPS, **CRESTS}[clip], datetime.datetime.now(datetime.timezone.utc)
     still, prompt, public, width, height = job(clip)
     video = Client(CINE_SPACE).predict(handle_file(str(still)), prompt, CINE_NEGATIVE, seed, height, width, FRAMES,
-                                       strength, api_name="/cinemagraph")
+                                       strength, pins, api_name="/cinemagraph")
     path = video["video"] if isinstance(video, dict) else video
     shutil.copyfile(path, raw(clip, seed))
     secs = (datetime.datetime.now(datetime.timezone.utc) - started).total_seconds()
     log({"clip": clip, "seed": seed, "prompt": public, "prompt_sent": prompt, "negative": CINE_NEGATIVE, "still": c["still"],
          "still_sha256": sha(ROOT / c["still"]), "sent_sha256": sha(still), "space": CINE_SPACE,
-         "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph", "lora_strength": strength, "width": width, "height": height,
+         "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph", "lora_strength": strength, **({"pins": pins} if pins else {}),
+         "width": width, "height": height,
          "frames": FRAMES, "wall_seconds": round(secs, 1), "at": started.isoformat(timespec="seconds"),
          "sha256": sha(raw(clip, seed))})
     print(clip, seed, f"{secs:.0f} s wall", raw(clip, seed))
@@ -259,15 +261,15 @@ def _shift(a, b):
 
 
 def _zoom(tile, s):
-    """A square grey tile scaled by s about its center, cropped, or padded with white, to its own size."""
+    """A grey tile scaled by s about its center, cropped, or padded with white, to its own size."""
     from PIL import Image
-    w = tile.width
-    big = tile.resize((round(w * s), round(w * s)), Image.BICUBIC)
-    off = (big.width - w) // 2
-    if off >= 0:
-        return big.crop((off, off, off + w, off + w))
-    out = Image.new("L", (w, w), 255)
-    out.paste(big, (-off, -off))
+    w, h = tile.size
+    big = tile.resize((round(w * s), round(h * s)), Image.BICUBIC)
+    ox, oy = (big.width - w) // 2, (big.height - h) // 2
+    if ox >= 0:
+        return big.crop((ox, oy, ox + w, oy + h))
+    out = Image.new("L", (w, h), 255)
+    out.paste(big, (-ox, -oy))
     return out
 
 
@@ -283,24 +285,24 @@ def camera(ref, tile):
     return {"scale": s, "shift": [dy, dx], "ncc": round(ncc, 3), "edge_px": abs(s - 1) * w / 2 + max(abs(dy), abs(dx))}
 
 
-def frame_check(sheet_path, stats, side=CREST_SIDE):
+def frame_check(sheet_path, stats, side=CREST_SIDE, crest=True):
     """The retry test for a crest loop (decision 93): the camera holds and nothing flashes. The sheet tiles every 8th
     frame (0, 8 ... 120) at 640 px wide, 4 x 4; each tile's shield is laid on frame 0's, in the frame's pixels."""
     from PIL import Image
     with Image.open(sheet_path) as sheet:
-        w = sheet.width // 4
-        tiles = [sheet.crop((i % 4 * w, i // 4 * w, i % 4 * w + w, i // 4 * w + w)) for i in range(16)]
+        w, h = sheet.width // 4, sheet.height // 4  # a crest's tiles are square, a painting's 2:1
+        tiles = [sheet.crop((i % 4 * w, i // 4 * h, i % 4 * w + w, i // 4 * h + h)) for i in range(16)]
     scale = side / w
     grey = [t.convert("L") for t in tiles]
     cams = [camera(grey[0], t) for t in grey]
-    boxes = [crest_box(t) for t in tiles]
+    boxes = [crest_box(t) for t in tiles] if crest else [None] * 16  # a painting has no white ground to box against
     moved = [max(abs(a - b) for a, b in zip(box, boxes[0])) * scale if box and boxes[0] else float("inf") for box in boxes]
     camera_px, trust = max(c["edge_px"] for c in cams) * scale, min(c["ncc"] for c in cams)
     in_range = all(SCALES[0] < c["scale"] < SCALES[-1] for c in cams)
     step = stats["largest_luma_step"]
     result = {"camera_px": round(camera_px, 1), "camera_limit_px": CAMERA_PX, "scales": [c["scale"] for c in cams],
               "shifts_at_640": [c["shift"] for c in cams], "lowest_correlation": trust, "trust": TRUST,
-              "crest_box_moved_px": round(max(moved), 1), "boxes_at_640": boxes,
+              "crest_box_moved_px": round(max(moved), 1) if crest else None, "boxes_at_640": boxes if crest else None,
               "largest_luma_step": step, "flash_limit": FLASH_STEP,
               "camera_holds": camera_px <= CAMERA_PX and trust >= TRUST and in_range, "no_flash": step <= FLASH_STEP}
     result["pass"] = result["camera_holds"] and result["no_flash"]
@@ -312,7 +314,8 @@ def check(clip, seed):
     rows = json.loads((OUT / "runs.json").read_text())
     for r in rows:
         if r["clip"] == clip and r["seed"] == seed:
-            r["frame_check"] = frame_check(OUT / f"{clip}-{seed}-sheet.jpg", r["stats"])
+            r["frame_check"] = frame_check(OUT / f"{clip}-{seed}-sheet.jpg", r["stats"], r.get("width", CREST_SIDE),
+                                           clip in CRESTS)
             (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(x) for x in rows) + "\n]\n")
             fc = r["frame_check"]
             print(clip, seed, "frame check:", "pass" if fc["pass"] else "FAIL", f"camera {fc['camera_px']} px, "
@@ -324,19 +327,18 @@ def check(clip, seed):
 
 def frames(clip, seed, picks="0,60,96,120"):
     """A contact sheet of every 8th frame, picked frames at 960 px, and per-frame brightness and change (for flashes),
-    made on the clip Space. A crest loop then gets the frame check, logged in runs.json beside its render."""
+    made on the clip Space. Every clip then gets the frame check, logged in runs.json beside its render (decision 119)."""
     from gradio_client import Client, handle_file
     grid, four, stats = Client(ENCODER).predict(handle_file(str(raw(clip, seed))), picks, api_name="/sheet")
     for got, name in ((grid, "sheet"), (four, "picks")):
         shutil.copyfile(got, OUT / f"{clip}-{seed}-{name}.jpg")
     print(stats, OUT / f"{clip}-{seed}-sheet.jpg", OUT / f"{clip}-{seed}-picks.jpg")
-    if clip in CRESTS:
-        rows = json.loads((OUT / "runs.json").read_text())
-        for r in rows:
-            if r["clip"] == clip and r["seed"] == seed:
-                r["stats"] = json.loads(stats)
-        (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
-        check(clip, seed)
+    rows = json.loads((OUT / "runs.json").read_text())
+    for r in rows:
+        if r["clip"] == clip and r["seed"] == seed:
+            r["stats"] = json.loads(stats)
+    (OUT / "runs.json").write_text("[\n" + ",\n".join(json.dumps(r) for r in rows) + "\n]\n")
+    check(clip, seed)
 
 
 def export(clip, seed, webm_crf, mp4_crf, approved, spend):
@@ -346,7 +348,7 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
     crest = clip in CRESTS
     c, src = {**CLIPS, **CRESTS}[clip], raw(clip, seed)
     run = [r for r in json.loads((OUT / "runs.json").read_text()) if r["clip"] == clip and r["seed"] == seed][-1]
-    if crest and not run.get("frame_check", {}).get("pass"):
+    if not run.get("frame_check", {}).get("pass"):
         raise SystemExit(f"{clip} seed {seed}: no passing frame check in runs.json; run the frames step first")
     DIST.mkdir(parents=True, exist_ok=True)
     if crest:
@@ -371,6 +373,8 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
               "lane": f"huggingface.co/spaces/{run['space']}, ZeroGPU on the HF PRO quota; encoded on {ENCODER} (free CPU)",
               "mode": "image-to-video" + (" with the Cinemagraph LoRA" if "lora" in run else ""), "prompt": run["prompt"],
               **({"negative": run["negative"], "lora": f"{run['lora']} at strength {run['lora_strength']}"} if "lora" in run else {}),
+              **({"pins": f"the still pinned again at latent frames {run['pins']} (LTX2ConditionPipeline keyframes)"}
+                 if run.get("pins") else {}),
               "prompt_enhancer": False, "seed": seed,
               "render": f"{width}x{height}, {FRAMES} frames, {FPS} fps", "guidance": "1.0 (distilled, unguided)",
               **({} if "lora" in run else {"decoder": DECODER}),
@@ -390,6 +394,7 @@ if __name__ == "__main__":
     p.add_argument("--webm-crf", type=int, default=40)
     p.add_argument("--mp4-crf", type=int, default=28)
     p.add_argument("--strength", type=float, default=None, help=f"{CINE_STRENGTH}, or {CREST_STRENGTH} for a crest")
+    p.add_argument("--pins", default="", help='latent frames to pin the still at again, such as "8,-1" (decision 119)')
     p.add_argument("--approved", default="")
     p.add_argument("--spend", default="")
     p.add_argument("--lane", choices=["space", "comfy"], default="space", help="comfy: lane 2, render only")
@@ -406,7 +411,7 @@ if __name__ == "__main__":
     if a.step == "render":
         render(a.clip, a.seed, a.lane)
     elif a.step == "cinemagraph":
-        cinemagraph(a.clip, a.seed, a.strength)
+        cinemagraph(a.clip, a.seed, a.strength, a.pins)
     elif a.step == "frames":
         frames(a.clip, a.seed)
     elif a.step == "check":

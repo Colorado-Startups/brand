@@ -1112,6 +1112,31 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Measured: `grep -rni cancel` over `.md`, `.yaml` and `.json` files found the Meshy and Rive cancel lines in the three files above. `plan-r4.md` keeps its lines as the approved plan; this decision wins over it.
     - Reverse: revert this decision's PR.
 
+119. **2026-12-07, Paul and Claude (unit U25, the place clips), under decision 4, applying decisions 62, 84, 93 and 111. The place clips are rendered again from the new paintings. The frame check gates them, and the Space can pin the still. None ships yet.** Paul answered in the orchestrator chat on 2026-12-07, relayed by the orchestrator. The question was "Should U25 re-render the three place clips with 3 LTX calls at $0?" His words: "Yes, all three". The yes covers one call each for `space`, `fusion` and `photonics`, and a retry only when the frame check fails, with 6 calls in all. One render per clip (decision 111).
+    - Why: each painting changed after its clip was made. `boulder.jpg` changed in #112 (2026-12-01); `fortcollins.jpg` and `springs.jpg` changed in #180 (2026-12-07). The shipped `space` clip still shows Pikes Peak, which decision 84's Tava rule keeps out (#207).
+
+    | Change | Where | Why | Reverse |
+    |---|---|---|---|
+    | `CLIPS` names the shipped paintings, their source photos, and prompts with no Pikes Peak | `art/render/ltx_clips.py` | Each clip's record copies these into `dist/clips/<clip>.json` | Restore the old entries |
+    | The frame check reads 2:1 tiles and runs on the painting clips too. It skips the crest box for paintings | `frame_check`, `_zoom`, `frames` | Decision 93 built it for square crest tiles. A 640 × 320 tile broke its math | Crests only |
+    | Export refuses any clip without a passing frame check | `export` | Until now only crests were gated | Drop the gate |
+    | The Space takes `pins`: latent frames after the first where the still is pinned again as a keyframe (`LTX2ConditionPipeline`, diffusers 0.43). Empty keeps the image-to-video path the crests use | `art/render/ltx-space/app.py`, deployed as Space commit `9071430`; `--pins` in `ltx_clips.py` | Calls 1 to 5 pushed in at every seed and strength tried. A clip that must come back to the still cannot drift away from it | Call without `--pins`, or push the old `app.py` |
+
+    | Call | Clip | Seed | LoRA strength | Pins | Frame check (4 px limit, decision 93) |
+    |---|---|---|---|---|---|
+    | 1 | space | 12 | 1.4 | none | Fail: camera 66 px, scale climbs to 1.10 |
+    | 2 | space | 13 | 1.4 | none | Fail: 88 px, scale 1.10, and a tilt down |
+    | 3 | space | 14 | 1.4 | none | Fail: 48 px, scale 1.075 |
+    | 4 | fusion | 12 | 1.4 | none | Fail: 41.6 px, scale 1.065 |
+    | 5 | space | 15 | 1.5 | none | Fail: 40 px, scale 1.0625 |
+    | 6 | space | 16 | 1.4 | 8 and -1 | No clip: stage 2 fell back to the default 512 × 768 size after stage 1 ran. Space commit `9071430` fixes it |
+
+    - Measured: every failure zooms in steadily across the clip. The check reads every 8th frame against frame 0, and each sheet confirms it by eye. The largest luma step stayed at 0.34 to 0.47, so nothing flashed (WCAG 2.3.1).
+    - Strength is not the lever. At 1.5, the LoRA card's maximum, the camera pushed in as it did at 1.4. Decision 62's reading (1.1 pushed in, 1.4 held) came from the old paintings.
+    - Spend: 6 calls; calls 1 to 5 took 25 to 27 s of wall time each. Per huggingface.co/settings/billing, ZeroGPU read 27.3 of 40 minutes at 15:54 MT before and 31.6 at 16:19 MT after. Credit stayed $2.00, recharge none, period usage $0.00, December total $0.00. Other sessions share the account, so 4.3 minutes is an upper bound.
+    - Not done: no place clip ships, and `dist/clips/` is unchanged. #207 stays open for all three clips. Paul has been asked for 6 more calls with the pins: one per clip and one retry each. At about 0.7 minutes a call, `art/LICENSES.md`'s stop at 35 minutes leaves room for 4 of them before the quota resets.
+    - Reverse: revert this decision's PR, and push the previous `art/render/ltx-space/app.py` to the Space.
+
 120. **2026-12-07, Paul and Claude (the Comfy lane session), under decision 4. Comfy Cloud is render lane 2: open-weight FIBO 2.0 and LTX-2.5 workflows on the Standard plan's credits, stopped at 210.** Paul, 2026-12-07, in chat: "Yes, lane 2" (asked "Make Comfy Cloud lane 2, capped at its monthly plan credits?"). The standing yes, stop and guard live in the account overlay (`Colorado-Startups/bastion-overlay` PR #36).
 
     ```mermaid
