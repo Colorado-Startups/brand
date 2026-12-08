@@ -217,5 +217,7 @@
 {"card": "statue-space-peak", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.8}, "attribution_status": 200, "attribution": "ad1685e753e7439cb77fd683f4c9c141"},
 {"card": "statue-outdoor-mesa", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.7}, "attribution_status": 200, "attribution": "56248c2dbdd049828986f5c4cf558a6d"},
 {"card": "statue-aerospace-ridge", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.8}, "attribution_status": 200, "attribution": "bab73548ec21490a9f7d5ccc85799a7f"},
-{"card": "statue-bioscience-basin", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.7}, "attribution_status": 200, "attribution": "c923bc4fbfee4195b3365427da5e9fdb"}
+{"card": "statue-bioscience-basin", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.7}, "attribution_status": 200, "attribution": "c923bc4fbfee4195b3365427da5e9fdb"},
+{"lane": "comfy", "prompt_id": "bf6cc51c-3494-4d28-b86f-d23b6f56b0db", "credits_before": 4188, "credits_after": 4175, "credits_used": 13, "seconds": 86.8, "method": "render", "seed": 9, "attribution": "4113eda83149436fbce298dc6783d8fc"},
+{"card": "parity-comfy-icons-events", "seed": 9, "mode": "icon-sheet", "attribution_status": 200, "attribution": "4113eda83149436fbce298dc6783d8fc", "seconds": {"vgl": 0.0, "comfy": 86.8}}
 ]

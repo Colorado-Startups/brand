@@ -3,15 +3,16 @@
 Lane order (art/LICENSES.md): our ZeroGPU Spaces, then this lane, then Modal's credit, then Bria's hosted API. Clients:
   R art/render/fibo_cards.py <entry> ... --lane comfy      FIBO stills: text to image and edits without a mask
   R art/render/ltx_clips.py render <clip> --seed N --lane comfy
-Each run: the account's guard must answer go (~/.local/bin/usage-guard check comfy-cloud, exit 1 only; it pauses at
-210 credits, 5% of the Standard plan's 4,200 a cycle), then a balance read, the run, and a balance read after, both
-printed and logged. Only the core nodes in NODES and the bf16 weights in MODELS run, checked before the guard, so a
+Each run: the account's guard must answer go (~/.local/bin/usage-guard check comfy-cloud: exit 1 and its go line; it
+pauses at 210 credits, 5% of the Standard plan's 4,200 a cycle), then a balance read, the submit, the wait, and a
+balance read after, both printed and logged. A wait that times out, fails or is interrupted cancels the job by id. Only the core nodes in NODES and the bf16 weights in MODELS run, checked before the guard, so a
 partner-API node (Bria Image Edit, the LTX partner model) never runs here; comfy-cli also refuses one without
 --allow-spend, which this never passes. Never a top-up, an upgrade or a yes to a spend prompt.
 FIBO outputs are attributed on our own Space's CPU (/attribute), which holds the Bria key, so the key never sits on
 this Mac. comfy/ltx2_5_i2v.json is Comfy's open template video_ltx2_5_i2v in API form (comfy-cli 1.29.0, `comfy run
 --print-prompt`, 2026-12-07) with its prompt enhancer and resolution selector removed and bf16 loaders.
-  python3 -I art/render/comfy_lane.py --self-test      the allowlist against the graphs; no network
+  python3 -I art/render/comfy_lane.py --self-test      the allowlist, the guard's go test and the cancel on a lost wait,
+                                                       against fake comfy and guard scripts; no network
 """
 import json, os, pathlib, pwd, subprocess, sys, tempfile, time
 
@@ -112,6 +113,8 @@ def run(graph, uploads=None):
             secs = round(time.monotonic() - t0, 1)
             if pid and status != "completed":
                 print(f"comfy lane: {pid} ended {status}: {_cancel(pid)}")
+            elif not pid:  # a submit that timed out may still have reached the server
+                print("comfy lane: no prompt_id; if the submit reached the server, find it with `comfy jobs ls --where cloud`")
             try:
                 after = balance()
             except SystemExit as e:
