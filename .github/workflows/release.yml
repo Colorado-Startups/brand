@@ -103,31 +103,36 @@ jobs:
           # The tag's CHANGELOG.md entry: its heading, down to the next version's heading.
           awk -v head="## [${TAG#v}]" 'index($0, head) == 1 { on = 1; print; next } on && /^## \[/ { exit } on { print }' \
             CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
-            echo "::error::CHANGELOG.md has no entry for $TAG. Write it first (release step 4)"
+          if ! tail -n +2 "$RUNNER_TEMP/notes.md" | grep -q '[^[:space:]]'; then
+            echo "::error::CHANGELOG.md has no entry for $TAG, or only its heading. Write it first (release step 4)"
             exit 1
           fi
           echo "Notes: $(wc -l < "$RUNNER_TEMP/notes.md") lines of CHANGELOG.md, from: $(head -n 1 "$RUNNER_TEMP/notes.md")"
 
-      # Draft first, then the assets, then publish: the only order an immutable release allows.
+      # Draft first, then the assets, then publish: the only order an immutable release allows. The publish sets the
+      # title, notes and prerelease flag again, so a draft an earlier run left ships this run's.
       - name: Create the draft, attach the kits, publish
         if: github.event_name == 'push'
         env:
           TAG: ${{ steps.tag.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null); then
-            if [ "$draft" != true ]; then
+          pre=false
+          case $TAG in *-*) pre=true ;; esac
+          meta=(--title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" --prerelease="$pre")
+          if state=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>&1); then
+            if [ "$state" != true ]; then
               echo "::error::$TAG is published already, and an immutable release takes no new assets"
               exit 1
             fi
             echo "Re-run: attaching to the draft an earlier run created"
+          elif [[ $state == *"release not found"* ]]; then
+            gh release create "$TAG" --draft --verify-tag "${meta[@]}"
           else
-            flags=(--draft --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md")
-            case $TAG in *-*) flags+=(--prerelease) ;; esac
-            gh release create "$TAG" "${flags[@]}"
+            echo "::error::Could not read the release for $TAG: $state"
+            exit 1
           fi
           gh release upload "$TAG" "$RUNNER_TEMP"/kits/* --clobber
-          gh release edit "$TAG" --draft=false
+          gh release edit "$TAG" --draft=false "${meta[@]}"
           gh release view "$TAG" --json url,isDraft,isPrerelease,isImmutable,assets \
             --jq '{url, isDraft, isPrerelease, isImmutable, assets: [.assets[] | {name, size}]}'

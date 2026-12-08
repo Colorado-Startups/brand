@@ -362,6 +362,9 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
     run = newest(json.loads((OUT / "runs.json").read_text()), clip, seed)
     if not (run or {}).get("frame_check", {}).get("pass"):
         raise SystemExit(f"{clip} seed {seed}: no passing frame check in runs.json; run the frames step first")
+    if "space" not in run:  # a lane 2 render (decision 120): the record below names a Space lane, so refuse before encoding
+        raise SystemExit(f"{clip} seed {seed}: the newest row is a {run.get('lane', 'non-Space')} render; export writes "
+                         "a Space-lane record only")
     DIST.mkdir(parents=True, exist_ok=True)
     if crest:
         description = (f"{c['name']}, animated from {c['still']} on a white ground. Image-to-video of a FIBO 2.0 crest; "
@@ -400,7 +403,8 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
 
 def self_test():
     """#214: a clip and seed run twice leave two rows. check() marks the newest, the row export() reads, so export()
-    accepts it; a pass on the oldest row alone is refused. A stand-in frame_check and encoder: no Pillow, no network."""
+    accepts it; a pass on the oldest row alone is refused, and so is a lane 2 row, before the encoder. A stand-in
+    frame_check and encoder: no Pillow, no network."""
     global OUT, DIST, frame_check
     saved, client = (OUT, DIST, frame_check), sys.modules.get("gradio_client")
     failed = 0
@@ -427,7 +431,7 @@ def self_test():
 
     fake = types.ModuleType("gradio_client")
     fake.Client, fake.handle_file = encoder, str
-    old = {"clip": "photonics", "seed": 11, "stats": {"largest_luma_step": 0.3}}
+    old = {"clip": "photonics", "seed": 11, "space": SPACE, "stats": {"largest_luma_step": 0.3}}
     new = {**old, "pins": "8,-1"}
     with tempfile.TemporaryDirectory() as tmp:
         try:
@@ -442,6 +446,8 @@ def self_test():
             case("export() accepts the newest row's pass", exported())
             save([{**old, "frame_check": {"pass": True}}, new])
             case("export() refuses a pass on the oldest row alone", not exported())
+            save([old, {"clip": "photonics", "seed": 11, "lane": "comfy", "frame_check": {"pass": True}}])
+            case("export() refuses a lane 2 row before encoding", not exported())
         finally:
             OUT, DIST, frame_check = saved
             if client is None:
