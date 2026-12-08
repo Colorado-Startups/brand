@@ -379,7 +379,7 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
               "render": f"{width}x{height}, {FRAMES} frames, {FPS} fps", "guidance": "1.0 (distilled, unguided)",
               **({} if "lora" in run else {"decoder": DECODER}),
               "loop": f"last {FADE} frames dissolved frame by frame into the first {FADE}; {FRAMES - FADE} frames",
-              "seam": json.loads(seam), **({"frame_check": run["frame_check"]} if crest else {}), "audio": "dropped",
+              "seam": json.loads(seam), "frame_check": run["frame_check"], "audio": "dropped",
               "label": CREST_LABEL if crest else LABEL, "raw_sha256": sha(src), "approved": approved, "spend": spend,
               "files": files}
     (DIST / f"{clip}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
