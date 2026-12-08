@@ -13,6 +13,13 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 |---|---|---|
 | #218 (U25, decision 119, #207) | `dist/clips/` | The three place clips, rendered from the current paintings with the still pinned at latent frames 8 and -1 |
 
+### Fixed
+
+| PR | Where | What |
+|---|---|---|
+| #223 (decision 122, #216) | `.github/workflows/release.yml`, `governance/releases/02-release-steps.md` | A signed tag's push makes the release: a draft, then the kits, then publish, so the kits attach while immutable releases stay on. The maintainer pushes the tag only. `beta.1` keeps no kits |
+| #223 (decision 122, #214) | `art/render/ltx_clips.py`, `tools/verify.sh` | `frames`, `check` and `export` act on the newest `runs.json` row for a clip and seed, with a self-test in `verify.sh` |
+
 ## [5.0.0-beta.1] - 2026-12-07
 
 Gate B1 passes: Paul's picks are in (decisions 88, 105 and 111), the symbols pass the raster check (decision 90, #208), and the templates are rebuilt in six regions (decision 112). Six regions ship, each with its crest, painting, templates, crest loop and 3D crest (decision 105). Photos of real Colorado ship (decision 108). Every release now attaches three kits (decision 116).
