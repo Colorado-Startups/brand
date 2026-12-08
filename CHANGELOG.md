@@ -33,7 +33,7 @@ Gate RC passes: rasters pass, the 3D crests load, and the clips pass the frame c
 | #212 (U25, decision 119) | `art/render/ltx_clips.py`, `art/render/ltx-space/app.py` | The frame check reads 2:1 tiles and gates the place clips too; export refuses a clip with no passing check; the Space can pin the still |
 | #215 (decision 120), #222 (#217) | `art/render/comfy_lane.py`, `art/render/comfy/`, `art/render/space/app.py`, `art/LICENSES.md` | Comfy Cloud is render lane 2: open-weight FIBO 2.0 and LTX-2.5 on plan credits, stopped at 210. One parity icon sheet, 13 credits, nothing shipped |
 | #213 | `quality/config.json` | Pylon's Credits tab, the Consumption pack |
-| #220, #224, #228, #229, this release's PR | docs | Progress to 38 of 46 with U32 done, the wrap-up handoff, and progress and plan at `rc.1` |
+| #220, #224, #228, #229, #230 | docs | Progress to 38 of 46 with U32 done, the wrap-up handoff, and progress and plan at `rc.1` |
 
 ### Fixed
 
