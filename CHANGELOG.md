@@ -4,6 +4,46 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-rc.2] - 2026-12-09
+
+Brand assets audit sweep and the `v5.0.0-rc.2` release ($0 spend).
+
+| Measure | `rc.1` | `rc.2` |
+|---|---|---|
+| Files in `dist/` | 371 | 372 |
+| Stale pre-Solarpunk repo social cards | 4 | 0 |
+| CC BY region credits and URIs in release kits | 0 | 2 of 2 (plus 4 public domain) |
+| 2014 shield and derived marks licence | Reserved exception | CC0 1.0 (decision 124) |
+| Rive scenes supporting native `replay` | 0 of 11 | 11 of 11 (#227) |
+| Undocumented shipped `dist/` folders in `dist/README.md` | 5 | 0 |
+
+### Consumers must
+- Re-pull `dist/social/space-peak.jpg`, `fusion-canyon.jpg`, `photon-mountain.jpg` and `startup-credits.jpg`: Solarpunk Frontier art with exact source XMP; Space Peak shows Cheyenne Mountain, never Pikes Peak/Tava (#239).
+- Re-pull `dist/rive/*.riv` and `*.json` for working native `replay` state transitions (#242, closes #227).
+- Pull release kits from `v5.0.0-rc.2` for complete CC BY 3.0/2.0 region painting credits and licence URIs in `fact-sheet.md` (#240).
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| #226 | `dist/channels/luma-sharing-1200x630.png`, `templates/symbols.py` | Luma social sharing preview, filled through the social-landscape template, never the blank file |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| #239 (#234) | `dist/social/`, `art/render/fibo_cards.py` | The four repo social cards rebuilt on Solarpunk Frontier art with exact source XMP; Colorado Springs exports from `PLACE_ART` |
+| #241 (#236, decision 124) | `LICENSING.md`, `TRADEMARKS.md`, `NOTICE`, `decisions.md` | The 2014 shield and every derived mark move to CC0 1.0; exception rows for the Rive runtime, Meshy 3D, Rive animations and CC BY photos |
+| #243 (#238) | `dist/README.md`, root, art, data, governance and tools docs, `tools/build_skill.py` | Visual-first documentation sync: every shipped `dist/` folder documented, render queue current, the skill's file map complete |
+
+### Fixed
+
+| PR | Where | What |
+|---|---|---|
+| #240 (#235) | `tools/build_kits.py` | Kit fact sheets bracket licence and source URLs, so Wikimedia underscores never read as italics; CC BY 3.0/2.0 credits complete |
+| #242 (#227) | `art/rive/`, `dist/rive/` | All 11 scenes replay natively: idle or drift exits to rest, `replay` returns and moves pixels, proven frame by frame |
+| #244 (#237) | `guide/` | Seals, icons, motion and 3D section; lockup sheet with accessible measures; `replay` wired natively with mid-play reset, boolean restore and reduced-motion handling |
+
 ## [5.0.0-rc.1] - 2026-12-07
 
 Gate RC passes: rasters pass, the 3D crests load, and the clips pass the frame check. The three place clips pass with the still pinned (decision 119, #218). Every crest loop and Rive scene has a poster taken from its own file, the guide plays the 11 Rive scenes, and the 7 GLBs load (decision 121, #225). This is the first release the workflow publishes with its kits attached (decision 122, #223).
