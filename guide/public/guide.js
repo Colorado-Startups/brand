@@ -378,10 +378,18 @@ function scene(f, s) {
       fig.riveScene = r; // for the rendered checks and the RC1 evidence
       const go = () => { if (!r.isPlaying) r.play(); }, now = () => r.viewModelInstance;
       const sync = () => acts.querySelectorAll("[data-prop]").forEach((b) => b.setAttribute("aria-pressed", String(!!now().boolean(b.dataset.prop).value)));
+      let started = still() ? 0 : performance.now();
       const replay = () => {
         const vmi = now(), paused = props.some((p) => p.name === "paused" && p.type === "boolean") ? vmi.boolean("paused") : null;
         if (paused && paused.value) { paused.value = false; sync(); }
-        go(); vmi.trigger("replay").trigger();
+        if (!started && !paused) { go(); started = performance.now(); return; }
+        if (started && performance.now() - started < 4100) {
+          r.reset({ artboard: sc.artboard.name, stateMachine: sc.state_machine.name, autoplay: true, autoBind: true });
+          sync();
+        } else {
+          go(); vmi.trigger("replay").trigger();
+        }
+        started = performance.now();
       };
       acts.replaceChildren(...(vm ? props : []).filter((p) => p.name !== "pointer").map((p) => {
         if (p.type === "trigger") return el("button", { type: "button", class: "chip", text: cap1(p.name),
@@ -611,7 +619,13 @@ function family(d) {
     const pngs = (d.downloads || []).map((f) => f.file).filter((f) => /^lockups\/[^/]+\.png$/i.test(f));
     sheet.replaceChildren(el("figure", {},
       pic(rule, "Partner and sponsor lockup rule: clear space, divider and box sizes.", 1920, 1080),
-      el("figcaption", {}, pngs.map((f) => el("a", { href: href(f), download: "", text: stemName(f) })))));
+      el("figcaption", {}, pngs.map((f) => el("a", { href: href(f), download: "", text: stemName(f) })))),
+      el("details", {}, el("summary", { text: "Lockup measures" }), el("ul", { class: "list" }, ...[
+        "Order: Colorado Startups, divider (width x/32, height x), partner logo as sent on white.",
+        "Clear space: 1/2x on every side and 1/2x on each side of the divider, where x is the crest height.",
+        "Sponsor logo boxes: presenting 3/4x by 2 1/4x; supporting 0.6x by 1.8x; community 1/2x by 1 1/2x (row of 4).",
+        "Co-host logo box: x by 4 1/2x.",
+      ].map((t) => el("li", { text: t })))));
   }
 }
 
