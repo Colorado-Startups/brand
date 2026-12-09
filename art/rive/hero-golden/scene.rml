@@ -48,6 +48,8 @@
                             <TransitionValueBooleanComparator value="true"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
+                    <StateTransition stateToId="0:38" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+                    </StateTransition>
                 </AnimationState>
                 <AnimationState x="320" y="0" animationId="0:32" id="0:38">
                     <StateTransition stateToId="0:37">

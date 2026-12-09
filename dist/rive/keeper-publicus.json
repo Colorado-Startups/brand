@@ -1,8 +1,8 @@
 {
  "scene": "keeper-publicus",
  "file": "keeper-publicus.riv",
- "bytes": 196921,
- "sha256": "a6960f181c024829f30cc36bb894dea61d8c133814feb173da7111e0e1c65f81",
+ "bytes": 196976,
+ "sha256": "f1e0725343e3350f172d55662f793fe07fd1855f205e513bf2c32a2250264800",
  "artboard": {
   "name": "Publicus",
   "width": 480,
@@ -12,7 +12,8 @@
   "name": "Keeper",
   "layers": {
    "Idle": [
-    "Idle"
+    "Idle",
+    "Idle rest"
    ],
    "Action": [
     "Rest",
@@ -61,12 +62,12 @@
  "textures": {
   "figure.webp": 126978
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/keeper-publicus/; Rive CLI 1.12.0 compiles it with `rive art/rive/keeper-publicus --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/keeper-publicus/; Rive CLI 1.14.0 compiles it with `rive art/rive/keeper-publicus --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "071d29f9c3151496027bb52df7efc1b6f88e587949287d1df44596b1a181c902",
+  "project_sha256": "148ed777c358a86edbd72dc1489c4aa39aa25d23e7e39066539144811ad36c4c",
   "scene": "keeper-publicus",
   "states": {
    "celebrate": {

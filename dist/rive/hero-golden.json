@@ -1,8 +1,8 @@
 {
  "scene": "hero-golden",
  "file": "hero-golden.riv",
- "bytes": 256791,
- "sha256": "959b82b6ad23f249f57d143652fbb33758df39c41e7409728ba1f943d6e2ee17",
+ "bytes": 256804,
+ "sha256": "2cfa41a8dccc7a0421298dea2c88def147417cc93a9aaf764b8403d35daa597f",
  "artboard": {
   "name": "Golden",
   "width": 1440,
@@ -51,12 +51,12 @@
   "sky.webp": 27844,
   "town.webp": 117364
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/hero-golden/; Rive CLI 1.12.0 compiles it with `rive art/rive/hero-golden --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/hero-golden/; Rive CLI 1.14.0 compiles it with `rive art/rive/hero-golden --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "9f0abbfb998aedd282492193657acb723483211140226edc7dfccd3ca6f4df32",
+  "project_sha256": "44750a388749d95ba9269e0941f6c9546d8daee7c962861525c3b5e648fb8dd5",
   "scene": "hero-golden",
   "states": {
    "idle": {

@@ -1857,8 +1857,14 @@
         </Shape>
         <StateMachine name="Crest" id="0:8">
             <StateMachineLayer name="Idle" id="0:9">
-                <AnyState x="160" y="-120">
-                    <StateTransition stateToId="0:24">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="480" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:25"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:21" reset="true" id="0:25">
+                    <StateTransition stateToId="0:26" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="320" y="0" animationId="0:22" id="0:26">
+                    <StateTransition stateToId="0:25">
                         <TransitionViewModelCondition>
                             <TransitionPropertyViewModelComparator>
                                 <BindablePropertyTrigger>
@@ -1868,17 +1874,14 @@
                             <TransitionValueTriggerComparator value="0"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                </AnyState>
-                <ExitState x="480" y="-120"/>
-                <EntryState x="0" y="0"><StateTransition stateToId="0:24"/></EntryState>
-                <AnimationState x="160" y="0" animationId="0:21" reset="true" id="0:24"/>
+                </AnimationState>
             </StateMachineLayer>
             <StateMachineLayer name="Hover" id="0:10">
                 <AnyState x="160" y="-120"/>
                 <ExitState x="480" y="-120"/>
-                <EntryState x="0" y="0"><StateTransition stateToId="0:25"/></EntryState>
-                <AnimationState x="160" y="0" animationId="0:22" id="0:25">
-                    <StateTransition stateToId="0:26" duration="260" interpolationType="cubic" enableEarlyExit="true">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:27"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:23" id="0:27">
+                    <StateTransition stateToId="0:28" duration="260" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator>
@@ -1890,8 +1893,8 @@
                         </TransitionViewModelCondition>
                     </StateTransition>
                 </AnimationState>
-                <AnimationState x="320" y="0" animationId="0:23" id="0:26">
-                    <StateTransition stateToId="0:25" duration="320" interpolationType="cubic" enableEarlyExit="true">
+                <AnimationState x="320" y="0" animationId="0:24" id="0:28">
+                    <StateTransition stateToId="0:27" duration="320" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator>
@@ -1904,14 +1907,14 @@
                     </StateTransition>
                 </AnimationState>
             </StateMachineLayer>
-            <StateMachineListenerSingle targetId="0:20" listenerTypeValue="enter" name="Pointer in" id="0:27">
+            <StateMachineListenerSingle targetId="0:20" listenerTypeValue="enter" name="Pointer in" id="0:29">
                 <ListenerViewModelChange>
                     <BindablePropertyBoolean propertyValue="true">
                         <DataBindContext sourcePathIds="0:4-0:5" propertyKey="634" direction="true"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
-            <StateMachineListenerSingle targetId="0:20" listenerTypeValue="exit" name="Pointer out" id="0:28">
+            <StateMachineListenerSingle targetId="0:20" listenerTypeValue="exit" name="Pointer out" id="0:30">
                 <ListenerViewModelChange>
                     <BindablePropertyBoolean propertyValue="false">
                         <DataBindContext sourcePathIds="0:4-0:5" propertyKey="634" direction="true"/>
@@ -2012,7 +2015,40 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Hover off" id="0:22">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Rest" id="0:22">
+            <KeyedObject objectId="0:12">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:14">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:16">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Hover off" id="0:23">
             <KeyedObject objectId="0:11">
                 <KeyedProperty property="scaleX">
                     <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
@@ -2055,7 +2091,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Hover on" id="0:23">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Hover on" id="0:24">
             <KeyedObject objectId="0:11">
                 <KeyedProperty property="scaleX">
                     <KeyFrameDouble frame="0" value="1.015" interpolationType="cubic">

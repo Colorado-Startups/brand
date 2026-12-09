@@ -1,8 +1,8 @@
 {
  "scene": "crest-photon-mountain",
  "file": "crest-photon-mountain.riv",
- "bytes": 246563,
- "sha256": "c9cd65b322fce06335e6bb4a929edff8e08d38e5752f9f836e9b015b9c646086",
+ "bytes": 246662,
+ "sha256": "d6eeb484e986da7568d981add93616bd13f35cfff24c71f452ac222681bd1847",
  "artboard": {
   "name": "Crest Photon Mountain",
   "width": 512,
@@ -12,7 +12,8 @@
   "name": "Crest",
   "layers": {
    "Idle": [
-    "Idle"
+    "Idle",
+    "Rest"
    ],
    "Hover": [
     "Hover off",
@@ -43,12 +44,12 @@
  "textures": {
   "crest.webp": 219776
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/crest-photon-mountain/; Rive CLI 1.12.0 compiles it with `rive art/rive/crest-photon-mountain --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/crest-photon-mountain/; Rive CLI 1.14.0 compiles it with `rive art/rive/crest-photon-mountain --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "80e21dc54c596be833b9bb989b1f79496888bde6483319bf83111f6b83a7d88c",
+  "project_sha256": "d0661361b42700dacc102d10db5f6e6b7f32dbf93940b1eccddd4abbedf0c128",
   "scene": "crest-photon-mountain",
   "states": {
    "hover": {
