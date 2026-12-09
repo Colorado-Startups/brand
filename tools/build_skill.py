@@ -443,7 +443,7 @@ def skill_text(src):
         "headquarters or hall (decision 58).")
     add("")
     L += table(("Region", "Site", "Where", "Meaning", "Symbol and logo", "Theme", "Slice"), [
-        (r["name"], r.get("site", "none yet"), r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
+        (r["name"], r.get("site") or nodes.get(f"region-{r['id']}", {}).get("site") or "none yet", r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
          r["slice_label"] + " (" + ", ".join(f"`{x}`" for x in r["slice"]) + ")") for r in regions])
     add("")
     for r in regions:
@@ -807,6 +807,9 @@ def self_test():
         expect("the plugin copy is byte for byte the skill", files[SKILL_PLUGIN] == skill)
         expect("the real skill names navy and every region",
                "`#001970`" in skill and all(r["name"] in skill for r in src["world"]["regions"]["list"]))
+        expect("every region site in architecture.yaml has its bare domain in the skill",
+               all(n["site"].split("//")[-1] in skill for n in src["architecture"]["nodes"]
+                   if n["id"].startswith("region-") and n.get("site")))
         expect("the real skill holds no color the floor bans",
                all(not floor.failures(INK.hex_rgb(h[1:])) for h in HEX.findall(skill)))
         expect("the block names the source and the plugin", URL in files[BLOCK] and f"{NAME}@{NAME}" in files[BLOCK])

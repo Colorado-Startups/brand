@@ -401,6 +401,7 @@ regions:
     - id: therma-mesa
       name: Therma Mesa
       plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
+      site: thermamesa.co
       towns: [durango, pagosa-springs]
       geography: Florida Mesa and the San Juan Basin
       neighbors: []
@@ -453,6 +454,7 @@ regions:
     - id: aero-plateau
       name: Aero Plateau
       plain_label: the Colorado Startups chapter for DIA and Watkins through Aurora to Centennial
+      site: aeroplateau.co
       towns: [centennial, watkins, littleton, lone-tree]
       geography: the Colorado High Plains plateau
       neighbors: [photon-mountain, genome-basin, space-peak]
@@ -512,6 +514,7 @@ regions:
     - id: genome-basin
       name: Genome Basin
       plain_label: the Colorado Startups chapter for the Fitzsimons and CU Anschutz life-sciences corridor
+      site: genomebasin.co
       towns: [aurora]
       geography: the Denver Basin
       neighbors: [photon-mountain, aero-plateau]

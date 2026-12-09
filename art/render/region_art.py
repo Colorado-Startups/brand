@@ -243,6 +243,10 @@ def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
 PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-mesa": 11, "aero-plateau": 7,
          "genome-basin": 7}
 
+# The approved U23 raw renders on disk carry the pre-rename slugs (decision 125); a re-render under the new
+# slug wins when both exist.
+RAW_SLUG = {"therma-mesa": "outdoor-mesa", "aero-plateau": "aerospace-ridge", "genome-basin": "bioscience-basin"}
+
 
 def ship(dest: str = "dist/regions"):
     """dist/regions/<region>.jpg: each region's picked painting, 1440 x 720 JPEG with no text on it, graded with the
@@ -254,7 +258,10 @@ def ship(dest: str = "dist/regions"):
     out = ROOT / dest; out.mkdir(parents=True, exist_ok=True)
     for r, s in PICKS.items():
         spec = REGIONS[r]
-        img = Image.open(HERE / "out" / f"region-{r}-{s}.png").convert("RGB").resize((1440, 720), Image.LANCZOS)
+        src = HERE / "out" / f"region-{r}-{s}.png"
+        if not src.exists():
+            src = HERE / "out" / f"region-{RAW_SLUG.get(r, r)}-{s}.png"
+        img = Image.open(src).convert("RGB").resize((1440, 720), Image.LANCZOS)
         buf = io.BytesIO(); point.image(img).save(buf, "JPEG", quality=86, optimize=True, progressive=True)
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": s,
                 "source": f"FIBO 2.0 edit of a photo: {spec['credit']} (art/render/src/{spec['photo']})"}

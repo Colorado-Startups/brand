@@ -720,7 +720,12 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
     rows = []
     picks = spec.get("finalists", {})  # file stem: "finalist A" (decision 89); a finalists sheet names exact files
     for stem, label in spec["rows"].items():
-        found = [here / "out" / f"{stem}.png"] if spec.get("exact") else here.glob(f"out/{stem}-*.png")
+        disk = stem
+        for new_id, raw in RAW_SLUG.items():
+            if disk.startswith(f"crest-{new_id}-"):
+                disk = f"crest-{raw}-{disk[len(f'crest-{new_id}-'):]}"
+                break
+        found = [here / "out" / f"{disk}.png"] if spec.get("exact") else here.glob(f"out/{disk}-*.png")
         for p in sorted(found, key=lambda p: int(p.stem.rsplit("-", 1)[1])):
             seed = int(p.stem.rsplit("-", 1)[1])
             pick = f" ({picks[p.stem]})" if p.stem in picks else ""
@@ -1029,6 +1034,9 @@ REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator c
     "aero-plateau": "crest-aerospace-ridge-light3-5",
     "genome-basin": "crest-bioscience-basin-light-9",
 }
+# The U21 renders on disk carry the pre-rename slugs (decision 125): a renamed region's sheets and exports
+# read its renders under the old stem, and ship them under the new one.
+RAW_SLUG = {"therma-mesa": "outdoor-mesa", "aero-plateau": "aerospace-ridge", "genome-basin": "bioscience-basin"}
 REGION_ROWS = {
     "light": "round 1, prompt light",
     "light2": {"photon-mountain": "retry, prompt light2: a solid gold field, gold rays, never white",
@@ -1148,10 +1156,15 @@ def crest_export(picks: str = ""):
     here = pathlib.Path(__file__).parent
     root = here.parent.parent
     dest = root / "dist" / "crests"; dest.mkdir(parents=True, exist_ok=True)
-    chosen = dict(p.split("=") for p in picks.split(",")) if picks else {r: s.split(f"crest-{r}-", 1)[1] for r, s in REGION_FINALS.items()}
+    # REGION_FINALS values are full source stems; the three renamed regions keep their pre-rename render
+    # stems on disk (decision 125), e.g. therma-mesa ships out/crest-outdoor-mesa-light-9.png.
+    chosen = dict(REGION_FINALS) if not picks else {}
+    if picks:
+        for pair in picks.split(","):
+            r, v = pair.split("=")
+            chosen[r] = v if v.startswith("crest-") else f"crest-{r}-{v}"
     written = []
-    for r, render in chosen.items():
-        stem = f"crest-{r}-{render}"
+    for r, stem in chosen.items():
         img = key_white(Image.open(here / "out" / f"{stem}.png"))
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
                 "source": f"edit of {MASTER_CREST} (crest A, decision 88), itself an edit of {SHIELD}, the 2014 shield; "
