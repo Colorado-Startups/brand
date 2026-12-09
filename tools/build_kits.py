@@ -100,9 +100,9 @@ def fact_sheet(brand, names, blobs, tag):
     def credit_entry(x):
         parts = [x["credit"]]
         if x.get("licence_url"):
-            parts.append(x["licence_url"])
+            parts.append(f"<{x['licence_url']}>")
         if x.get("source_url"):
-            parts.append(x["source_url"])
+            parts.append(f"<{x['source_url']}>")
         return f"- `{x['file']}`: {' · '.join(parts)}"
     credits += [credit_entry(x) for x in brand.get("places", []) if x["file"] in names and x.get("credit")]
     credits += [credit_entry(x) for x in brand.get("regions_art", []) if x["file"] in names and x.get("credit")]
@@ -252,6 +252,7 @@ def self_test():
             check(("Public-domain photo, edited" in sheet) == ("places/denver.jpg" in files), f"{name}: place credit wrong")
             check(("Arjun Gopalakrishna, CC BY 3.0" in sheet) == ("regions/photon-mountain.jpg" in files), f"{name}: region credit wrong")
             check(("https://creativecommons.org/licenses/by/3.0/" in sheet) == ("regions/photon-mountain.jpg" in files), f"{name}: region licence URL wrong")
+            check(("<https://creativecommons.org/licenses/by/3.0/>" in sheet) == ("regions/photon-mountain.jpg" in files), f"{name}: region licence URL is not bracketed")
             check("Colorado Startups is a community of founders." in files.get("boilerplate.md", b"").decode(),
                   f"{name}: the boilerplate is missing")
         again = build(dist, "v9.9.9-test.1")
@@ -285,7 +286,8 @@ def self_test():
         sheet = unzip(blob, name[:-4]).get("fact-sheet.md", b"").decode()
         credited = name in ("brand-kit.zip", "organizer-kit.zip")
         for text in ("Arjun Gopalakrishna, CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/",
-                     "Thomas Shahan, CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"):
+                     "<https://creativecommons.org/licenses/by/3.0/>", "Thomas Shahan, CC BY 2.0",
+                     "https://creativecommons.org/licenses/by/2.0/", "<https://creativecommons.org/licenses/by/2.0/>"):
             check((text in sheet) == credited, f"today's {name}: {text} credit wrong")
         if name == "brand-kit.zip":
             check(every | {"brand.json"} <= inside, "today's brand kit misses a downloads row")
