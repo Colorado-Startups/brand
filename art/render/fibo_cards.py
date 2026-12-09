@@ -90,7 +90,6 @@ NEGATIVE_EDIT = json.dumps({"short_description": "", "objects": [], "background_
 #   Boulder (Photon Mountain)       Flatirons      + Valdrakken + Rivendell          dragons and elves
 #   Golden (Photon Mountain)        Table Mountain + Ironforge  + Erebor             dwarves and gnomes, the School of Mines
 #   Denver (Photon Mountain)        skyline        + Stormwind  + Edoras             men
-#   Colorado Springs (Space Peak)   Pikes Peak     + Aerie Peak + the Eagles' eyrie  gryphons, eagles, gnome flying machines
 #   Fort Collins (Fusion Canyon)    Poudre Canyon  + Gnomeregan + the Shire          gnomes and hobbits
 # (decisions 39 and 40)
 DRAGONS = ("a single luminous city of elves and dragon-folk built onto the mountain in one shared style: pale stone and "
@@ -141,6 +140,7 @@ def place(photo, crop, city, where, extra, landmark, background):
                 "artistic_style": "photorealistic, cinematic"}}
 
 
+# Colorado Springs retired its legacy fantasy entry under decision 110; it renders through SOLARPUNK_CITIES["springs"] instead.
 EDITS = {
     "boulder": place("flatirons-2007-pd.jpg", (0.07, 0.22, 1.0, 0.84), DRAGONS,
                      "the mountain between and below the tilted Flatirons slabs, with dragons perched on top of the slabs",
@@ -157,11 +157,6 @@ EDITS = {
                     "Build one citadel only, never two separate castles, and keep the downtown towers clearly visible behind it. Keep the golden cottonwood trees and the grassland in the foreground.",
                     "the Front Range mountains behind the city",
                     "Downtown Denver, Colorado: the city's towers on the plain, with the Front Range mountains rising behind and golden cottonwoods in the foreground"),
-    "springs": place("pikes-peak-colorado-springs-ccby.jpg", (0.0, 0.0, 1.0, 0.667), GRYPHONS,
-                     "the upper slopes of Pikes Peak below the summit",
-                     "Replace the houses in the lower part of the frame with pine forest. Every flying creature is either a four-legged gryphon like the creature in the second reference image or a giant golden eagle; no other birds. Show dwarves and gnomes walking the walkways, and gnome gyrocopters in the air.",
-                     "the summit of Pikes Peak, its pink granite, its snow and its outline",
-                     "Pikes Peak above Colorado Springs, Colorado: the broad pink-granite summit with snowfields above forested foothills"),
     "fortcollins": place("poudre-canyon-greyrock-ccby.jpg", (0.0, 0.15, 1.0, 0.8167), GNOMES,
                          "both walls of the canyon, with a clear mountain river running along the canyon floor",
                          "Add the river along the canyon floor.",
@@ -177,13 +172,11 @@ SCRATCH = {
     "boulder": "In the masked areas, add a luminous city of high elves and dragon-folk on the forested slopes and meadow below the Flatirons: terraces of pale stone with gold domes and slender towers with teal and crimson roofs, graceful elven halls with tall pointed arches and leaf-like carvings, arched stone bridges over small waterfalls, and wide landing platforms. On the bridges and terraces, add a few high elves with long fair hair in flowing ivory and green robes, walking, and a few dragon-folk, upright horned scaled humanoids with small folded wings, walking among them. Add one great winged dragon with red-brown and ochre scales like the sandstone, perched on a platform at the right, and one white-and-gold winged dragon glowing softly with light, gliding in the sky. Turn the sky to warm late-afternoon gold fading to deep navy at the top. Keep everything else unchanged, especially the Flatirons rock slabs and the mountain.",
     "golden": "In the masked areas, carve a colossal dwarven kingdom into the lower flank of South Table Mountain on the right: a gigantic gate of angular, square-cut stone with iron-banded doors standing open and warm golden light inside, flanked by two colossal stone statues of helmeted dwarf kings with braided beards, each leaning on a great war hammer, a broad stone stairway climbing to the gate, a clear stream flowing out from beneath it, terraced halls with rows of warm windows, mine headframes, ore carts on rails and brass gnome lifts beside the gate, and plain crimson and gold banners. Add a few dwarves with braided beards and a few gnomes in goggles working by the carts. Replace the golf course and houses in the foreground with natural grassland and sandstone. Turn the sky to warm late-afternoon gold fading to deep navy at the top. Keep everything else unchanged, especially both flat-topped mesas and their basalt caps.",
     "denver": "In the masked areas, on a green hill in the right foreground in front of the city, add one grand citadel that blends two styles into a single building: a white stone keep with square towers and deep blue slate roofs, whose great central hall is carved timber with a shining golden roof and horse-head gables. Add a stone road winding up to it, plain blue, green and gold banners, and a few riders on horses on the open grassland in the foreground. Keep the downtown towers, the mountains and the golden cottonwood at the left exactly as they are and clearly visible. Keep everything else unchanged.",
-    "springs": "In the masked areas, on the forested crags in the foreground below Pikes Peak, add a high dwarven aerie: halls and towers of stone and timber carved into the rocks, wooden walkways and rope bridges between them, great stone roosts, warm windows and braziers, and plain green and gold banners. On the walkways, add a few stout dwarves with braided beards and a few small gnomes in goggles, walking. Add two giant golden eagles, all dark brown with golden napes, one perched on a high roost and one flying, and three small gnome gyrocopters in the sky. Replace the houses at the bottom with pine forest. Turn the sky to warm late-afternoon gold fading to deep navy at the top. Keep everything else unchanged, especially Pikes Peak and its snowfields.",
     "fortcollins": "In the masked areas, add a village of gnome science and hobbit homes along the canyon floor and lower slopes: brass and steel workshops with round porthole windows, great gears and a water wheel turned by a clear mountain river running down the canyon floor, pipes, catwalks and a small lift, softly glowing teal energy cores, and among them round green and yellow doors set into grassy banks, flower and vegetable gardens, a stone bridge over the river and a cosy inn with warm windows. Add a few gnomes in goggles and a few barefoot hobbits with curly hair walking the paths, and two small gnome gyrocopters in the sky. Turn the sky to warm late-afternoon gold fading to deep navy at the top. Keep everything else unchanged, especially the canyon walls and the far ridge.",
 }
-KEEP = {"boulder": [[0, 0.58], [0.1, 0.56], [0.2, 0.48], [0.3, 0.42], [0.42, 0.36], [0.5, 0.33], [0.62, 0.32], [0.7, 0.34], [0.78, 0.4], [0.8, 0.55], [0.8, 0.66], [0.6, 0.68], [0.4, 0.68], [0.2, 0.7], [0, 0.7]], "golden": [[0, 0.37], [0.15, 0.35], [0.4, 0.37], [0.58, 0.42], [0.65, 0.36], [0.7, 0.35], [1.0, 0.37], [1.0, 0.46], [0.62, 0.46], [0.58, 0.56], [0, 0.56]], "denver": [[0, 0.05], [1.0, 0.05], [1.0, 0.45], [0.72, 0.45], [0.72, 0.8], [0, 0.8]], "springs": [[0, 0.25], [0.15, 0.2], [0.3, 0.15], [0.42, 0.1], [0.5, 0.08], [0.6, 0.12], [0.75, 0.18], [0.9, 0.22], [1, 0.26], [1, 0.48], [0, 0.48]], "fortcollins": [[0, 0], [0.12, 0.02], [0.2, 0.2], [0.3, 0.35], [0.4, 0.48], [0.55, 0.48], [0.65, 0.55], [0.75, 0.42], [0.9, 0.38], [1, 0.38], [1, 0.6], [0, 0.6]]}
+KEEP = {"boulder": [[0, 0.58], [0.1, 0.56], [0.2, 0.48], [0.3, 0.42], [0.42, 0.36], [0.5, 0.33], [0.62, 0.32], [0.7, 0.34], [0.78, 0.4], [0.8, 0.55], [0.8, 0.66], [0.6, 0.68], [0.4, 0.68], [0.2, 0.7], [0, 0.7]], "golden": [[0, 0.37], [0.15, 0.35], [0.4, 0.37], [0.58, 0.42], [0.65, 0.36], [0.7, 0.35], [1.0, 0.37], [1.0, 0.46], [0.62, 0.46], [0.58, 0.56], [0, 0.56]], "denver": [[0, 0.05], [1.0, 0.05], [1.0, 0.45], [0.72, 0.45], [0.72, 0.8], [0, 0.8]], "fortcollins": [[0, 0], [0.12, 0.02], [0.2, 0.2], [0.3, 0.35], [0.4, 0.48], [0.55, 0.48], [0.65, 0.55], [0.75, 0.42], [0.9, 0.38], [1, 0.38], [1, 0.6], [0, 0.6]]}
 CREATURES = {
     "boulder": ("serpent", "Put the long green serpent dragon from <image_2> into the sky of <image_1>, flying in a great S-curve above the Flatirons with its horned head and face clearly visible and its tail tapering to a fine tip. Keep everything else in <image_1> unchanged."),
-    "springs": ("gryphon", "Put four gryphons like the creature in <image_2> into the sky of <image_1>, flying around the aerie: each has the head, wings and front talons of an eagle and the tawny body, hind legs and tufted tail of a lion. Keep everything else in <image_1> unchanged."),
 }
 for c in EDITS:
     EDITS[c]["edit_instruction"], EDITS[c]["keep"] = SCRATCH[c], KEEP[c]
@@ -279,7 +272,7 @@ def log_runs(out, entries):
 
 
 @app.local_entrypoint()
-def edit_all(cards: str = "boulder,golden,denver,springs,fortcollins", seed: int = 11):
+def edit_all(cards: str = "boulder,golden,denver,fortcollins", seed: int = 11):
     here = pathlib.Path(__file__).parent
     out = here / "out"; out.mkdir(exist_ok=True)
     names = cards.split(",")
@@ -335,10 +328,6 @@ PLACE_STYLE = {  # context names the game and the transformation; aesthetics mer
                           "kingdom of men",
                "aesthetics": {"color_scheme": "white stone, royal blue and gold with green fields and golden trees",
                               "mood_atmosphere": "epic, noble, lively"}},
-    "springs": {"context": "World of Warcraft game environment concept art: Pikes Peak transformed into an Aerie Peak and "
-                           "Eagles' Eyrie dwarven aerie",
-                "aesthetics": {"color_scheme": "pink granite, forest green and gold with warm firelight",
-                               "mood_atmosphere": "epic, adventurous, wild"}},
     "fortcollins": {"context": "World of Warcraft game environment concept art: Poudre Canyon transformed into a New "
                                "Tinkertown and Shire village",
                     "aesthetics": {"color_scheme": "brass, copper and glowing teal with garden greens and bright flowers",
@@ -380,14 +369,6 @@ PAINTED = {  # place, then people, then two small accents (decisions 43 and 44);
                "tabards, townsfolk with braided hair and green cloaks, and a few dwarves. Small accents: knights riding "
                "white horses whose barding glows with golden Light up the road, and two white gryphons with bald-eagle heads "
                "in the sky. Blue and gold banners.", None),
-    "springs": ("Transform this into World of Warcraft game art: Pikes Peak becomes an Aerie Peak and Eagles' Eyrie dwarven "
-                "aerie. Keep Pikes Peak's broad pink-granite summit and its snowfields exactly in their shape and place. On "
-                "the forested crags in front build a World of Warcraft Wildhammer dwarf town in the style of Aerie Peak, "
-                "blended with The Lord of the Rings' Eagles' Eyrie: stone towers on tall rock spires, gryphon roosts, wooden "
-                "walkways and rope bridges, warm windows and green and gold banners. Fill it with dozens of World of Warcraft "
-                "Wildhammer dwarves: stocky, wild braided hair and beards, blue tattoos, feathered leather armour and big "
-                "shoulders. Small accents: two golden-eagle-style gryphons like the creature in <image_2> and two Warcraft "
-                "III dwarven gyrocopters flying between the towers. Replace the houses at the bottom with pine forest.", "gryphon"),
     "fortcollins": ("Transform this into World of Warcraft game art: Poudre Canyon becomes a New Tinkertown and Shire village. "
                     "Keep the canyon's rocky walls, its pines and the far ridge exactly in their shapes and places. Along "
                     "the canyon floor build a World of Warcraft gnome town in the style of New Tinkertown and Gnomeregan, "
@@ -1387,8 +1368,8 @@ CARD_TITLE = {"coloradostartups.org": "Colorado Startups", "brand": "Colorado St
               "link": "Linken", "legallas": "Legallas"}
 CARD_ART = {"coloradostartups.org": "boulder-qwen-23", "brand": "golden-qwen-37", "claudius": "claudius-game-7",
             "link": "link-game-13", "legallas": "legallas-game-13"}  # <source>-<kind>-<seed> in art/render/out/; decisions 50, 57, 100
-PLACE_ART = {"boulder": "boulder-qwen-23", "golden": "golden-qwen-37", "denver": "denver-wow-51",
-             "springs": "springs-wow-51", "fortcollins": "fortcollins-wow-51"}  # <place>-<lean>-<seed> in art/render/out/
+PLACE_ART = {"boulder": "boulder-qwen-23", "golden": "golden-qwen-37", "denver": "denver-solar-13",
+             "springs": "springs-solar-7", "fortcollins": "fortcollins-solar-7"}  # <place>-<lean>-<seed> in art/render/out/
 PHOTO_CREDIT = {  # rides in csart:Source; CC BY 2.0 and 2.5 4(b) allow credit "in any reasonable manner"
     "boulder": "public-domain photo by Jimbo Herndan",
     "golden": "photo by James St. John, CC BY 2.0",
@@ -1486,7 +1467,7 @@ def places():
     from PIL import Image
     here = pathlib.Path(__file__).parent
     dest = here.parent.parent / "dist" / "places"; dest.mkdir(parents=True, exist_ok=True)
-    for c in EDITS:
+    for c in PLACE_ART:
         img = Image.open(here / "out" / f"{PLACE_ART[c]}.png").convert("RGB").resize((1440, 720), Image.LANCZOS)
         buf = io.BytesIO(); img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
         jpg = with_provenance(buf.getvalue(), {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[c].rsplit("-", 1)[1]),
@@ -1612,12 +1593,37 @@ REPO_CARDS = {"photon-mountain": ("denver", "Photon Mountain"), "space-peak": ("
 
 
 def repo_cards():
-    dist = pathlib.Path(__file__).parent.parent.parent / "dist"
+    """The four repo cards from the shipped place paintings, keeping each painting's own XMP provenance exactly."""
+    import re
+    import subprocess
+    import xml.etree.ElementTree as ET
+    root = pathlib.Path(__file__).resolve().parents[2]
+    dist = root / "dist"
+    rdf = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    iptc = "http://iptc.org/std/Iptc4xmpExt/2008-02-29/"
+    csart = "https://coloradostartups.org/ns/art/1.0/"
+    def source_provenance(jpg: bytes, place: str) -> dict:
+        packet = re.search(rb"<x:xmpmeta.*?</x:xmpmeta>", jpg, re.S)
+        if not packet:
+            return {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[place].rsplit("-", 1)[1]), "source": photo_source(place)}
+        desc = next(ET.fromstring(packet.group(0)).iter(f"{{{rdf}}}Description"))
+        prov = {"type": desc.attrib[f"{{{iptc}}}DigitalSourceType"].rstrip("/").rsplit("/", 1)[-1],
+                "model": desc.attrib[f"{{{iptc}}}AISystemUsed"],
+                "license": desc.attrib[f"{{{csart}}}ModelLicense"],
+                "source": desc.attrib[f"{{{csart}}}Source"]}
+        if f"{{{csart}}}Seed" in desc.attrib:
+            prov["seed"] = int(desc.attrib[f"{{{csart}}}Seed"])
+        return prov
+    written = []
     for repo, (place, title) in REPO_CARDS.items():
-        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[place].rsplit("-", 1)[1]), "source": photo_source(place)}
-        jpg = compose.local((dist / "places" / f"{place}.jpg").read_bytes(), title, prov)
-        (dist / "social" / f"{repo}.jpg").write_bytes(jpg)
+        source = (dist / "places" / f"{place}.jpg").read_bytes()
+        jpg = compose.local(source, title, source_provenance(source, place))
+        out = dist / "social" / f"{repo}.jpg"
+        out.write_bytes(jpg)
+        written.append(str(out))
         print(repo, len(jpg) // 1024, "KB")
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "navy_point.py"), *written], check=True)
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "check_ink.py"), "--raster", "--block", *written], check=True)
 
 
 def state_blue(img):
