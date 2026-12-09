@@ -18,8 +18,8 @@ flowchart LR
 ```
 
 1. **Freeze.** Every pull request for the release is merged and CI is green on `main`.
-2. **Confirm `dist/` is current.** Every pull request that changes a source rebuilds `dist/` itself, and S10's drift check blocks a stale one (decision 21). On a release branch, run S10's build (its command will be in `tools/README.md`); it must leave no diff. If it does, commit the rebuilt `dist/` there.
-3. **Run the checks.** `bash tools/verify.sh` must pass. Once S10 ships them, `python3 -I tools/brand_pull.py --self-test` must pass too, and a dry-run pin into a scratch folder must match the `dist/` checksums. The guide has no word or control limit to check (decision 21).
+2. **Confirm `dist/` is current.** Every pull request that changes a source rebuilds `dist/` itself, and the drift check blocks a stale one (decision 21). On a release branch, run `python3 -I tools/build_guide_data.py`; it must leave no diff. If it does, commit the rebuilt `dist/` there.
+3. **Run the checks.** `bash tools/verify.sh` must pass. The guide has no word or control limit to check (decision 21).
 4. **Write the changelog entry** (format below). It points to the decisions each session appended to `decisions.md`; it does not restate them. Then merge the release branch under the usual review rule.
 5. **Tag.** `git tag -s vX.Y.Z -m "vX.Y.Z"` on the merge commit, then `git push origin vX.Y.Z`. Push the tag and nothing more: `.github/workflows/release.yml` creates the release, attaches the kits and publishes it (decisions 116 and 122). Never run `gh release create` by hand. A release made before the workflow runs is published at once, and immutable releases then refuse its kits (#216).
    Earlier lightweight tags stay: every `v3` and `v4` tag (`v4.5.0` included), `v5.0.0-alpha.5` and `v5.0.0-alpha.6`. Moving a published tag breaks the pins on it. From `v5.0.0-alpha.7` on, every tag is signed (#129).
@@ -59,16 +59,16 @@ flowchart LR
    Each zip also holds `boilerplate.md`, `fact-sheet.md` and a `SHA256SUMS` for its own files. The names never change, so `https://github.com/Colorado-Startups/brand/releases/latest/download/brand-kit.zip` always serves the newest full release.
 6. **Publish the guide.** `pages.yml` deploys on merge to `main` (decision 28). Load `colorado-startups.github.io/brand/` and confirm the version it shows.
 7. **Message consumers.** Send each consumer's session the tag and the sha256 of every file it pulls.
-8. **Open pull PRs in consumers.** In each consumer below, bump `brand.lock.json` to the new tag, pull the files with `brand_pull.py` (it fetches through `gh`, so no key is handled), commit the copies, and open a pull request that quotes the changelog entry. The consumer's CI runs `brand_pull.py --check` (decision 10). A major release lists every "Consumers must" line. Each consumer's own orchestrator merges.
+8. **Open pull PRs in consumers.** In each consumer below, bump `brand.lock.json` to the new tag, pull the files with that repo's lock script, such as `scripts/brand/pull.mjs`, verify each copy against its sha256 in `dist/brand.json`, commit the copies, and open a pull request that quotes the changelog entry. The consumer's CI runs its lock-script check (decision 10). A major release lists every "Consumers must" line. Each consumer's own orchestrator merges.
 
 ## Consumers
 
 | Consumer | How it takes a release | Session that wires it |
 |---|---|---|
-| `website` | `brand.lock.json` and `scripts/brand_pull.py` | W1 |
+| `website` | `brand.lock.json` and `scripts/brand/pull.mjs` | W1 |
 | `.github`, `.github-private` (org profiles) | Copies its images and links from a tag | S16 |
 | `photon-mountain`, `space-peak` | Whatever relationship the orchestrator sets for each; the brand has no fixed sub-brand rule (decision 21) | S17 |
-| LinkedIn kit, `Volunteers/Roles`, `AI Initiatives/Pages` (local folders) | A Claude session copies from the tag | S15 |
+| LinkedIn kit, `Volunteers/Roles`, `AI Initiatives/Pages` (local folders) | An autonomous agent copies from the tag | S15 |
 
 ## Changelog format
 

@@ -4,7 +4,7 @@
  "still": "dist/crests/space-peak-1024.png",
  "still_sha256": "ded6497155bd0535f7c31a1039cb735aab0ef930b38f0f1da7ce633037a29243",
  "ground": "#FFFFFF",
- "poster": "dist/crests/space-peak-1024.png on the ground",
+ "poster": "dist/clips/crest-space-peak-poster.jpg",
  "references": "named in the prompt sent to the model and kept in art/render/ltx_clips.py CRESTS (decision 70); the prompt here leaves them out, as dist/ carries no franchise name",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
  "lane": "huggingface.co/spaces/paul-co-startups/brand-ltx, ZeroGPU on the HF PRO quota; encoded on paul-co-startups/brand-clips (free CPU)",

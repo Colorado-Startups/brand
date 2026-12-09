@@ -379,7 +379,7 @@ def export(clip, seed, webm_crf, mp4_crf, approved, spend):
     files = {f.name: {"bytes": f.stat().st_size, "sha256": sha(f)} for f in (webm, mp4)}
     width, height = run.get("width", WIDTH), run.get("height", HEIGHT)
     head = ({"clip": clip, "crest": c["name"], "still": c["still"], "still_sha256": sha(ROOT / c["still"]),
-             "ground": "#%02X%02X%02X" % CREST_GROUND, "poster": f"{c['still']} on the ground",
+             "ground": "#%02X%02X%02X" % CREST_GROUND, "poster": f"dist/clips/{clip}-poster.jpg",
              "references": "named in the prompt sent to the model and kept in art/render/ltx_clips.py CRESTS (decision 70); "
                            "the prompt here leaves them out, as dist/ carries no franchise name"} if crest else
             {"clip": clip, "still": c["still"], "still_sha256": sha(ROOT / c["still"]), "place": c["place"],
@@ -448,6 +448,23 @@ def self_test():
             case("export() refuses a pass on the oldest row alone", not exported())
             save([old, {"clip": "photonics", "seed": 11, "lane": "comfy", "frame_check": {"pass": True}}])
             case("export() refuses a lane 2 row before encoding", not exported())
+            for n, data in (("a.webm", b"w"), ("a.mp4", b"m"), ("seam.jpg", b"s")):
+                (pathlib.Path(tmp) / n).write_bytes(data)
+            class Encoded:
+                def __init__(self, *_):
+                    pass
+
+                def predict(self, *_, **__):
+                    return (str(pathlib.Path(tmp) / "a.webm"), str(pathlib.Path(tmp) / "a.mp4"),
+                            str(pathlib.Path(tmp) / "seam.jpg"), "{}")
+            fake.Client = Encoded
+            (OUT / f"crest-master-{CREST_SEED}.mp4").write_bytes(b"raw")
+            save([{"clip": "crest-master", "seed": CREST_SEED, "space": SPACE, "prompt": "p",
+                   "frame_check": {"pass": True}}])
+            export("crest-master", CREST_SEED, 40, 28, "", "")
+            rec = json.loads((DIST / "crest-master.json").read_text())
+            case("a crest export's poster is its frame-0 poster (decision 121)",
+                 rec["poster"] == "dist/clips/crest-master-poster.jpg")
         finally:
             OUT, DIST, frame_check = saved
             if client is None:

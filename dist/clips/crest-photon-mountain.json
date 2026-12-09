@@ -4,7 +4,7 @@
  "still": "dist/crests/photon-mountain-1024.png",
  "still_sha256": "1b559d9ee72c66f2193b750cef029c7506e67a803e37bf65d47c320df0a65449",
  "ground": "#FFFFFF",
- "poster": "dist/crests/photon-mountain-1024.png on the ground",
+ "poster": "dist/clips/crest-photon-mountain-poster.jpg",
  "references": "named in the prompt sent to the model and kept in art/render/ltx_clips.py CRESTS (decision 70); the prompt here leaves them out, as dist/ carries no franchise name",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
  "lane": "huggingface.co/spaces/paul-co-startups/brand-ltx, ZeroGPU on the HF PRO quota; encoded on paul-co-startups/brand-clips (free CPU)",

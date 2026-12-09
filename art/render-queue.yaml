@@ -1,11 +1,11 @@
 # art/render-queue.yaml: every render the brand needs, by status (owner S7).
 #
 # Rebuilt 2026-11-14 for decisions 37 to 49. Routes, in order (decisions 41 and 42): the own
-# ZeroGPU Space paul-co-startups/brand-fibo through art/render/fibo_cards.py; Modal
-# (`modal run art/render/fibo_cards.py::<entry>`); Bria's hosted credit, capped at $6.00 and not
-# wired yet. Money, lanes and duties: art/LICENSES.md. Each batch runs
-# `python3 tools/fibo_budget.py reserve N` first and reads the lane's balances before and after
-# (~/.claude/rules/compute.md). The finish plan's standing yes covers at most 60 FIBO calls, then
+# ZeroGPU Space paul-co-startups/brand-fibo through art/render/fibo_cards.py; Comfy Cloud,
+# open weights only (decision 120); Modal (`modal run art/render/fibo_cards.py::<entry>`); Bria's
+# hosted credit, capped at $6.00 and not wired yet. Money, lanes and duties: art/LICENSES.md.
+# Each batch runs `python3 tools/fibo_budget.py reserve N` first and reads the lane's balances
+# before and after. The finish plan's standing yes covers at most 60 FIBO calls, then
 # stop (decision 48). Any other batch waits for Paul's yes in chat with its estimate.
 #
 # Precedence: decisions.md wins; art/LICENSES.md wins on routes and money; art/DIRECTION.md and
@@ -45,9 +45,9 @@ totals:
   fibo_calls_this_month: "see art/fibo-calls.yaml; decision 50 read 97 of 1,950"
 
 done:
-  # Place art: one unmasked FIBO 2.0 edit per place, seed 51 (decisions 43 to 45).
-  - {id: place-boulder, what: "Boulder: the Flatirons as an elven city with a great tree, dragons and hippogryphs", entry: painted, seed: 51, output: dist/places/boulder.jpg, decision: 45}
-  - {id: place-golden, what: "Golden: Table Mountain as a dwarven kingdom's gate, with a stone wyrm and steam tank drills", entry: painted, seed: 51, output: dist/places/golden.jpg, decision: 45}
+  # Place art: Solarpunk Frontier cities (Boulder and Golden via Gemini, decisions 100 and 101; Denver, Colorado Springs and Fort Collins via FIBO 2.0, decision 110).
+  - {id: place-boulder, what: "Boulder, Solarpunk Frontier (decisions 100 and 101): the Flatirons above a sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs", entry: "Gemini Image Generation", output: dist/places/boulder.jpg, decision: 101}
+  - {id: place-golden, what: "Golden, Solarpunk Frontier (decisions 100 and 101): North and South Table Mountains above a terraced clean-energy and robotics campus in sandstone, timber and solar glass", entry: "Gemini Image Generation", output: dist/places/golden.jpg, decision: 101}
   - {id: place-denver, what: "Denver, Solarpunk Frontier: the skyline under the Front Range behind a sandstone and solar-glass campus with a light rail; seeds 7 and 13, 13 ships", entry: solarpunk_fibo, calls: 2, output: dist/places/denver.jpg, decision: 110}
   - {id: place-springs, what: "Colorado Springs, Solarpunk Frontier: Cheyenne Mountain above an aerospace and space-science campus; seeds 7 and 13, 7 ships", entry: solarpunk_fibo, calls: 2, output: dist/places/springs.jpg, decision: 110}
   - {id: place-fortcollins, what: "Fort Collins, Solarpunk Frontier: Poudre Canyon above a riverside clean-energy campus; seeds 7 and 13, 7 ships", entry: solarpunk_fibo, calls: 2, output: dist/places/fortcollins.jpg, decision: 110}
@@ -75,12 +75,18 @@ done:
   - {id: icon-light, what: "A flat one-color navy icon on white; shield and winged treatments at seeds 5 and 9", entry: icon, calls: 4, output: "dist/logo/favicon.ico, icon-192.png and icon-512.png (transparent); apple-touch-icon.png, icon-192-tile.png, icon-512-tile.png and favicon-tile.ico (white tile); all from icon-winged-9 in navy #001970 and white", decision: 88}
   # Region art (decision 91): six regions, seeds 7 and 11; Paul picked all six A's (2026-12-07), and only they ship.
   - {id: region-art, what: "One hero painting per region, six in all: the white dragon and angels over the Flatirons; the phoenix over Poudre Canyon; griffins and dwarves' flying machines over Cheyenne Mountain; brachiosaurs and gentle giants in the Colorado National Monument; pegasi and Valkyries on Roxborough's fins; the dawn unicorn and elf healers on the plains", entry: "art/render/region_art.py paint, then sheet", calls: 12, output: "dist/regions/<region>.jpg, six files", picks: "seed 7 for all but Outdoor Mesa, seed 11", record: docs/brand-update/units/U23-sheets/pick.jpg, decision: 91}
+  # Region crests, symbols, 3D, clips and Rive scenes that ship in dist/.
+  - {id: region-crests-light, what: "First three region crests on light grounds: white dragon, plasma phoenix and griffin rampant", entry: region_crest, calls: 15, output: "dist/crests/photon-mountain, fusion-canyon and space-peak files", decision: 89}
+  - {id: region-crests-new, what: "Outdoor Mesa sky brachiosaur, Aerospace Ridge pegasus and Bioscience Basin dawn unicorn crests", entry: region_crest, calls: 21, output: "dist/crests/outdoor-mesa, aerospace-ridge and bioscience-basin files", unit: U21b, decision: 107}
+  - {id: seals-icons, what: "Six flat navy crest seals, twelve icons, region favicons, emoji, channel avatars and town bands", entry: "templates/symbols.py", calls: 0, output: "dist/crests/*-seal-*.png, dist/icons/, dist/favicons/, dist/emoji/ and dist/channels/", unit: U22, decision: 90}
+  - {id: statues-3d, what: "Seven creature statue stills and Meshy 3D crest models", entry: "art/render/statues.py, then Meshy", output: "dist/3d/*.glb and *-poster.jpg", unit: U24, decision: 92}
+  - {id: crest-loops, what: "Seven square crest loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/crest-*.webm and .mp4", unit: U25, decision: 93}
+  - {id: place-clips-v5, what: "Photon Mountain, Fusion Canyon and Space Peak place-painting loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/photonics, fusion and space .webm and .mp4", unit: U25, decision: 119}
+  - {id: rive-scenes, what: "Eleven Rive scenes: seven crests, three keepers and the Golden hero, with posters and sidecars", entry: "art/rive/build.py", calls: 0, output: "dist/rive/*.riv, *.json and *-poster.jpg", unit: U25, decision: 117}
   # Keepers (decision 117): decision 53's game-look renders are the restyle, so no new render; cut and rigged in Rive.
   - {id: keepers-restyle, what: "Communitas, Resourcus and Publicus in the game style, cut from their ground into one layer each for Rive (board 5, B1)", entry: "art/rive/build.py keeper-<id>", calls: 0, output: "dist/rive/keeper-communitas.riv, keeper-resourcus.riv and keeper-publicus.riv", decision: 117}
 
-in_progress:
-  # Region crests on light grounds (decision 89): seeds 5, 9 and 13, plus one retry round for two regions.
-  - {id: region-crests-light, what: "One crest per region, a FIBO 2.0 edit of crest A: the white dragon (Photon Mountain), the plasma phoenix (Fusion Canyon), the griffin rampant (Space Peak)", entry: region_crest, calls: 15, status: "Shipped: Paul picked A, A, A (decision 89); crest_export keyed them into dist/crests/", decision: 89}
+in_progress: []
 
 deferred:
   - id: place-heroes
