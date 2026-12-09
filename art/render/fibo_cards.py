@@ -1467,7 +1467,7 @@ def places():
     from PIL import Image
     here = pathlib.Path(__file__).parent
     dest = here.parent.parent / "dist" / "places"; dest.mkdir(parents=True, exist_ok=True)
-    for c in EDITS:
+    for c in PLACE_ART:
         img = Image.open(here / "out" / f"{PLACE_ART[c]}.png").convert("RGB").resize((1440, 720), Image.LANCZOS)
         buf = io.BytesIO(); img.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
         jpg = with_provenance(buf.getvalue(), {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[c].rsplit("-", 1)[1]),
