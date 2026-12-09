@@ -98,6 +98,7 @@ def fact_sheet(brand, names, blobs, tag):
         rows = json.loads(blobs["photos/credits.json"])["photos"]
         credits += [f"- `photos/{r['file']}`: {r['credit_line']}" for r in rows if f"photos/{r['file']}" in names]
     credits += [f"- `{x['file']}`: {x['credit']}" for x in brand.get("places", []) if x["file"] in names and x.get("credit")]
+    credits += [f"- `{x['file']}`: {x['credit']}" for x in brand.get("regions_art", []) if x["file"] in names and x.get("credit")]
     if credits:
         lines += ["## Credits", "", "Each credit runs with its picture.", ""] + credits + [""]
     source = f"release {tag} of {brand['repo']}" if tag else brand["repo"]
@@ -187,6 +188,7 @@ def self_test():
         "type": [{"family": "Aileron", "use": "The name on art"}],
         "use": {"fine": ["Use the name."], "ask": ["Say so."], "contact": "https://coloradostartups.org/contact/"},
         "places": [{"file": "places/denver.jpg", "credit": "Public-domain photo, edited"}],
+        "regions_art": [{"file": "regions/photon-mountain.jpg", "credit": "Photo by Arjun Gopalakrishna, CC BY 3.0, cropped and edited"}],
         "downloads": [{"file": f, "bytes": len(b), "sha256": sha(b)} for f, b in sorted(fixture.items())],
     }
     logos = {"logo/emblem-512.png", "logo/seal-512.png", "crests/space-peak-512.png"}
@@ -239,6 +241,7 @@ def self_test():
                   f"{name}: the region table is wrong")
             check("Photo: A. Maker, CC0" in sheet, f"{name}: the photo credit is missing")
             check(("Public-domain photo, edited" in sheet) == ("places/denver.jpg" in files), f"{name}: place credit wrong")
+            check(("Arjun Gopalakrishna" in sheet) == ("regions/photon-mountain.jpg" in files), f"{name}: region credit wrong")
             check("Colorado Startups is a community of founders." in files.get("boilerplate.md", b"").decode(),
                   f"{name}: the boilerplate is missing")
         again = build(dist, "v9.9.9-test.1")
@@ -269,6 +272,10 @@ def self_test():
         every = {r["file"] for r in json.load(f)["downloads"]}
     for name, (blob, names) in built.items():
         inside = set(names)
+        sheet = unzip(blob, name[:-4]).get("fact-sheet.md", b"").decode()
+        credited = name in ("brand-kit.zip", "organizer-kit.zip")
+        check(("Arjun Gopalakrishna" in sheet) == credited, f"today's {name}: Arjun Gopalakrishna credit wrong")
+        check(("Thomas Shahan" in sheet) == credited, f"today's {name}: Thomas Shahan credit wrong")
         if name == "brand-kit.zip":
             check(every | {"brand.json"} <= inside, "today's brand kit misses a downloads row")
             continue

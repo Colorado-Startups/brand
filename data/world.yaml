@@ -26,8 +26,9 @@
 #   keepers      name, kind, title, role and disclosure, copied from baseline/v2/dwarves.yaml
 #   rituals      the monthly forge theme, the newcomer's stone and honors
 #   real_places  facts about real places (decision 38 deleted the rules)
-#   place_art    each shipped place image: town, region, caption, credit, and the people,
-#                creature and mount decision 44 set for it, in generic words
+#   place_art    each shipped place image: town, region, caption, credit, and the people
+#                and mount decision 44 set for it, in generic words
+#   region_art   each shipped region painting: region, caption, and photo credit
 #   characters   each project repo's character, shown on its social card
 #
 # Figures: a fact about the world carries `source:` (a URL or a named file, with the date
@@ -782,8 +783,8 @@ crests:
         golden eagle head, wings and talons on a mountain lion body, one star above, and no
         peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places).
         Outdoor Mesa: a sky brachiosaur. Aerospace Ridge: a pegasus. Bioscience Basin: a
-        dawn unicorn. Their designs are unit U21b's, and none carries a Grand Mesa
-        thunderbird or a Ute story (decision 106).
+        dawn unicorn. All three shipped in unit U21b (decision 107), and none carries a
+        Grand Mesa thunderbird or a Ute story (decision 106).
         Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
@@ -950,7 +951,6 @@ place_art:
     caption: The Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs
     credit: Public-domain photo by Jimbo Herndan, edited
     people: Colorado founders, engineers and builders
-    creature: light-winged crest motif
     mount: clean-energy gliders and electric shuttles
   - file: places/golden.jpg
     town: Golden
@@ -958,7 +958,6 @@ place_art:
     caption: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass
     credit: Photo by James St. John, CC BY 2.0, edited
     people: hardware founders, researchers and makers
-    creature: survey drones
     mount: electric rail and mountain shuttles
   - file: places/denver.jpg
     town: Denver
@@ -981,6 +980,34 @@ place_art:
     credit: Photo by Charles Willgren, CC BY 2.0, edited
     people: energy researchers, founders and makers
     mount: timber footbridges and river paths
+
+# The six shipped region paintings (decision 105, unit U23), in generic words. Files are in dist/; credits link to
+# each photo's source in art/render/src/SOURCES.md.
+region_art:
+  - file: regions/photon-mountain.jpg
+    region: Photon Mountain
+    caption: The Flatirons above Boulder, a white dragon of light, angels with a prism and mirrors
+    credit: Photo by Arjun Gopalakrishna, CC BY 3.0, cropped and edited
+  - file: regions/fusion-canyon.jpg
+    region: Fusion Canyon
+    caption: The Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop
+    credit: Public-domain photo by USDA NRCS, edited
+  - file: regions/space-peak.jpg
+    region: Space Peak
+    caption: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines
+    credit: Public-domain photo by Fish Cop, edited
+  - file: regions/outdoor-mesa.jpg
+    region: Outdoor Mesa
+    caption: The Colorado National Monument with Grand Mesa beyond, sky brachiosaurs, gentle giants building a trail
+    credit: Public-domain photo by Victoria Stauffenberg (NPS), edited
+  - file: regions/aerospace-ridge.jpg
+    region: Aerospace Ridge
+    caption: The red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn
+    credit: Photo by Thomas Shahan, CC BY 2.0, cropped and edited
+  - file: regions/bioscience-basin.jpg
+    region: Bioscience Basin
+    caption: The plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens
+    credit: Public-domain photo by Stephanie Raine (USFWS Mountain-Prairie), edited
 
 # Each project repo's character, shown on its social card (decisions 39 and 40). AI-made, no copyright claimed;
 # nothing in the names and likenesses is reserved (TRADEMARKS.md, decision 65). Decision 64: each may appear on the website's AI agents
