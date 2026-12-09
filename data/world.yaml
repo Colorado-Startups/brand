@@ -957,6 +957,8 @@ place_art:
     region: Photon Mountain
     caption: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass
     credit: Photo by James St. John, CC BY 2.0, edited
+    licence_url: https://creativecommons.org/licenses/by/2.0/
+    source_url: https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg
     people: hardware founders, researchers and makers
     mount: electric rail and mountain shuttles
   - file: places/denver.jpg
@@ -964,6 +966,8 @@ place_art:
     region: Photon Mountain
     caption: The downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail and photonic energy arcs
     credit: Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, CC BY 2.0, edited
+    licence_url: https://creativecommons.org/licenses/by/2.0/
+    source_url: https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg
     people: Colorado founders, engineers and builders
     mount: electric light rail
   - file: places/springs.jpg
@@ -978,6 +982,8 @@ place_art:
     region: Fusion Canyon
     caption: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass, with a water-powered turbine house and photonic energy arcs
     credit: Photo by Charles Willgren, CC BY 2.0, edited
+    licence_url: https://creativecommons.org/licenses/by/2.0/
+    source_url: https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg
     people: energy researchers, founders and makers
     mount: timber footbridges and river paths
 
@@ -988,26 +994,34 @@ region_art:
     region: Photon Mountain
     caption: The Flatirons above Boulder, a white dragon of light, angels with a prism and mirrors
     credit: Photo by Arjun Gopalakrishna, CC BY 3.0, cropped and edited
+    licence_url: https://creativecommons.org/licenses/by/3.0/
+    source_url: https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png
   - file: regions/fusion-canyon.jpg
     region: Fusion Canyon
     caption: The Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop
     credit: Public-domain photo by USDA NRCS, edited
+    source_url: https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg
   - file: regions/space-peak.jpg
     region: Space Peak
     caption: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines
     credit: Public-domain photo by Fish Cop, edited
+    source_url: https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG
   - file: regions/outdoor-mesa.jpg
     region: Outdoor Mesa
     caption: The Colorado National Monument with Grand Mesa beyond, sky brachiosaurs, gentle giants building a trail
     credit: Public-domain photo by Victoria Stauffenberg (NPS), edited
+    source_url: https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg
   - file: regions/aerospace-ridge.jpg
     region: Aerospace Ridge
     caption: The red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn
     credit: Photo by Thomas Shahan, CC BY 2.0, cropped and edited
+    licence_url: https://creativecommons.org/licenses/by/2.0/
+    source_url: https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg
   - file: regions/bioscience-basin.jpg
     region: Bioscience Basin
     caption: The plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens
     credit: Public-domain photo by Stephanie Raine (USFWS Mountain-Prairie), edited
+    source_url: https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg
 
 # Each project repo's character, shown on its social card (decisions 39 and 40). AI-made, no copyright claimed;
 # nothing in the names and likenesses is reserved (TRADEMARKS.md, decision 65). Decision 64: each may appear on the website's AI agents
