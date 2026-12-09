@@ -4,8 +4,7 @@ Copyright 2026 Colorado Startups.
 Everything Colorado Startups made here is dedicated to the public domain under CC0 1.0
 (LICENSE); its code is also offered under 0BSD (LICENSES/0BSD.txt). Nothing is
 reserved and nothing is enforced, the name, marks and keepers included (TRADEMARKS.md).
-LICENSING.md lists the exceptions: third-party files under their owners' licences, and
-the 2014 shield and the logo and crest files drawn from it, which keep their earlier terms.
+LICENSING.md lists third-party exceptions under their owners' licences.
 
 The ai_tells and hedges patterns in data/words.yaml, and the workflow, quality and
 process templates in .github/ and quality/, come from Bastion
