@@ -443,7 +443,7 @@ def skill_text(src):
         "headquarters or hall (decision 58).")
     add("")
     L += table(("Region", "Site", "Where", "Meaning", "Symbol and logo", "Theme", "Slice"), [
-        (r["name"], r.get("site") or nodes.get(f"region-{r['id']}", {}).get("site") or "none yet", r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
+        (r["name"], (r.get("site") or nodes.get(f"region-{r['id']}", {}).get("site") or "none yet").split("//")[-1], r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
          r["slice_label"] + " (" + ", ".join(f"`{x}`" for x in r["slice"]) + ")") for r in regions])
     add("")
     for r in regions:

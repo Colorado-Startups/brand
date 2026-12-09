@@ -720,12 +720,15 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
     rows = []
     picks = spec.get("finalists", {})  # file stem: "finalist A" (decision 89); a finalists sheet names exact files
     for stem, label in spec["rows"].items():
-        disk = stem
+        stems = [stem]
         for new_id, raw in RAW_SLUG.items():
-            if disk.startswith(f"crest-{new_id}-"):
-                disk = f"crest-{raw}-{disk[len(f'crest-{new_id}-'):]}"
+            if stem.startswith(f"crest-{new_id}-"):
+                stems.append(f"crest-{raw}-{stem[len(f'crest-{new_id}-'):]}")
                 break
-        found = [here / "out" / f"{disk}.png"] if spec.get("exact") else here.glob(f"out/{disk}-*.png")
+        if spec.get("exact"):
+            found = [p for s in stems if (p := here / "out" / f"{s}.png").exists()][:1]
+        else:
+            found = list(dict.fromkeys(p for s in stems for p in here.glob(f"out/{s}-*.png")))
         for p in sorted(found, key=lambda p: int(p.stem.rsplit("-", 1)[1])):
             seed = int(p.stem.rsplit("-", 1)[1])
             pick = f" ({picks[p.stem]})" if p.stem in picks else ""
