@@ -45,7 +45,7 @@ totals:
   fibo_calls_this_month: "see art/fibo-calls.yaml; decision 50 read 97 of 1,950"
 
 done:
-  # Place art: one unmasked FIBO 2.0 edit per place, seed 51 (decisions 43 to 45).
+  # Place art: Solarpunk Frontier cities (Boulder and Golden via Gemini, decisions 100 and 101; Denver, Colorado Springs and Fort Collins via FIBO 2.0, decision 110).
   - {id: place-boulder, what: "Boulder, Solarpunk Frontier (decisions 100 and 101): the Flatirons above a sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs", entry: "Gemini Image Generation", output: dist/places/boulder.jpg, decision: 101}
   - {id: place-golden, what: "Golden, Solarpunk Frontier (decisions 100 and 101): North and South Table Mountains above a terraced clean-energy and robotics campus in sandstone, timber and solar glass", entry: "Gemini Image Generation", output: dist/places/golden.jpg, decision: 101}
   - {id: place-denver, what: "Denver, Solarpunk Frontier: the skyline under the Front Range behind a sandstone and solar-glass campus with a light rail; seeds 7 and 13, 13 ships", entry: solarpunk_fibo, calls: 2, output: dist/places/denver.jpg, decision: 110}
