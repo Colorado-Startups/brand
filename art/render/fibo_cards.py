@@ -157,11 +157,11 @@ EDITS = {
                     "Build one citadel only, never two separate castles, and keep the downtown towers clearly visible behind it. Keep the golden cottonwood trees and the grassland in the foreground.",
                     "the Front Range mountains behind the city",
                     "Downtown Denver, Colorado: the city's towers on the plain, with the Front Range mountains rising behind and golden cottonwoods in the foreground"),
-    "springs": place("pikes-peak-colorado-springs-ccby.jpg", (0.0, 0.0, 1.0, 0.667), GRYPHONS,
-                     "the upper slopes of Pikes Peak below the summit",
+    "springs": place("cheyenne-mountain-cc0.jpg", (0.0, 0.0, 1.0, 0.667), GRYPHONS,
+                     "the upper slopes of Cheyenne Mountain below the summit ridge",
                      "Replace the houses in the lower part of the frame with pine forest. Every flying creature is either a four-legged gryphon like the creature in the second reference image or a giant golden eagle; no other birds. Show dwarves and gnomes walking the walkways, and gnome gyrocopters in the air.",
-                     "the summit of Pikes Peak, its pink granite, its snow and its outline",
-                     "Pikes Peak above Colorado Springs, Colorado: the broad pink-granite summit with snowfields above forested foothills"),
+                     "the summit ridge of Cheyenne Mountain and its forested outline",
+                     "Cheyenne Mountain above Colorado Springs, Colorado: the broad forested summit ridge above green foothills"),
     "fortcollins": place("poudre-canyon-greyrock-ccby.jpg", (0.0, 0.15, 1.0, 0.8167), GNOMES,
                          "both walls of the canyon, with a clear mountain river running along the canyon floor",
                          "Add the river along the canyon floor.",
@@ -1387,8 +1387,8 @@ CARD_TITLE = {"coloradostartups.org": "Colorado Startups", "brand": "Colorado St
               "link": "Linken", "legallas": "Legallas"}
 CARD_ART = {"coloradostartups.org": "boulder-qwen-23", "brand": "golden-qwen-37", "claudius": "claudius-game-7",
             "link": "link-game-13", "legallas": "legallas-game-13"}  # <source>-<kind>-<seed> in art/render/out/; decisions 50, 57, 100
-PLACE_ART = {"boulder": "boulder-qwen-23", "golden": "golden-qwen-37", "denver": "denver-wow-51",
-             "springs": "springs-wow-51", "fortcollins": "fortcollins-wow-51"}  # <place>-<lean>-<seed> in art/render/out/
+PLACE_ART = {"boulder": "boulder-qwen-23", "golden": "golden-qwen-37", "denver": "denver-solar-13",
+             "springs": "springs-solar-7", "fortcollins": "fortcollins-solar-7"}  # <place>-<lean>-<seed> in art/render/out/
 PHOTO_CREDIT = {  # rides in csart:Source; CC BY 2.0 and 2.5 4(b) allow credit "in any reasonable manner"
     "boulder": "public-domain photo by Jimbo Herndan",
     "golden": "photo by James St. John, CC BY 2.0",
@@ -1612,12 +1612,37 @@ REPO_CARDS = {"photon-mountain": ("denver", "Photon Mountain"), "space-peak": ("
 
 
 def repo_cards():
-    dist = pathlib.Path(__file__).parent.parent.parent / "dist"
+    """The four repo cards from the shipped place paintings, keeping each painting's own XMP provenance exactly."""
+    import re
+    import subprocess
+    import xml.etree.ElementTree as ET
+    root = pathlib.Path(__file__).resolve().parents[2]
+    dist = root / "dist"
+    rdf = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    iptc = "http://iptc.org/std/Iptc4xmpExt/2008-02-29/"
+    csart = "https://coloradostartups.org/ns/art/1.0/"
+    def source_provenance(jpg: bytes, place: str) -> dict:
+        packet = re.search(rb"<x:xmpmeta.*?</x:xmpmeta>", jpg, re.S)
+        if not packet:
+            return {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[place].rsplit("-", 1)[1]), "source": photo_source(place)}
+        desc = next(ET.fromstring(packet.group(0)).iter(f"{{{rdf}}}Description"))
+        prov = {"type": desc.attrib[f"{{{iptc}}}DigitalSourceType"].rstrip("/").rsplit("/", 1)[-1],
+                "model": desc.attrib[f"{{{iptc}}}AISystemUsed"],
+                "license": desc.attrib[f"{{{csart}}}ModelLicense"],
+                "source": desc.attrib[f"{{{csart}}}Source"]}
+        if f"{{{csart}}}Seed" in desc.attrib:
+            prov["seed"] = int(desc.attrib[f"{{{csart}}}Seed"])
+        return prov
+    written = []
     for repo, (place, title) in REPO_CARDS.items():
-        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[place].rsplit("-", 1)[1]), "source": photo_source(place)}
-        jpg = compose.local((dist / "places" / f"{place}.jpg").read_bytes(), title, prov)
-        (dist / "social" / f"{repo}.jpg").write_bytes(jpg)
+        source = (dist / "places" / f"{place}.jpg").read_bytes()
+        jpg = compose.local(source, title, source_provenance(source, place))
+        out = dist / "social" / f"{repo}.jpg"
+        out.write_bytes(jpg)
+        written.append(str(out))
         print(repo, len(jpg) // 1024, "KB")
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "navy_point.py"), *written], check=True)
+    subprocess.run([sys.executable, "-I", str(root / "tools" / "check_ink.py"), "--raster", "--block", *written], check=True)
 
 
 def state_blue(img):
