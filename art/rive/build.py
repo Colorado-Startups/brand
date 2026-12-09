@@ -286,8 +286,8 @@ def crest(cid):
     sm, layer_idle, layer_hover = I(), I(), I()
     lift, core, wl_h, wl, wr_h, wr = I(), I(), I(), I(), I(), I()
     img, mesh, asset, hit = I(), I(), I(), I()
-    a_idle, a_off, a_on = I(), I(), I()
-    s_idle, s_off, s_on = I(), I(), I()
+    a_idle, a_rest, a_off, a_on = I(), I(), I(), I()
+    s_idle, s_rest, s_off, s_on = I(), I(), I(), I()
 
     k = CREST_AB / 1024.0                      # source px to artboard px
     scale = CREST_AB / CREST_TEX               # texture px to artboard px
@@ -341,14 +341,17 @@ def crest(cid):
     # plays it again. Hover rises and spreads the wings while the pointer is over the crest, or the host sets `hover`.
     L.append(f'        <StateMachine name="Crest" id="{sm}">')
     L.append(f'            <StateMachineLayer name="Idle" id="{layer_idle}">')
-    L.append('                <AnyState x="160" y="-120">')
+    L.append('                <AnyState x="160" y="-120"/>')
+    L.append('                <ExitState x="480" y="-120"/>')
+    L.append(f'                <EntryState x="0" y="0"><StateTransition stateToId="{s_idle}"/></EntryState>')
+    L.append(f'                <AnimationState {attrs(x=160.0, y=0.0, animationId=a_idle, reset=True, id=s_idle)}>')
+    L.append(f'                    <StateTransition stateToId="{s_rest}" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>')
+    L.append("                </AnimationState>")
+    L.append(f'                <AnimationState {attrs(x=320.0, y=0.0, animationId=a_rest, id=s_rest)}>')
     L.append(f'                    <StateTransition stateToId="{s_idle}">')
     L += indent(vm_trigger_cond(vm, vm_replay), 24)
     L.append("                    </StateTransition>")
-    L.append("                </AnyState>")
-    L.append('                <ExitState x="480" y="-120"/>')
-    L.append(f'                <EntryState x="0" y="0"><StateTransition stateToId="{s_idle}"/></EntryState>')
-    L.append(f'                <AnimationState {attrs(x=160.0, y=0.0, animationId=a_idle, reset=True, id=s_idle)}/>')
+    L.append("                </AnimationState>")
     L.append("            </StateMachineLayer>")
     L.append(f'            <StateMachineLayer name="Hover" id="{layer_hover}">')
     L.append('                <AnyState x="160" y="-120"/>')
@@ -377,6 +380,11 @@ def crest(cid):
         core: [("y", [(f, -2.0 * b) for f, b in breath])],
         wl: [("scaleX", [(f, 1 + 0.035 * b) for f, b in breath]), ("rotation", [(f, 0.022 * b) for f, b in breath])],
         wr: [("scaleX", [(f, 1 + 0.035 * b) for f, b in breath]), ("rotation", [(f, -0.022 * b) for f, b in breath])],
+    })
+    L += animation(a_rest, "Rest", 1, {
+        core: [("y", [(0, 0.0)])],
+        wl: [("scaleX", [(0, 1.0)]), ("rotation", [(0, 0.0)])],
+        wr: [("scaleX", [(0, 1.0)]), ("rotation", [(0, 0.0)])],
     })
     rest = {lift: [("scaleX", [(0, 1.0)]), ("scaleY", [(0, 1.0)]), ("y", [(0, core_xy[1])])],
             wl_h: [("scaleX", [(0, 1.0)]), ("rotation", [(0, math.pi)])],
@@ -661,8 +669,8 @@ def keeper(kid):
     sm, lay_idle, lay_act, lay_look = I(), I(), I(), I()
     bone = {b: I() for b in parent}
     img, mesh, asset, hit, handle, joy = I(), I(), I(), I(), I(), I()
-    anim = {k: I() for k in ("idle", "rest", "greet", "think", "celebrate", "home", "free", "look_x", "look_y")}
-    st = {k: I() for k in ("idle", "rest", "greet", "think", "celebrate", "home", "free")}
+    anim = {k: I() for k in ("idle", "idle_rest", "rest", "greet", "think", "celebrate", "home", "free", "look_x", "look_y")}
+    st = {k: I() for k in ("idle", "idle_rest", "rest", "greet", "think", "celebrate", "home", "free")}
 
     L = ['<Rive version="1" kind="fragment">']
     L.append(f'    <Artboard {attrs(defaultStateMachineId=sm, viewModelId=vm, viewModelInstanceId=vm_inst, styleId=style, width=AW, height=AH, name=K["name"], id=ab)}>')
@@ -731,12 +739,11 @@ def keeper(kid):
 
     L.append(f'        <StateMachine name="Keeper" id="{sm}">')
     L.append(f'            <StateMachineLayer name="Idle" id="{lay_idle}">')
-    L.append('                <AnyState x="160" y="-120">')
-    L += ["                    " + s for s in trans("idle", vm_trigger_cond(vm, vp["replay"]))]
-    L.append("                </AnyState>")
+    L.append('                <AnyState x="160" y="-120"/>')
     L.append('                <ExitState x="480" y="-120"/>')
     L.append(f'                <EntryState x="0" y="0"><StateTransition stateToId="{st["idle"]}"/></EntryState>')
-    L += state("idle", 160, 0, [])
+    L += state("idle", 160, 0, [trans("idle_rest", exit_end=True)])
+    L += state("idle_rest", 320, 0, [trans("idle", vm_trigger_cond(vm, vp["replay"]))])
     L.append("            </StateMachineLayer>")
     L.append(f'            <StateMachineLayer name="Action" id="{lay_act}">')
     L.append('                <AnyState x="160" y="-120"/>')
@@ -776,6 +783,10 @@ def keeper(kid):
     L += animation(anim["idle"], "Idle", 240, {
         bone["chest"]: [("scaleY", [(f, 1 + 0.012 * b) for f, b in breath])],
         bone["head_bob"]: [("y", [(f, ly("head_bob", -1.0 * b)) for f, b in breath])],
+    })
+    L += animation(anim["idle_rest"], "Idle rest", 1, {
+        bone["chest"]: [("scaleY", [(0, 1.0)])],
+        bone["head_bob"]: [("y", [(0, ly("head_bob"))])],
     })
     P = K["prop"]
     pmove = P["move"]
@@ -984,8 +995,10 @@ def hero():
     L.append('            <Fill name="Fill"><SolidColor colorValue="00FFFFFF" name="Clear"/></Fill>')
     L.append("        </Shape>")
 
-    def tr(to, conds=(), dur=None, name=None):
+    def tr(to, conds=(), dur=None, name=None, exit_end=False):
         a = attrs(stateToId=st[to], duration=dur, interpolationType="cubic" if dur else None, enableEarlyExit=True if dur else None)
+        if exit_end:
+            a += ' enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"'
         out = [f"<StateTransition {a}>"]
         if dur:
             out.append('    <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>')
@@ -1007,7 +1020,7 @@ def hero():
     L.append('                <AnyState x="160" y="-120"/>')
     L.append('                <ExitState x="480" y="-120"/>')
     L.append(f'                <EntryState x="0" y="0"><StateTransition stateToId="{st["drift"]}"/></EntryState>')
-    L += state("drift", 160, 0, [tr("still", [vm_bool_cond(vm, vp["paused"], True)], 300)])
+    L += state("drift", 160, 0, [tr("still", [vm_bool_cond(vm, vp["paused"], True)], 300), tr("still", exit_end=True)])
     L += state("still", 320, 0, [tr("drift", [vm_trigger_cond(vm, vp["replay"]), vm_bool_cond(vm, vp["paused"], False)])])
     L.append("            </StateMachineLayer>")
     L.append(f'            <StateMachineLayer name="Parallax" id="{lay_look}">')

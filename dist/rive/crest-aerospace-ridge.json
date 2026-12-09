@@ -1,8 +1,8 @@
 {
  "scene": "crest-aerospace-ridge",
  "file": "crest-aerospace-ridge.riv",
- "bytes": 217968,
- "sha256": "865a139bb4cd6af571710d24d098fe8098626c22c975386f397f4ba47e8681d2",
+ "bytes": 218067,
+ "sha256": "51f8ddb731463e5d1ee8da84cd639e82ec5a21e93c0d9b10427b3e1297b38bbe",
  "artboard": {
   "name": "Crest Aerospace Ridge",
   "width": 512,
@@ -12,7 +12,8 @@
   "name": "Crest",
   "layers": {
    "Idle": [
-    "Idle"
+    "Idle",
+    "Rest"
    ],
    "Hover": [
     "Hover off",
@@ -43,12 +44,12 @@
  "textures": {
   "crest.webp": 190972
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/crest-aerospace-ridge/; Rive CLI 1.12.0 compiles it with `rive art/rive/crest-aerospace-ridge --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/crest-aerospace-ridge/; Rive CLI 1.14.0 compiles it with `rive art/rive/crest-aerospace-ridge --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "2474626ba6d79e1ec73594a5f2217c0c611e9b07554818113ce78f2e7c7291ce",
+  "project_sha256": "13c3a444acd5ed26fdf69ca43699960398c0f4e4acdec56f4d9731449fc90053",
   "scene": "crest-aerospace-ridge",
   "states": {
    "hover": {

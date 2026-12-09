@@ -1220,3 +1220,10 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Reverse: revert this decision's PR.
 
 123. **2026-12-08, Claude (the exit merge, W5), under decision 4. The Hall's October 2026 pages are kept as history in `concepts/hall/`.** Paul is deleting every claude.ai session and artifact, so each one worth keeping moves to a repo first. Four Hall brand pages and 26 review copies of the Hall site keep the look that decisions 1, 68 and 69 replaced. Two pages in the same batch stay out, since they belong to other projects: a Colorado Compute concept board and an AI ladder page for another product. The site pages embed Cinzel and Alegreya Sans under the SIL Open Font License 1.1, so `concepts/hall/OFL.txt` rides with them (`LICENSING.md`). Nothing ships from the folder. Reverse: delete `concepts/hall/` and its `LICENSING.md` row.
+
+124. **2026-12-09, Paul and Devin (brand audit sweep, #236), applying decision 65. The 2014 shield and all derived marks move to CC0 1.0; LICENSING.md adds third-party rows for Rive, Meshy 3D, and region CC BY photos.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | The 2014 shield and every derived logo, crest, seal, favicon, emoji, avatar and sheet file move to CC0 1.0 | `baseline/v2/cs-logo-1500.png`, `cs-logo-240.png` and `cs-logo.svg`; `dist/logo/`; `dist/crests/`; `dist/favicons/`; `dist/emoji/`; `dist/channels/`; the logo, crest and seal sheets | Paul confirmed Colorado Startups' rights on 2026-12-09: "Confirm CS rights -> CC0 1.0". The move fulfills decision 65 | Revert this decision's PR and restore the shield exception |
+    | Third-party licensing rows are complete | `LICENSING.md` | Adds `guide/public/rive/` (`@rive-app/canvas-lite` 2.57.1, MIT), `dist/3d/` (Meshy Pro), `dist/rive/` (Rive Cadet), and the CC BY 3.0 and 2.0 source photos behind `dist/regions/` | Revert this decision's PR |
