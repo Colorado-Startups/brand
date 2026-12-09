@@ -92,15 +92,15 @@ REGIONS = {
             "brass telescope at the sky. Make the sky luminous and high: Bluebird (#71BFFF) above the horizon deepening to "
             "Columbine mist and violet (#B296FF) at the very top, the gateway to space, with one white-gold star shining "
             "in the lit sky. No black space, no starfield.")},
-    "outdoor-mesa": {
-        "name": "Outdoor Mesa", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
+    "therma-mesa": {
+        "name": "Therma Mesa", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
         "photo": "colorado-national-monument-nps-pd.jpg", "crop": (0.0, 0.03, 1.0, 0.78),
         "credit": "Colorado National Monument: Victoria Stauffenberg, NPS, public domain; repainted",
         "light": "bright morning light",
         "color_scheme": ("Meadow green (#75E07C), Meadow mark (#269836) and ink (#03791F) in the pines and junipers, "
                          "Meadow mist (#E8F9E7) in the air, warm red canyon rock, a bluebird sky, navy (#001970) as the "
                          "darkest value"),
-        "context": "World of Warcraft game environment concept art: the canyons of the Colorado National Monument below Grand Mesa as Outdoor Mesa, the open land",
+        "context": "World of Warcraft game environment concept art: the canyons of the Colorado National Monument below Grand Mesa as Therma Mesa, the open land",
         "instruction": (
             "morning light, in the look of World of Warcraft's Un'Goro Crater and Thousand Needles. Keep the red rock "
             "canyon, its cliffs, spires and ledges exactly as they are, largest in the frame and clearly recognisable. Keep "
@@ -112,15 +112,15 @@ REGIONS = {
             "the canyon, one laying a timber footbridge across a gap, one planting a young pinyon pine beside the path. "
             "Make the canyon floor green with juniper, sage and spring grass. Make the sky luminous: Meadow mist (#E8F9E7) "
             "near the horizon and bluebird (#71BFFF) above.")},
-    "aerospace-ridge": {
-        "name": "Aerospace Ridge", "creature": "pegasi", "people": "Valkyries", "craft": "wings and launch",
+    "aero-plateau": {
+        "name": "Aero Plateau", "creature": "pegasi", "people": "Valkyries", "craft": "wings and launch",
         "photo": "roxborough-fins-ccby.jpg", "crop": (0.0, 0.08, 1.0, 0.8701),
         "credit": "Roxborough State Park: Thomas Shahan, CC BY 2.0, via Wikimedia Commons; cropped and repainted",
         "light": "bright morning light",
         "color_scheme": ("Red Rocks red (#FD7276), Red Rocks mark (#DE565D) and State Red ink (#C3002F) in the shade, Red "
                          "Rocks mist (#FEEFEF) in the air, white and gold wings, a bluebird sky, navy (#001970) as the "
                          "darkest value"),
-        "context": "World of Warcraft game environment concept art: the red fins of the Dakota Hogback and Roxborough as Aerospace Ridge, where wings launch",
+        "context": "World of Warcraft game environment concept art: the red fins of the Dakota Hogback and Roxborough as Aero Plateau, where wings launch",
         "instruction": (
             "morning light, in the look of World of Warcraft: Legion's Stormheim and the Halls of Valor. Keep the tall "
             "red sandstone fins, the pale lichen-covered rock spire in front, the green valley and the far blue ridges exactly as they are, largest in the frame and "
@@ -131,15 +131,15 @@ REGIONS = {
             "pegasi, two on a fin top fitting a feathered flight harness on a young pegasus, one standing on a ledge "
             "holding up a gold horn to signal the launch. Make the sky luminous: Red Rocks mist (#FEEFEF) near the horizon "
             "and bluebird (#71BFFF) above, with long white-gold flight trails curving up from the fins.")},
-    "bioscience-basin": {
-        "name": "Bioscience Basin", "creature": "dawn unicorn", "people": "elf healers", "craft": "healing and growth",
+    "genome-basin": {
+        "name": "Genome Basin", "creature": "dawn unicorn", "people": "elf healers", "craft": "healing and growth",
         "photo": "plains-bison-usfws-pd.jpg", "crop": (0.0547, 0.0, 0.9453, 1.0),
         "credit": "Bison on the plains below the Front Range: Stephanie Raine, USFWS, public domain; repainted",
         "light": "soft dawn light",
         "color_scheme": ("Hanging Lake teal (#14DFE0), Hanging Lake mark (#059394) and ink (#067272) in the shade, Hanging "
                          "Lake mist (#DDFAFA) in the air, golden prairie grass, rose and gold dawn light, a bluebird sky, "
                          "navy (#001970) as the darkest value"),
-        "context": "World of Warcraft game environment concept art: the plains at dawn east of Denver as Bioscience Basin, where life is healed and grown",
+        "context": "World of Warcraft game environment concept art: the plains at dawn east of Denver as Genome Basin, where life is healed and grown",
         "instruction": (
             "dawn light, the sun just risen and the whole sky already lit, in the look of World of Warcraft's Moonglade and "
             "Eversong Woods. Keep the wide open prairie, the bison herd grazing on it, the town beyond and the far blue Front "
@@ -240,8 +240,8 @@ def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
 
 # Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
 # stay in the gitignored out/, and the sheet is their record.
-PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "outdoor-mesa": 11, "aerospace-ridge": 7,
-         "bioscience-basin": 7}
+PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-mesa": 11, "aero-plateau": 7,
+         "genome-basin": 7}
 
 
 def ship(dest: str = "dist/regions"):

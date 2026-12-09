@@ -1227,3 +1227,21 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     |---|---|---|---|
     | The 2014 shield and every derived logo, crest, seal, favicon, emoji, avatar and sheet file move to CC0 1.0 | `baseline/v2/cs-logo-1500.png`, `cs-logo-240.png` and `cs-logo.svg`; `dist/logo/`; `dist/crests/`; `dist/favicons/`; `dist/emoji/`; `dist/channels/`; the logo, crest and seal sheets | Paul confirmed Colorado Startups' rights on 2026-12-09: "Confirm CS rights -> CC0 1.0". The move fulfills decision 65 | Revert this decision's PR and restore the shield exception |
     | Third-party licensing rows are complete | `LICENSING.md` | Adds `guide/public/rive/` (`@rive-app/canvas-lite` 2.57.1, MIT), `dist/3d/` (Meshy Pro), `dist/rive/` (Rive Cadet), and the CC BY 3.0 and 2.0 source photos behind `dist/regions/` | Revert this decision's PR |
+
+125. **2026-12-09, Paul and Devin (#247), updating decisions 105, 106, 107 and 109. Paul's locked 6-region rename ships with live .co domains: Bioscience Basin becomes Genome Basin, Aerospace Ridge becomes Aero Plateau, and Outdoor Mesa becomes Therma Mesa for Durango and Southwest Colorado.**
+
+    | Old | New | Live site | Geography |
+    |---|---|---|---|
+    | bioscience-basin | genome-basin, Genome Basin | genomebasin.co (biosciencebasin.co 301-redirects) | Fitzsimons Innovation Community / CU Anschutz corridor west toward central Denver; the Denver Basin |
+    | aerospace-ridge | aero-plateau, Aero Plateau | aeroplateau.co | DIA and Colorado Air and Space Port (Watkins) through Aurora (Buckley SFB) to Centennial Airport; the Colorado High Plains plateau |
+    | outdoor-mesa | therma-mesa, Therma Mesa | thermamesa.co | Durango and Southwest Colorado: Florida Mesa, the San Juan Basin, the Animas Valley |
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | The three regions rename and Therma Mesa moves to Durango and Southwest Colorado; the six landforms stay distinct: Mountain, Canyon, Peak, Basin, Plateau, Mesa | `data/world.yaml`, `data/architecture.yaml`, `tokens/`, every renamed `dist/` file | Paul's locked lineup of 2026-12-09, #247. Grand Junction's outdoor-recreation story never fit a Front Range system, and Durango's geothermal, solar, space and AI work gives Therma Mesa real anchors: the Florida Mesa Enhanced Geothermal Project, Pagosa Springs' geothermal heating district, Agile Space Industries, Fort Lewis College's AI institute and SCAPE | Revert this decision's PR |
+    | All three regions go live on their `.co` sites with `joint_line` and QR codes per decision 76; `biosciencebasin.co` 301-redirects to `genomebasin.co` | `data/architecture.yaml`, `templates/kit.yaml`, `templates/build.py` | The domains are live, so the QR style sheet renders all 7 sites | Revert this decision's PR |
+    | Existing v5 art carries forward under the new slugs at $0 spend: crests, seals, 3D GLBs (Meshy provenance intact), crest loops, Rive scenes and the region paintings keep their exact Wikimedia credits and licence URIs. Therma Mesa's painting keeps the Colorado National Monument v5 art as a labelled placeholder; #248 tracks the optional Durango and Florida Mesa geothermal refresh | `dist/`, `art/`, `data/world.yaml` `region_art` | The creatures and frames fit every geography: the sky brachiosaur, pegasus and dawn unicorn are not tied to a town. A repaint is optional polish, not a gate | Commission the #248 refresh into the release |
+    | Towns follow the new geography: Durango and Pagosa Springs join Therma Mesa; Watkins joins Aero Plateau; Grand Junction, Fruita and Palisade leave the towns list | `data/world.yaml` `towns.list` | Paul's locked geography, #247 | Revert this decision's PR |
+
+    - Spend: $0. No render call, no credit; every picture is a rename or a rebuild of derived files.
+    - Reverse: revert this decision's PR.

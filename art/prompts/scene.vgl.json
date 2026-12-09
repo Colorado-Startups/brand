@@ -13,7 +13,7 @@
   "kinds": {
     "region": {
       "context": "a wide illustration of one of the regions, an open workshop where founders build, with its real Colorado landscape in view",
-      "use": "The six regions: Photon Mountain, Fusion Canyon, Space Peak, Outdoor Mesa, Aerospace Ridge and Bioscience Basin. Each region's theme and view: data/world.yaml regions"
+      "use": "The six regions: Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and Therma Mesa. Each region's theme and view: data/world.yaml regions"
     },
     "town": {
       "context": "a wide illustration of a real Colorado town, where founders meet their neighbors",

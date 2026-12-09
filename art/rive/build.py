@@ -35,9 +35,9 @@ CRESTS = {
     "photon-mountain": ("dist/crests/photon-mountain-1024.png", "Photon Mountain"),
     "fusion-canyon": ("dist/crests/fusion-canyon-1024.png", "Fusion Canyon"),
     "space-peak": ("dist/crests/space-peak-1024.png", "Space Peak"),
-    "outdoor-mesa": ("dist/crests/outdoor-mesa-1024.png", "Outdoor Mesa"),
-    "aerospace-ridge": ("dist/crests/aerospace-ridge-1024.png", "Aerospace Ridge"),
-    "bioscience-basin": ("dist/crests/bioscience-basin-1024.png", "Bioscience Basin"),
+    "therma-mesa": ("dist/crests/therma-mesa-1024.png", "Therma Mesa"),
+    "aero-plateau": ("dist/crests/aero-plateau-1024.png", "Aero Plateau"),
+    "genome-basin": ("dist/crests/genome-basin-1024.png", "Genome Basin"),
 }
 
 

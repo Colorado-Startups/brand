@@ -57,4 +57,4 @@ flowchart LR
 | `newsletter.html`, `newsletter-crest-192.png` | 600 px wide | The Startupers email; images load from the guide's site |
 | `slots.json` | JSON | Each file's text slots, crest slot and art box |
 
-A `*` is the statewide file, or a region before the size: `-photon-mountain`, `-fusion-canyon`, `-space-peak`, `-outdoor-mesa`, `-aerospace-ridge` or `-bioscience-basin`. Region pieces show the region's painting from `dist/regions/` beside the words, never behind them; statewide pieces show Golden (decision 101). Space Peak's painting is Cheyenne Mountain, so Tava (Pikes Peak) is never a backdrop (`art/direction/13-photography.md`).
+A `*` is the statewide file, or a region before the size: `-photon-mountain`, `-fusion-canyon`, `-space-peak`, `-therma-mesa`, `-aero-plateau` or `-genome-basin`. Region pieces show the region's painting from `dist/regions/` beside the words, never behind them; statewide pieces show Golden (decision 101). Space Peak's painting is Cheyenne Mountain, so Tava (Pikes Peak) is never a backdrop (`art/direction/13-photography.md`).

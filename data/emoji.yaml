@@ -20,9 +20,9 @@ crests:
   - {id: photon-mountain, slack: ":photon-mountain:", file: emoji/photon-mountain.png, stand_in: "🐉", meaning: "Photon Mountain"}
   - {id: fusion-canyon, slack: ":fusion-canyon:", file: emoji/fusion-canyon.png, stand_in: "🐦‍🔥", meaning: "Fusion Canyon"}
   - {id: space-peak, slack: ":space-peak:", file: emoji/space-peak.png, stand_in: "🦅", meaning: "Space Peak"}
-  - {id: outdoor-mesa, slack: ":outdoor-mesa:", file: emoji/outdoor-mesa.png, stand_in: "🦕", meaning: "Outdoor Mesa"}
-  - {id: aerospace-ridge, slack: ":aerospace-ridge:", file: emoji/aerospace-ridge.png, stand_in: "🪽", meaning: "Aerospace Ridge"}
-  - {id: bioscience-basin, slack: ":bioscience-basin:", file: emoji/bioscience-basin.png, stand_in: "🦄", meaning: "Bioscience Basin"}
+  - {id: therma-mesa, slack: ":therma-mesa:", file: emoji/therma-mesa.png, stand_in: "🦕", meaning: "Therma Mesa"}
+  - {id: aero-plateau, slack: ":aero-plateau:", file: emoji/aero-plateau.png, stand_in: "🪽", meaning: "Aero Plateau"}
+  - {id: genome-basin, slack: ":genome-basin:", file: emoji/genome-basin.png, stand_in: "🦄", meaning: "Genome Basin"}
 
 use:
   - {emoji: "🌈", meaning: "Light breaking into color: the brand's idea"}

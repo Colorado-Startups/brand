@@ -46,8 +46,8 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 DESCRIPTION = (
     "Apply the Colorado Startups brand. Colorado is the land of light, and navy #001970 is the darkest color "
     "anywhere: no black, no near-black, no pure grey, no dark mode. It holds the palette and token roles with hex "
-    "values, and the six regions: Photon Mountain, Fusion Canyon, Space Peak, Outdoor Mesa, Aerospace Ridge and "
-    "Bioscience Basin. It also holds voice and humor rules, "
+    "values, and the six regions: Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and "
+    "Therma Mesa. It also holds voice and humor rules, "
     "banned words, the four image tools, partner logos and the joint line with Colorado Compute. Load it before you "
     "write, design, build or review anything for Colorado Startups or a region. That covers a page, CSS, tokens, a "
     "post, newsletter, slide, template, card, image prompt, email or PR copy, even when the request never says brand."
