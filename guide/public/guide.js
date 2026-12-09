@@ -175,7 +175,7 @@ function name(d) {
     }));
   };
   if (tiers.length) {
-    $("#name-cap").textContent = "Flat navy mark and Aileron wordmark on light grounds for banners and docs; winged crest for avatars. No tagline.";
+    $("#name-cap").textContent = "Light-ground marks: navy icon, Aileron wordmark and winged crest. No tagline.";
     $("#name-tiers").hidden = false;
     chips($("#name-tiers"), tiers, (t) => t.name, (t) => { tier = t; detail.textContent = [t.use, t.size].filter(Boolean).map((s) => end(cap1(String(s)))).join(" "); draw(); },
       "aria-pressed", true);
@@ -378,9 +378,11 @@ function scene(f, s) {
       fig.riveScene = r; // for the rendered checks and the RC1 evidence
       const go = () => { if (!r.isPlaying) r.play(); }, now = () => r.viewModelInstance;
       const sync = () => acts.querySelectorAll("[data-prop]").forEach((b) => b.setAttribute("aria-pressed", String(!!now().boolean(b.dataset.prop).value)));
-      // The files' own `replay` trigger moves to the idle state that is already playing, which the web runtime skips
-      // (Golden's waits for `paused` too), so Replay resets the scene and plays it from its first frame.
-      const replay = () => { r.reset({ artboard: sc.artboard.name, stateMachine: sc.state_machine.name, autoplay: true, autoBind: true }); sync(); };
+      const replay = () => {
+        const vmi = now(), paused = props.some((p) => p.name === "paused" && p.type === "boolean") ? vmi.boolean("paused") : null;
+        if (paused && paused.value) { paused.value = false; sync(); }
+        go(); vmi.trigger("replay").trigger();
+      };
       acts.replaceChildren(...(vm ? props : []).filter((p) => p.name !== "pointer").map((p) => {
         if (p.type === "trigger") return el("button", { type: "button", class: "chip", text: cap1(p.name),
           on: { click: () => (p.name === "replay" ? replay() : (go(), now().trigger(p.name).trigger())) } });
@@ -604,6 +606,13 @@ function family(d) {
     el("span", { class: "lockup-line" }, lead, place.length ? el("span", { class: "place" }, el("span", { class: "sep", text: " · " }), place.join(" · ")) : null));
   const project = nodes.find((n) => n.parent === "projects");
   $("#lockup-endorse").replaceChildren(project ? el("b", { text: project.name }) : null, el("small", { text: a.endorsement }));
+  const rule = "lockups/partner-lockup-rule-1920x1080.png", sheet = $("#lockup-sheet");
+  if (sheet && have.has(rule)) {
+    const pngs = (d.downloads || []).map((f) => f.file).filter((f) => /^lockups\/[^/]+\.png$/i.test(f));
+    sheet.replaceChildren(el("figure", {},
+      pic(rule, "Partner and sponsor lockup rule: clear space, divider and box sizes.", 1920, 1080),
+      el("figcaption", {}, pngs.map((f) => el("a", { href: href(f), download: "", text: stemName(f) })))));
+  }
 }
 
 function use(d) {
