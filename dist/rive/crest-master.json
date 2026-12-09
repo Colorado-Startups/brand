@@ -1,8 +1,8 @@
 {
  "scene": "crest-master",
  "file": "crest-master.riv",
- "bytes": 226112,
- "sha256": "530b6b992c5faf412c0894a1e28bf9ae0e95b0257ff3cfa3fb51d3ebd4fc7e55",
+ "bytes": 226211,
+ "sha256": "0a294084fcca437cf8930c4d087a8b97645116339da20e5c413912c1a930ea37",
  "artboard": {
   "name": "Crest Colorado Startups",
   "width": 512,
@@ -12,7 +12,8 @@
   "name": "Crest",
   "layers": {
    "Idle": [
-    "Idle"
+    "Idle",
+    "Rest"
    ],
    "Hover": [
     "Hover off",
@@ -43,12 +44,12 @@
  "textures": {
   "crest.webp": 199912
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/crest-master/; Rive CLI 1.12.0 compiles it with `rive art/rive/crest-master --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/crest-master/; Rive CLI 1.14.0 compiles it with `rive art/rive/crest-master --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "4fa434a6d0468d3779a8ec164c4e84b976e8bac0c28a92a9912128bba22ee567",
+  "project_sha256": "a0b07392ece007510a3da8df7a1170f00b963be52b2ad24211b5a7e6d93f489c",
   "scene": "crest-master",
   "states": {
    "hover": {

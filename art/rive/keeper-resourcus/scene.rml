@@ -25,7 +25,7 @@
             </RootBone>
         </RootBone>
         <Node x="213.75" y="161.875" name="Look handle" id="0:30"/>
-        <Joystick posX="213.75" posY="161.875" width="532.5" height="876.25" originX="0.5" originY="0.5" xId="0:39" yId="0:40" handleSourceId="0:30" name="Look" id="0:31"/>
+        <Joystick posX="213.75" posY="161.875" width="532.5" height="876.25" originX="0.5" originY="0.5" xId="0:40" yId="0:41" handleSourceId="0:30" name="Look" id="0:31"/>
         <Image x="240" y="300" scaleX="0.5" scaleY="0.5" assetId="0:28" name="Resourcus" id="0:26">
             <Mesh triangleIndexBytes="4wriCoULlQOdBJ4E6QqGC+oKiQueC4oLHh8RXDxblQOWA7oC4QiwCK8IvAqTCrsKxArDCucKKBQnnwHFAcYBWXp76Ai4CLcI9AnzCZwKwgrBCuYKlwq/CpgKEBEH/wr+CpgLgAXUBNME1ASABaoFgAWJBaoFuQi4COkIygTLBJ0EwAq/CuUKIyQT/QqXC/4KowSUBIsEpASUBKMEmATSBNMEkQLnAZAC0QT4BNIE+ATRBJ4F/wSABdME7gnFCcQJ7AbtBqEGISISlwSkBNIEmASXBNIE+gT7BNIEvwHAAZoB4wapBvUGqQb0BZ4F/QT+BNME/gT/BNMEwQLtAqYDlQSUBKQEmQSYBNMEpQSZBNMEmgSZBKUE+AT5BNIE+QT6BNIEnwWeBc8FnwWNBZ4FgQX4BJ4FjQWBBZ4FvgKaA+UCqQaqBpYG9AXnBZ4FiQWVBaoFlQWpBaoF+wT8BNIE0gT8BNME/AT9BNMEggOlA6YDwALtAsECpQPhA6YDlwSWBKQElgSVBKQE8QOaA6MEmgPxA+QDmwOaA8wDmgObA4YDnAObA8wDmwOcA4YD+gKaA4YD4wbZBqkG2QaqBqkG4wb2BuQG9gbjBvUG/AWzBqoF7wX8BaoFswbrBvgG6wb3BvgGigapBpYGngXcBc8F5wXcBZ4F7QL2AqYD9gKCA6YDvwK+AuUCpgP7A6YE+wOHBKYEhQWEBYoFmgPZA8wD2QOaA+QD/wOjBIsE/wPxA6ME6gbpBvcG6wbqBvcG4QbrBrMG/wX0BakGigb/BakGggaIBo4GgQaIBoIG/QX1BYAGgQb9BYAG/QWBBvYF5AXvBaoFhgWFBYoF4QPsA6YD7AP7A6YD1APhA6UDggOQA6UD7QPlA/ID5wb2BvcG9QXwBegF8AXpBegF6QXwBfYFjAaBBoAGjAaIBoEG8gX9BfYF/QXyBfUF8AXyBfYF8gXwBfUF7QXxBe4F8QXtBfoF8QX7Be4F7QXmBeIF5gXtBe4FqQXXBaoF1wXkBaoFkASKBI8EiASKBIMEigSIBI8EigSEBIMEhASKBJAEhwSTBKYEkwSlBKYEkwScBKUEmwSaBKUEnASbBKUE2APgA+ED4APYA9cD1APYA+ED+gPrA+4DkAOkA6UDpAPUA6UD1QPNA9oDzQOcA8wDzQOdA5wDiASOBI8E9APnA+8D6QboBvcG6AbnBvcGoQWiBY8FogWQBY8FkAWiBaMFjAaLBpcGiwaMBoAGiAaNBo4GjAaNBogGkgWmBZMF8wXxBfoF8QXzBfsFhAT8A4MEkQSJBJAEhASJBIUEiQSEBJAEiQSRBIUE4wPrA+AD6wPjA+4D4wPqA+4D+AOEBIUEwALsAu0C6wLsAsACywOiA9ID5wPmA+8D5gPtA+8D1gPVA9oD2wPWA9oD1gPNA9UDjQSIBIEEjQSOBIgE8wP0A+8D7QPzA+8D8wPtA/IDiASCBIEEggSIBIME6AbiBucG3AbiBt0G/AWHBrMGhwaUBrMG0AXdBdgFhAWLBYoFiwWEBYMFjwWLBYMFkAWLBY8FiwWRBYoFkQWLBZAFnwaXBqsGmAaMBpcGmAaNBowGnwaYBpcGpQWmBZIFjAWSBZMFjAWHBYYFhwWMBZMFjAWGBYoFkQWMBYoFjAWRBZIF/gXzBfoF/gWGBvsF8wX+BfsF4wXmBe4F/AP2A4ME3wPgA9cD3wPjA+AD0gPfA9cD4wPfA+oD+APwA+kD8APqA+kD6gPwA+4DmgPuAuUC+gLuApoD5gK/AuUC5gLnAr8CvwLpAsAC5gPiA+0D4gPmA9sD4gPbA9oD5QPiA9oD4gPlA+0D8wP9A/QD/QOCBPQDggT9A4EEgAT9A/ID/QOABIEE/QPzA/ID3AbXBtsG1wbcBt0G9gblBuQGrgbXBt0G1wauBq0G3QXlBdgF5QXdBegF6QXlBegFogXSBaMF0gXZBd8FowXSBc4F0gXTBc4F0QWiBaEF0QXSBaIF0gXRBdkF2QXRBdgF0QXQBdgFpAWjBc4FpQWkBc4FrAafBqsGnwasBq0GrAbXBq0G1wasBtsGmQafBq0GmQaYBp8G0wXUBc4F1AWlBc4FpQXUBaYF1AXVBaYF/gWFBoYGhQaSBoYGkgaFBokGhQb+BfoFhQaEBokG1QWnBaYFpgWnBZMF2wXjBdYF1QXbBdYF5gXbBeIF4wXbBeYFggT1A/QD9QOCBIME9gP1A4ME5wP1A+gD9AP1A+cD9QP2A+gD9wP4A+kD9wP2A/wD9wP8A4QE+AP3A4QE+QPwA/gD0wOjA8sD0wPYA9QD2APTA9cD0wPSA9cD0wPLA9IDzQPKA50D6gLrAsAC6QLqAsAC5wLoAr8C6ALpAr8CkgOhA6IDhAOBA4ADgQOEA48DhAOOA48D4gbmBucG5gbiBtwG5wbmBvYG5gblBvYGlQaaBpsGlQaPBo4GlQaZBpoGmQaVBo4GlAaeBrMGhAaQBokGkAaVBpsGlQaQBo8GkQaSBokGkAaRBokG3gXlBekF2QXeBd8F3gXZBdgF5QXeBdgF2wXaBeIF2gXbBdUF4QXaBdQF1AXaBdUF2gXhBeIF/gP4A4UE/gP5A/gD/gOGBPoDhgT+A4UE+QP+A/oDzgPWA9sD1gPOA80DzgPKA80D+ALxAvAC8QL4AvIChwODA/sCnAOHA4YDnQOHA5wDlAOjA48DlAOSA6IDlAOiA8sDowOUA8sDjQP/AowDhAONA44D/wKNA4ADjQOEA4ADjQOSA44DoQONA4wDkgONA6EDrwagBpsGoAavBrAG4gbeBt0G3gbiBugGsQagBrAG/AL4AvACgwP8AvsC+AL3AvIC9wLzAvIC9wL/AvMCzgOeA8oDhwOIA4MD/wL5AvMC+QL/AoAD+QL0AvMC9AL5AoADoAacBpsGkQacBpIG2AavBq4G2AauBt0G3gbYBt0G2AbeBt8G2AbfBrAGrwbYBrAGsgbhBrMGngayBrMG/QL8AoMD/AL9AvgCngOfA5EDygOTA50DngOTA8oDkwOHA50DkwOIA4cDkwOeA5EDiAOTA5EDkgaTBoYGnwOJA5EDiQP9AoMDiAOJA4MDiQOIA5ED9wL+Av8C/gL3AvgC/QL+AvgCsQadBqAGnQacBqAGnAadBpIGnQaTBpIGiQOKA/0CigP+Av0C/gKKA4sDiwOKA6ADigOfA6ADigOJA58DhQOLA4wDhQP+AosD/wKFA4wD/gKFA/8CBA4FDgQNeJoBmwGaAXh3nAF4mwF4nAF5kAK6ArsC4AeTCOEHkwjgB5IIsAf/Bq8H/wawB4AHsAfgB+EH4AewB68HRWZGZkVlrAuxC60L9QqQC5ELkAv1CvQKsQuuC60LpgGAAaUBgAGmAYEB2wTaBLAFsQXbBLAFwAaEB4UHhAfABr8GsgW6BrsGugayBbEFugb/BoAHuwa6BoAHmwLHApwCxwKbAsYCpwPDAsICwwKnA6gDwwKpA8QCqQPDAqgD5ArjCoULlAq+CpUKvgqUCr0KlgrtCewJvgqWCpUKmgXOBM0EzgSaBZsFkwiUCOEHlAjiB+EHsQewB+EH4gexB+EHjAe9B40HvQeMB7wH9Qf0B6YIpwj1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+QjJCPgIyQjICPgI+wioCfwIqAmpCfwIxAHFAZ4BxQGfAZ4Belh5WHpZnAF6eZ0BepwBep0BngF6ngF7zgKzA7QDzgK0A88Cf4ABXVx/XfIBmwKcApsC8gHxAcgB8gHJAfIByAHxAfIB8wHKAfIBygHJAbMF3gTdBN4EswW0BbUF3gS0Bd4EtQXfBN4ErwTdBN4EsASvBNwErgTbBNsErgStBK4E3ATdBK8ErgTdBLgF4gThBLcFuAXhBLgEtwTmBOYEtwTlBLIHgQexB4EHsgeCB7IHsQfiB7IH4gfjB7IHgweCB4MHsgezB4QHgwe0B4MHswe0B4MHhAe/Br4Ggwe/BrMFvQa0Bb0GswW8Br0GgQeCB4EHvQa8Br0Ggwe+BoMHvQaCB70GtQW0Bb0Gvga1BZ0I0AieCNAInQjPCLkGsQWwBbkGugaxBboGuQb/BrkG/gb/BqsE2ATZBNgEqwSqBK4F2AStBdgE1wStBbEE3gTfBN4EsQSwBLAEsQSwA7EEsQOwA8wCywKwA7EDzAKwA+AEtgW3BeAEtwXhBLYF4AS1BbUF4ATfBC5HL0cuRmZHRkdmZ0dIMC9HMGhHZ0hHaLgDtwS4BLcEuAO3A7gD0gK3A9ICuAPTArgDuAS5BLkDuAO5BLgD1ALTAtQCuAO5A6cGnAWbBacGmwWmBpoFpQabBZsFpQamBroClwO7ApYDlwO6AqUE1ASmBNQEpQTTBNQEpwSmBNQE1QSnBNgEqQTXBKkE2ASqBKkEqQOoA6gEqQSoA6wEqwTZBKwE2QTaBNsErATaBKwE2wStBKwErAOrA6sErASrA6wDrAStA6wErQStA6kEqgOpA6oDqQSqBKoDqwSrA6sEqgOqBKkDqgPEAqoDxQLEAqoDqwPGAsUCqgPGAvIBnQLzAZ0C8gGcAp0C9AHzAfQBnQKeAscCnQKcAsgCnQLHApkCwwLEApkCmALDApYK6wmVCusJlgrsCe0JwgnsCcIJ7QnDCcIJ6wnsCesJwgnBCaEGogaWBaIGlwWWBcwJoQmgCaEJzAnNCeQHsgfjB7IH5AezB+QH5Qe0B7MH5Ae0B8IKmgrBCpoKwgqbCtEJ+wnSCfsJ0Qn6CaUKzQqmCs0KpQrMCqUKywrMCqUKpArLCqIK+gn5CaEKogr5CcgK6wrsCskKyArsCusKyArqCsgKxwrqCsgKogqhCqIKyArJCsgKoQqgCsgKoArHCugKxQrnCsUKxArnCs4J9gn3CfYJzgnNCcgI9wj4CPcIyAjHCNcCvQPYAr0D1wK8A9kCvQO+A70D2QLYAr0DvQS+BL0DvgS+A8AHkQeQB5EHwAfBB8AHkAePB78HwAePB70FvgXoBOcEvQXoBOYEvQXnBLwFvQXmBJ8I7AeeCOwHnwjtB+wH7Qe8B7sH7Ae8B/UHwwf0B8QHwwf1B6gI2QjaCNkIqAinCKgI2gjbCKkIqAjbCKoI+Qf4B/kHqgirCMkF9ATzBMoF9ATJBfIE8QTIBfEExwXIBe4EwQTABMEE7gTvBPwHygf7B8sHygf8B9IGygXJBcoF0gbTBpUH0AbPBpQHlQfPBt4I3QiOCY4J3QiNCawI+QerCPkHrAj6B6wIrQj7B6wI+wf6B6wI3QjeCN0IrAirCK0IrAjfCKwI3gjfCMgDyQTJA8kEyAPIBMgEyAPHBMcEyAPHA+QCyAPJA8gD5ALjAsYD4gLhAuICxgPHA+ICyAPjAsgD4gLHA+EC4gK2AuICtwK2AuICuAK3ArgC4gLjArgCjwKOAo8CuAK5ArcCuAKNArgCjgKNAuQCuALjArgC5AK5AlBvcG9QT7wBuwHkAbsB4wHkAbsBvAGXAZYBuwGXAXFQcFBxUVFxUnFyUnJxlQFxlAGVAbcB3gHfAd4BtwG2AQ8QBgYQB7ABjAGLAYwBsAGxAYwBaWiMAWiLAWqMAY0BaYwBamlKSUppakoxSTFKMmtKakprS0ozMkpLM4YCsQKHArEChgKwAtkBsgGxAbIB2QHaAYwBsgGNAbIBjAGxAbIBjgGNAY4BsgGzAY4Ba2qOAWqNAdkCrQLYAq4CrQLZArMCiAKyAogCswKJAt0CswKyArMC3QLeArMCigKJAooCswK0AqQI1wilCNcIpAjWCKQI1QjWCNUIpAijCLYJigmJCYoJtgm3CdkIignaCIoJ2QiJCdoIignbCIoJiwnbCNkI2AiJCdgIiAmJCdgIpwimCNgI2QinCNgIhwmICdgI1wiHCdcI2AilCKUI2AimCLsJjwmOCY8Juwm8CbsJjgmNCbsJjQm6CbsJ6Am8CbsJ5wnoCYELgAuZC4ELmQuaC/8K2wr+CtsK/wrcCoAL/wqZC5kL/wqYCwkKAAAKAQIKCwoCAQoJFhcKFhgMCwwYGRgKFwoYCxgrLBgXKy0YLBgtGS1FRi4tRhoMGQwaDRotLi0aGRoODQ4aGxouLxovGz0+JT4mJV4+XT49XYIBXoEBggFfXq0BiQGIAYkBrQGuAYkBZmWIAYkBZYoBiQGvAa8BiQGuAYkBigFnZokBZ9cBsAGvAbAB1wHYAdcBgQLYAdcBgAKBAkQtLC1ERUVEZURkZYsL7wqKC+8K7gqKC8sK7wrMCu4K7wrLCu8KiwuMC/AK7wqMC+8KzQrMCu8K8ArNCo8LowuQC5ALowukC64LowutC6MLrgukC6MLjwuOC6ILowuOC6MLrAutC6MLogusC5QLpwuoC6cLlAuTC5ILpwuTC6YLpwuSC6cLpguwC4EJ0gjRCNIIgQmCCdoJrwmuCa8J2gnbCYEJrwmCCa8JgQmuCa8J2wncCbAJrwncCYYJ1wjWCNcIhgmHCYcJhgm0CYYJswm0CdQI1QijCNQIowiiCNMI1AihCKEI1AiiCIMJrwmwCa8JgwmCCYMJ1AjTCNQIgwmECYMJ0wjSCIMJ0giCCfAHoQiiCPAH7wehCPAHvwe+B+8H8Ae+B58I7gftB+4HnwigCO4HvQe8B+0H7ge8B70H7ge+B+4H7we+B6EI7gegCO8H7gehCM8KqQqoCqkKzwrQCs8K8grzCtAKzwrzCs8KpwrOCqcKzwqoCvIKzwrxCs8KzgrxCqkKgQqoCqgKgQqACuEJtgm1CbYJ4QniCeAJtQm0CeAJ4Qm1CbAKiQqICokKsAqxCrAK2AqxCrAK1wrYCvgKlQv5CvgKlAuVC/gK9wqTC5QL+AqTC4EK1wmACtcJgQrYCawJ1wnYCdcJrAmrCaoKgQqpCoEKqgqCCtEKqgrQCqoKqQrQCtIKqgrRCqoK0gqrCvUK0gr0CtIK0Qr0CtIK9Qr2CtMK0gr2CpwI6QebCOkHnAjqB8wImgjLCMsImgiZCJoI5weZCJoI6AfnB+kHmgibCJoI6QfoB7cHhwe2B7YHhweGB5gIygiZCMoIywiZCMoI+wjLCPsIygj6CMoImAiXCMkIygiXCMoIyQj5CMoI+Qj6CKcJpgnSCdMJpwnSCacJ+QimCfkIpwn6CKcJ0wnUCagJpwnUCacJqAn7CKcJ+wj6CM4BpgGlAc0BzgGlAcwCogKhAqICzALNAqECogL3AaIC+AH3AaUC0QKmAtECpQLQAvwB+wGmAvsBpQKmAqUCpALQAtACpALPAvsBpAKlAqQC+wH6AaQBzQGlAc0BpAHMAYABpAGlAX+kAYAB0QK2A9IC0gK2A7cD4gS0BOEEtASzBOEEswO0BLQDtASzA7MEtATiBOMEtQS0BOME5AS5BboFuQXkBOMEuAW5BeIE4gS5BeMEwQbABoUHwQaFB4YHwAbBBrcFwQa4BbcFqQn9CPwI/QipCaoJ2gSvBbAF2QSvBdoE2ASvBdkErwXYBK4Fqwf8BvsG/AarB6wH/wauB68H/gauB/8GsgTgBOEEswSyBOEEsgSxBN8E4ASyBN8EqgLWAqsC1gKqAtUCgAKqAoECgQKqAqsCugPUArkD1AK6A9UCvQO8BL0EvAS9A7wDvQS8BOsEvATqBOsE6gS8BOkEvAS7BOkE7AHEAcMBxAHsAe0B7QHsAZcC7AGWApcCpwOmA6cEpwSmA6YEwgHsAcMB7AHCAesBnQHCAcMBwgGdAZwBwgGcAZsBwQHCAZsBwgHqAesB6gHCAcEB0ASiBM8EogShBM8E9AanBvMGpwb0BqgG9AajB6QHowf0BvMG9Qb0BqUH9AakB6UHhgiFCLgIuAiFCLcI5QiVCeYIlQnlCJQJnwTMBM0EzASfBJ4EnwSVA54EnwSWA5UD1gSpBKgEqQTWBNcE1gSoBKcE1QTWBKcE1wTWBK0F1gSsBa0F1ASrBdUEqwXUBKoF1gSrBawFqwXWBNUEuQiGCLgIhgi5CIcIuQjqCLoI6gi5COkIugjqCLsI6gjrCLsI9gHOAc0BzgH2AfcByQKdAsgCnQLJAp4CyAHwAfEB7wHHAcYB7wHwAccB6gmTCpQK6gmUCpUK6wnqCZUK/wfNB/4HzQfMB/4HnwfwBu8GnwegB/AGoAefB9EHnwfQB9EHowbuBu8GogbuBqMGywTMBJ4EnQTLBJ4EoQnzCKAJ8wihCfQIxQjECPUI9QjECPQIxAiTCJIIxAjFCJMIxAjzCPQI8wjECMMIkQjECJIIwwjECJEIognOCc8JowmiCc8JogmhCc0JzgmiCc0Jogn1CPQIoQmiCfQIlgiVCMcIyAiWCMcIyQiWCMgIlgjJCJcIlQiWCOMHlgjkB+MH5QeWCJcI5AeWCOUHwArlCuYKwQrACuYK+wn8CdIJ/AnTCdIJowr8CfsJ/AmjCqQKowrKCssKpAqjCssKowr7CfoJogqjCvoJygqjCskKowqiCskK+AmfCqAKnwr4CfcJ9gmfCvcJnwr2CZ4KwwqdCpwKnQrDCsQKxQqdCsQKnQrFCp4Kogn2CPUI9giiCaMJxQj2CMYI9gjFCPUI9gjHCMYI9gj3CMcI9gikCfcIpAn2CKMJ0QmkCdAJpAnRCaUJ0AmkCc8JpAmjCc8J+AikCaUJ9wikCfgIjAeLB7wHiwe7B7wHnAjrB+oHnQjrB5wIuQfrB7oH6we5B+oH6wedCJ4I7AfrB54I6wfsB7sH6we7B7oHkwfPBs4GkweUB88GkwfDB8QHkwfEB5QH9AfzB6YI8welCKYI8wekCKUIpAjzB/IHxgTHBMcDxgPGBMcD9gTJBMgEyQT2BPcEwQTwBMIE8ATBBO8ExQXwBO8E8ATFBcYFwgTwBMME8ATxBMMExwXwBMYF8QTwBMcFwgPCBMMEwwPCA8ME3QLCA94CwgPDA94C+QfJB8gHyQf5B/oHygfJB/sH+wfJB/oHyAeXB8cHmAeXB8gH0gaXB9MGlweYB9MG0QaXB9IGlwfRBpYH0QbHBdAGxwXRBsgFlQfRBtAG0QaVB5YH0QbJBcgF0QbSBskFxgeXB5YHlwfGB8cHTU41TjY1lAG6AZUBuQG6AZQBugGWAZUBugG7AZYBjgFsa2yOAY8BS2xMa2xLkAFsjwFskAFtbE1MbG1NuAHfAeABuAG3Ad8BHh0yHTEyHR4REB0RMyAfNCAzIDQ1ISA1hgKFArACsAKFAq8C1gKsAqsC1wKsAtYCgQKsAoICrAKBAqsCrALXAtgCrQKsAtgCrAKDAoICrAKtAoMCswLfArQC3wKzAt4CtQLfAuACtALfArUCwwPfAt4CxAPfAsMD4QG4AeABuAHhAbkBiQLhAeABigLhAYkC2gKuAtkCrgLaAq8CtgnjCbcJ4wm2CeIJiwrjCeIJjArjCYsKtArbCtwKtQq0CtwKtAqMCosKtAqLCrMKqgjcCKsI3AjdCKsI3AipCNsI3AiqCKkI3QjcCI0J3AiMCY0JjAncCIsJiwncCNsIgwuCC5wLggubC5wLggvgCt8KgguDC+AKgguBC5oLmwuCC5oLPygnKD9AXz9ePz5eJj8nPj8mKhcWFyorogGhAckBygGiAckBfn9cflxbWn5bfX5aoQF8oAGiAXyhAXyiAX18fVqrAYcBhgGHAasBrAGFAasBhgGqAasBhQHWAa0B1QGtAdYBrgHWAa8BrgHWAdcBrwFjQ2JDQmIqQytDKkJkQ2NEQ2QrQyxDRCyXC/0K/AraCrQKswq0CtoK2wrZCtoKsgqyCtoKswrbCtoK/graCv0K/graCtkK/Ar9CtoK/AqsCYAJ/wiACawJrQmACdAIzwj/CIAJzwjQCIAJ0QiACYEJ0QiBCYAJrgmuCYAJrQnZCYEKggqBCtkJ2AmsCdkJrQnZCawJ2AnZCa4JrQnZCdoJrgnAB/EHwQfxB/IHwQekCPEHowjxB6QI8gfxB8AHvwfwB/EHvwejCPEHogjxB/AHogioCdUJqQnVCagJ1AmyCooKsQqKCokKsQqKCrIKswqLCooKswrgCYoK4QmKCuAJiQrhCYoK4gmKCosK4gmJCt8JiArgCd8JiQqzCd8JtAnfCeAJtAnVCIUJ1giFCYYJ1gjUCIUJ1QiFCdQIhAmGCYUJswmFCbIJswndCYUKhgqFCt0J3AnbCYUK3AmECoUK2wmsCtIK0wrSCqwKqwrZCYMK2gmDCtkJggqqCoMKggqDCqoKqwraCYMK2wmDCoQK2wmsCoMKqwqDCqwKhAroB7gHtwfpB7gH6Ae4B4cHtweHB7gHiAe4B+kH6ge5B7gH6ge4B4kHiAeJB7gHuQejAqICzQLOAqMCzQL4AaMC+QGiAqMC+AGjAs4CzwKkAqMCzwKjAqQC+gGjAvoB+QG2BOQE5QS3BLYE5QTkBLYE4wS2BLUE4wS2BLcEtwO2A7YEtwO1A7QEtQS0BLUDtAO1A7YEtgO2BLUDtQS0A7UDzwK1A9ACzwK1A9EC0AK1A7YD0QLDBrsFugW7BcMGxAaJB8MGiAfDBokHxAasCf4Iqwn+CKwJ/wj+CP0IqgmrCf4Iqgm5BrgG/gb+BrgG/Qa4BrkGsAWvBbgGsAXgB98HkgjfB5EIkgjfB+AHrweuB98HrwetB/wGrAf8Bq0H/QatB64H/gatB/4G/QaQCMMIkQjDCJAIwgirBbUGrAW1BqsFtAasBbUGrQW1BrYGrQWyA8wCsQPMArIDzQLOArIDswOyA84CzQKxBLIDsQOyBLIDsQSzA7IDswSyA7IEswS8BLsDuwS7A7wEvAPXArsDvAO7A9cC1gK7A9YC1QK6A7sD1QK6BLsDugO7A7oEuwS6BLkE5wS6BOcE6ATpBLoE6AS7BLoE6QS6BLkDuQS6BLoDuQOXA5gDuwKYA7wCuwLBAsIClwKWAsEClwLBAqcDwgLBAqYDpwOaAcABmwHAAcEBmwGRApACuwK8ApECuwL0BqkGqAapBvQG9QacBZ0FzwSdBdAEzwSnBp0FnAWdBacGqAadBakGngWpBp0FqAbRBJ0FngWdBdEE0ASkBNEE0gTRBKQEowTRBKIE0ASiBNEEowTUB4UIhgiFCNQH0wfUB6IH0weiB9QHowfCCZYJwQmWCZUJwQmWCcIJwwmXCZYJwwmWCecI5giVCZYJ5gjoCJYJlwnnCJYJ6AjQB4MI0QeDCNAHggiTCZIJvgmTCb4JvwnQB88HggjPB4EIggigBJgDlwOYA6AEoQSgBM4EzwShBKAEzwSgBJcDlgOfBKAElgPOBKAEzQSgBJ8EzQTKCfMJ9AnKCfQJywmfCcwJoAnMCZ8JywmfCcoJywnKCZ8JngnFCZoJmQmaCcUJxgnMAqACywKgAswCoQKgAqEC9wH2AaAC9wH1AaAC9gGgAvUBnwL0AfUBywH1AcwBywH1AfQBngKfAvUBngL1Ac0BzAH1AfYBzQGvA7AEsAOwBK8DrwTFApoCxAKaApkCxAKbApoCxgKaAsUCxgLvAZoC8AGaAu8BmQKaApsC8QHwAZoC8QHuAcUBxAHuAcQB7QGYAu4BlwLuAe0BlwLuAe8BxgHFAe4BxgGZAu4BmALvAe4BmQLACZUJlAmVCcAJwQnACZMJvwmTCcAJlAnACesJwQnACeoJ6wmSCeMIkQnjCOIIkQmwCLEI/gexCP8H/gexCOEI4gixCLAI4Qj/B7EIgAixCLIIgAixCOMIsgjjCLEI4gjNB5wHzAecB+0G7AbtBpwHnQftBqIGoQbtBu4GogaiBpgFlwWYBaIGowaYBcoElwWYBcsEygTHCZoJxgmaCccJmwnFCe8JxgnvCcUJ7gnvCccJxgnHCe8J8AnvCZcKmArvCe4JlwrxCccJ8AnHCfEJyAnxCZoKmwryCfEJmwrxCZkKmgqZCvEJ8AmZCu8JmArvCZkK8AmaCpkKwQqZCsAKwQq/CpkKmArACpkKvwr9CaUKpgr+Cf0Jpgr9CdUJ1AnVCf0J/gmlCv0JpAr9CfwJpArTCf0J1An8Cf0J0wnGCsUK6ArGCugK6QrHCsYK6grGCukK6grFCsYKngrGCp8KngqgCsYKxwqfCsYKoArMCfUJzQn1CfYJzQn1CcwJywn0CfUJywn2CfUJngr1CZ0KngqdCvUJnAr1CfQJnArGBscGvgW9BcYGvgXHBsYGjAfGBosHjAeSB80GzAaRB5IHzAbNBpIHzgaSB5MHzgb0BMUE8wTGBMUE9ATMBdYGzQXWBswF1QbMBc0F9wT2BMwF9wTGBPUExwT1BMYE9AT1BMgExwT1BPYEyATBBMEDwATBA8ADwATBA8EEwgTCA8EDwgTBA90C3ALBA8ID3QKYB5kH0waZB9QG0wbJB5kHyAeZB5gHyAf2B/UHpwioCPYHpwgiITU2IjUiIxMSIhMiNyM3IjZQN083UDhONzY3Tk8kNzgjNyRub09Obk9uTk1tbk1xkwGUAZMBcXCTAbkBlAGTAbgBuQEcDw4cDhscLzAvHBscEA8cHRAxHDAdHDGyAdsBswHbAbIB2gGLArUCtgKMAosCtgKLAooCtAKLArQCtQLbAsED3ALBA9sCwAPbArECsAKxAtsC3ALbArACrwLaAtsCrwK/A9sC2gLbAr8DwAO/BL8DvgS+BL8DvgO/A78EwATAA78DwAS/A9kCvgO/A9oC2QLeCoIL3wqCC94KgQu4Ct4K3wreCrgKtwqEAaoBhQGqAYQBqQGmAacBgQGnAYIBgQEpKEBBKUAUKRUpFCgqKUIpQUIVKRYpKhajAcoBywGjAaIBygGkAaMBzAHMAaMBywGjAX59ogGjAX2jAaQBf36jAX/9AdMB/AHTAf0B1AGsAdMB1AGrAdMBrAH9Af4B1AH+AdUB1AHWCdcJqwnWCasJqgmpCdYJqgnVCdYJqQmvCrAKiAqvCogKhwqGCq8KhwquCq8KhgqFCbEJsgmxCYUJhAmDCbEJhAmxCYMJsAmxCbAJ3AndCbEJ3AneCbEJ3QmxCd4JsgnfCd4JiAqICt4JhwreCd8JswmyCd4JswneCYYKhwreCd0JhgqFCq0KhgqtCq4KhgqtCoUKhAqsCq0KhAqtCtMK1AqtCqwK0wrCBrkFuAXBBsIGuAWHB8IGhgfCBsEGhge5BcIGugXCBsMGugXCBocHiAfDBsIGiAeaCM0ImwjNCJoIzAjNCMwI/Aj9CM0I/Aj8BrcG+wa3BrYG+wa3Bq4FrQW2BrcGrQW4BrcG/Qa3BvwG/Qa3Bq8FrgW3BrgGrwXeB98HrgetB94HrgffB94HkQjeB5AIkQiaCewImQnsCJoJ7QjrCOwIuwjsCLwIuwiICLkIugi5CIgIhwi9COwI7QjsCL0IvAiaCe4I7QjuCJoJmwnuCL8Ivgi/CO4I7wi9CO4IvgjuCL0I7Qj6BqsH+wb6BqoHqwe1BvoGtga2BvoG+waiBJkDoQSZA5gDoQTsAZUClgKVAuwB6wHqAZUC6wGUApUC6gHpAZQC6gGUAukBkwLpAeoBwQHAAekBwQHpAZICkwKSAukB6AHnAZIC6AGSAucBkQLpAb8B6AG/AekBwAGkB9UHpQfVB9YHpQeICNUHhwjVB4gI1gejB9UHpAfUB9UHowfVB4YIhwjVB9QHhginBvIG8wbyBqcGpgbyBqMH8wbyBqIHowe1COUI5gjlCLUItAi1CIMIggi0CLUIggjtBp4H7gaeB+0GnQeeB58H7wbuBp4H7wafB54H0AeeB88H0AecB84HnQfOB5wHzQeeB84HzwfOB54HnQfOB80H/wfOB/8HgAjPB84HgQiBCM4HgAiYCcUJmQnFCZgJxAmYCewI6wjsCJgJmQnqCJgJ6wicCccJyAnHCZwJmwnuCJwJ7wicCe4ImwnJCfEJ8gnxCckJyAnJCZwJyAmcCckJnQmdCckJngnJCcoJngnKCckJ8wnJCfIJ8wnyCPMIwwjyCMMIwgjzCPIIoAnyCJ8JoAnJAsoCngLKAp8CngKgAsoCywLKAqACnwLLAsoCsAPKAq8DsAPKAq4DrwOuA8oCyQKuBK4DrQStBK4DrQOuA8gCrQOuA8kCyAKuA64ErwSvA64DrwTlCOQIlAnkCJMJlAmTCeQIkgnkCOMIkgmZBZoFzQTMBJkFzQSZBaUGmgWlBpkFpAbLBJkFzASYBZkFywSZBaMGpAaZBZgFowbFBrwFuwXFBrsFxAbFBr0FvAXFBsYGvQXDB8IH9AfCB/MH9AfzB8IH8gfyB8IHwQeTB8IHwweSB8IHkwfCB5EHwQfCB5IHkQfEBMMDwwTEBMQDwwPEBPEE8gTxBMQEwwTEBPIE8wTFBMQE8wTFA8QExQTEBMUDxAPFA+EC4ALFA8YD4QLfAsUD4ALFA98CxAPFA8YExgPFA8UExgTMBcsF1QbLBdQG1QbLBcoF0wbUBssF0wbLBcwF9gT1BMsF9gTLBfQEygXLBfUE9ASaB8sHmweaB8oHywfWBpoHmweaB9YG1QaaB8kHygeaB5kHyQfUBpoH1QaZB5oH1AaVB8UHlgfFB8YHlgfEB8UHlAfFB5UHlAfFB8QH9Qf2B8UH9Qf3B8UH9gfFB/cHxgf3B6oI+AeqCPcHqQj3B/gHxwfGB/cHxwf3B6gIqQj3B/YHqAiQAZEBbZEBbm2OAbQBjwG0AY4BswGEAq0CrgKtAoQCgwKFAoQCrwKEAq4CrwKDAoQC2gGEAtsB2gHiAboBuQHhAeIBuQG7AeIB4wG6AeIBuwHiAeEBigKLAuIBigLiAYwC4wHiAYsCjAKKCbgJiwm4CYoJtwnjCbgJtwnkCbgJ4wm0Co0KjAqNCrQKtQqNCuMJjAqNCuQJ4wn/Ct0K3ArdCv8KgAvdCrUK3Aq1Ct0KtgqBC90KgAveCt0KgQvdCt4KtwrdCrcKtgrhCrkK4Aq5CuEKugrgCrkK3wq5CrgK3wpgP18/YECCAWBfgwFgggH6AdAB+QHQAfoB0QH7AdIB+gH6AdIB0QHSAaoBqQHSAakB0QHSAfsB/AHTAdIB/AHSAasBqgHSAdMBqwHSAqgCpwKoAtIC0wKoAv0BpwKoAv4B/QGnCv8Jpgr/Cf4Jpgr/CacKqAr/CagKgAr/CdUJ/gn/CdYJ1QnXCf8JgArWCf8J1wn3CtUK1Ar4CtUK9wqtCtUKrgrVCq0K1ArOCP8IzwjOCP4I/widCM4IzwjOCJ0InAj+CM4I/QjOCM0I/QjOCJwImwjNCM4ImwiPCN0HjgjdB9wHjgirB90HrAfcB90HqwfeB90HkAiQCN0HjwjdB60HrAfdB94HrQe8CIkIuwiJCLwIigiJCLoIuwiJCIgIugj5BIMF+gSDBfkEggX5BIEFggWBBfkE+ASaA6IEowSaA5kDogSaA70CmQO9ApoDvgKYA70CvAKZA70CmAOSAr0CkwK9Ar4CkwK9ApECvAK9ApICkQK9CIsIvAi8CIsIigizBqsFqgWrBbMGtAb5BqkHqgf6BvkGqgf5BrUGtAb5BvoGtQazBvkGtAb5BrMG+AaoB/kG+Ab5BqgHqQeoB/cGpwf3BqgH+AbwBvEGpAbxBqUGpAalBvEGpgbxBvIGpgaECIUI0wfSB4QI0weDCIQI0QeECNIH0QeyCLMIgAizCIEIgAiBCLMIggizCLQIggjjCLMIsgjkCLMI4wizCOUItAizCOQI5QiKB7kHugeKB4kHuQeLB4oHuwe7B4oHugeJB4oHxAaKB8UGxAbGBooHiwfFBooHxga4AZIBtwGTAZIBuAFvkgFwkgGTAXC3AZIBtgGSAZEBtgFukgFvkQGSAW7eAd0BhwLdAYYChwLmCbsJugm7CeYJ5wm5CeYJugnmCbkJ5QmMCbkJjQmNCbkJugm5CbgJ5AnlCbkJ5Am5CYwJiwm4CbkJiwmOCuYJ5QnmCY4Kjwq3Co4KtgqOCrcKjwqNCo4K5AmOCuUJ5AmOCo0KtQqOCrUKtgqRCukJ6AnpCZEKkgqSCpEKugqRCrkKugphhQFiYYQBhQFCYWJBYUJhYIMBhAFhgwFhQUBgYUCnAagBggGoAYMBggGEAagBqQGoAYQBgwGpAagB0QGoAdAB0QGoAc8B0AHPAagBpwHPAc4B9wH4Ac8B9wHOAc8BpgHPAacBpgHPAfgB+QHQAc8B+QGpAtQC1QKqAqkC1QLUAqkC0wKpAqgC0wKwCtYK1wqvCtYKsAr6CtYK+QrXCtYK+grWCq8KrgrVCtYKrgrWCvgK+QrWCtUK+ArWB9cHpQfXB6YHpQeICNcH1geJCNcHiAjAAsEClgKVAsAClgL3BvYGpwf2BqYHpwf2BvUGpQemB/YGpQfbB9wHqweqB9sHqwfnBfUF6AX1BecF9AWiB6EH0wehB9IH0wehB6AH0QfSB6EH0QfyBqEHogfxBqEH8gagB6EH8AahB/EG8AbnCLYI5gi2CLUI5gi2COgItwi1CLYIgwi2CIQIgwiFCLYItwiECLYIhQjwCJwJnQmcCfAI7wjwCL8I7wjwCMAIvwi1AZABjwG0AbUBjwG1AZEBkAGRAbUBtgG1Ad4BtgG1Ad0B3gG1AdwB3QHcAbUBtAHcAYQChQKEAtwB2wHbAdwBswHcAbQBswHcAYUChgLdAdwBhgK4CpAKtwq3CpAKjwrmCZAK5wmQCuYJjwq5CpAKuAqRCpAKuQrnCZAK6AmQCpEK6An/AdYB1QH+Af8B1QHXAf8BgALWAf8B1wGoAv8B/gGpAv8BqAL/AaoCgAL/AakCqgLYB6gHpweoB9gH2QeLCNgHigjYB4sI2QfXB9gHpgemB9gHpwfYB4kIigjYB9cHiQi/ApUClAK/AsAClQK/ApQCkwK+Ar8CkwKDBYQF+gT6BIQF+wSEBfwE+wSEBYUF/ASBBY4FggWOBYEFjQWOBYMFggWOBY8FgwWMCL0IvgiMCIsIvQj/BfUF9AX1Bf8FgAbuBfsF7wX7BfwF7wXtBewF+gXsBfkF+gWFBYYF/AT8BIYF/QSfCfEIngnyCPEInwnxCJ0JngnxCPAInQmZBJAEmASYBJAEjwSVBIwElASUBIwEiwTlA/ED8gPxA+UD5APlA9kD5APZA+UD2gPcB40IjgjbB40I3AfACI0IvwiNCMAIjgi/CI0IvgiNCIwIvgiNCNoHjAjaB40I2weoB9oHqQfaB6gH2QepB9oHqgfaB9sHqgeLCNoH2QeMCNoHiwigBY4FjQWfBaAFjQWOBaAFjwWgBaEFjwWrBpcGqgaqBpcGlgaUBagFlQWVBagFqQX/BIgFgAWABYgFiQWIBZQFlQWIBZUFiQXBCI8IjgjACMEIjgjBCJAIjwiQCMEIwgjwCMEIwAjxCMEI8AjBCPIIwgjBCPEI8gibBJMEkgSTBJsEnAT6A4YE+wP7A4YEhwSTBIYEkgSGBJMEhwSGBJEEkgSRBIYEhQSRBJAEmQSRBJkEmgSRBJsEkgSbBJEEmgTgA+sD4QPrA+wD4QPrA/oD+wPsA+sD+wPNA9kD2gPZA80DzAOOBJgEjwSOBJcEmATxA4AE8gP/A4AE8QOMBIAEiwSABP8DiwSDBvcFggb3BYMG+AWBBvcF9gX3BYEGggb3BekF9gX3BeoF6QWXBosGlgaLBooGlgb/BYsGgAaLBv8FigaGBYcF/QSHBf4E/QSIBYcFlAWUBYcFkwWHBYgF/wT+BIcF/wSoBdYFqQXWBdcFqQX3BesF6gXrBfcF+AXsBesF+QX5BesF+AXqBesF3wXrBeAF3wWNBIAEjASABI0EgQSNBIwElQSWBI0ElQSOBI0ElwSNBJYElwTaBqsGqgbZBtoGqgbaBuMG5AbaBtkG4wb7BYcG/AWGBocG+wXdBecF6AXdBdwF5wXQBaAFnwXQBZ8FzwXdBdAF3AXcBdAFzwXWBeMF1wXXBeMF5AXjBe4F7wXkBeMF7wWjA6QDkAOjA5ADjwPuAvsC7wL7Au4C+gLmAu4C7wLuAuYC5QLmAu8C8ALnAuYC8AKiA6ED0gPSA6ED0QOhA9AD0QPQA6EDoAOQA4EDjwOBA5ADggPlBtoG5AbaBuUG2waPBoMGggaPBoIGjgbhBuAG6wbgBuoG6wbgBt8G6gbqBt8G6QaEBvkF+AWDBoQG+AXgBdIF3wXTBdIF4AWgBdEFoQXQBdEFoAWkBZEFkAWkBZAFowWRBaQFkgWkBaUFkgXaBqwGqwasBtoG2waZBq4GmgauBpkGrQaNBpkGjgaYBpkGjQb5BYUG+gWEBoUG+QWnBdYFqAWnBdUF1gWnBagFlAWnBZQFkwX3A+kD6AP2A/cD6APeA9ID0QPeA98D0gPqA94D6QPfA94D6gP5A/oD7gPwA/kD7gOjA9MDpAOkA9MD1APzAuoC8gLqAukC8gLoAucC8ALxAugC8ALpAugC8gLoAvEC8gLpA90D6APeA90D6QPQA90D0QPdA94D0QPsAvUC7QL1AvYC7QL1AoEDggP2AvUCggPlBuYG2wbmBtwG2wauBq8GmgaaBq8GmwaPBpAGgwaQBoQGgwbqBd4F6QXeBeoF3wXhBesF7AXrBeEF4AXhBewF7QXhBe0F4gXhBdMF4AXhBdQF0wWHA/sC+gKHA/oChgPmA9wD2wPcA+YD5wPdA9wD6APcA+cD6AP0AuoC8wLqAvQC6wL1AvQCgQOBA/QCgAP0AvUC7AL0AuwC6wKSA5QDjgOOA5QDjwPfBt4G6QbeBugG6QaxBt8G4AbfBrEGsAb7AvwC7wLvAvwC8AKhA4sDoAOLA6EDjAPPA90D0APPA9wD3QPcA88D2wPPA84D2wOcBpEGkAacBpAGmwayBuAG4QayBrEG4AafA9ADoAOfA88D0APPA58DzgOfA54DzgOTBocGhgaHBpMGlAayBp0GsQadBrIGngaTBp0GlAadBp4GlAY=" name="Mesh" id="0:27">
                 <MeshVertex x="-384" y="120" u="0.1" v="0.6">
@@ -4419,8 +4419,14 @@
         </Shape>
         <StateMachine name="Keeper" id="0:11">
             <StateMachineLayer name="Idle" id="0:12">
-                <AnyState x="160" y="-120">
-                    <StateTransition stateToId="0:41">
+                <AnyState x="160" y="-120"/>
+                <ExitState x="480" y="-120"/>
+                <EntryState x="0" y="0"><StateTransition stateToId="0:42"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:32" reset="true" id="0:42">
+                    <StateTransition stateToId="0:43" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100"/>
+                </AnimationState>
+                <AnimationState x="320" y="0" animationId="0:33" id="0:43">
+                    <StateTransition stateToId="0:42">
                         <TransitionViewModelCondition>
                             <TransitionPropertyViewModelComparator>
                                 <BindablePropertyTrigger>
@@ -4430,18 +4436,14 @@
                             <TransitionValueTriggerComparator value="0"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                </AnyState>
-                <ExitState x="480" y="-120"/>
-                <EntryState x="0" y="0"><StateTransition stateToId="0:41"/></EntryState>
-                <AnimationState x="160" y="0" animationId="0:32" reset="true" id="0:41">
                 </AnimationState>
             </StateMachineLayer>
             <StateMachineLayer name="Action" id="0:13">
                 <AnyState x="160" y="-120"/>
                 <ExitState x="640" y="-120"/>
-                <EntryState x="0" y="0"><StateTransition stateToId="0:42"/></EntryState>
-                <AnimationState x="160" y="0" animationId="0:33" id="0:42">
-                    <StateTransition stateToId="0:43" duration="150" interpolationType="cubic" enableEarlyExit="true">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:44"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:34" id="0:44">
+                    <StateTransition stateToId="0:45" duration="150" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition>
                             <TransitionPropertyViewModelComparator>
@@ -4452,7 +4454,7 @@
                             <TransitionValueTriggerComparator value="0"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:45" duration="150" interpolationType="cubic" enableEarlyExit="true">
+                    <StateTransition stateToId="0:47" duration="150" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition>
                             <TransitionPropertyViewModelComparator>
@@ -4463,7 +4465,7 @@
                             <TransitionValueTriggerComparator value="0"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:44" duration="400" interpolationType="cubic" enableEarlyExit="true">
+                    <StateTransition stateToId="0:46" duration="400" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator>
@@ -4475,18 +4477,18 @@
                         </TransitionViewModelCondition>
                     </StateTransition>
                 </AnimationState>
-                <AnimationState x="320" y="-60" animationId="0:34" id="0:43">
-                    <StateTransition stateToId="0:42" duration="250" interpolationType="cubic" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+                <AnimationState x="320" y="-60" animationId="0:35" id="0:45">
+                    <StateTransition stateToId="0:44" duration="250" interpolationType="cubic" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </StateTransition>
                 </AnimationState>
-                <AnimationState x="320" y="60" animationId="0:36" id="0:45">
-                    <StateTransition stateToId="0:42" duration="250" interpolationType="cubic" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+                <AnimationState x="320" y="60" animationId="0:37" id="0:47">
+                    <StateTransition stateToId="0:44" duration="250" interpolationType="cubic" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </StateTransition>
                 </AnimationState>
-                <AnimationState x="320" y="180" animationId="0:35" id="0:44">
-                    <StateTransition stateToId="0:42" duration="400" interpolationType="cubic" enableEarlyExit="true">
+                <AnimationState x="320" y="180" animationId="0:36" id="0:46">
+                    <StateTransition stateToId="0:44" duration="400" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator>
@@ -4497,7 +4499,7 @@
                             <TransitionValueBooleanComparator value="false"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:45" duration="200" interpolationType="cubic" enableEarlyExit="true">
+                    <StateTransition stateToId="0:47" duration="200" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition>
                             <TransitionPropertyViewModelComparator>
@@ -4513,9 +4515,9 @@
             <StateMachineLayer name="Look" id="0:14">
                 <AnyState x="160" y="-120"/>
                 <ExitState x="480" y="-120"/>
-                <EntryState x="0" y="0"><StateTransition stateToId="0:46"/></EntryState>
-                <AnimationState x="160" y="0" animationId="0:37" id="0:46">
-                    <StateTransition stateToId="0:47" duration="300" interpolationType="cubic" enableEarlyExit="true">
+                <EntryState x="0" y="0"><StateTransition stateToId="0:48"/></EntryState>
+                <AnimationState x="160" y="0" animationId="0:38" id="0:48">
+                    <StateTransition stateToId="0:49" duration="300" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator>
@@ -4527,8 +4529,8 @@
                         </TransitionViewModelCondition>
                     </StateTransition>
                 </AnimationState>
-                <AnimationState x="320" y="0" animationId="0:38" id="0:47">
-                    <StateTransition stateToId="0:46" duration="500" interpolationType="cubic" enableEarlyExit="true">
+                <AnimationState x="320" y="0" animationId="0:39" id="0:49">
+                    <StateTransition stateToId="0:48" duration="500" interpolationType="cubic" enableEarlyExit="true">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                         <TransitionViewModelCondition opValue="equal">
                             <TransitionPropertyViewModelComparator>
@@ -4541,28 +4543,28 @@
                     </StateTransition>
                 </AnimationState>
             </StateMachineLayer>
-            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="enter" name="Pointer in" id="0:48">
+            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="enter" name="Pointer in" id="0:50">
                 <ListenerViewModelChange>
                     <BindablePropertyBoolean propertyValue="true">
                         <DataBindContext sourcePathIds="0:4-0:10" propertyKey="634" direction="true"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
-            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="enter" name="Greet on arrival" id="0:49">
+            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="enter" name="Greet on arrival" id="0:51">
                 <ListenerViewModelChange>
                     <BindablePropertyTrigger propertyValue="1">
                         <DataBindContext sourcePathIds="0:4-0:6" propertyKey="686" direction="true"/>
                     </BindablePropertyTrigger>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
-            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="exit" name="Pointer out" id="0:50">
+            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="exit" name="Pointer out" id="0:52">
                 <ListenerViewModelChange>
                     <BindablePropertyBoolean propertyValue="false">
                         <DataBindContext sourcePathIds="0:4-0:10" propertyKey="634" direction="true"/>
                     </BindablePropertyBoolean>
                 </ListenerViewModelChange>
             </StateMachineListenerSingle>
-            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="move" name="Look at pointer" id="0:51">
+            <StateMachineListenerSingle targetId="0:29" listenerTypeValue="move" name="Look at pointer" id="0:53">
                 <ListenerAlignTarget targetId="0:30" preserveOffset="false"/>
             </StateMachineListenerSingle>
         </StateMachine>
@@ -4606,7 +4608,23 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Rest" id="0:33">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Idle rest" id="0:33">
+            <KeyedObject objectId="0:17">
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="1" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:19">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Rest" id="0:34">
             <KeyedObject objectId="0:15">
                 <KeyedProperty property="y">
                     <KeyFrameDouble frame="0" value="596" interpolationType="cubic">
@@ -4675,7 +4693,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="96" name="Greet" id="0:34">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="96" name="Greet" id="0:35">
             <KeyedObject objectId="0:18">
                 <KeyedProperty property="rotation">
                     <KeyFrameDouble frame="0" value="0" interpolationType="cubic">
@@ -4733,7 +4751,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="loop" fps="60" duration="120" name="Think" id="0:35">
+        <LinearAnimation loopValue="loop" fps="60" duration="120" name="Think" id="0:36">
             <KeyedObject objectId="0:18">
                 <KeyedProperty property="rotation">
                     <KeyFrameDouble frame="0" value="-0.05" interpolationType="cubic">
@@ -4815,7 +4833,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="120" name="Celebrate" id="0:36">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="120" name="Celebrate" id="0:37">
             <KeyedObject objectId="0:16">
                 <KeyedProperty property="y">
                     <KeyFrameDouble frame="0" value="-106" interpolationType="cubic">
@@ -4880,7 +4898,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Look home" id="0:37">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Look home" id="0:38">
             <KeyedObject objectId="0:30">
                 <KeyedProperty property="x">
                     <KeyFrameDouble frame="0" value="213.75" interpolationType="cubic">
@@ -4894,9 +4912,9 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Look free" id="0:38">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="1" name="Look free" id="0:39">
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Look X" id="0:39">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Look X" id="0:40">
             <KeyedObject objectId="0:22">
                 <KeyedProperty property="x">
                     <KeyFrameDouble frame="0" value="-1.5" interpolationType="linear"/>
@@ -4924,7 +4942,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Look Y" id="0:40">
+        <LinearAnimation loopValue="oneShot" fps="60" duration="60" name="Look Y" id="0:41">
             <KeyedObject objectId="0:22">
                 <KeyedProperty property="y">
                     <KeyFrameDouble frame="0" value="-0.6" interpolationType="linear"/>

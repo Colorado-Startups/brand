@@ -1,8 +1,8 @@
 {
  "scene": "crest-fusion-canyon",
  "file": "crest-fusion-canyon.riv",
- "bytes": 231286,
- "sha256": "0635c878d8f3dea27d6aa6578ef633ddd31345d00ca8fed77f44237cee9fb01b",
+ "bytes": 231385,
+ "sha256": "5daec20e318bcb83c79def6da655eb91653011d1a5f717fa2811d97ebc782934",
  "artboard": {
   "name": "Crest Fusion Canyon",
   "width": 512,
@@ -12,7 +12,8 @@
   "name": "Crest",
   "layers": {
    "Idle": [
-    "Idle"
+    "Idle",
+    "Rest"
    ],
    "Hover": [
     "Hover off",
@@ -43,12 +44,12 @@
  "textures": {
   "crest.webp": 204222
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/crest-fusion-canyon/; Rive CLI 1.12.0 compiles it with `rive art/rive/crest-fusion-canyon --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/crest-fusion-canyon/; Rive CLI 1.14.0 compiles it with `rive art/rive/crest-fusion-canyon --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "347d414e7046984aa7d477bc2c1a088c9d7760c403d9f528036d1f773790e474",
+  "project_sha256": "76562e3595d2d80bdd03f90c66bf3fdaecff1c40ca17474c4676c8ade9e1a180",
   "scene": "crest-fusion-canyon",
   "states": {
    "hover": {

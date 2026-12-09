@@ -12,12 +12,16 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 HERE = os.path.join(ROOT, "art", "rive")
 OUT = os.path.join(ROOT, "dist", "rive")
-CLI = "Rive CLI 1.12.0"
+try:
+    CLI = "Rive CLI " + subprocess.check_output(["rive", "--version"], text=True).strip().removeprefix("rive").strip()
+except (OSError, subprocess.CalledProcessError):
+    CLI = "Rive CLI 1.14.0"
 
 USE = {
     "crest": "Idle plays once on load (4 s) and holds. Hover follows the pointer, or set `hover`; `replay` plays idle again.",

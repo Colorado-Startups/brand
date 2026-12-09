@@ -1,8 +1,8 @@
 {
  "scene": "keeper-communitas",
  "file": "keeper-communitas.riv",
- "bytes": 235491,
- "sha256": "2dc7ca440ba09cfc2b4545a43d681763861e6589001298fbb48cff3ce9fc7623",
+ "bytes": 235546,
+ "sha256": "aa8d2a387bd4a3a702ac6216ad131ab4e968cc58fc73dec63e423bd2ecc5da57",
  "artboard": {
   "name": "Communitas",
   "width": 480,
@@ -12,7 +12,8 @@
   "name": "Keeper",
   "layers": {
    "Idle": [
-    "Idle"
+    "Idle",
+    "Idle rest"
    ],
    "Action": [
     "Rest",
@@ -61,12 +62,12 @@
  "textures": {
   "figure.webp": 153998
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/keeper-communitas/; Rive CLI 1.12.0 compiles it with `rive art/rive/keeper-communitas --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/keeper-communitas/; Rive CLI 1.14.0 compiles it with `rive art/rive/keeper-communitas --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "87623796b23a7342a81f1a41fe4bd356f60974f25c31b05276c0ad973e7ffb25",
+  "project_sha256": "23ed886cde54ffc15c1849827976f4f63fbe6c6ac224ec38b74f9a4a276a444c",
   "scene": "keeper-communitas",
   "states": {
    "celebrate": {
