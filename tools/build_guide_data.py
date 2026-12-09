@@ -131,6 +131,7 @@ def build(blobs):
                   "never": state["never"]},
         "type": [{"role": role, **{k: typ[role][k] for k in ("family", "use", "licence")}} for role in ("display", "body", "text", "mono") if role in typ],
         "places": w["place_art"],
+        "regions_art": w["region_art"],
         "characters": w["characters"],
         "keepers": [{k: x[k] for k in ("name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
         "architecture": {
