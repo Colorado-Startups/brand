@@ -24,7 +24,7 @@ flowchart LR
 
 ## Rights
 
-Everything Colorado Startups made here is CC0 1.0, its code is CC0 1.0 or 0BSD, and nothing is enforced, the name, marks and keepers included (`LICENSING.md`, `TRADEMARKS.md`, decision 65). Third-party material keeps its own licence, and the 2014 shield and the files drawn from it keep their earlier terms until its maker is confirmed. Anything that ships publicly still passes the website's franchise gate and trademark law.
+Everything Colorado Startups made here is CC0 1.0, its code is CC0 1.0 or 0BSD, and nothing is enforced, the name, marks and keepers included (`LICENSING.md`, `TRADEMARKS.md`, decisions 65 and 124). Third-party material keeps its own licence. Anything that ships publicly still passes the website's franchise gate and trademark law.
 
 ## Sub-brands
 

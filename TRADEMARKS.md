@@ -1,10 +1,8 @@
 # Brand use
 
-**Precedence.** Decision 65 sets this page. [`LICENSING.md`](LICENSING.md) covers copyright.
+**Precedence.** Decisions 65 and 124 set this page. [`LICENSING.md`](LICENSING.md) covers copyright.
 
-Nothing is reserved. Anyone may use the name **Colorado Startups**, its logo (the emblem, banner, wordmark and icon in `dist/logo/`, decisions 48 and 59), its crests and lockups. The same goes for the keepers' and characters' names and likenesses (Communitas, Resourcus, Publicus, Claudius, Linken, Legallas) and the visual identity as a system. Colorado Startups will not enforce rights in any of them (Paul, 2026-11-12: "we're not gonna try and enforce it").
-
-One exception: the 2014 shield's artwork, and the logo and crest files drawn from it, keep their earlier terms until its maker is confirmed (`LICENSING.md`, Exceptions).
+Nothing is reserved (decisions 65 and 124). Anyone may use the name **Colorado Startups**, its logo (the emblem, banner, wordmark and icon in `dist/logo/`, decisions 48 and 59), its crests and lockups. The same goes for the keepers' and characters' names and likenesses (Communitas, Resourcus, Publicus, Claudius, Linken, Legallas) and the visual identity as a system. Colorado Startups will not enforce rights in any of them (Paul, 2026-11-12: "we're not gonna try and enforce it").
 
 ## Fine without asking
 
