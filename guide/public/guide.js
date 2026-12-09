@@ -384,7 +384,10 @@ function scene(f, s) {
         if (paused && paused.value) { paused.value = false; sync(); }
         if (!started && !paused) { go(); started = performance.now(); return; }
         if (started && performance.now() - started < 4100) {
+          const saved = props.filter((p) => p.type === "boolean" && p.name !== "paused" && p.name !== "pointer")
+            .map((p) => [p.name, !!vmi.boolean(p.name).value]);
           r.reset({ artboard: sc.artboard.name, stateMachine: sc.state_machine.name, autoplay: true, autoBind: true });
+          saved.forEach(([k, val]) => { now().boolean(k).value = val; });
           sync();
         } else {
           go(); vmi.trigger("replay").trigger();
