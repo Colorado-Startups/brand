@@ -87,7 +87,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | 90, 91, 92, 93, 97 · 112 to 117 | U22, U23, U24, U25, U27 · U26b, fix sweep, CI gates, U30, U31, U25 Rive |
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
-| 121 · 122 · 123 | #225 (rc.1 media) · #223 (release on a signed tag push) · next free |
+| 121 · 122 · 123 · 124 · 125 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · next free |
 
 ## Spend
 

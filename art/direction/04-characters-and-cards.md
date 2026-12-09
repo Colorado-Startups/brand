@@ -29,8 +29,10 @@ The characters borrow costume cues and carry their own gear (decision 39):
 |---|---|
 | The three character cards in `v3.0.0-alpha.4` | A first pass in a cinematic, realistic style, replaced in the next release |
 | Characters in the game style | Done (decision 50): Claudius, Linken and Legallas, re-rendered like the places, with their cards recomposed |
-| Region art and region crests | In scope: prompts in `art/prompts/region-*.txt` (decision 86); renders in units U21 and U23 |
-| Place heroes and the keepers | Deferred (decisions 44 and 48) |
+| Region crests | Shipped: all six regions in `dist/crests/` (decisions 89 and 107) |
+| Region paintings | Shipped: all six regions in `dist/regions/` (decision 91) |
+| Keeper Rive rigs | Shipped: all three keepers in `dist/rive/` (decision 117) |
+| Place heroes | Deferred (decision 44) |
 | The character cards' navy skies | Regraded by the navy point (unit U13) and shown in a frame on a light page (plan section 6). A new render takes the light of [Part 12](12-light-and-color.md) |
 
 ## Layout

@@ -387,8 +387,7 @@ def skill_text(src):
                                          "--dir <folder> --block`"),
         ("One color", "Write it into a scratch `.css` file and run `--dir` on that file's folder"),
         ("File types read", exts + ". In Markdown only code spans and fences are read, so prose about color is safe"),
-        ("Pixels", ("Read too: " + ", ".join(raster)) if raster else
-                   "Not read by the lint yet. Judge an image by test 1 and keep pictures behind text light"),
+        ("Pixels", "Raster check (`--raster --block`) tests every shipped image; `grade_clips.py --check` tests video frames; `check_glb.py` tests 3D texels (decisions 82, 92, 93)"),
         ("Exceptions", "`tools/check_ink_exempt.json`, each with its reason; `--check-exempt` keeps the list honest"),
     ])
     add("")
@@ -529,7 +528,7 @@ def skill_text(src):
          "`art/render/fibo_cards.py` and `art/render/solarpunk-cover-master.png`; run `fibo_budget.py` before FIBO"),
         ("Video loops", "LTX-V 2.5", "`art/render/ltx_clips.py`; `art/motion.md` for the motion rules"),
         ("3D models", "Meshy", "Image to 3D from a FIBO statue (decision 74)"),
-        ("Animation", "Rive", "Animation only; crest states once the seat is live"),
+        ("Animation", "Rive", "Animation only; 11 `.riv` scenes (7 crests, 3 keepers, Golden hero) in `dist/rive/` (decisions 117, 121)"),
     ])
     add("")
     add("- Still code, not images: layout, type, swatches, data charts, diagrams, maps drawn from data, the 3D viewer, "
@@ -569,6 +568,12 @@ def skill_text(src):
         ("`tokens/brand_tokens.yaml`", "The token source; `dist/tokens.css` and `dist/tokens.json` are built from it"),
         ("`dist/brand.json`", "The guide's data, with every `dist/` file and its sha256"),
         ("`dist/logo/`, `dist/crests/`", "The logo tiers and the region crests"),
+        ("`dist/regions/`, `dist/places/`", "Region hero paintings and the five Solarpunk Frontier place paintings"),
+        ("`dist/photos/`", "Real Colorado photography with credits"),
+        ("`dist/templates/`, `dist/lockups/`", "Event, slide, social, sponsor and partner artwork"),
+        ("`dist/icons/`, `dist/favicons/`, `dist/emoji/`, `dist/channels/`", "Icons, favicons, Slack emoji and channel avatars"),
+        ("`dist/clips/`, `dist/rive/`", "Ambient video loops, Rive scenes, posters and provenance sidecars"),
+        ("`dist/3d/`", "Meshy 3D crest models and poster stills"),
         ("`art/DIRECTION.md`, `art/LICENSES.md`", "Art direction; models, lanes and their duties"),
         ("`decisions.md`", "Every call: who made it, when, why and how to reverse it"),
         ("`tools/check_ink.py`, `tools/franchise_gate.py`, `tools/check_dashes.py`", "The checks; `tools/verify.sh` runs them all"),

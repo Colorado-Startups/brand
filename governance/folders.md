@@ -13,11 +13,11 @@
 | `art/` | S7 Art and motion | Art direction, FIBO 2.0 prompt templates, keeper sheets, LTX-2.5 motion rules, licenses |
 | `guide/` | S8 Guide engine | The interactive guide on public GitHub Pages |
 | `templates/` | S9 Templates engine | Every application template, composited with Pillow (decision 49) |
-| `tools/`, `tokens/` (until Wave 2), `.github/workflows/ci.yml`, `.github/workflows/cloud-test.yml`, `.github/cloud-test.json`, root package.json (planned), lockfile and `.nvmrc` | S10 Tooling and gates | Build, checks with self-tests, brand_pull.py (planned) |
+| `tools/`, `tokens/` (until Wave 2), `.github/workflows/ci.yml`, `.github/workflows/cloud-test.yml`, `.github/cloud-test.json`, tool `package.json` files and lockfiles | S10 Tooling and gates | Build, checks with self-tests and release kits |
 | `governance/`, `data/kpis.yaml` | S11 Governance and measurement | Owners, releases, KPIs, survey, audits |
 | `research/color/` | S12c Color research | The category color audit, heritage equity and the color evidence review |
-| tokens/brand_tokens.yaml (planned) (Wave 2) | S12 Tokens v3 | The v3 token values |
-| `logo/` | S13 Logo system | Notes on the logo. The three raster tiers of decisions 48 and 50, emblem, wordmark and icon with the favicon set, ship from `dist/logo/` |
+| `tokens/brand_tokens.yaml` (Wave 2) | S12 Tokens v3 | The v3 token values |
+| `logo/`, `data/emoji.yaml` | S13 Logo system | Notes on the logo and the emoji source. The three raster tiers of decisions 48 and 50, emblem, wordmark and icon with the favicon set, ship from `dist/logo/` |
 | `README.md`, `CLAUDE.md`, `AGENTS.md`, `baseline/`, root community and licence files, `.github/` (except S10's workflows), `.claude/`, `quality/`, `tools/vendor/` | The orchestrator | Only the orchestrator edits these |
 | `plugin/`, `.claude-plugin/` | S10 Tooling and gates | The brand skill's plugin and marketplace entry, written by `tools/build_skill.py` from the data; never hand-edited (decision 87) |
 | `docs/` | The orchestrator | Plans and their progress logs; each unit's evidence file is written by the PR that does the unit |

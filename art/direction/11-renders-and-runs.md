@@ -9,13 +9,14 @@ Every render the brand needs is in [`art/render-queue.yaml`](../render-queue.yam
 | Route | How | Limit |
 |---|---|---|
 | 1. The own ZeroGPU Space `paul-co-startups/brand-fibo` | `python3 art/render/fibo_cards.py <entry>` (decision 41) | HF PRO's 40 daily minutes, then the included $2.00 credit, then stop |
-| 2. Modal | `modal run art/render/fibo_cards.py::<entry>` | The included monthly credit |
-| 3. Bria's hosted credit | Not wired yet (decision 42) | $6.00 of the $7.00 free credit, enforced by `tools/fibo_budget.py reserve-bria` |
+| 2. Comfy Cloud | `python3 art/render/comfy_lane.py`, open weights only (decision 120) | The included credit in `art/LICENSES.md` |
+| 3. Modal | `modal run art/render/fibo_cards.py::<entry>` | The included monthly credit |
+| 4. Bria's hosted credit | Not wired yet (decision 42) | $6.00 of the $7.00 free credit, enforced by `tools/fibo_budget.py reserve-bria` |
 
 - Money and lanes are in `art/LICENSES.md`. Run `python3 tools/fibo_budget.py reserve N` before each batch. The calls count against 1,950 a month.
 - A unit's call cap is Paul's dated yes in `decisions.md`, such as decision 105's 15 calls for three crests. Read that line before the first render. When a brief can be read two ways, take the lower cap, and if the brief and the decision disagree, ask the orchestrator first. Why: U21b read "at most 15 FIBO calls in total" as 15 retries and ran 21 calls against a cap of 15 ([`U21b.md`](../../docs/brand-update/units/U21b.md)).
 - The finish plan renders on one standing yes (decision 48): at most 60 FIBO calls on route 1, then stop, with $0 billed. Any other batch waits for Paul's yes in chat, with its estimate. Balances are read before and after each batch.
-- Nothing renders on this Mac. `~/.claude/rules/compute.md` sets cloud first.
+- Nothing renders on this Mac. House rules set cloud first.
 - Each render keeps a provenance record: model, route, seed, caption, date, who approved it, and the lane's balances before and after. `art/render/out/runs.json` logs every call.
 - Every shipped image and clip carries an AI-made label in its metadata and keeps its provenance (decisions 8 and 46).
 
@@ -45,8 +46,9 @@ The third tile, `night-stone`, retires with the night roles: there is no night a
 | `art/LICENSES.md` | The license register: model, route, verdict and duties |
 | `art/render-queue.yaml` | Every render the brand needs, by status |
 | `art/render/` | The render client, the Space's source and the run log |
+| `art/rive/` | The Rive project sources and their build, frame-check, sidecar and poster scripts |
 | `dist/places/`, `dist/regions/`, `dist/social/`, `dist/logo/`, `dist/crests/` | The shipped place art, region art, cards, logo and crests |
-| `dist/3d/`, `dist/rive/`, `dist/photos/` | Planned: the Meshy models, the Rive files and the photo starter set (plan section 8) |
+| `dist/3d/`, `dist/rive/`, `dist/photos/` | Shipped: the Meshy models, the Rive files and the photo starter set |
 
 ## Sources
 

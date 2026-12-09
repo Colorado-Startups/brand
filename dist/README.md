@@ -68,14 +68,14 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `claudius.jpg` | Claudius, a gnome engineer and loyal companion, in the game style (decision 50) | AI-made, no photo |
 | `link.jpg` | Linken, a gnome hero, in the game style | AI-made, no photo |
 | `legallas.jpg` | Legallas, an elf ranger, in the game style | AI-made, no photo |
-| `photon-mountain.jpg` | The Denver painting, for the photon-mountain repo | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
-| `space-peak.jpg` | The Colorado Springs painting, for the space-peak repo | Photo by Huttarl, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) ([source](https://commons.wikimedia.org/wiki/File:Pikes_Peak_from_CO_Springs.jpg)), edited |
-| `fusion-canyon.jpg` | The Fort Collins painting, for the fusion-canyon repo | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
-| `startup-credits.jpg` | The Golden painting, for the startup-credits repo | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), edited |
+| `photon-mountain.jpg` | Denver: the downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
+| `space-peak.jpg` | Colorado Springs: Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
+| `fusion-canyon.jpg` | Fort Collins: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
+| `startup-credits.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 
 ## Logo (`logo/`, decisions 50, 59 and 88)
 
-Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banner` and `icon`, then `logo_export_light`). The emblem, banner and icon are FIBO 2.0 edits of the 2014 shield, labelled AI-made in each PNG's XMP; the wordmark is type. Since decision 88 they sit on light grounds: each file's ground is transparent, so it sits on white or any mist, and app icons come on a white tile. The mark is never enforced (`TRADEMARKS.md`); the files drawn from the shield keep their earlier terms until its maker is confirmed (`LICENSING.md`).
+Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banner` and `icon`, then `logo_export_light`). The emblem, banner and icon are FIBO 2.0 edits of the 2014 shield, labelled AI-made in each PNG's XMP; the wordmark is type. Since decision 88 they sit on light grounds: each file's ground is transparent, so it sits on white or any mist, and app icons come on a white tile. The mark is never enforced (`TRADEMARKS.md`); the shield and every file drawn from it are CC0 1.0 (decisions 65 and 124).
 
 | File | Tier | Use |
 |---|---|---|
@@ -86,17 +86,25 @@ Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banne
 | `apple-touch-icon.png` (180), `icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico` (16, 32, 48) | Icon on a plain white tile, the mark 78% of the width | App icons and home screens. iOS fills a transparent touch icon with black, so it is always a tile |
 | `claudius-icon-1024.png` | Claudius's icon: his head and shoulders from his card art (decision 50), on navy | The Claudius plugin's directory listing |
 
-## Region crests (`crests/`, decision 60)
+## Region crests (`crests/`, decisions 60, 89, 90 and 107)
 
-One crest per region, as each race in the game carries its own crest under the faction's banner. Each is a FIBO 2.0 edit of the master crest (`logo/emblem-1024.png`), built by `art/render/fibo_cards.py` (`region_crest`, then `crest_export`) and labelled AI-made in its XMP. The gold rim, wings and shield outline stay the same; the field takes the region's stone color and the charge is the region's own symbol. No letters, no project mark. Reserved marks (`TRADEMARKS.md`).
+One creature crest per region, on a light ground. Each ships as `<region>-1024.png`, `<region>-512.png`, `<region>-seal-1024.png` and `<region>-seal-512.png`: 24 files. `crests/towns/` adds Boulder, Denver, Golden, Fort Collins and Colorado Springs at 1024 and 512 px: 10 files. All are CC0 1.0 (decisions 65 and 124).
 
-| File | Field | Charge |
+| Region | Charge | Slice |
 |---|---|---|
-| `photon-mountain-1024.png`, `-512.png` | Fluorite violet | A white-and-gold light dragon, head and neck in profile, rays behind it |
-| `space-peak-1024.png`, `-512.png` | Pikes Peak granite pink | A golden eagle with spread wings, one white star above |
-| `fusion-canyon-1024.png`, `-512.png` | Stout sandstone red | A ring of fire in a red canyon (its phoenix fell back, decision 60) |
+| Photon Mountain | White dragon | White and Aspen Gold |
+| Fusion Canyon | Phoenix | Alpenglow |
+| Space Peak | Griffin | Bluebird and Columbine |
+| Outdoor Mesa | Sky brachiosaur | Meadow |
+| Aerospace Ridge | Pegasus | Red Rocks |
+| Bioscience Basin | Dawn unicorn | Hanging Lake |
 
-Use: the region lockup "Colorado Startups · {Place}" (`data/architecture.yaml`), region event cards and channel headers, at 32 px and up. Below 32 px, use the logo's icon.
+| Use | Rule |
+|---|---|
+| Region lockups, event cards and channel headers | 32 px and up |
+| Small sizes, print and merch | The flat navy seal |
+| Below 32 px | The seal or the logo's icon |
+| Frame | The master crest's gold rim, wings and shield outline; no letters or project mark |
 
 ## Website art (`website/`, decisions 53, 57 and 58)
 
@@ -160,17 +168,17 @@ Muted ambient loops, LTX-2.5 image-to-video (decision 37): three of region paint
 
 All three use Lightricks' Cinemagraph LoRA (decision 62), with the still pinned again at latent frames 8 and -1. The camera holds at 0.0 px in each (decision 119).
 
-The crest loops (decision 93) are square, on a white ground, with the shield and the camera still. Use the crest's PNG as the poster. Each is 768 × 768, 4.04 s, 97 frames at 24 fps.
+The crest loops (decision 93) are square, on a white ground, with the shield and the camera still. Use each clip's frame-0 poster `dist/clips/crest-<id>-poster.jpg` (decision 121). Each is 768 × 768, 4.04 s, 97 frames at 24 fps.
 
-| File | Crest and motion | WebM, MP4 |
-|---|---|---|
-| `crest-master.webm`, `.mp4` | Colorado Startups (`logo/emblem-1024.png`): a gleam slides along the gold rim, the snow glints | 104 KB, 93 KB |
-| `crest-photon-mountain.webm`, `.mp4` | Photon Mountain, the white dragon: the rays behind it brighten, the wings sweep | 110 KB, 124 KB |
-| `crest-fusion-canyon.webm`, `.mp4` | Fusion Canyon, the phoenix: its flame feathers flicker, the star in its chest glows | 55 KB, 67 KB |
-| `crest-space-peak.webm`, `.mp4` | Space Peak, the griffin: the star above it twinkles, a gleam slides along the rim | 65 KB, 81 KB |
-| `crest-outdoor-mesa.webm`, `.mp4` | Outdoor Mesa, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB |
-| `crest-aerospace-ridge.webm`, `.mp4` | Aerospace Ridge, the pegasus: its mane and tail stir, a gleam slides along the rim | 70 KB, 80 KB |
-| `crest-bioscience-basin.webm`, `.mp4` | Bioscience Basin, the unicorn: its mane and tail stir, the horn glints | 57 KB, 66 KB |
+| File | Crest and motion | WebM, MP4 | Poster |
+|---|---|---|---|
+| `crest-master.webm`, `.mp4` | Colorado Startups (`logo/emblem-1024.png`): a gleam slides along the gold rim, the snow glints | 104 KB, 93 KB | `crest-master-poster.jpg` |
+| `crest-photon-mountain.webm`, `.mp4` | Photon Mountain, the white dragon: the rays behind it brighten, the wings sweep | 110 KB, 124 KB | `crest-photon-mountain-poster.jpg` |
+| `crest-fusion-canyon.webm`, `.mp4` | Fusion Canyon, the phoenix: its flame feathers flicker, the star in its chest glows | 55 KB, 67 KB | `crest-fusion-canyon-poster.jpg` |
+| `crest-space-peak.webm`, `.mp4` | Space Peak, the griffin: the star above it twinkles, a gleam slides along the rim | 65 KB, 81 KB | `crest-space-peak-poster.jpg` |
+| `crest-outdoor-mesa.webm`, `.mp4` | Outdoor Mesa, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB | `crest-outdoor-mesa-poster.jpg` |
+| `crest-aerospace-ridge.webm`, `.mp4` | Aerospace Ridge, the pegasus: its mane and tail stir, a gleam slides along the rim | 70 KB, 80 KB | `crest-aerospace-ridge-poster.jpg` |
+| `crest-bioscience-basin.webm`, `.mp4` | Bioscience Basin, the unicorn: its mane and tail stir, the horn glints | 57 KB, 66 KB | `crest-bioscience-basin-poster.jpg` |
 
 ## Photos (`photos/`, decisions 104 and 108)
 
@@ -214,6 +222,54 @@ One hero painting per region: the real place first and largest, the region's cre
 | `outdoor-mesa.jpg` | Outdoor Mesa: the Colorado National Monument with Grand Mesa beyond, sky brachiosaurs, gentle giants building a trail | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
 | `aerospace-ridge.jpg` | Aerospace Ridge: the red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn | Photo by Thomas Shahan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg)), cropped and edited |
 | `bioscience-basin.jpg` | Bioscience Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
+
+## Rive motion (`rive/`, decisions 117 and 121)
+
+Eleven shipped scenes: 7 crests, 3 keepers and `hero-golden`. Each scene ships its `.riv`, provenance sidecar `.json` and first-frame `-poster.jpg`.
+
+| Files | Count | Holds |
+|---|---:|---|
+| `<scene>.riv` | 11 | The compiled Rive scene |
+| `<scene>.json` | 11 | Artboard, state machine, ViewModel, source, hashes and frame-check results |
+| `<scene>-poster.jpg` | 11 | The first frame over white, shown until the runtime draws |
+
+## Icons (`icons/`, decision 90)
+
+Twelve flat navy `#001970` icons, each at 256 and 64 px, with `icons.json` as the manifest.
+
+| File set | Count | Use |
+|---|---:|---|
+| `<id>-256.png`, `<id>-64.png` | 24 | Events, places, registration, announcements, members, threads, launches, stages, jobs, partners, guides and ideas |
+| `icons.json` | 1 | Meanings and file paths |
+
+## Favicons (`favicons/`, decision 90)
+
+Six region folders, one per region.
+
+| File | Use |
+|---|---|
+| `<region>/favicon.ico` | Browser tab icon |
+| `<region>/apple-touch-icon.png` | Apple home screen |
+| `<region>/icon-192.png`, `<region>/icon-512.png` | Web app manifest icons |
+
+## Emoji (`emoji/`, decision 90)
+
+Seven transparent 128 px Slack crest emoji PNGs plus `emoji.json`, built from `data/emoji.yaml`.
+
+| File | Holds |
+|---|---|
+| `colorado-startups.png` and the six `<region>.png` files | Slack custom emoji |
+| `emoji.json` | Slack names, plain-emoji stand-ins and meanings |
+
+## Channels (`channels/`, decision 90)
+
+Channel avatars and the Luma cover, with `channels.json` as the manifest.
+
+| File | Use |
+|---|---|
+| `<region>-avatar-512.png` | Six region 512 px square avatars |
+| `luma-cover-1400x400.png` | Luma calendar cover |
+| `channels.json` | Channel rules, file paths and sources |
 
 ## 3D crests (`3d/`, glTF binary, decision 92)
 

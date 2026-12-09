@@ -12,7 +12,7 @@ Each region is real Colorado first, with its theme on top (plan section 7). Its 
 | Meaning | The mountain of light | The place of fusion energy, the place of stars | The peak of flight, the gateway to space (decision 67) |
 | Symbol and logo | White dragon | Phoenix | Griffin, modeled on golden eagles |
 | Theme | The dragon and angels | Gnomes that build things; gnomes and halflings in nature | Dwarves, dwarven flying machines, griffins |
-| Slice ([Part 12](12-light-and-color.md#the-slices-per-region)) | White and Aspen Gold | Red Rocks and Alpenglow | Bluebird and Columbine |
+| Slice ([Part 12](12-light-and-color.md#the-slices-per-region)) | White and Aspen Gold | Alpenglow (decision 106) | Bluebird and Columbine |
 | Real Colorado in the art | The Flatirons at first light; a bighorn ram's horns on the dragon; Fountain Formation sandstone under the statue | Poudre Canyon; a red-tailed hawk's build; Stout sandstone under the statue | The golden eagle and the mountain lion in the griffin; the bluebird sky; Cheyenne Mountain |
 | References (art/ only) | The Light Fury of How to Train Your Dragon: The Hidden World with World of Warcraft: Dragonflight's dragons; the Kyrian of World of Warcraft: Shadowlands with Diablo's archangels | World of Warcraft's New Tinkertown with The Lord of the Rings' Shire (decision 44); Al'ar, World of Warcraft's phoenix | World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie (decision 44); the Wildhammer gryphons with the Great Eagles' heads |
 | Prompts | [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | [`region-fusion-canyon.txt`](../prompts/region-fusion-canyon.txt) | [`region-space-peak.txt`](../prompts/region-space-peak.txt) |
@@ -49,14 +49,14 @@ Each place keeps its real landmark and blends two named worlds into one city (de
 | Boulder (Photon Mountain) | Flatirons | Mount Hyjal and its World Tree + Rivendell | Night elves + Noldor | Green dragons | Hippogryphs, golden-eagle style |
 | Golden (Photon Mountain) | North and South Table Mountain | Ironforge + Erebor | Ironforge dwarves and gnomes + Durin's folk | Stone wyrms of boulders veined with gold | Dwarven steam tank drills |
 | Denver (Photon Mountain) | Downtown skyline, Front Range | Stromgarde + Edoras | Humans + Rohirrim, with dwarves | White griffins with bald-eagle heads | White horses glowing with the Light |
-| Colorado Springs (Space Peak) | Pikes Peak | Aerie Peak + the Eagles' Eyrie | Wildhammer dwarves | Griffins, golden-eagle style | Dwarven gyrocopters |
+| Colorado Springs (Space Peak) | Cheyenne Mountain | Aerie Peak + the Eagles' Eyrie | Wildhammer dwarves | Griffins, golden-eagle style | Dwarven gyrocopters |
 | Fort Collins (Fusion Canyon) | Poudre Canyon | New Tinkertown + the Shire | Gnomes + hobbits | Mechanical dragonlings | Mechanostriders |
 
-Source: decisions 39 and 44. The prompts are in `PAINTED` in `art/render/fibo_cards.py`. The city designs stay as they are (decision 71); griffin is the spelling for our creature (decision 84).
+Source: decisions 39, 44 and 110. Colorado Springs' landmark is Cheyenne Mountain, never Pikes Peak (decision 110). The prompts are in `PAINTED` in `art/render/fibo_cards.py`. The city designs stay as they are (decision 71); griffin is the spelling for our creature (decision 84).
 
-## Places v2: builders at work (queued)
+## Places v2: replaced by Solarpunk Frontier (decision 110)
 
-Decision 64 queues a second edit of each painting. Each place's own people are shown at work on their region's craft (`data/world.yaml` `regions[].craft`). The landmark, the hero structure and the creatures stay. Nothing renders until Paul says yes to the batch; the rows are in `art/render-queue.yaml` `places-v2`.
+Decision 110 retires this queued creature-and-people pass. Solarpunk Frontier architecture replaces it. The historical decision 64 note follows only as context: decision 64 queued a second edit of each painting. Each place's own people are shown at work on their region's craft (`data/world.yaml` `regions[].craft`). The landmark, the hero structure and the creatures stay. Nothing renders until Paul says yes to the batch; the rows are in `art/render-queue.yaml` `places-v2`.
 
 | Region | Craft | Places |
 |---|---|---|
