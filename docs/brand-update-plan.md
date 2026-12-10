@@ -45,7 +45,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 | A1 to A2 | `alpha.2` to `alpha.7` | Verify, contrast, rasters, rendered audit; builder and franchise gate | ✅ `984718f` to `0d7a0af` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
 | RC | `rc.1`, `rc.2`, `rc.3` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: `ae89516`, 4 assets ([run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730)). rc.2: `f30d325`, signed tag `7ba9319` (`true valid`), 4 verified assets ([run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716)); audit sweep + 6-region lock (#249, decision 125). rc.3: `e3a4d60`, signed tag `2276154` (`true valid`), 4 verified assets ([run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)); Decision 126 ranking + 3 region social cards (#250, #252) |
-| R | `v5.0.0` | [`#257`](https://github.com/Colorado-Startups/brand/pull/257) (`Decision 127`) merged & every consumer green on `rc.3`; changelog lists "Consumers must" | ⬜ |
+| R | `v5.0.0` | Every consumer green on `rc.3` (`#257` Decision 127 merged `8a6ec81`); changelog lists "Consumers must" | ⬜ |
 | Done | | Plan section 15 | ⬜ |
 
 ## Paul's calls

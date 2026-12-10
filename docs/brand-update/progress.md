@@ -12,19 +12,19 @@ pie showData title 49 units on 2026-12-09
 
 ## Resume here: the handoff
 
-State on 2026-12-09: `v5.0.0-rc.3` is out at `e3a4d60` (`2276154` `true valid`, [release run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)), with 4 assets verified and Decision 126 region ranking, Durango voice update, and 3 missing region repo social cards (`#250`, `#252`), building on `v5.0.0-rc.2` (`f30d325`, `7ba9319` `true valid`, [release run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716), Luma `#226`/`#245`/`#251`, audit sweep `#239` to `#244`, 6-region lock `#249`). Also landed: 2026 strategy `state_of` pillar proofs (`#253` at `c4054a3`), editable Slides/Canva/Express templates wired in `#templates` (`#256` at `874c91b`, closing `#151`; `#254` & `#91` closed, Figma confirmed `$0` Starter, [`units/U41.md`](units/U41.md)), and `.github` `C6` pinned to `rc.3` (`.github#42` at `a967a6f`). Next: [`#257`](https://github.com/Colorado-Startups/brand/pull/257) (`Decision 127` geo boundary) + `C1` to `C5` and `C8` to `C10` on `rc.3` (6 place PRs open under `Lane 3`).
+State on 2026-12-09: `v5.0.0-rc.3` is out at `e3a4d60` (`2276154` `true valid`, [release run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)), with 4 assets verified and Decision 126 region ranking, Durango voice update, and 3 missing region repo social cards (`#250`, `#252`), building on `v5.0.0-rc.2` (`f30d325`, `7ba9319` `true valid`, [release run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716), Luma `#226`/`#245`/`#251`, audit sweep `#239` to `#244`, 6-region lock `#249`). Also landed: 2026 strategy `state_of` pillar proofs (`#253` at `c4054a3`), editable Slides/Canva/Express templates wired in `#templates` (`#256` at `874c91b`, closing `#151`; `#254` & `#91` closed, Figma confirmed `$0` Starter, [`units/U41.md`](units/U41.md)), Decision 127 under-100 sq mi regions (`#257` at `8a6ec81`), and `.github` `C6` pinned to `rc.3` (`.github#42` at `a967a6f`). Next: `C1` to `C5` and `C8` to `C10` green on `rc.3` (6 place PRs open under `Lane 3`).
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  A(["✅ rc.1<br/>4 assets"]) --> S["✅ audit sweep<br/>#239 to #244, #226, #249"] --> R2(["✅ rc.2<br/>f30d325 · 4 assets"]) --> R3(["✅ rc.3<br/>e3a4d60 · Dec 126"]) --> B["#257 Geo + C1..C5, C8..C10<br/>pin rc.3"] --> C["every consumer<br/>green on rc.3"] --> D(["v5.0.0"]) --> E["U40 · U42 (#92 · #149)<br/>#248 deferred $0"]
+  A(["✅ rc.1<br/>4 assets"]) --> S["✅ audit sweep<br/>#239 to #244, #226, #249"] --> R2(["✅ rc.2<br/>f30d325 · 4 assets"]) --> R3(["✅ rc.3 + #257<br/>e3a4d60 · 8a6ec81"]) --> B["C1..C5, C8..C10<br/>pin rc.3"] --> C["every consumer<br/>green on rc.3"] --> D(["v5.0.0"]) --> E["U40 · U42 (#92 · #149)<br/>#248 deferred $0"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
 | 2 | Start C2 to C5 (`photon-mountain`, `fusion-canyon`, `coloradostartups.org`, `coloradostartups-site`) and C8 to C10 (`genome-basin`, `aero-plateau`, `therma-mesa`), each pinned to `rc.3` (`.github` `C6` is already on `rc.3` via `.github#42` `a967a6f`; `Lane 3` opened all 6 place PRs). Each takes the release by steps 7 and 8 of `governance/releases/02-release-steps.md`, and acts on every "Consumers must" line in `CHANGELOG.md` | board 5; each consumer's CI |
-| 3 | Deferred / post-`v5.0.0` follow-up: [#248](https://github.com/Colorado-Startups/brand/issues/248) (optional Therma Mesa art refresh, deferred post-`v5.0.0` on `$0` lane per Paul `2026-12-09`) and `#91` (closed per decision 123) are not `rc.3`/`v5.0.0` gates; [`#257`](https://github.com/Colorado-Startups/brand/pull/257) (`Decision 127`) merges before `#150` `v5.0.0` | `gh issue list --label bug`; `gh pr list --state open` |
+| 3 | Deferred / post-`v5.0.0` follow-up: [#248](https://github.com/Colorado-Startups/brand/issues/248) (optional Therma Mesa art refresh, deferred post-`v5.0.0` on `$0` lane per Paul `2026-12-09`) and `#91` (closed per decision 123) are not `rc.3`/`v5.0.0` gates (`#257` Decision 127 already merged at `8a6ec81`) | `gh issue list --label bug`; `gh pr list --state open` |
 | 4 | Gate R: every consumer green on `rc.3`. Then the `v5.0.0` PR, its changelog listing every "Consumers must" line, and the signed tag on its merge, as for `rc.3` | `gh release view v5.0.0 --json assets`: 4 assets |
 | 5 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
 
@@ -89,7 +89,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | 90, 91, 92, 93, 97 · 112 to 117 | U22, U23, U24, U25, U27 · U26b, fix sweep, CI gates, U30, U31, U25 Rive |
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
-| 121 · 122 · 123 · 124 · 125 · 126 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards); 127 in flight ([#257](https://github.com/Colorado-Startups/brand/pull/257)) |
+| 121 · 122 · 123 · 124 · 125 · 126 · 127 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards) · [#257](https://github.com/Colorado-Startups/brand/pull/257) `8a6ec81` (under-100 sq mi regions & central Aurora); 128 next free |
 
 ## Spend
 
