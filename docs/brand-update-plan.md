@@ -11,7 +11,7 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-09. Full text: [`plan-r
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
   B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["✅ rc.1"])
-  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> W3["W3 consumers<br/>✅ C6, C7 · ⬜ C1 to C5, C8 to C10 on rc.2"] --> R(["⬜ v5.0.0"])
+  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> RC3(["✅ rc.3<br/>e3a4d60"]) --> W3["W3 consumers<br/>✅ C6, C7 · ⬜ C1 to C5, C8 to C10 on rc.3"] --> R(["⬜ v5.0.0"])
   R --> W4["⬜ W4 · U40 to U42"]
 ```
 
@@ -19,21 +19,22 @@ flowchart LR
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done · doing · to do | 38 · 1 · 7 | 46 | `progress.md`, 2026-12-07 |
+| Units done · doing · to do | 38 · 2 · 9 | 49 | `progress.md`, 2026-12-09 (`C1`, `U41` doing; `C8` to `C10` added to `rc.3` W3 backlog) |
 | FIBO calls, December | 71 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | crest loops 8 of 12 (decision 93); place clips 9 of 10 (decision 119) | | `progress.md` Spend |
 | Comfy Cloud credits | 4,175 after one 13-credit test render | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 1,340 credits · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 9: `alpha.2` to `alpha.7`, `beta.1`, `rc.1` (`ae89516`, 4 assets), `rc.2` (`f30d325`, 4 assets) | | `git tag -l 'v5.0.0-*'` |
+| Tags published | 10: `alpha.2` to `alpha.7`, `beta.1`, `rc.1` (`ae89516`, 4 assets), `rc.2` (`f30d325`, 4 assets), `rc.3` (`e3a4d60`, 4 assets) | | `git tag -l 'v5.0.0-*'` |
 
 ## What is left
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
 | C1 | space-peak, canary, live | Space Peak session | board 5 |
-| C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.2` | Nothing: next up | board 5; `progress.md` Resume here |
-| U40 · U41 · U42 | Quality feature tabs · Claude, Figma, Canva templates · final scan | `v5.0.0` | #92 · #91, #151 · #149 |
+| C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.3` | Nothing: next up | board 5; `progress.md` Resume here |
+| U41 | Claude (artifact, skill, theme), Figma library, Google Slides, Canva & Adobe Express templates (`#151` In Progress; Figma View seat / Express Share pending) | Owner Express Share click, Figma/Claude calls -> guide links PR | #151, #91, #254 |
+| U40 · U42 | Quality feature tabs · final scan | `v5.0.0` | #92 · #149 |
 | Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Paul's call; $0 lane only | #248 |
 
 Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: plan section 12.
@@ -44,8 +45,8 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 |---|---|---|---|
 | A1 to A2 | `alpha.2` to `alpha.7` | Verify, contrast, rasters, rendered audit; builder and franchise gate | ✅ `984718f` to `0d7a0af` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
-| RC | `rc.1`, `rc.2` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: `ae89516`, 4 assets ([run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730)). rc.2: `f30d325`, signed tag `7ba9319` (`true valid`), 4 verified assets ([run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716)); audit sweep + 6-region lock (#249, decision 125) |
-| R | `v5.0.0` | Every consumer green on `rc.2`; changelog lists "Consumers must" | ⬜ |
+| RC | `rc.1`, `rc.2`, `rc.3` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: `ae89516`, 4 assets ([run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730)). rc.2: `f30d325`, signed tag `7ba9319` (`true valid`), 4 verified assets ([run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716)); audit sweep + 6-region lock (#249, decision 125). rc.3: `e3a4d60`, signed tag `2276154` (`true valid`), 4 verified assets ([run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)); Decision 126 ranking + 3 region social cards (#250, #252) |
+| R | `v5.0.0` | Every consumer green on `rc.3`; changelog lists "Consumers must" | ⬜ |
 | Done | | Plan section 15 | ⬜ |
 
 ## Paul's calls
