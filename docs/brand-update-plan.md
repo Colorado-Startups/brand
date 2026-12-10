@@ -31,9 +31,9 @@ flowchart LR
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
-| C1 | space-peak, canary, live | Space Peak session | board 5 |
-| C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.3` | Nothing: next up | board 5; `progress.md` Resume here |
-| U41 | Claude (artifact, skill, theme), Figma library, Google Slides, Canva & Adobe Express templates (`#151` In Progress; Figma View seat / Express Share pending) | Owner Express Share click, Figma/Claude calls -> guide links PR | #151, #91, #254 |
+| C1 | space-peak, canary, live | Space Peak session (`Lane 3`) | board 5 |
+| C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.3` (`.github` `C6` already on `rc.3` via `.github#42`) | `Lane 3` active on site + 6 place repos; `C5` open | board 5; `progress.md` Resume here |
+| U41 | Editable Slides, Canva (Deck, Social, Event), Adobe Express templates + Guide links (`#151` Done; [`units/U41.md`](brand-update/units/U41.md)); Figma library (`View` seat) + legacy `#91` wait | Owner calls on `#91` and Figma seat | #151 (closed), #91 |
 | U40 · U42 | Quality feature tabs · final scan | `v5.0.0` | #92 · #149 |
 | Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Paul's call; $0 lane only | #248 |
 

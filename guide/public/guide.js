@@ -569,6 +569,11 @@ function templates(d) {
     press(rbox, rbox.children[all.findIndex((r) => r.id === region)]);
     draw();
   });
+  const edWrap = $("#tpl-editable-wrap"), ed = $("#tpl-editable"), items = d.editable_templates || [];
+  if (edWrap && ed && items.length) {
+    ed.replaceChildren(...items.map((x) => el("a", { class: "chip", href: x.url, target: "_blank", rel: "noopener" }, `${x.name} (${x.format})`)));
+    edWrap.hidden = false;
+  }
 }
 
 function world(d) {

@@ -143,6 +143,7 @@ def build(blobs):
         "use": {"fine": bullets("TRADEMARKS.md", "Fine without asking"), "ask": bullets("TRADEMARKS.md", "One ask, never enforced"),
                 "contact": "https://coloradostartups.org/contact/"},
         "templates": load("templates/kit.yaml")["templates"],
+        "editable_templates": load("templates/kit.yaml").get("editable", []),
         "downloads": downloads(blobs),
     }
 

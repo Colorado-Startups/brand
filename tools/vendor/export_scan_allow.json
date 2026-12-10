@@ -53,6 +53,24 @@
       "check": "private-terms",
       "glob": "*/worker-configuration.d.ts",
       "reason": "Types Cloudflare generates for Workers, not the site's prose"
+    },
+    {
+      "check": "private-links",
+      "glob": "templates/kit.yaml",
+      "reason": "Public Google Slides Brand v5 master template (#151, anyoneWithLink reader, HTTP 200 verified 2026-12-09)",
+      "match": "^google-doc docs\\.google\\.com/presentation/d/$"
+    },
+    {
+      "check": "private-links",
+      "glob": "dist/brand.json",
+      "reason": "Generated from templates/kit.yaml editable list for public Google Slides Brand v5 master template (#151)",
+      "match": "^google-doc docs\\.google\\.com/presentation/d/$"
+    },
+    {
+      "check": "private-links",
+      "glob": "docs/brand-update/units/U41.md",
+      "reason": "Unit U41 proof link to public Google Slides Brand v5 master template (#151)",
+      "match": "^google-doc docs\\.google\\.com/presentation/d/$"
     }
   ]
 }
