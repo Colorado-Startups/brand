@@ -4,6 +4,28 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-10
+
+Adds Webseidon (`Colorado-Startups/webseidon`, decision 130) with its `/agents/` flagship card active (`agents_page: true`), and records decision 131 (canonical `L0` to `L5` founder tiers, resetting `Sparks` community karma, updated regional co-brand line, concise 5-tab top navigation, and `/perks/` as the canonical Credits route).
+
+| Measure | `v5.0.0` | `v5.1.0` |
+|---|---:|---:|
+| Brand characters flagged on `/agents/` (`agents_page: true`) | `2` (`Claudius`, `Linken`) | `3` (`Claudius`, `Linken`, `Webseidon`) |
+| Shipped character cards (`dist/social/`) | `3` | `4` (`+webseidon.jpg`) |
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| #263 (decision 130) | `data/world.yaml`, `dist/social/webseidon.jpg`, `dist/README.md`, `decisions.md` | Registered `Webseidon` (`web-SY-dun`) open-source character and graded social card after transfer from `SoulCraft-Org/lighthouse` (`#262`) |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| #264 (decision 131) | `decisions.md`, `data/voice.yaml` | Recorded `L0` to `L5` founder tiers, `Sparks` community karma, co-brand display line, 5-tab top navigation, and `/perks/` Credits route |
+| release prep | `data/world.yaml`, `dist/brand.json`, `CHANGELOG.md` | Enabled `Webseidon` (`agents_page: true`) for `/agents/` and consumer `brand.lock.json` adoption (`website#231`) |
+
 ## [5.0.0] - 2026-12-09
 
 Gate R passes on `v5.0.0` (decisions 67 to 129, `$0` billed across every lane): the Land of Light brand architecture, 6 locked regions under 100 sq mi, 378 shipped `dist/` assets (`373` tracked downloads), 5 public editable templates in `#templates`, 8 Figma DTCG token files, and 3 immutable release kits (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip` with `SHA256SUMS`).
