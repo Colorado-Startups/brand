@@ -4,11 +4,45 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-09
+
+Gate R passes on `v5.0.0` (decisions 67 to 129, `$0` billed across every lane): the Land of Light brand architecture, 6 locked regions under 100 sq mi, 378 shipped `dist/` assets (`373` tracked downloads), 5 public editable templates in `#templates`, 8 Figma DTCG token files, and 3 immutable release kits (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip` with `SHA256SUMS`).
+
+| Measure | `v4.5.0` | `v5.0.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `59` (`57`) | `378` (`373`) |
+| Locked regions (`< 100 sq mi`, soft `<= 8` road target) | `3` | `6` (live `.co` domains) |
+| Region repo social cards | `3` | `6` |
+| 3D `.glb` crests · Rive `.riv` replay scenes | `0 · 0` | `7 · 11` |
+| Editable public templates (`#templates`) · Figma DTCG token files | `0 · 0` | `5 · 8` |
+| Immutable release kits attached (`release.yml`) | `0` | `3` (`+ SHA256SUMS`) |
+| Billed in dollars across all AI & cloud lanes | `$0` | `$0` |
+
+### Consumers must
+
+- Pin `v5.0.0` in `brand.lock.json` and check every pulled file against its sha256 in `dist/brand.json` (`373` downloads, decision 10).
+- Use the Land of Light light-only palette: white grounds, State Navy `#001970` darkest color, zero black except outside partner logos shown as sent (decisions 68, 69, 75, 98).
+- Adopt the 6 locked regions and live `.co` domains (`photon-mountain` `photonmountain.co`, `fusion-canyon` `fusioncanyon.co`, `space-peak` `spacepeak.co`, `therma-mesa` `thermamesa.co`, `aero-plateau` `aeroplateau.co`, `genome-basin` `genomebasin.co`; `biosciencebasin.co` 301-redirects to `genomebasin.co`; decisions 105, 125) plus `< 100 sq mi` major-road loop boundaries (`website#224`, decisions 127 to 129).
+- Rank region figures `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`), keeping newcomer first-steps checklists and honor cards unranked (decision 126).
+- Pull all 6 region repo social cards (`dist/social/*.jpg`, including `genome-basin.jpg`, `aero-plateau.jpg`, `therma-mesa.jpg`) and rebuilt Solarpunk Frontier place art (`space-peak.jpg` shows Cheyenne Mountain, never Pikes Peak/Tava; `#239`, `#252`).
+- Pull rebuilt `dist/clips/photonics.*`, `fusion.*`, `space.*` (camera-locked, decision 119), pair every crest loop with `dist/clips/crest-*-poster.jpg` (decision 121), and pull `dist/rive/*.riv` + `*.json` for working native `replay` (`#242`, closes `#227`).
+- Show photo and region painting credit lines from `dist/photos/credits.json` and kit `fact-sheet.md` (CC BY 3.0/2.0 required); note the 2014 shield and all derived Colorado Startups marks are CC0 1.0 (`#241`, decision 124).
+
 ### Added
 
-| Where | What |
-|---|---|
-| `templates/kit.yaml`, `tools/build_guide_data.py`, `dist/brand.json`, `guide/public/`, `docs/brand-update/units/U41.md` | Five public editable templates (Google Slides copy link, Canva Deck, Canva Social, Canva Event Cover, and Adobe Express remix) wired into `#templates` (`#256`, closing `#151`; `$0` spend) |
+| PR | Where | What |
+|---|---|---|
+| #256 (`#151`) | `templates/kit.yaml`, `tools/build_guide_data.py`, `dist/brand.json`, `guide/public/`, `docs/brand-update/units/U41.md` | Five public editable templates (Google Slides copy link, Canva Deck `#254` fixed, Canva Social, Canva Event Cover, and Adobe Express remix) wired into `#templates` (`$0` spend) |
+| #251, #253 | `docs/`, `data/strategy.yaml` | `v5.0.0-rc.2` release proof + Luma `og:image` verification (`#226` closed) and 2026 strategy `state_of` pillar proofs refresh |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| #257 (decision 127) | `decisions.md`, `data/world.yaml`, `data/architecture.yaml` | Locked all 6 region loops under `100 sq mi` (`0.75` to `1.05x` Silicon Valley) and centered Genome Basin on central Aurora (`CU Anschutz` / `Fitzsimons`), synced with `website#217` (`032238c`) |
+| #259 (decision 128) | `decisions.md`, `data/world.yaml` | Recorded major-road loop refinements and continuous Central I-70 across Denver (`website#222` `7416a6b`) |
+| #260 (decision 129) | `decisions.md`, `data/world.yaml` | Recorded soft `<= 8` major-road loop target under `100 sq mi` (`website#224` `15d8dd9`, closing `website#219`; `Therma Mesa` `71 sq mi` 7 roads, `Genome Basin` `76 sq mi` 8 roads, `Aero Plateau` `96 sq mi` 8 roads, `Photon Mountain` `99 sq mi` 10 roads, `Space Peak` `89 sq mi` 5 roads, `Fusion Canyon` `81 sq mi` 6 roads) |
+| #255, #258 | `README.md`, `docs/`, `governance/owners/02-paul-s-queue.md`, `CHANGELOG.md` | Synced Brand Wiki & Project Board `#5` links, marked `U41` Done (`#91` closed, `#248` deferred post-`v5.0.0`, Figma `$0` Starter), and closed completed items in Paul's queue |
 
 ## [5.0.0-rc.3] - 2026-12-09
 
