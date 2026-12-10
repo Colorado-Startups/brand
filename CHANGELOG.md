@@ -4,6 +4,12 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+| Where | What |
+|---|---|
+| `templates/kit.yaml`, `tools/build_guide_data.py`, `dist/brand.json`, `guide/public/`, `docs/brand-update/units/U41.md` | Five public editable templates (Google Slides copy link, Canva Deck, Canva Social, Canva Event Cover, and Adobe Express remix) wired into `#templates` (`#256`, closing `#151`; `$0` spend) |
+
 ## [5.0.0-rc.3] - 2026-12-09
 
 Region figures become a ranked, friendly competition by verifiable activity (decision 126, #250). The three missing region repo social cards ship at $0 from committed region paintings, and the long boilerplate names Durango.
