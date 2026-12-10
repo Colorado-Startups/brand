@@ -23,6 +23,7 @@ flowchart LR
 
 | More | Go to |
 |---|---|
+| Docs & planning | [Brand Wiki](https://github.com/Colorado-Startups/brand/wiki) · [Project board #5](https://github.com/orgs/Colorado-Startups/projects/5) |
 | Repo health | [Quality, Speed, Consumption](https://colorado-startups.github.io/brand/quality/) · [Process](https://colorado-startups.github.io/brand/quality/process.html) |
 | Why something is the way it is | [`decisions.md`](decisions.md) |
 | Contribute | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
