@@ -10,9 +10,9 @@ Gate R passes on `v5.0.0` (decisions 67 to 129, `$0` billed across every lane): 
 
 | Measure | `v4.5.0` | `v5.0.0` |
 |---|---:|---:|
-| Files in `dist/` (`dist/brand.json` downloads) | `137` (`-`) | `378` (`373`) |
+| Files in `dist/` (`dist/brand.json` downloads) | `59` (`57`) | `378` (`373`) |
 | Locked regions (`< 100 sq mi`, soft `<= 8` road target) | `3` | `6` (live `.co` domains) |
-| Region repo social cards | `0` | `6` |
+| Region repo social cards | `3` | `6` |
 | 3D `.glb` crests · Rive `.riv` replay scenes | `0 · 0` | `7 · 11` |
 | Editable public templates (`#templates`) · Figma DTCG token files | `0 · 0` | `5 · 8` |
 | Immutable release kits attached (`release.yml`) | `0` | `3` (`+ SHA256SUMS`) |
