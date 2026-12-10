@@ -11,7 +11,7 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-09. Full text: [`plan-r
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
   B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["✅ rc.1"])
-  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["rc.2"]) --> W3["W3 consumers<br/>✅ C6, C7 · ⬜ C1 to C5 on rc.2, next"] --> R(["⬜ v5.0.0"])
+  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> W3["W3 consumers<br/>✅ C6, C7 · ⬜ C1 to C5, C8 to C10 on rc.2"] --> R(["⬜ v5.0.0"])
   R --> W4["⬜ W4 · U40 to U42"]
 ```
 
@@ -25,16 +25,15 @@ flowchart LR
 | Comfy Cloud credits | 4,175 after one 13-credit test render | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 1,340 credits · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 9: `alpha.2` to `alpha.7`, `beta.1`, `rc.1` (`ae89516`, 4 assets), `rc.2` | | `git tag -l 'v5.0.0-*'` |
+| Tags published | 9: `alpha.2` to `alpha.7`, `beta.1`, `rc.1` (`ae89516`, 4 assets), `rc.2` (`f30d325`, 4 assets) | | `git tag -l 'v5.0.0-*'` |
 
 ## What is left
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
 | C1 | space-peak, canary, live | Space Peak session | board 5 |
-| C2 to C5 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, each pinned to `rc.2` | Nothing: next up | board 5; `progress.md` Resume here |
+| C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.2` | Nothing: next up | board 5; `progress.md` Resume here |
 | U40 · U41 · U42 | Quality feature tabs · Claude, Figma, Canva templates · final scan | `v5.0.0` | #92 · #91, #151 · #149 |
-| Follow-up | `dist/channels/luma-sharing-1200x630.png` ready for Luma upload | Upload in Luma Settings > Display > Sharing | #226 |
 | Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Paul's call; $0 lane only | #248 |
 
 Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: plan section 12.
@@ -45,7 +44,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 |---|---|---|---|
 | A1 to A2 | `alpha.2` to `alpha.7` | Verify, contrast, rasters, rendered audit; builder and franchise gate | ✅ `984718f` to `0d7a0af` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
-| RC | `rc.1`, `rc.2` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: clips (#218); posters 18 of 18 and GLBs 7 of 7 (#225, `units/RC1.md`); `ae89516`, published with 4 assets (decision 122). rc.2: audit sweep plus the 6-region lock with live `.co` domains (#249, decision 125), signed tag on its release PR |
+| RC | `rc.1`, `rc.2` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: `ae89516`, 4 assets ([run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730)). rc.2: `f30d325`, signed tag `7ba9319` (`true valid`), 4 verified assets ([run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716)); audit sweep + 6-region lock (#249, decision 125) |
 | R | `v5.0.0` | Every consumer green on `rc.2`; changelog lists "Consumers must" | ⬜ |
 | Done | | Plan section 15 | ⬜ |
 
@@ -72,18 +71,18 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 
 Six regions, each "Industry" + "Type of Geography" (decision 105). One Prism hue per region map (decision 106).
 
-| | 🐉 Photon Mountain | 🐦‍🔥 Fusion Canyon | 🦅 Space Peak | 🦕 Outdoor Mesa | 🪽 Aerospace Ridge | 🦄 Bioscience Basin |
+| | 🐉 Photon Mountain | 🐦‍🔥 Fusion Canyon | 🦅 Space Peak | 🦕 Therma Mesa | 🪽 Aero Plateau | 🦄 Genome Basin |
 |---|---|---|---|---|---|---|
-| Towns | Boulder, Golden, Arvada, Denver | Fort Collins | Colorado Springs, Manitou Springs | Grand Junction, Fruita, Palisade | Centennial, Littleton, Lone Tree | Aurora |
-| Geography | Flatirons | Poudre Canyon | Pikes Peak | Grand Mesa | Dakota Hogback | Denver Basin |
-| Crest | White dragon | Phoenix | Griffin | Sky Brachiosaur | Pegasus | Dawn unicorn |
+| Towns | Boulder, Golden, Arvada, Denver | Fort Collins, Loveland, Windsor | Colorado Springs, Manitou Springs | Durango, Pagosa Springs | Centennial, Watkins, Littleton, Lone Tree | Aurora |
+| Geography | Flatirons | Poudre Canyon | Pikes Peak | Florida Mesa and the San Juan Basin | Colorado High Plains plateau | Denver Basin |
+| Crest | White dragon | Phoenix | Griffin | Sky brachiosaur | Pegasus | Dawn unicorn |
 | People | Angels | Gnomes and halflings | Dwarves | Gentle giants | Valkyries | Elf healers |
-| Craft | Light | Fire and energy | Flight and stars | Trails and the open land | Wings and launch | Healing and growth |
+| Craft | Light | Fire and energy | Flight and stars | Geothermal energy, solar, space and AI | Wings and launch | Genomics, healing and growth |
 | Hue | Aspen Gold | Alpenglow | Bluebird, Columbine | Meadow | Red Rocks | Hanging Lake |
 | Fill · ink | `#FFD100` · `#786101` | `#FF9B5A` · `#9A4901` | `#71BFFF` · `#6D47B8` | `#75E07C` · `#03791F` | `#FD7276` · State Red `@Red` | `#14DFE0` · `#067272` |
-| Site | photonmountain.co | fusioncanyon.co | spacepeak.co | none yet | none yet | none yet |
+| Site | photonmountain.co | fusioncanyon.co | spacepeak.co | thermamesa.co | aeroplateau.co | genomebasin.co |
 
-Fusion Canyon's ink moves from Red Rocks to Alpenglow in U33, so Aerospace Ridge alone is red (decision 106).
+Fusion Canyon's ink moves from Red Rocks to Alpenglow in U33, so Aero Plateau alone is red (decisions 106, 125).
 
 ## Done means: the asset matrix
 
@@ -93,6 +92,5 @@ Fusion Canyon's ink moves from Red Rocks to Alpenglow in U33, so Aerospace Ridge
 
 | Item | Status |
 |---|---|
-| Luma social preview image | #226: needs his yes on the image |
 | Meshy's training opt-out | Sent 2026-12-07 at Paul's "Yes, send it"; Meshy's confirmation pending (decision 118) |
 | The core line beside decision 46, "Southern Colorado" on spacepeak.co, Colorado Compute's kit, Git Crafter gaps | Defaults in plan section 14; outside this finish |
