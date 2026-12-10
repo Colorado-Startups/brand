@@ -60,8 +60,8 @@ import qr  # noqa: E402
 
 NAVY_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)))
 
-REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak", "outdoor-mesa", "aerospace-ridge",
-           "bioscience-basin")  # decision 105: statewide and the six regions
+REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak", "therma-mesa", "aero-plateau",
+           "genome-basin")  # decisions 105 and 125: statewide and the six locked regions
 SPECTRUM = ("red-rocks", "alpenglow", "aspen-gold", "meadow", "hanging-lake", "bluebird", "columbine")
 DRIFT_LEVELS, DRIFT_SHARE = 8, 0.001  # --check: a cross-platform rasterizer may move a few pixels a few levels
 
@@ -794,28 +794,30 @@ def qr_image(b, text, module=20, fit_px=None):
 
 
 def qr_style(c):
-    """The QR style sheet: one code per site, each on a white tile with its region's keyline, and the rules."""
+    """The QR style sheet: all 7 sites on a white tile with each region's keyline, in two centered rows."""
     b, kit = c.b, c.b.kit["qr"]
-    c.text((100, 70), "QR codes", "aileron", 64)
-    y = 160
+    c.text((100, 48), "QR codes", "aileron", 54)
+    y = 118
     for rule in kit["rules"]:
-        c.text((100, y), rule, "atkinson", 30)
-        y += 46
-    x = 100
-    for rid in b.sites:
-        reg = b.regions[rid]
-        code = qr_image(b, "https://" + reg.site, fit_px=300)
-        tile = (x, 470, x + 330, 800)
-        c.shadow(tile, 20)
-        if reg.statewide:
-            c.fill(tile, b.navy, 20)  # a navy keyline: navy fills controls and keylines only
-        else:
-            c.fill(tile, reg.fill, 20)
-        c.fill((tile[0] + 8, tile[1] + 8, tile[2] - 8, tile[3] - 8), b.white, 14)
-        c.img.paste(code, (x + 165 - code.width // 2, 635 - code.height // 2))
-        c.text((x + 165, 850), reg.site, "atkinson-bold", 30, anchor="ma")
-        c.text((x + 165, 895), reg.name if not reg.statewide else "Statewide", "atkinson", 26, b.text_dim, anchor="ma")
-        x += 370
+        c.text((100, y), rule, "atkinson", 26)
+        y += 36
+    rows = (b.sites[:4], b.sites[4:])
+    for row_i, row in enumerate(rows):
+        for i, rid in enumerate(row):
+            x = (220 if row_i == 0 else 395) + i * 350
+            ty = 290 if row_i == 0 else 620
+            reg = b.regions[rid]
+            code = qr_image(b, "https://" + reg.site, fit_px=186)
+            tile = (x, ty, x + 210, ty + 210)
+            c.shadow(tile, 20)
+            if reg.statewide:
+                c.fill(tile, b.navy, 20)  # a navy keyline: navy fills controls and keylines only
+            else:
+                c.fill(tile, reg.fill, 20)
+            c.fill((tile[0] + 8, tile[1] + 8, tile[2] - 8, tile[3] - 8), b.white, 14)
+            c.img.paste(code, (x + 105 - code.width // 2, ty + 105 - code.height // 2))
+            c.text((x + 105, ty + 224), reg.site, "atkinson-bold", 24, anchor="ma")
+            c.text((x + 105, ty + 254), reg.name if not reg.statewide else "Statewide", "atkinson", 20, b.text_dim, anchor="ma")
 
 
 # Template id: (size, print ppi or None, layout, the regions it comes in). The statewide title and closing slides are

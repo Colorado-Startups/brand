@@ -31,25 +31,25 @@
    "meaning": "Space Peak"
   },
   {
-   "id": "outdoor-mesa",
-   "slack": ":outdoor-mesa:",
-   "file": "emoji/outdoor-mesa.png",
+   "id": "therma-mesa",
+   "slack": ":therma-mesa:",
+   "file": "emoji/therma-mesa.png",
    "stand_in": "🦕",
-   "meaning": "Outdoor Mesa"
+   "meaning": "Therma Mesa"
   },
   {
-   "id": "aerospace-ridge",
-   "slack": ":aerospace-ridge:",
-   "file": "emoji/aerospace-ridge.png",
+   "id": "aero-plateau",
+   "slack": ":aero-plateau:",
+   "file": "emoji/aero-plateau.png",
    "stand_in": "🪽",
-   "meaning": "Aerospace Ridge"
+   "meaning": "Aero Plateau"
   },
   {
-   "id": "bioscience-basin",
-   "slack": ":bioscience-basin:",
-   "file": "emoji/bioscience-basin.png",
+   "id": "genome-basin",
+   "slack": ":genome-basin:",
+   "file": "emoji/genome-basin.png",
    "stand_in": "🦄",
-   "meaning": "Bioscience Basin"
+   "meaning": "Genome Basin"
   }
  ],
  "use": [

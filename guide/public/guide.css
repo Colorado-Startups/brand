@@ -148,6 +148,10 @@ details { margin: .8rem 0; } summary { cursor: pointer; color: var(--link); }
 .lockup-line { font: clamp(1.1rem, 3.2vw, 1.5rem) var(--name); overflow-wrap: anywhere; }
 .lockup .place { font-weight: 300; white-space: nowrap; }
 .endorse b { font: 700 2.2rem/1.1 system-ui, sans-serif; } .endorse small { font: .72rem system-ui, sans-serif; color: #4a5785; }
+.lockup-sheet { margin-top: 1.25rem; }
+.lockup-sheet figure { margin: 0; }
+.lockup-sheet img { display: block; width: 100%; height: auto; border-radius: .6rem; border: 1px solid var(--line); }
+.lockup-sheet figcaption { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; font-size: .88rem; }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; }
 .licences, .files { border-collapse: collapse; width: 100%; margin-top: 1.2rem; font-size: .92rem; }

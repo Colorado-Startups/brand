@@ -48,7 +48,7 @@
 
   <section id="why">
     <h2>Why we exist</h2>
-    <p class="cap">Base to peak: belief, direction, work, values, place, promise. Pick a layer.</p>
+    <p class="cap">Belief to promise. Pick a layer.</p>
     <div class="split"><svg id="pyramid" viewBox="0 0 600 380" role="group" aria-label="Purpose to promise"></svg><div id="why-detail" class="panel" aria-live="polite"></div></div>
     <a class="src" data-src="data/strategy.yaml">Source</a>
   </section>
@@ -69,7 +69,7 @@
 
   <section id="name">
     <h2>The name</h2>
-    <p id="name-cap" class="cap">Flat navy mark and Aileron wordmark on light grounds for banners and docs; winged crest for avatars. No tagline.</p>
+    <p id="name-cap" class="cap">Light-ground marks: navy icon, Aileron wordmark and winged crest. No tagline.</p>
     <div id="name-tiers" class="chips" role="group" aria-label="Logo tier" hidden></div>
     <div id="name-grounds" class="chips" role="group" aria-label="Background"></div>
     <div id="specimen" class="specimen"><span class="rule" aria-hidden="true"></span><span>Colorado Startups</span></div>
@@ -86,20 +86,20 @@
       <div id="crest-grounds" class="chips" role="group" aria-label="Background"></div></div>
     <div id="crest-row" class="crest-row"></div>
     <p id="crest-detail" class="cap" aria-live="polite"></p>
-    <h3>In work</h3>
+    <h3>Seals, icons, motion and 3D</h3>
     <div id="crest-slots" class="slots"></div>
     <a class="src" data-src="data/world.yaml">Source</a>
   </section>
 
   <section id="color">
     <h2>Color</h2>
-    <p class="cap">Light grounds only, navy #001970 floor, and the State of Colorado palette. Pick a swatch to copy its hex.</p>
+    <p class="cap">State palette on light grounds, navy #001970 floor. Pick a swatch to copy its hex.</p>
     <div class="row"><label for="vision">Color vision</label>
       <select id="vision"><option value="">Typical</option><option value="protan">Protanopia</option><option value="deutan">Deuteranopia</option><option value="tritan">Tritanopia</option></select></div>
     <div id="swatches" class="swatches"></div>
     <p id="swatch-detail" class="cap" aria-live="polite"></p>
     <h3>Contrast</h3>
-    <p class="cap">Text by row, ground by column. Dashed: large text only. Struck: fails AA. Pick a cell.</p>
+    <p class="cap">Rows: text. Columns: grounds. Dashed: large text. Struck: fails AA.</p>
     <div class="scroll"><table id="contrast" class="matrix"></table></div>
     <div id="contrast-preview" class="preview" aria-live="polite"></div>
     <ul id="color-never" class="list never"></ul>
@@ -116,7 +116,7 @@
 
   <section id="voice">
     <h2>Voice</h2>
-    <p class="cap">Four traits that never change. Pick one to see it at work.</p>
+    <p class="cap">Four fixed traits. Pick one.</p>
     <div id="traits" class="chips" role="group" aria-label="Traits"></div>
     <table id="pairs" class="pairs"><thead><tr><th>Do</th><th>Don't</th></tr></thead><tbody></tbody></table>
     <button id="pairs-more" class="chip" type="button" aria-expanded="false" aria-controls="pairs" hidden></button>
@@ -148,7 +148,7 @@
 
   <section id="places">
     <h2>Cities</h2>
-    <p class="cap">Five cities: a sunlit Solarpunk painting and a real photo of each. Creatures live in region art only.</p>
+    <p class="cap">Five cities: Solarpunk painting plus real photo. Creatures stay in region art.</p>
     <div id="place-picks" class="chips" role="group" aria-label="Cities"></div>
     <div id="city" class="city"></div>
     <a class="src" data-src="data/world.yaml">Source</a> <a class="src" data-src="dist/photos/credits.json">Photo credits</a>
@@ -165,7 +165,7 @@
 
   <section id="world">
     <h2>The world</h2>
-    <p class="cap">Colorado first, technology second, with real-world strategy-game mechanics on top. Bright, sunlit, AI-made with open weights.</p>
+    <p class="cap">Colorado first, technology second, strategy-game mechanics on top. Bright, sunlit, AI-made with open weights.</p>
     <h3>Two registers</h3>
     <div id="registers" class="chips" role="group" aria-label="Register"></div>
     <div id="register-demo" class="register" aria-live="polite"></div>
@@ -174,7 +174,7 @@
 
   <section id="characters">
     <h2>Characters</h2>
-    <p class="cap">Each project has a character. The keepers are AI agents and always say so.</p>
+    <p class="cap">Project characters. Keepers are AI agents and always say so.</p>
     <div id="cards" class="cards"></div>
     <div id="keepers" class="chips" role="group" aria-label="Keepers"></div>
     <p id="keeper-detail" class="panel" aria-live="polite"></p>
@@ -183,12 +183,13 @@
 
   <section id="family">
     <h2>Brand family</h2>
-    <p class="cap">One master brand. Pick a branch, or open one.</p>
+    <p class="cap">One master brand. Pick or open a branch.</p>
     <div class="split"><ul id="tree" class="tree"></ul><div><p id="family-detail" class="panel" aria-live="polite"></p>
       <div class="lockups">
         <figure><figcaption class="cap">Region lockup</figcaption><div id="lockup-region" class="lockup"></div></figure>
         <figure><figcaption class="cap">Endorsement</figcaption><div id="lockup-endorse" class="lockup endorse"></div></figure>
-      </div></div></div>
+      </div>
+      <div id="lockup-sheet" class="lockup-sheet"></div></div></div>
     <a class="src" data-src="data/architecture.yaml">Source</a>
   </section>
 
@@ -213,11 +214,12 @@
     <div id="use-ask-panel" role="tabpanel" aria-labelledby="tab-ask" hidden><ul id="use-ask" class="list ask"></ul><p class="cap">Never enforced. Questions go to <a id="contact" href="https://coloradostartups.org/contact/">coloradostartups.org/contact</a>.</p></div>
     <div id="use-licences-panel" role="tabpanel" aria-labelledby="tab-licences" hidden>
       <table class="licences">
-        <tr><th>Writing and data</th><td>CC0 1.0</td></tr>
+        <tr><th>Writing, data and marks</th><td>CC0 1.0 (decisions 65 and 124)</td></tr>
         <tr><th>Code, this guide</th><td>CC0 1.0 or 0BSD</td></tr>
         <tr><th>AI-made images</th><td>No copyright claimed. Keep the metadata; never train a model on them.</td></tr>
         <tr><th>Name, marks, characters</th><td>Nothing reserved</td></tr>
-        <tr><th>The 2014 shield, and the logo and crest files drawn from it</th><td>Earlier terms, until its maker is confirmed</td></tr>
+        <tr><th>Rive web runtime</th><td>MIT</td></tr>
+        <tr><th>Photos and source art</th><td>CC0, public domain or CC BY; credit per file</td></tr>
       </table>
     </div>
     <a class="src" data-src="TRADEMARKS.md">Source</a> <a class="src" data-src="LICENSING.md">Licences</a>

@@ -89,12 +89,12 @@ const tokens = {
     "on-region-space-peak": "#001970",
     "region-fusion-canyon": "#FF9B5A",
     "on-region-fusion-canyon": "#001970",
-    "region-outdoor-mesa": "#75E07C",
-    "on-region-outdoor-mesa": "#001970",
-    "region-aerospace-ridge": "#FD7276",
-    "on-region-aerospace-ridge": "#001970",
-    "region-bioscience-basin": "#14DFE0",
-    "on-region-bioscience-basin": "#001970",
+    "region-therma-mesa": "#75E07C",
+    "on-region-therma-mesa": "#001970",
+    "region-aero-plateau": "#FD7276",
+    "on-region-aero-plateau": "#001970",
+    "region-genome-basin": "#14DFE0",
+    "on-region-genome-basin": "#001970",
     "region-fill": "var(--cs-region-fill)",
     "region-ink": "var(--cs-region-ink)",
     "region-ground": "var(--cs-region-ground)",
@@ -125,19 +125,19 @@ const tokens = {
       "--cs-region-ground": "#F4F1FF",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"outdoor-mesa\"]": {
+    "[data-region=\"therma-mesa\"]": {
       "--cs-region-fill": "#75E07C",
       "--cs-region-ink": "#03791F",
       "--cs-region-ground": "#E8F9E7",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"aerospace-ridge\"]": {
+    "[data-region=\"aero-plateau\"]": {
       "--cs-region-fill": "#FD7276",
       "--cs-region-ink": "#C3002F",
       "--cs-region-ground": "#FEEFEF",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"bioscience-basin\"]": {
+    "[data-region=\"genome-basin\"]": {
       "--cs-region-fill": "#14DFE0",
       "--cs-region-ink": "#067272",
       "--cs-region-ground": "#DDFAFA",

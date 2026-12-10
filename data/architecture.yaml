@@ -30,7 +30,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-12-07: six regions; Outdoor Mesa, Aerospace Ridge and Bioscience Basin added with no site yet (decisions 105, 106 and 109)"
+  updated: "2026-12-09: the six regions locked with live .co sites (decision 125): Genome Basin, Aero Plateau and Therma Mesa, with biosciencebasin.co 301-redirecting to genomebasin.co (decisions 105, 106, 109 and 125)"
   decided_by: Claude, under decision 4 (Claude makes every design call and logs it)
   sources_note: >-
     "Read 2026-11-02" means the session opened the page or file that day. Local files
@@ -252,40 +252,51 @@ nodes:
       Area: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15.
       Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
 
-  # The regions decision 105 added. Each is a region only, with no project hat and no site yet, so no joint line
-  # (decision 76 puts it on region sites). Their towns are corridor towns, with no town band (decision 106).
-  - id: region-outdoor-mesa
-    name: Outdoor Mesa
-    plain_label: the Colorado Startups chapter for Grand Junction and the Grand Valley
+  # The regions decisions 105 and 125 locked. Each is a region only, with no project hat; all three sites are
+  # live, so each carries the joint line (decision 76). Their towns are corridor towns, with no town band (decision 106).
+  - id: region-therma-mesa
+    name: Therma Mesa
+    plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decision 105). See naming.region-names.
-    lockups: [region]
-    towns: [grand-junction, fruita, palisade]
-    logo: the sky brachiosaur crest, shipped in unit U21b (decisions 106 and 107)
-    source: decisions.md, decisions 105, 106 and 109, read 2026-12-07
+    reason: A region only, named for its industry and its landform (decisions 105 and 125). See naming.region-names.
+    lockups: [region, colorado-compute]
+    towns: [durango, pagosa-springs]
+    site: https://thermamesa.co
+    built_by: [colorado-startups, colorado-compute]
+    joint_line: Built jointly by Colorado Startups and Colorado Compute.
+    logo: the sky brachiosaur crest, shipped in unit U21b (decisions 106 and 107), carrying the locked name of decision 125
+    source: decisions.md, decisions 105, 106, 109 and 125, read 2026-12-09
 
-  - id: region-aerospace-ridge
-    name: Aerospace Ridge
-    plain_label: the Colorado Startups chapter for Centennial, Littleton and Lone Tree
+  - id: region-aero-plateau
+    name: Aero Plateau
+    plain_label: the Colorado Startups chapter for DIA and Watkins through Aurora to Centennial
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decision 105). See naming.region-names.
-    lockups: [region]
-    towns: [centennial, littleton, lone-tree]
-    logo: the pegasus crest, shipped in unit U21b (decisions 106 and 107)
-    source: decisions.md, decisions 105, 106 and 109, read 2026-12-07
+    reason: A region only, named for its industry and its landform (decisions 105 and 125). See naming.region-names.
+    lockups: [region, colorado-compute]
+    towns: [centennial, watkins, littleton, lone-tree]
+    site: https://aeroplateau.co
+    built_by: [colorado-startups, colorado-compute]
+    joint_line: Built jointly by Colorado Startups and Colorado Compute.
+    logo: the pegasus crest, shipped in unit U21b (decisions 106 and 107), carrying the locked name of decision 125
+    source: decisions.md, decisions 105, 106, 109 and 125, read 2026-12-09
 
-  - id: region-bioscience-basin
-    name: Bioscience Basin
-    plain_label: the Colorado Startups chapter for Aurora
+  - id: region-genome-basin
+    name: Genome Basin
+    plain_label: the Colorado Startups chapter for the Fitzsimons and CU Anschutz life-sciences corridor
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decision 105). See naming.region-names.
-    lockups: [region]
+    reason: A region only, named for its industry and its landform (decisions 105 and 125). See naming.region-names.
+    lockups: [region, colorado-compute]
     towns: [aurora]
-    logo: the dawn unicorn crest, shipped in unit U21b (decisions 106 and 107)
-    source: decisions.md, decisions 105, 106 and 109, read 2026-12-07
+    site: https://genomebasin.co
+    built_by: [colorado-startups, colorado-compute]
+    joint_line: Built jointly by Colorado Startups and Colorado Compute.
+    logo: the dawn unicorn crest, shipped in unit U21b (decisions 106 and 107), carrying the locked name of decision 125
+    rules:
+      - biosciencebasin.co 301-redirects to genomebasin.co (decision 125).
+    source: decisions.md, decisions 105, 106, 109 and 125, read 2026-12-09
 
   - id: projects
     name: Colorado Startups projects

@@ -617,7 +617,7 @@ def self_test():
         row = next(r for r in d["contrast"] if r["fg"] == fg and r["bg"] == bg)
         row.update(min=1, ratio=round(contrast_ratio(value, "#FFFFFF"), 2))
 
-    def close_marks(d):  # Space Peak's map mark beside its neighbor Aerospace Ridge's, the records true, the minimum lowered
+    def close_marks(d):  # Space Peak's map mark beside its neighbor Aero Plateau's, the records true, the minimum lowered
         region(d, "space-peak")["map-mark"] = "red-rocks.mark"
         sep(d)["minimum"] = 0.01
         steps = spectrum(d, {c["name"]: c["hex"].upper() for c in base[2]["primary"]})
@@ -639,10 +639,10 @@ def self_test():
         ("white text on a region glow", lambda d: region(d, "space-peak").update({"on-region-fill": "light"}), "region_mode.space-peak"),
         ("a region value that is not a step", lambda d: region(d, "fusion-canyon").update({"region-ink": "#C3002F"}), "not a spectrum step"),
         ("map marks under the minimum", lambda d: sep(d).update(minimum=0.2), "is under 0.2"),
-        ("a separation record that drifted", lambda d: sep(d)["pairs"]["aerospace-ridge/space-peak"].update(grayscale=0.2), "recorded"),
-        ("a missing neighbor pair", lambda d: sep(d)["pairs"].pop("photon-mountain/aerospace-ridge"), "each neighbor pair"),
+        ("a separation record that drifted", lambda d: sep(d)["pairs"]["aero-plateau/space-peak"].update(grayscale=0.2), "recorded"),
+        ("a missing neighbor pair", lambda d: sep(d)["pairs"].pop("photon-mountain/aero-plateau"), "each neighbor pair"),
         ("a pair that is not neighbors", lambda d: sep(d)["pairs"].update({"fusion-canyon/space-peak": dict(
-            sep(d)["pairs"]["aerospace-ridge/space-peak"])}), "each neighbor pair"),
+            sep(d)["pairs"]["aero-plateau/space-peak"])}), "each neighbor pair"),
         ("a State web drop with no such step", lambda d: d["state_web_drop"].update({"primary-darkest": "test"}), "state_web_drop"),
         # Issue #100: a minimum lowered in the YAML, or a ground dropped from it, must not weaken a gate.
         ("ink minimum lowered to 1", lambda d: lowered(d, "ink", 1, lambda e: hue(e, "alpenglow").update(ink=step("#D26600"))),
@@ -673,10 +673,10 @@ def self_test():
 
     bad_world = [  # (what, how to break data/world.yaml's neighbors, words the failure must contain)
         ("neighbors that are not symmetric", lambda w: world_region(w, "space-peak")["neighbors"].clear(), "not symmetric"),
-        ("a neighbor that is not a region", lambda w: world_region(w, "outdoor-mesa")["neighbors"].append("grand-junction"),
+        ("a neighbor that is not a region", lambda w: world_region(w, "therma-mesa")["neighbors"].append("durango"),
          "not another region"),
-        ("a new neighbor pair with no record", lambda w: (world_region(w, "outdoor-mesa")["neighbors"].append("fusion-canyon"),
-                                                          world_region(w, "fusion-canyon")["neighbors"].append("outdoor-mesa")),
+        ("a new neighbor pair with no record", lambda w: (world_region(w, "therma-mesa")["neighbors"].append("fusion-canyon"),
+                                                          world_region(w, "fusion-canyon")["neighbors"].append("therma-mesa")),
          "each neighbor pair"),
     ]
     cases = [(0, *c) for c in bad] + [(3, *c) for c in bad_world]  # 0 breaks the tokens, 3 breaks data/world.yaml

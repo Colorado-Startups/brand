@@ -137,8 +137,8 @@
         "halo_width": 2
       }
     },
-    "outdoor-mesa": {
-      "name": "Outdoor Mesa",
+    "therma-mesa": {
+      "name": "Therma Mesa",
       "fill": "#E8F9E7",
       "line": "#269836",
       "line_step": "meadow.mark",
@@ -156,14 +156,14 @@
         "gap": 8
       },
       "label": {
-        "text": "Outdoor Mesa",
+        "text": "Therma Mesa",
         "ink": "#001970",
         "halo": "#FFFFFF",
         "halo_width": 2
       }
     },
-    "aerospace-ridge": {
-      "name": "Aerospace Ridge",
+    "aero-plateau": {
+      "name": "Aero Plateau",
       "fill": "#FEEFEF",
       "line": "#C3002F",
       "line_step": "red-rocks.ink",
@@ -183,14 +183,14 @@
         "gap": 8
       },
       "label": {
-        "text": "Aerospace Ridge",
+        "text": "Aero Plateau",
         "ink": "#001970",
         "halo": "#FFFFFF",
         "halo_width": 2
       }
     },
-    "bioscience-basin": {
-      "name": "Bioscience Basin",
+    "genome-basin": {
+      "name": "Genome Basin",
       "fill": "#DDFAFA",
       "line": "#059394",
       "line_step": "hanging-lake.mark",
@@ -212,7 +212,7 @@
         "gap": 8
       },
       "label": {
-        "text": "Bioscience Basin",
+        "text": "Genome Basin",
         "ink": "#001970",
         "halo": "#FFFFFF",
         "halo_width": 2
@@ -259,7 +259,7 @@
         "on_land": 3.75,
         "casing_on_land": 15.29
       },
-      "outdoor-mesa": {
+      "therma-mesa": {
         "oklch": [
           0.597,
           0.169
@@ -269,7 +269,7 @@
         "on_land": 3.73,
         "casing_on_land": 15.29
       },
-      "aerospace-ridge": {
+      "aero-plateau": {
         "oklch": [
           0.517,
           0.208
@@ -279,7 +279,7 @@
         "on_land": 6.25,
         "casing_on_land": 15.29
       },
-      "bioscience-basin": {
+      "genome-basin": {
         "oklch": [
           0.601,
           0.102
@@ -297,16 +297,16 @@
       ],
       "chroma": 0.1,
       "inside": [
-        "aerospace-ridge",
-        "bioscience-basin",
+        "aero-plateau",
         "fusion-canyon",
-        "outdoor-mesa",
-        "space-peak"
+        "genome-basin",
+        "space-peak",
+        "therma-mesa"
       ]
     },
     "separation": {
       "distance": 0.122,
-      "pair": "aerospace-ridge/space-peak",
+      "pair": "aero-plateau/space-peak",
       "vision": "grayscale"
     }
   },
