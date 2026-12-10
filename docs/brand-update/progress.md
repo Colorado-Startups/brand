@@ -16,7 +16,7 @@ State on 2026-12-09: **`v5.0.0` Gate R ready** (`#259` Decision 128 at `1c5b354`
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V5(["✅ v5.0.0 Release\nSigned Tag & 4 Kits"]) --> W4["⬜ Post-v5.0.0\nC4 (#232) · C5 · U42 (#149) · U40 (#92) · #248 ($0)"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V5(["✅ v5.0.0 Release<br/>Signed Tag & 4 Kits"]) --> W4["⬜ Post-v5.0.0<br/>C4 (#232) · C5 · U42 (#149) · U40 (#92) · #248 ($0)"]
 ```
 
 | Step | Do | Check |
