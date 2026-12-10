@@ -4,10 +4,10 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
-pie showData title 46 units on 2026-12-09
+pie showData title 49 units on 2026-12-09
   "✅ Done" : 38
   "🔄 Doing" : 2
-  "⬜ To do" : 6
+  "⬜ To do" : 9
 ```
 
 ## Resume here: the handoff
@@ -53,9 +53,9 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | Unit | Merged / State | Next |
 |---|---|---|
 | C1 | Space Peak session | space-peak on `v5.0.0-rc.3` |
-| U41 ([#151](https://github.com/Colorado-Startups/brand/issues/151)) | Google Slides + Canva Presentation public; Express awaiting Share | Wire links in Brand Guide PR (`#91` pending close decision) |
+| U41 ([#151](https://github.com/Colorado-Startups/brand/issues/151)) | Google Slides + Canva Presentation public; Express awaiting Share; Figma library (`View` seat) + Claude theme (`#91`) scoped in U41 | Wire links in Brand Guide PR + owner call on `#91`/Figma |
 
-## ⬜ To do: 6
+## ⬜ To do: 9
 
 | Waits for | Units |
 |---|---|

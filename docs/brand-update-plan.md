@@ -19,7 +19,7 @@ flowchart LR
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done · doing · to do | 38 · 2 · 6 | 46 | `progress.md`, 2026-12-09 (`C1`, `U41` doing) |
+| Units done · doing · to do | 38 · 2 · 9 | 49 | `progress.md`, 2026-12-09 (`C1`, `U41` doing; `C8` to `C10` added to `rc.3` W3 backlog) |
 | FIBO calls, December | 71 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | crest loops 8 of 12 (decision 93); place clips 9 of 10 (decision 119) | | `progress.md` Spend |
 | Comfy Cloud credits | 4,175 after one 13-credit test render | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
@@ -33,7 +33,7 @@ flowchart LR
 |---|---|---|---|
 | C1 | space-peak, canary, live | Space Peak session | board 5 |
 | C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.3` | Nothing: next up | board 5; `progress.md` Resume here |
-| U41 | Google Slides, Canva, Adobe Express templates + Brand Guide links PR (`#151` In Progress); legacy Claude Design System `#91` pending close call | Owner Express Share click -> guide links PR | #151, #91, #254 |
+| U41 | Claude (artifact, skill, theme), Figma library, Google Slides, Canva & Adobe Express templates (`#151` In Progress; Figma View seat / Express Share pending) | Owner Express Share click, Figma/Claude calls -> guide links PR | #151, #91, #254 |
 | U40 · U42 | Quality feature tabs · final scan | `v5.0.0` | #92 · #149 |
 | Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Paul's call; $0 lane only | #248 |
 
