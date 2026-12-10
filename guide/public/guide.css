@@ -62,6 +62,7 @@ svg { width: 100%; height: auto; font-family: var(--text); }
 .chips, .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .4rem 0 .8rem; }
 .chip { font: inherit; font-size: .9rem; padding: .4rem .85rem; border-radius: 99rem; border: 1px solid var(--edge); background: var(--panel); color: var(--ink); cursor: pointer; }
 .chip[aria-pressed="true"], .chip[aria-selected="true"] { background: var(--co-blue); color: #fff; border-color: var(--co-blue); }
+a.chip { text-decoration: none; }
 select, input[type="text"], input[type="search"] { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: .5rem; padding: .45rem .6rem; }
 input[type="text"], input[type="search"] { width: 100%; max-width: 32rem; }
 .list { padding-left: 1.2rem; margin: .4rem 0; } .list li { margin: .25rem 0; }

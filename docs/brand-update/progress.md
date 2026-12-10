@@ -12,7 +12,7 @@ pie showData title 49 units on 2026-12-09
 
 ## Resume here: the handoff
 
-State on 2026-12-09: `v5.0.0-rc.3` is out at `e3a4d60` (`2276154` `true valid`, [release run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)), with 4 assets verified and Decision 126 region ranking, Durango voice update, and 3 missing region repo social cards (`#250`, `#252`), building on `v5.0.0-rc.2` (`f30d325`, `7ba9319` `true valid`, [release run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716), Luma `#226`/`#245`/`#251`, audit sweep `#239` to `#244`, 6-region lock `#249`). Also landed: 2026 strategy `state_of` pillar proofs (`#253` at `c4054a3`) and `#151` Slides/Canva/Express template drafts. Next: `C1` to `C5` and `C8` to `C10` on `rc.3`.
+State on 2026-12-09: `v5.0.0-rc.3` is out at `e3a4d60` (`2276154` `true valid`, [release run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)), with 4 assets verified and Decision 126 region ranking, Durango voice update, and 3 missing region repo social cards (`#250`, `#252`), building on `v5.0.0-rc.2` (`f30d325`, `7ba9319` `true valid`, [release run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716), Luma `#226`/`#245`/`#251`, audit sweep `#239` to `#244`, 6-region lock `#249`). Also landed: 2026 strategy `state_of` pillar proofs (`#253` at `c4054a3`), editable Slides/Canva/Express templates wired in `#templates` (`#151`, `#254` fixed & closed, [`units/U41.md`](units/U41.md)), and `.github` `C6` pinned to `rc.3` (`.github#42`). Next: `C1` to `C5` and `C8` to `C10` on `rc.3`.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
@@ -23,8 +23,8 @@ flowchart LR
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | Start C2 to C5 (`photon-mountain`, `fusion-canyon`, `coloradostartups.org`, `coloradostartups-site`) and C8 to C10 (`genome-basin`, `aero-plateau`, `therma-mesa`), each pinned to `rc.3`. Each takes the release by steps 7 and 8 of `governance/releases/02-release-steps.md`, and acts on every "Consumers must" line in `CHANGELOG.md` | board 5; each consumer's CI |
-| 3 | Open follow-ups: [#248](https://github.com/Colorado-Startups/brand/issues/248) (optional Therma Mesa art refresh, `$0` lane only) and [#254](https://github.com/Colorado-Startups/brand/issues/254) (Canva slide 2/4 polish) are not `rc.3` gates. A green PR with no live session is any orchestrator's (the `merging` skill) | `gh issue list --label bug`; `gh pr list --state open` |
+| 2 | Start C2 to C5 (`photon-mountain`, `fusion-canyon`, `coloradostartups.org`, `coloradostartups-site`) and C8 to C10 (`genome-basin`, `aero-plateau`, `therma-mesa`), each pinned to `rc.3` (`.github` `C6` is already on `rc.3` via `.github#42`; `Lane 3` currently owns `website` + 6 place repos). Each takes the release by steps 7 and 8 of `governance/releases/02-release-steps.md`, and acts on every "Consumers must" line in `CHANGELOG.md` | board 5; each consumer's CI |
+| 3 | Open follow-ups: [#248](https://github.com/Colorado-Startups/brand/issues/248) (optional Therma Mesa art refresh, `$0` lane only) and [#91](https://github.com/Colorado-Startups/brand/issues/91) (owner call) are not `rc.3` gates. A green PR with no live session is any orchestrator's (the `merging` skill) | `gh issue list --label bug`; `gh pr list --state open` |
 | 4 | Gate R: every consumer green on `rc.3`. Then the `v5.0.0` PR, its changelog listing every "Consumers must" line, and the signed tag on its merge, as for `rc.3` | `gh release view v5.0.0 --json assets`: 4 assets |
 | 5 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
 
@@ -52,8 +52,8 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 
 | Unit | Merged / State | Next |
 |---|---|---|
-| C1 | Space Peak session | space-peak on `v5.0.0-rc.3` |
-| U41 ([#151](https://github.com/Colorado-Startups/brand/issues/151)) | Google Slides + Canva Presentation public; Express awaiting Share; Figma library (`View` seat) + Claude theme (`#91`) scoped in U41 | Wire links in Brand Guide PR + owner call on `#91`/Figma |
+| C1 | Space Peak session (`Lane 3`) | space-peak on `v5.0.0-rc.3` |
+| U41 ([`units/U41.md`](units/U41.md)) | Google Slides, 3 Canva designs (`#254` fixed), Adobe Express public & wired in `#templates` (`#151` Done) | Owner calls on `#91` (`claude.ai` artifact) & Figma library (`View` seat) |
 
 ## ⬜ To do: 9
 
