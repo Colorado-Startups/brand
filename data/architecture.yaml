@@ -202,7 +202,7 @@ nodes:
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
     logo: the white dragon crest; it replaces the Summit Sun, now retired (decision 72)
     source: >-
-      Area: website data/regions/photon-mountain.yaml (origin/main c6f10bc), read 2026-11-02.
+      Area: website data/regions/photon-mountain.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09).
       Joint line, logo and label: decisions.md, decisions 72, 76 and 84; plan sections 5 and 7, read 2026-11-28
 
   - id: region-space-peak
@@ -222,8 +222,7 @@ nodes:
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
     logo: the griffin crest; it replaces the eagle crest (decision 72)
     source: >-
-      Area: website data/regions/space-peak.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187),
-      read 2026-11-15. Region and supporters: Paul on 2026-11-16, "Space Peak is a region, and
+      Area: website data/regions/space-peak.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09). Region and supporters: Paul on 2026-11-16, "Space Peak is a region, and
       it's supported by Colorado Startups and Colorado Compute", quoted in
       Colorado-Startups/space-peak#156. Site and support line: Colorado-Startups/space-peak
       site/src/components/Support.astro and brand.lock.json (main b58c17a), read 2026-11-27.
@@ -249,7 +248,7 @@ nodes:
       - Named for the canyon. Its place art is Poudre Canyon at Fort Collins, with the town built into the canyon floor (decisions 44 and 45).
       - Fort Collins leads every surface. Loveland and Windsor get no art, crest or lore while on hold (decision 84).
     source: >-
-      Area: website data/regions/fusion-canyon.yaml (main 37232431f9bab6a2a3cb2e09701642f40b446187), read 2026-11-15.
+      Area: website data/regions/fusion-canyon.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09).
       Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
 
   # The regions decisions 105 and 125 locked. Each is a region only, with no project hat; all three sites are
@@ -266,7 +265,7 @@ nodes:
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
     logo: the sky brachiosaur crest, shipped in unit U21b (decisions 106 and 107), carrying the locked name of decision 125
-    source: decisions.md, decisions 105, 106, 109 and 125, read 2026-12-09
+    source: decisions.md, decisions 105, 106, 109, 125 and 127; Colorado-Startups/website#217 (032238c185707b151e566e0430f29c73b5cc8f1b), read 2026-12-09
 
   - id: region-aero-plateau
     name: Aero Plateau
@@ -280,7 +279,7 @@ nodes:
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
     logo: the pegasus crest, shipped in unit U21b (decisions 106 and 107), carrying the locked name of decision 125
-    source: decisions.md, decisions 105, 106, 109 and 125, read 2026-12-09
+    source: decisions.md, decisions 105, 106, 109, 125 and 127; Colorado-Startups/website#217 (032238c185707b151e566e0430f29c73b5cc8f1b), read 2026-12-09
 
   - id: region-genome-basin
     name: Genome Basin
@@ -296,7 +295,7 @@ nodes:
     logo: the dawn unicorn crest, shipped in unit U21b (decisions 106 and 107), carrying the locked name of decision 125
     rules:
       - biosciencebasin.co 301-redirects to genomebasin.co (decision 125).
-    source: decisions.md, decisions 105, 106, 109 and 125, read 2026-12-09
+    source: decisions.md, decisions 105, 106, 109, 125 and 127; Colorado-Startups/website#217 (032238c185707b151e566e0430f29c73b5cc8f1b), read 2026-12-09
 
   - id: projects
     name: Colorado Startups projects
