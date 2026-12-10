@@ -205,7 +205,7 @@ regions:
       slice: [light, aspen-gold]
       slice_label: White and Aspen Gold
       craft: light
-      area_source: website data/regions/photon-mountain.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee) and decisions.md, decisions 127 and 128 (2026-12-09)
+      area_source: website data/regions/photon-mountain.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee), Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09), and decisions.md, decisions 127, 128 and 129 (2026-12-09)
       industries:
         - name: quantum technology
           fact: >-
@@ -277,7 +277,7 @@ regions:
       slice: [alpenglow]
       slice_label: Alpenglow
       craft: fire and energy
-      area_source: website data/regions/fusion-canyon.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee) and decisions.md, decisions 127 and 128 (2026-12-09)
+      area_source: website data/regions/fusion-canyon.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee), Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09), and decisions.md, decisions 127, 128 and 129 (2026-12-09)
       note: Named for Poudre Canyon, which its place art paints (decision 44); Fort Collins sits where the river leaves the foothills.
       industries:
         - name: laser fusion research
@@ -346,7 +346,7 @@ regions:
       slice: [bluebird, columbine]
       slice_label: Bluebird and Columbine
       craft: flight and stars
-      area_source: website data/regions/space-peak.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee) and decisions.md, decisions 127 and 128 (2026-12-09)
+      area_source: website data/regions/space-peak.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee), Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09), and decisions.md, decisions 127, 128 and 129 (2026-12-09)
       industries:
         - name: military space operations
           fact: >-
@@ -411,7 +411,7 @@ regions:
       slice: [meadow]
       slice_label: Meadow
       craft: geothermal energy, solar, space and AI
-      area_source: decisions.md, decisions 125, 127 and 128; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09)
+      area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
       note: >-
         Sacred subjects stay out: no Ute story in any crest, painting or copy (decision 106;
         real_places). The v5 region painting keeps the Colorado National Monument art as a
@@ -464,7 +464,7 @@ regions:
       slice: [red-rocks]
       slice_label: Red Rocks
       craft: wings and launch
-      area_source: decisions.md, decisions 125, 127 and 128; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09)
+      area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
       industries:
         - name: supersonic and electric aviation
           fact: >-
@@ -524,7 +524,7 @@ regions:
       slice: [hanging-lake]
       slice_label: Hanging Lake
       craft: genomics, healing and growth
-      area_source: decisions.md, decisions 125, 127 and 128; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09)
+      area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
       industries:
         - name: academic medicine
           fact: >-
