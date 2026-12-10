@@ -5,32 +5,31 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
 pie showData title 49 units on 2026-12-09
-  "✅ Done" : 39
-  "🔄 Doing" : 1
-  "⬜ To do" : 9
+  "✅ Done" : 45
+  "⬜ To do" : 4
 ```
 
 ## Resume here: the handoff
 
-State on 2026-12-09: `v5.0.0-rc.3` is out at `e3a4d60` (`2276154` `true valid`, [release run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)), with 4 assets verified and Decision 126 region ranking, Durango voice update, and 3 missing region repo social cards (`#250`, `#252`), building on `v5.0.0-rc.2` (`f30d325`, `7ba9319` `true valid`, [release run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716), Luma `#226`/`#245`/`#251`, audit sweep `#239` to `#244`, 6-region lock `#249`). Also landed: 2026 strategy `state_of` pillar proofs (`#253` at `c4054a3`), editable Slides/Canva/Express templates wired in `#templates` (`#256` at `874c91b`, closing `#151`; `#254` & `#91` closed, Figma confirmed `$0` Starter, [`units/U41.md`](units/U41.md)), Decision 127 under-100 sq mi regions (`#257` at `8a6ec81`), and `.github` `C6` pinned to `rc.3` (`.github#42` at `a967a6f`). Next: `C1` to `C5` and `C8` to `C10` green on `rc.3` (6 place PRs open under `Lane 3`).
+State on 2026-12-09: **`v5.0.0` Gate R ready** (`#259` Decision 128 at `1c5b354` and `#260` Decision 129 at `54ed853`, synced to live `website#224` `15d8dd9`). All 6 place repos (`space-peak#302`/`#303`, `photon-mountain#140`/`#143`, `fusion-canyon#43`/`#44`, `genome-basin#10`/`#11`, `aero-plateau#10`/`#11`, `therma-mesa#10`/`#11`), `.github` `C6` (`.github#42`/`#44`), and `startup-credits` `C7` (`#18`) are live alongside `U41` (`#256` `874c91b`, 5 templates live in `#templates`). Post-`v5.0.0` follow-ups: pin `v5.0.0` in `C4` (`coloradostartups.org`, plus `#232` clips) and `C5` (`coloradostartups-site`), run final scan `U42` (`#149`), build quality tabs `U40` (`#92`), and optional `$0` art refresh `#248`.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  A(["✅ rc.1<br/>4 assets"]) --> S["✅ audit sweep<br/>#239 to #244, #226, #249"] --> R2(["✅ rc.2<br/>f30d325 · 4 assets"]) --> R3(["✅ rc.3 + #257<br/>e3a4d60 · 8a6ec81"]) --> B["C1..C5, C8..C10<br/>pin rc.3"] --> C["every consumer<br/>green on rc.3"] --> D(["v5.0.0"]) --> E["U40 · U42 (#92 · #149)<br/>#248 deferred $0"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V5(["✅ v5.0.0 Release\nSigned Tag & 4 Kits"]) --> W4["⬜ Post-v5.0.0\nC4 (#232) · C5 · U42 (#149) · U40 (#92) · #248 ($0)"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | Start C2 to C5 (`photon-mountain`, `fusion-canyon`, `coloradostartups.org`, `coloradostartups-site`) and C8 to C10 (`genome-basin`, `aero-plateau`, `therma-mesa`), each pinned to `rc.3` (`.github` `C6` is already on `rc.3` via `.github#42` `a967a6f`; `Lane 3` opened all 6 place PRs). Each takes the release by steps 7 and 8 of `governance/releases/02-release-steps.md`, and acts on every "Consumers must" line in `CHANGELOG.md` | board 5; each consumer's CI |
-| 3 | Deferred / post-`v5.0.0` follow-up: [#248](https://github.com/Colorado-Startups/brand/issues/248) (optional Therma Mesa art refresh, deferred post-`v5.0.0` on `$0` lane per Paul `2026-12-09`) and `#91` (closed per decision 123) are not `rc.3`/`v5.0.0` gates (`#257` Decision 127 already merged at `8a6ec81`) | `gh issue list --label bug`; `gh pr list --state open` |
-| 4 | Gate R: every consumer green on `rc.3`. Then the `v5.0.0` PR, its changelog listing every "Consumers must" line, and the signed tag on its merge, as for `rc.3` | `gh release view v5.0.0 --json assets`: 4 assets |
+| 2 | Pin `v5.0.0` in remaining consumers `C4` (`coloradostartups.org`, plus `#232` region clips) and `C5` (`coloradostartups-site`) by steps 7 and 8 of `governance/releases/02-release-steps.md` and `CHANGELOG.md` `Consumers must` | board 5; each consumer's CI |
+| 3 | Run post-`v5.0.0` Wave-4 items: `U42` final rendered & asset scan ([#149](https://github.com/Colorado-Startups/brand/issues/149)), `U40` per-feature quality tabs ([#92](https://github.com/Colorado-Startups/brand/issues/92)), and optional deferred `#248` (`$0` render lane only) | `gh issue list`; `gh pr list --state open` |
+| 4 | Confirm signed release `v5.0.0` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.0.0 --json assets`: 4 assets |
 | 5 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
 
 Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
-## ✅ Done: 39
+## ✅ Done: 45
 
 | Unit, PR, sha | | |
 |---|---|---|
@@ -41,25 +40,26 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | U14 [#95](https://github.com/Colorado-Startups/brand/pull/95) `01d6ff2` | U15a [#59](https://github.com/Colorado-Startups/brand/pull/59) `c4d60ae` | U15b [#66](https://github.com/Colorado-Startups/brand/pull/66) `a08b487` |
 | U15c [#61](https://github.com/Colorado-Startups/brand/pull/61) `6ddc05a` | U16 [#97](https://github.com/Colorado-Startups/brand/pull/97) `d62cf44` | U17 [#94](https://github.com/Colorado-Startups/brand/pull/94) `cb21f2d` |
 | U20 [#106](https://github.com/Colorado-Startups/brand/pull/106) `ca4d577` | U28 [#104](https://github.com/Colorado-Startups/brand/pull/104) `c9d4990` | C7 startup-credits [#18](https://github.com/Colorado-Startups/startup-credits/pull/18) `314c8ee` |
-| U12b [#152](https://github.com/Colorado-Startups/brand/pull/152) `493bc28`: [`units/U12b.md`](units/U12b.md) | U26 [#110](https://github.com/Colorado-Startups/brand/pull/110) `984718f`, [#111](https://github.com/Colorado-Startups/brand/pull/111) `3bb9717`, [#113](https://github.com/Colorado-Startups/brand/pull/113) `0393d52`, [#115](https://github.com/Colorado-Startups/brand/pull/115) `f3d897b`, [#159](https://github.com/Colorado-Startups/brand/pull/159) `151bf5e`: [`units/U26.md`](units/U26.md) | C6 .github [#22](https://github.com/Colorado-Startups/.github/pull/22) `91e7a7b`, [#42](https://github.com/Colorado-Startups/.github/pull/42) `a967a6f` (`rc.3`) |
+| U12b [#152](https://github.com/Colorado-Startups/brand/pull/152) `493bc28`: [`units/U12b.md`](units/U12b.md) | U26 [#110](https://github.com/Colorado-Startups/brand/pull/110) `984718f`, [#111](https://github.com/Colorado-Startups/brand/pull/111) `3bb9717`, [#113](https://github.com/Colorado-Startups/brand/pull/113) `0393d52`, [#115](https://github.com/Colorado-Startups/brand/pull/115) `f3d897b`, [#159](https://github.com/Colorado-Startups/brand/pull/159) `151bf5e`: [`units/U26.md`](units/U26.md) | C6 .github [#22](https://github.com/Colorado-Startups/.github/pull/22) `91e7a7b`, [#42](https://github.com/Colorado-Startups/.github/pull/42) `a967a6f`, [#44](https://github.com/Colorado-Startups/.github/pull/44) `2bb6be2` (`rc.3`) |
 | U21 [#169](https://github.com/Colorado-Startups/brand/pull/169) `e5e0355`: Paul's A, A, A | U21b [#184](https://github.com/Colorado-Startups/brand/pull/184) `d247b3e`: three new crests | U29 [#161](https://github.com/Colorado-Startups/brand/pull/161), [#182](https://github.com/Colorado-Startups/brand/pull/182) `517447a`: 11 photos |
 | U33 [#181](https://github.com/Colorado-Startups/brand/pull/181) `5229386`: six regions in data and tokens | U34 [#180](https://github.com/Colorado-Startups/brand/pull/180) `b21b951`: three Solarpunk cities | U22 [#199](https://github.com/Colorado-Startups/brand/pull/199) `9ede114`: seals, icons, favicons, channel kit, town bands (decision 90) |
 | U23 [#183](https://github.com/Colorado-Startups/brand/pull/183) `5bc98fc`: six region paintings (decision 91) | U24 [#203](https://github.com/Colorado-Startups/brand/pull/203) `298ed2c`: seven 3D crests (decision 92) | U26b [#198](https://github.com/Colorado-Startups/brand/pull/198) `193c8f9`: templates in six regions (decision 112) |
 | U27 [#201](https://github.com/Colorado-Startups/brand/pull/201) `1e3bc9e`: partner and sponsor lockups (decision 97) | U30 [#195](https://github.com/Colorado-Startups/brand/pull/195) `ec8a4b7`: guide sections and slots (decision 115) | U31 [#194](https://github.com/Colorado-Startups/brand/pull/194) `b6f0af7`: three kits on every release (decision 116) |
 | U25 [#204](https://github.com/Colorado-Startups/brand/pull/204) `34fe4e8`, [#205](https://github.com/Colorado-Startups/brand/pull/205) `10d9cdd`, [#212](https://github.com/Colorado-Startups/brand/pull/212) `1585c30`, [#218](https://github.com/Colorado-Startups/brand/pull/218) `b1ccf9e`: crest loops, Rive states, three place clips (decisions 93, 117, 119) | U32 no PR: [`units/U32.md`](units/U32.md); crest and covers on GitHub, Slack and Luma, 2026-12-07 (`#226` Luma preview `#245` / `#251`) | U41 [#256](https://github.com/Colorado-Startups/brand/pull/256) `874c91b`: 5 editable templates live in `#templates` (`#151`, `#254`, `#91` closed; Figma `$0` Starter; [`units/U41.md`](units/U41.md)) |
+| C1 space-peak [#302](https://github.com/Colorado-Startups/space-peak/pull/302), [#303](https://github.com/Colorado-Startups/space-peak/pull/303) `3e64e9c` (`rc.3` + D129) | C2 photon-mountain [#140](https://github.com/Colorado-Startups/photon-mountain/pull/140), [#143](https://github.com/Colorado-Startups/photon-mountain/pull/143) `00598b4` (`rc.3` + D129) | C3 fusion-canyon [#43](https://github.com/Colorado-Startups/fusion-canyon/pull/43), [#44](https://github.com/Colorado-Startups/fusion-canyon/pull/44) `eb088fd` (`rc.3` + D129) |
+| C8 genome-basin [#10](https://github.com/Colorado-Startups/genome-basin/pull/10), [#11](https://github.com/Colorado-Startups/genome-basin/pull/11) `8ed12de` (`rc.3` + D129) | C9 aero-plateau [#10](https://github.com/Colorado-Startups/aero-plateau/pull/10), [#11](https://github.com/Colorado-Startups/aero-plateau/pull/11) `ae27b44` (`rc.3` + D129) | C10 therma-mesa [#10](https://github.com/Colorado-Startups/therma-mesa/pull/10), [#11](https://github.com/Colorado-Startups/therma-mesa/pull/11) `b13321a` (`rc.3` + D129) |
 
-## 🔄 Doing: 1
+## 🔄 Doing: 0
 
-| Unit | Merged / State | Next |
+| Unit | State | Next |
 |---|---|---|
-| C1 | Space Peak session (`Lane 3`, `space-peak#302` open) | `space-peak` on `v5.0.0-rc.3` |
+| None | Gate R complete | Cut signed `v5.0.0` tag on release PR merge commit |
 
-## ⬜ To do: 9
+## ⬜ To do: 4
 
 | Waits for | Units |
 |---|---|
-| Nothing: next up (`rc.3`) | C2, C3, C4, C5, C8, C9, C10 |
-| `v5.0.0` | U40 (`#92`), U42 (`#149`) |
+| `v5.0.0` tag live | C4 (`coloradostartups.org` + `#232`), C5 (`coloradostartups-site`), U40 (`#92`), U42 (`#149`) |
 
 ## Tags
 
@@ -75,7 +75,8 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | `beta.1` | `cd5a0cc` | Gate B1: Paul's picks (decisions 88, 105, 111); symbols pass rasters (decision 90, #208); templates rebuilt (decision 112). No kits: immutable releases refused them (#216) |
 | `rc.1` | `ae89516` | Gate RC: rasters pass; 3D loads; clips pass the frame check (decisions 119 and 121). The first release `release.yml` publishes, with three kits and `SHA256SUMS` (decision 122) |
 | `rc.2` | `f30d325` | Tag object `7ba9319` (`true valid`); [run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716) published 4 assets (`shasum -a 256 -c` OK). Audit sweep (#239 to #244), Luma sharing preview (#245, #226), and 6-region lock with live `.co` domains (#249, decision 125) |
-| `rc.3` | `e3a4d60` | Tag object `2276154` (`true valid`); [run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994) published 4 assets. Decision 126 region activity ranking, Durango voice fix, and 3 missing region repo social cards (#250, #252). Followed by `state_of` 2026 strategy proof refresh (#253 at `c4054a3`) |
+| `rc.3` | `e3a4d60` | Tag object `2276154` (`true valid`); [run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994) published 4 assets. Decision 126 region activity ranking, Durango voice fix, and 3 missing region repo social cards (#250, #252). Followed by `state_of` 2026 strategy proof refresh (#253 at `c4054a3`), editable templates (#256 at `874c91b`), Decision 127 (#257 at `8a6ec81`), handoff sync (#258 at `b328351`), Decision 128 (#259 at `1c5b354`), and Decision 129 (#260 at `54ed853`) |
+| `v5.0.0` | release PR | Gate R: major release entry (`CHANGELOG.md`), signed SSH tag pushed after merge, and 4 immutable kits published via `release.yml` |
 
 ## Decision numbers
 
@@ -89,7 +90,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | 90, 91, 92, 93, 97 · 112 to 117 | U22, U23, U24, U25, U27 · U26b, fix sweep, CI gates, U30, U31, U25 Rive |
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
-| 121 · 122 · 123 · 124 · 125 · 126 · 127 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards) · [#257](https://github.com/Colorado-Startups/brand/pull/257) `8a6ec81` (under-100 sq mi regions & central Aurora); 128 next free |
+| 121 · 122 · 123 · 124 · 125 · 126 · 127 · 128 · 129 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards) · #257 `8a6ec81` (under-100 sq mi regions) · #259 `1c5b354` (major-road loops) · #260 `54ed853` (soft `<= 8` road target); 130 next free |
 
 ## Spend
 
