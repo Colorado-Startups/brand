@@ -1245,3 +1245,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: $0. No render call, no credit; every picture is a rename or a rebuild of derived files.
     - Reverse: revert this decision's PR.
+
+126. **2026-12-09, Paul, under decision 4, overriding decisions 58 and 64 for region figures only. Regions are always ranked `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`).** Paul's directive of 2026-12-09: "Regions are always ranked. We're making everything a game with fun and friendly competition."
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Region figures rank the six regions `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`), in fun and friendly competition | `data/voice.yaml` `glossary.tally`, `site_words.rule`, `site_words.region_figures` and `site_words.leaderboard_note` | Paul's directive overrides the "never ranked" rule for region figures in decisions 58 and 64 | Restore the never-ranked lines |
+    | The first steps checklist and honor cards keep decision 64's no-points, no-levels and no-ranks rules | `data/voice.yaml` `site_words.checklist` and `site_words.honor_card` | Paul directed region ranking, not newcomer progression | Change those rows only by a new decision |
+    | The three missing region repo social cards ship at $0, composed locally from committed `dist/regions/*.jpg` (`genome-basin.jpg`, `aero-plateau.jpg`, `therma-mesa.jpg`) | `dist/social/genome-basin.jpg`, `dist/social/aero-plateau.jpg`, `dist/social/therma-mesa.jpg`, `art/render/fibo_cards.py` | Each of the six regions has its repo social card, while the four `rc.2` Solarpunk cards (`photon-mountain.jpg`, `space-peak.jpg`, `fusion-canyon.jpg`, `startup-credits.jpg`) stay untouched (#239). No new render call or credit is spent | Delete the three new cards |
+
+    - Measured: `art/render/fibo_cards.py repo_cards --cards-only genome-basin,aero-plateau,therma-mesa` composited `genome-basin.jpg` (330 KB), `aero-plateau.jpg` (343 KB) and `therma-mesa.jpg` (336 KB) from `dist/regions/*.jpg` with exact source XMP preserved; `tools/navy_point.py` graded them (18,010; 24,272; 25,848 pixels moved); `tools/check_ink.py --raster --block` passed with 0 findings.
+    - Reverse: revert this decision's PR.

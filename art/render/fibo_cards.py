@@ -1604,14 +1604,21 @@ def hall_export(picks: str = ""):
             print(n, "1344x756")
 
 
-# Cards for the region and project repos (finish plan, package G), from the shipped place paintings committed in
-# dist/places/: the raw renders in out/ are gitignored, so nothing here depends on them.
-REPO_CARDS = {"photon-mountain": ("denver", "Photon Mountain"), "space-peak": ("springs", "Space Peak"),
-              "fusion-canyon": ("fortcollins", "Fusion Canyon"), "startup-credits": ("golden", "Startup Credits")}
+# Cards for the region and project repos (finish plan, package G), from the shipped place and region paintings committed
+# in dist/places/ and dist/regions/: the raw renders in out/ are gitignored, so nothing here depends on them.
+REPO_CARDS = {
+    "photon-mountain": ("places", "denver", "Photon Mountain"),
+    "space-peak": ("places", "springs", "Space Peak"),
+    "fusion-canyon": ("places", "fortcollins", "Fusion Canyon"),
+    "genome-basin": ("regions", "genome-basin", "Genome Basin"),
+    "aero-plateau": ("regions", "aero-plateau", "Aero Plateau"),
+    "therma-mesa": ("regions", "therma-mesa", "Therma Mesa"),
+    "startup-credits": ("places", "golden", "Startup Credits"),
+}
 
 
-def repo_cards():
-    """The four repo cards from the shipped place paintings, keeping each painting's own XMP provenance exactly."""
+def repo_cards(cards_only: str = ""):
+    """The repo cards from the shipped place and region paintings, keeping each painting's own XMP provenance exactly."""
     import re
     import subprocess
     import xml.etree.ElementTree as ET
@@ -1620,10 +1627,12 @@ def repo_cards():
     rdf = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     iptc = "http://iptc.org/std/Iptc4xmpExt/2008-02-29/"
     csart = "https://coloradostartups.org/ns/art/1.0/"
-    def source_provenance(jpg: bytes, place: str) -> dict:
+    def source_provenance(jpg: bytes, folder: str, key: str) -> dict:
         packet = re.search(rb"<x:xmpmeta.*?</x:xmpmeta>", jpg, re.S)
         if not packet:
-            return {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[place].rsplit("-", 1)[1]), "source": photo_source(place)}
+            if folder == "places" and key in PLACE_ART:
+                return {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(PLACE_ART[key].rsplit("-", 1)[1]), "source": photo_source(key)}
+            return {"type": "compositeWithTrainedAlgorithmicMedia", "source": f"shipped art dist/{folder}/{key}.jpg"}
         desc = next(ET.fromstring(packet.group(0)).iter(f"{{{rdf}}}Description"))
         prov = {"type": desc.attrib[f"{{{iptc}}}DigitalSourceType"].rstrip("/").rsplit("/", 1)[-1],
                 "model": desc.attrib[f"{{{iptc}}}AISystemUsed"],
@@ -1632,10 +1641,15 @@ def repo_cards():
         if f"{{{csart}}}Seed" in desc.attrib:
             prov["seed"] = int(desc.attrib[f"{{{csart}}}Seed"])
         return prov
+    names = [c.strip() for c in cards_only.split(",") if c.strip()] if cards_only else list(REPO_CARDS)
+    unknown = [c for c in names if c not in REPO_CARDS]
+    if unknown:
+        raise SystemExit("repo_cards: unknown card(s): " + ", ".join(unknown))
     written = []
-    for repo, (place, title) in REPO_CARDS.items():
-        source = (dist / "places" / f"{place}.jpg").read_bytes()
-        jpg = compose.local(source, title, source_provenance(source, place))
+    for repo in names:
+        folder, key, title = REPO_CARDS[repo]
+        source = (dist / folder / f"{key}.jpg").read_bytes()
+        jpg = compose.local(source, title, source_provenance(source, folder, key))
         out = dist / "social" / f"{repo}.jpg"
         out.write_bytes(jpg)
         written.append(str(out))

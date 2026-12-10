@@ -4,6 +4,30 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.0.0-rc.3] - 2026-12-09
+
+Region figures become a ranked, friendly competition by verifiable activity (decision 126, #250). The three missing region repo social cards ship at $0 from committed region paintings, and the long boilerplate names Durango.
+
+| Measure | `rc.2` | `rc.3` |
+|---|---|---|
+| Files in `dist/` | 375 | 378 |
+| Region repo social cards | 3 | 6 |
+| Ranking rule for region figures | Never ranked | Ranked `#1` to `#6` by verifiable activity |
+| New render calls | 0 | 0 |
+
+### Added
+
+| Where | What |
+|---|---|
+| `dist/social/genome-basin.jpg`, `dist/social/aero-plateau.jpg`, `dist/social/therma-mesa.jpg` | Region repo social cards composed locally from `dist/regions/*.jpg` with source XMP preserved, navy-point graded, raster check clean (#250) |
+
+### Changed
+
+| Where | What |
+|---|---|
+| `data/voice.yaml`, `decisions.md` | Decision 126: regions rank `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`); first steps and honor cards keep their no-points, no-ranks rules; long boilerplate updates `Grand Junction` to `Durango` |
+| `art/render/fibo_cards.py`, `art/render-queue.yaml`, `dist/README.md` | `REPO_CARDS` and `repo_cards()` add `genome-basin`, `aero-plateau` and `therma-mesa` with `--cards-only` filtering so `rc.2` Solarpunk cards stay untouched |
+
 ## [5.0.0-rc.2] - 2026-12-09
 
 Brand assets audit sweep and the `v5.0.0-rc.2` release ($0 spend).

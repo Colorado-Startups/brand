@@ -58,10 +58,13 @@ done:
   - {id: card-claudius, what: "Card for Claudius, a gnome engineer, in the game style", entry: compose_all, output: dist/social/claudius.jpg, decision: 50}
   - {id: card-link, what: "Card for Linken, a gnome hero, in the game style", entry: compose_all, output: dist/social/link.jpg, decision: 50}
   - {id: card-legallas, what: "Card for Legallas, an elf ranger, in the game style", entry: compose_all, output: dist/social/legallas.jpg, decision: 50}
-  # Repo cards: composed from the committed place paintings, with no new render (decision 50).
+  # Repo cards: composed from the committed place paintings (decision 50) and region paintings (decision 126), with no new render.
   - {id: card-photon-mountain, what: "Card for photon-mountain, from the Denver painting", entry: repo_cards, output: dist/social/photon-mountain.jpg, decision: 50}
   - {id: card-space-peak, what: "Card for space-peak, from the Colorado Springs painting", entry: repo_cards, output: dist/social/space-peak.jpg, decision: 50}
   - {id: card-fusion-canyon, what: "Card for fusion-canyon, from the Fort Collins painting", entry: repo_cards, output: dist/social/fusion-canyon.jpg, decision: 50}
+  - {id: card-genome-basin, what: "Card for genome-basin, from the Genome Basin region painting", entry: repo_cards, output: dist/social/genome-basin.jpg, decision: 126}
+  - {id: card-aero-plateau, what: "Card for aero-plateau, from the Aero Plateau region painting", entry: repo_cards, output: dist/social/aero-plateau.jpg, decision: 126}
+  - {id: card-therma-mesa, what: "Card for therma-mesa, from the Therma Mesa region painting", entry: repo_cards, output: dist/social/therma-mesa.jpg, decision: 126}
   - {id: card-startup-credits, what: "Card for startup-credits, from the Golden painting", entry: repo_cards, output: dist/social/startup-credits.jpg, decision: 50}
   # Characters in the game style: Claudius seed 7, Linken seed 13, Legallas seed 13, by majority of three blind votes.
   - {id: characters-game-style, what: "Claudius, Linken and Legallas re-rendered in the game style of the places", entry: character, calls: 6, output: "the three character cards above", decision: 50}

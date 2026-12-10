@@ -39,7 +39,7 @@
 meta:
   version: v3 draft
   owner: S3 Voice and words
-  updated: "2026-11-28: the land of light; social rules, 20 example posts, Prism glossary (decision 85)"
+  updated: "2026-12-09: region figures rank #1 to #6 by verifiable activity; Durango in long boilerplate (decision 126)"
   sources:
     - id: v2-voice
       what: The v2 voice, baseline/v2/voice.md (website 01_doctrine/voice.md at 18b65a6).
@@ -539,7 +539,7 @@ boilerplates:
     - id: long
       target_words: 100
       goal: true
-      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Six regions connect founders from Fort Collins to Colorado Springs and Grand Junction. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
+      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Six regions connect founders from Fort Collins to Colorado Springs and Durango. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
     - id: light
       note: One line to add after any of the three, or to use alone where a page needs the idea in one sentence (decision 77).
       source: [d77, d68]
@@ -859,8 +859,8 @@ glossary:
       means: "The website's page at /agents/, labelled \"AI agents\", for the community's open-source AI agent projects."
       source: b0
     - term: tally
-      means: A figure for one region, such as members or gatherings. Tallies sit side by side and are never ranked; regions are equals.
-      source: [b0, lore]
+      means: A figure for one region, such as members or gatherings. Region tallies rank the six regions `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition.
+      source: [b0, brand-decisions]
     - term: real-places rule
       means: Places that matter to the Ute and other tribes, such as Garden of the Gods, are never fantasy decoration.
       source: [claude-md, lore]
@@ -897,8 +897,9 @@ site_words:
   rule: >-
     The website's engagement features use these words and no others. Decision 22 still
     allows points, levels and ranks elsewhere; the first steps and honor cards use none,
-    because badges and a leaderboard lowered motivation in Hanus and Fox (2015), and
-    regions are equals (decision 58).
+    because badges and a leaderboard lowered motivation in Hanus and Fox (2015). Region
+    figures rank the six regions `#1` to `#6` by verifiable activity in fun, friendly
+    competition (decision 126).
   checklist:
     name: first steps
     plain_label: the newcomer checklist
@@ -917,6 +918,6 @@ site_words:
     never: [the Guild, guild]
   region_figures:
     name: tallies
-    rule: Shown side by side in a fixed order, never sorted by size, never ranked, never a "top region".
-    never: [scoreboard, leaderboard, standings, winner]
-  leaderboard_note: The Leaderboard ranks companies, never people or regions (glossary).
+    rule: Ranked `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition.
+    never: []
+  leaderboard_note: The Leaderboard ranks companies, never people. Region tallies rank regions separately (glossary).
