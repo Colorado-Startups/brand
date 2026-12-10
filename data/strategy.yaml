@@ -184,9 +184,9 @@ state_of:
       proof:
         - text: "Colorado Compute publishes its public AI Power Scorecard and open-weight policy for Colorado."
           source:
-            - { url: "https://coloradoai.us/", read: "2026-12-09" }
+            - { url: "https://coloradocompute.org/ai-for-all/", read: "2026-12-09" }
             - { url: "https://github.com/Colorado-Compute/colorado-compute-policies/blob/main/policies/open_weight_transparency_mandate.md", read: "2026-12-09" }
-        - text: "NSF NCAR in Boulder publishes open-weight AI Earth-system models through its CREDIT platform, and this brand's stills come from open-weight FIBO 2.0."
+        - text: "NSF NCAR in Boulder publishes open-weight AI Earth-system models through its CREDIT platform, and this brand's maintainer stills come from open-weight FIBO 2.0."
           source:
             - { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-12-09" }
             - { path: "art/LICENSES.md", read: "2026-12-09" }
@@ -198,6 +198,7 @@ state_of:
       proof:
         - text: "System76 in Denver builds open-source Linux computers, Pop!_OS, and the Rust-built COSMIC desktop environment."
           source:
+            - { url: "https://system76.com/about", read: "2026-12-09" }
             - { url: "https://github.com/pop-os/cosmic-epoch", read: "2026-12-09" }
             - { url: "https://system76.com/cosmic", read: "2026-12-09" }
         - text: "Colorado Startups ships its brand under CC0 alongside public startup, investor, event and resource catalogs and MCP tools."
@@ -222,7 +223,7 @@ state_of:
       proof:
         - text: "The Colorado Energy Office awarded $12.4 million to seven geothermal projects in April 2026, Renewable Energy Magazine reported."
           source: { url: "https://www.renewableenergymagazine.com/geothermal/polis-administration-awards-12-4-million-to-20260421", read: "2026-12-09" }
-        - text: "Pagosa Springs heats downtown buildings with a municipal geothermal heating district."
+        - text: "Pagosa Springs heats downtown buildings with town geothermal wells and lines."
           source: { url: "https://en.wikipedia.org/wiki/Pagosa_Springs,_Colorado", read: "2026-12-09" }
     - id: fusion
       name: "The state of star energy, like fusion"
