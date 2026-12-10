@@ -726,7 +726,9 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
                 stems.append(f"crest-{raw}-{stem[len(f'crest-{new_id}-'):]}")
                 break
         if spec.get("exact"):
-            found = [p for s in stems if (p := here / "out" / f"{s}.png").exists()][:1]
+            found = [p for s in stems if (p := here / "out" / f"{s}.png").is_file()][:1]
+            if not found:
+                raise SystemExit(f"sheet: missing required render out/{stem}.png for {symbol}")
         else:
             found = list(dict.fromkeys(p for s in stems for p in here.glob(f"out/{s}-*.png")))
         for p in sorted(found, key=lambda p: int(p.stem.rsplit("-", 1)[1])):
