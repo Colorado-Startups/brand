@@ -17,7 +17,7 @@ State on 2026-12-09: `v5.0.0-rc.3` is out at `e3a4d60` (`2276154` `true valid`, 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  A(["✅ rc.1<br/>4 assets"]) --> S["✅ audit sweep<br/>#239 to #244, #226, #249"] --> R2(["✅ rc.2<br/>f30d325 · 4 assets"]) --> R3(["✅ rc.3<br/>e3a4d60 · Dec 126"]) --> B["#257 Geo + C1..C5, C8..C10<br/>pin rc.3"] --> C["every consumer<br/>green on rc.3"] --> D(["v5.0.0"]) --> E["U40 · U42 (#149 · #92)<br/>#248 deferred $0"]
+  A(["✅ rc.1<br/>4 assets"]) --> S["✅ audit sweep<br/>#239 to #244, #226, #249"] --> R2(["✅ rc.2<br/>f30d325 · 4 assets"]) --> R3(["✅ rc.3<br/>e3a4d60 · Dec 126"]) --> B["#257 Geo + C1..C5, C8..C10<br/>pin rc.3"] --> C["every consumer<br/>green on rc.3"] --> D(["v5.0.0"]) --> E["U40 · U42 (#92 · #149)<br/>#248 deferred $0"]
 ```
 
 | Step | Do | Check |

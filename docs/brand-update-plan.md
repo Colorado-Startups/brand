@@ -32,7 +32,7 @@ flowchart LR
 | Unit | What | Waits for | Where |
 |---|---|---|---|
 | C1 | space-peak, canary, live | Space Peak session (`Lane 3`, `space-peak#302` open) | board 5 |
-| C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.3` (`.github` `C6` already on `rc.3` via `.github#42` `a967a6f`) | `Lane 3` opened all 6 place PRs (`photon-mountain#140`, `fusion-canyon#43`, `genome-basin#10`, `aero-plateau#10`, `therma-mesa#10`); `C5` open | board 5; `progress.md` Resume here |
+| C2 to C5, C8 to C10 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, genome-basin, aero-plateau, therma-mesa on `rc.3` (`.github` `C6` already on `rc.3` via `.github#42` `a967a6f`) | `Lane 3` opened all 6 place PRs (`space-peak#302` in `C1`, `photon-mountain#140`, `fusion-canyon#43`, `genome-basin#10`, `aero-plateau#10`, `therma-mesa#10`); `C4` (`coloradostartups.org`) + `C5` open | board 5; `progress.md` Resume here |
 | U40 · U42 | Quality feature tabs · final scan (`U41` Done via `#256` `874c91b`; `#91` closed; Figma `$0` Starter) | `v5.0.0` | #92 · #149 |
 | Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Deferred post-`v5.0.0` (`$0` lane, Paul `2026-12-09`) | #248 |
 
