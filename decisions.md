@@ -1315,3 +1315,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (`Workers Paid` + `D1`/`R2` Free Tier on Cloudflare, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+133. **2026-12-10, Paul. Rename `MailHub` (`mailhub` / `mailhub-pro`) to `Mailadriel` / `Mailadriel App` (`org.coloradostartups.mailadrielapp`, `$99` once Mac App Store & Microsoft Store) with Mirror Spire v2 sunlit Inbox Zero, Chrono Calendar scheduling, and Drive Scroll triage.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Rename `Colorado-Startups/mailhub` (`Mailhub`) to `Colorado-Startups/mailadriel` (`Mailadriel`) and private `Colorado-Startups/mailhub-pro` to `Colorado-Startups/mailadriel-pro` (`Mailadriel App`) | `Colorado-Startups/mailadriel`, `Colorado-Startups/mailadriel-pro`, `Colorado-Startups/website`, `decisions.md` | Follows the product naming convention (`Mail` + recognizable light-mirror elf archetype), matching `Legallas`, `Linken`, `Webseidon`, and `Guildalf` | Revert the rename across repos and restore previous names |
+    | Deliver Mirror Spire v2 sunlit HUD (`<15 KB` startup JS, `#FFFFFF` / `#001970`, WCAG `Pause motion` / `Hide Game HUD`), Chrono Calendar 70% load cap, Drive Scroll external-leak guards, `$0` Cloudflare SQLite DO Worker + Remote `/mcp`, and SHA-256 plain-text Wax Seal approvals with 10s Recall Undo | `Colorado-Startups/mailadriel` (`v1.0.0`), `Colorado-Startups/mailadriel-pro`, `Colorado-Startups/website` (`/mailadriel-app/`) | Gamifies real business outcomes (Inbox Zero, important replies, fast calendar scheduling, safe Drive attachments) with zero autonomous send, delete, or unsubscribe | Disable Mirror Spire HUD module or restore static inbox view |
+    | Defer `Mailadriel` `data/world.yaml` portrait entry and `/agents/` listing until `dist/social/mailadriel.jpg` is rendered and graded via `tools/navy_point.py` | `Colorado-Startups/brand#269`, `data/world.yaml` | Follows Decision 132's gate keeping `dist/brand.json` free of unrendered portrait assets | Add `Mailadriel` to `data/world.yaml` alongside `dist/social/mailadriel.jpg` |
+
+    - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + SQLite DO, `$0` render calls).
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
