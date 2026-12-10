@@ -185,10 +185,10 @@ templates:
     use: "Every template's text slots, crest slot and art box in pixels, for filling a template by hand or with build.py fill"
     files: [templates/slots.json]
 
-# Public view-only and one-click copy editable templates (unit U41, #151).
+# Public remixable and view-only/copy editable templates (unit U41, #151).
 editable:
   - {id: google-slides, name: Google Slides, format: 13-slide deck copy, url: "https://docs.google.com/presentation/d/1XkKlJbjyIo05fP3h2ZtRk3HiKWv2GRPU2JbRWe_HA24/copy"}
   - {id: canva-deck, name: Canva Deck, format: 5-slide v5 deck, url: "https://canva.link/b2rfldjdzxgwb4n"}
   - {id: canva-social, name: Canva Social, format: 1080 x 1080 spotlight, url: "https://canva.link/97rm4yocqtlfk12"}
   - {id: canva-event, name: Canva Event Cover, format: 1600 x 800 banner, url: "https://canva.link/0zghduwth2y36yi"}
-  - {id: adobe-express, name: Adobe Express, format: 13-slide deck, url: "https://express.adobe.com/id/urn:aaid:sc:US:924f5798-a737-40ec-be2f-f7cc4c78dca7?invite=true&accept=true&promoid=Z2G1FQKR&mv=other"}
+  - {id: adobe-express, name: Adobe Express, format: 13-slide deck remix, url: "https://express.adobe.com/publishedV2/urn:aaid:sc:US:42a9911d-f075-5a7b-ad48-362ab47db513"}
