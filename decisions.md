@@ -1304,3 +1304,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - **Website navigation, co-brand display, and Credits route (2026-12-10):** Records Paul's approval updating regional co-brand display on `coloradostartups.org` to `"Built jointly by Colorado Startups and Colorado Compute."`, adopting the concise 5-tab top navigation (`Startups`, `Investors`, `Resources`, `Events`, `Community`), and establishing `/perks/` as the canonical Credits route.
     - **Voice updates:** Syncs `data/voice.yaml` (`site_words`) to authorize `L0` to `L5` founder tiers, dual-track crests, resetting Community Karma (`Sparks`), and `Region Games` (`#1` to `#6`) while keeping personal dollar amounts private and honors or leaderboards hideable or opt-out.
     - Reverse: revert this decision's PR and restore decision 126's `site_words` rules in `data/voice.yaml`.
+
+132. **2026-12-10, Paul. Name the open-source community platform and `$99` store setup app Guildalf (`GILD-alf`, Guild + Gandalf) on the strict three-ecosystem stack (`GitHub + Cloudflare + AI Desktop App`), keeping `Communitas` as Colorado Startups' Community Keeper.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Rename `Colorado-Startups/communitas` to `Colorado-Startups/guildalf` and private `Colorado-Startups/communitas-pro` to `Colorado-Startups/guildalf-pro` (`Guildalf App`, `$99` Mac App Store and Microsoft Store, `org.coloradostartups.guildalfapp`) | `Colorado-Startups/guildalf`, `Colorado-Startups/guildalf-pro`, `Colorado-Startups/website`, `decisions.md` | Follows the product naming rule (subject + recognizable fantasy wizard) matching `Legallas` (`Legolas`), `Linken` (`Link`), and `Webseidon` (`Poseidon`), while leaving `Communitas` intact as the Welcome Desk Community Keeper | Revert this decision's PR and restore previous repo names |
+    | Rebuild `Guildalf` as 100% Cloudflare-native (`Workers + D1 + R2 + Email + Remote /mcp` at `https://community.coloradostartups.org`) with zero VPS or 4th vendor | `Colorado-Startups/guildalf` (`#4`, `#6`), `Colorado-Startups/guildalf-pro` (`#4`), `Colorado-Startups/website-private` (`#892`, `#894`) | Paul's 2026-12-10 rule: every character product stays inside GitHub, Cloudflare, and an approved AI Desktop App (`$0` Free Tier ready for buyers) | Restore containerized runtime on a separate host |
+    | Track `Guildalf` `data/world.yaml` entry and `dist/social/guildalf.jpg` portrait card in a dedicated Brand art issue before enabling on `/agents/` | Brand Issues (`Colorado-Startups/brand`), `data/world.yaml` | Keeps `dist/brand.json` free of unrendered portrait references until portrait art is graded through `tools/navy_point.py` | Add `Guildalf` to `data/world.yaml` alongside `dist/social/guildalf.jpg` |
+
+    - Spend: `$0` extra monthly cost (`Workers Paid` + `D1`/`R2` Free Tier on Cloudflare, `$0` render calls).
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
