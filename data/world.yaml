@@ -1045,3 +1045,10 @@ characters:
     agents_page: false
     agents_page_note: The repo is private until its launch gate (GitHub, read 2026-11-15), so the website does not list Legallas yet. Set true once the repo is public; the disclosure's "open-source" applies from then.
     disclosure: Legallas is an open-source AI agent project from Colorado Startups, not a lawyer or law firm. It runs in your own AI tool and can make mistakes, so check its work and have your own lawyer review anything before you rely on it.
+  - name: Webseidon
+    card: social/webseidon.jpg
+    what: A harbor warden
+    repo: Colorado-Startups/webseidon
+    agents_page: false
+    agents_page_note: Set false until Colorado-Startups/brand ships its release tag containing Webseidon and Colorado-Startups/website bumps brand.lock.json (Colorado-Startups/website#231). Set true once that bump ships; Colorado-Startups/webseidon is already public.
+    disclosure: Webseidon is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or DNS changes before shipping.

@@ -1278,8 +1278,17 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - **Space Peak (`89 sq mi`, `0.94x`, `22.7 mi` span, `5` roads) and Fusion Canyon (`81 sq mi`, `0.85x`, `16.7 mi` span, `6` roads):** Already under 8 roads; unchanged.
     - **Shipped work:** Merged in `Colorado-Startups/website#224` (`15d8dd940f7da72966790561d1bdd13352a11552`), closing `Colorado-Startups/website#219` and updating `data/geo/boundaries.yaml`, `data/geo/README.md`, `data/geo/regions.geojson`, `data/geo/roads.geojson`, `data/geo/highways.geojson`, `data/geo/views.json`, moved relief JPEGs (`aero-plateau`, `genome-basin`, `therma-mesa`), and `site/worker/mcp/ui/apps.generated.ts`. Synced in `data/world.yaml`.
     - Reverse: revert `Colorado-Startups/website#224` (`15d8dd940f7da72966790561d1bdd13352a11552`) and revert this decision's PR.
+130. **2026-12-10, Paul (#262). Register Webseidon as the Colorado Startups website-building AI character after full owner transfer from SoulCraft-Org/lighthouse.**
 
-130. **2026-12-10, Paul, extending decision 126 and updating decision 64. Authorizes canonical individual founder progression tiers (`L0` to `L5`), resetting Community Karma (`Sparks`), updated regional co-brand display on `coloradostartups.org`, concise 5-tab top navigation, and `/perks/` as the canonical Credits route.**
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Transfer Webseidon art and website-builder ownership from `SoulCraft-Org/lighthouse` to `Colorado-Startups/webseidon` (`web-SY-dun`) and private `Colorado-Startups/webseidon-pro` (`Webseidon App`, `$99` Mac App Store and Microsoft Store) | `data/world.yaml`, `dist/social/webseidon.jpg`, `dist/README.md`, `Colorado-Startups/webseidon`, `Colorado-Startups/webseidon-pro` | Paul authorized moving the website character from SoulCraft to Colorado Startups so founder legal (`Legallas`), LinkedIn (`Linken`), and website (`Webseidon`) stacks share one Cloudflare + GitHub + MCP store architecture | Revert this decision's PR and archive the new repos |
+    | Keep `agents_page: false` in `data/world.yaml` until a new Brand release tag ships and `Colorado-Startups/website` bumps `brand.lock.json` (`Colorado-Startups/website#231`) | `data/world.yaml` `characters[]` | Prevents pinning mismatch or broken `social/webseidon.jpg` fetches before release tag consumption | Set `agents_page: true` once `website#231` ships |
+
+    - Spend: `$0`. Reuses existing Gemini-generated art graded through `tools/navy_point.py` with IPTC `DigitalSourceType` XMP metadata.
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand#262`).
+
+131. **2026-12-10, Paul, extending decision 126 and updating decision 64. Authorizes canonical individual founder progression tiers (`L0` to `L5`), resetting Community Karma (`Sparks`), updated regional co-brand display on `coloradostartups.org`, concise 5-tab top navigation, and `/perks/` as the canonical Credits route.**
 
     | Tier | Name | Band (`max(Annual Customer Revenue, Total Capital Raised)`) |
     |---|---|---|

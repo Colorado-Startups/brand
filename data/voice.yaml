@@ -39,7 +39,7 @@
 meta:
   version: v3 draft
   owner: S3 Voice and words
-  updated: "2026-12-10: founder tiers L0 to L5, Sparks Community Karma, and Region Games in site_words (decision 130)"
+  updated: "2026-12-10: founder tiers L0 to L5, Sparks Community Karma, and Region Games in site_words (decision 131)"
   sources:
     - id: v2-voice
       what: The v2 voice, baseline/v2/voice.md (website 01_doctrine/voice.md at 18b65a6).
@@ -125,8 +125,8 @@ meta:
       what: Margaret Mark and Carol S. Pearson, The Hero and the Outlaw (McGraw-Hill, 2001). The twelve brand archetypes.
     - id: b0
       what: Decision 64 (2026-11-15), step B0 of the website engagement plan Paul approved that day.
-    - id: d130
-      what: Decision 130 (2026-12-10). Canonical founder progression tiers (L0 to L5) with dual-track crests, resetting Community Karma (Sparks), Region Games (#1 to #6), regional co-brand display on coloradostartups.org, 5-tab top nav, and /perks/ Credits route.
+    - id: d131
+      what: Decision 131 (2026-12-10). Canonical founder progression tiers (L0 to L5) with dual-track crests, resetting Community Karma (Sparks), Region Games (#1 to #6), regional co-brand display on coloradostartups.org, 5-tab top nav, and /perks/ Credits route.
     - id: s3
       what: Decided here by S3, 2026-11-02, under decision 4 (Claude decides). The PR body gives the reason.
 
@@ -895,9 +895,9 @@ glossary:
       source: plan-u
 
 site_words:
-  source: [b0, d130]
+  source: [b0, d131]
   rule: >-
-    The website's engagement features use these words and no others. Decision 130
+    The website's engagement features use these words and no others. Decision 131
     authorizes `L0` to `L5` individual founder tiers, dual-track crests, resetting
     Community Karma (`Sparks`), and `Region Games` (`#1` to `#6`). Personal dollar
     amounts stay private, and honors or leaderboards remain hideable or opt-out to
@@ -944,6 +944,6 @@ site_words:
   region_figures:
     name: Region Games
     plain_label: region tallies
-    rule: Region Games rank the six regions `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition (decisions 126 and 130).
+    rule: Region Games rank the six regions `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition (decisions 126 and 131).
     never: []
-  leaderboard_note: The Leaderboard ranks companies, never people. Region Games rank the six regions separately, and Community Karma (`Sparks`) resets on 30-day and quarterly cycles with opt-out controls (decisions 126 and 130).
+  leaderboard_note: The Leaderboard ranks companies, never people. Region Games rank the six regions separately, and Community Karma (`Sparks`) resets on 30-day and quarterly cycles with opt-out controls (decisions 126 and 131).
