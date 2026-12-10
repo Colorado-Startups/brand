@@ -1051,3 +1051,9 @@ characters:
     repo: Colorado-Startups/webseidon
     agents_page: true
     disclosure: Webseidon is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or DNS changes before shipping.
+  - name: Guildalf
+    card: social/guildalf.jpg
+    what: A mountain wizard
+    repo: Colorado-Startups/guildalf
+    agents_page: true
+    disclosure: Guildalf is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or GitHub changes before shipping.

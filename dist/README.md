@@ -69,6 +69,7 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `link.jpg` | Linken, a gnome hero, in the game style | AI-made, no photo |
 | `legallas.jpg` | Legallas, an elf ranger, in the game style | AI-made, no photo |
 | `webseidon.jpg` | Webseidon, a harbor warden, in the game style | AI-made, no photo |
+| `guildalf.jpg` | Guildalf, a mountain wizard, in the game style | AI-made, no photo |
 | `photon-mountain.jpg` | Denver: the downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
 | `space-peak.jpg` | Colorado Springs: Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
 | `fusion-canyon.jpg` | Fort Collins: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |

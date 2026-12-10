@@ -4,6 +4,10 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-10
+
+Adds Guildalf (`Colorado-Startups/guildalf`, decision 132) with its `/agents/` flagship card active (`agents_page: true`) and renders `dist/social/guildalf.jpg` graded through `tools/navy_point.py`.
+
 ## [5.1.0] - 2026-12-10
 
 Adds Webseidon (`Colorado-Startups/webseidon`, decision 130) with its `/agents/` flagship card active (`agents_page: true`), and records decision 131 (canonical `L0` to `L5` founder tiers, resetting `Sparks` community karma, updated regional co-brand line, concise 5-tab top navigation, and `/perks/` as the canonical Credits route).
