@@ -1278,3 +1278,20 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - **Space Peak (`89 sq mi`, `0.94x`, `22.7 mi` span, `5` roads) and Fusion Canyon (`81 sq mi`, `0.85x`, `16.7 mi` span, `6` roads):** Already under 8 roads; unchanged.
     - **Shipped work:** Merged in `Colorado-Startups/website#224` (`15d8dd940f7da72966790561d1bdd13352a11552`), closing `Colorado-Startups/website#219` and updating `data/geo/boundaries.yaml`, `data/geo/README.md`, `data/geo/regions.geojson`, `data/geo/roads.geojson`, `data/geo/highways.geojson`, `data/geo/views.json`, moved relief JPEGs (`aero-plateau`, `genome-basin`, `therma-mesa`), and `site/worker/mcp/ui/apps.generated.ts`. Synced in `data/world.yaml`.
     - Reverse: revert `Colorado-Startups/website#224` (`15d8dd940f7da72966790561d1bdd13352a11552`) and revert this decision's PR.
+
+130. **2026-12-10, Paul, extending decision 126 and updating decision 64. Authorizes canonical individual founder progression tiers (`L0` to `L5`), resetting Community Karma (`Sparks`), updated regional co-brand display on `coloradostartups.org`, concise 5-tab top navigation, and `/perks/` as the canonical Credits route.**
+
+    | Tier | Name | Band (`max(Annual Customer Revenue, Total Capital Raised)`) |
+    |---|---|---|
+    | `L0` | Trailhead | `$0 to $10K` |
+    | `L1` | Foothills | `$10K to $200K` |
+    | `L2` | Basecamp | `$200K to $1M` |
+    | `L3` | Timberline | `$1M to $10M` |
+    | `L4` | Alpine | `$10M to $100M` |
+    | `L5` | 14er | `$100M+ / Exit` |
+
+    - **Founder progression tiers and dual-track crests (`Colorado-Startups/website#163`):** Individual founders advance across `L0` Trailhead through `L5` 14er on `max(Annual Customer Revenue, Total Capital Raised)`, with dual-track `Revenue-Led` (priority) and `Capital-Led` (deep-tech) crests. Public badges and hideable Honor Cards display tier crest only, never raw private dollar figures.
+    - **Community Karma (`Sparks`):** Authorizes resetting 30-day and quarterly Community Karma (`Sparks`) recognizing peer help, accepted solutions, event hosting, and merged open-source contributions, with opt-out controls preserving autonomy (Hanus and Fox, 2015).
+    - **Website navigation, co-brand display, and Credits route (2026-12-10):** Records Paul's approval updating regional co-brand display on `coloradostartups.org` to `"Built jointly by Colorado Startups and Colorado Compute."`, adopting the concise 5-tab top navigation (`Startups`, `Investors`, `Resources`, `Events`, `Community`), and establishing `/perks/` as the canonical Credits route.
+    - **Voice updates:** Syncs `data/voice.yaml` (`site_words`) to authorize `L0` to `L5` founder tiers, dual-track crests, resetting Community Karma (`Sparks`), and `Region Games` (`#1` to `#6`) while keeping personal dollar amounts private and honors or leaderboards hideable or opt-out.
+    - Reverse: revert this decision's PR and restore decision 126's `site_words` rules in `data/voice.yaml`.
