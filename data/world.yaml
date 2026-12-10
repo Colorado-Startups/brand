@@ -1049,6 +1049,5 @@ characters:
     card: social/webseidon.jpg
     what: A harbor warden
     repo: Colorado-Startups/webseidon
-    agents_page: false
-    agents_page_note: Set false until Colorado-Startups/brand ships its release tag containing Webseidon and Colorado-Startups/website bumps brand.lock.json (Colorado-Startups/website#231). Set true once that bump ships; Colorado-Startups/webseidon is already public.
+    agents_page: true
     disclosure: Webseidon is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or DNS changes before shipping.
