@@ -20,7 +20,7 @@ meta:
   version: 1.1.0
   date: "2026-12-07"
   decided_by: Claude, under decision 4 (decisions 94 and 109)
-  used_by: [coloradostartups.org, photonmountain.co, fusioncanyon.co, spacepeak.co]
+  used_by: [coloradostartups.org, photonmountain.co, fusioncanyon.co, spacepeak.co, genomebasin.co, aeroplateau.co, thermamesa.co]
 
 basemap:
   land: light
@@ -61,19 +61,19 @@ regions:
     dash: [2, 3]
     pattern: {name: crosshatch, ink: columbine.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  outdoor-mesa:
+  therma-mesa:
     fill: meadow.mist
     line: meadow.mark
     dash: [12, 4]
     pattern: {name: horizontal, ink: meadow.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  aerospace-ridge:
+  aero-plateau:
     fill: red-rocks.mist
     line: red-rocks.ink
     dash: [8, 3, 2, 3]
     pattern: {name: back-diagonal, ink: red-rocks.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  bioscience-basin:
+  genome-basin:
     fill: hanging-lake.mist
     line: hanging-lake.mark
     dash: [8, 3, 2, 3, 2, 3]

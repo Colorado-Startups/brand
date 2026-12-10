@@ -1,0 +1,42 @@
+region-aero-plateau.txt: the region art for Aero Plateau, and later its crest and 3D statue (owner S7, decisions 91 and 106).
+
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The region art below is copied from art/render/region_art.py REGIONS["aero-plateau"], which wins on what a render was told. The crest comes with unit U21b (decision 107) and the statue with unit U24.
+
+REGION (data/world.yaml regions; tokens/brand_tokens.yaml wins on every hex)
+name: Aero Plateau
+where: DIA and Watkins through Aurora to Centennial, on the Colorado High Plains plateau
+meaning: The high-plains plateau where Colorado builds and flies aircraft, rockets and spacecraft
+symbol: pegasus
+theme: valkyries
+craft: wings and launch (its people are painted at work on it, craft_rule)
+slice: Red Rocks. Fill Red Rocks glow #FD7276; ink Red Rocks ink #C3002F; ground Red Rocks mist #FEEFEF; map mark Red Rocks ink #C3002F; navy #001970 is the darkest value
+
+REFERENCES (decisions 44 and 70)
+place: World of Warcraft: Legion's Stormheim and the Halls of Valor
+creature: the winged horses of Disney's Hercules and Thor: Ragnarok
+people: the golden valkyrs of the Halls of Valor and the Valkyries of Thor: Ragnarok
+
+REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry art/render/region_art.py paint)
+source photo: art/render/src/roxborough-fins-ccby.jpg, crop (0.0, 0.08, 1.0, 0.8701) (2:1). Credit: Roxborough State Park: Thomas Shahan, CC BY 2.0, via Wikimedia Commons; cropped and repainted
+style (set over the VGL step's paraphrase):
+  {
+    "style_medium": "digital illustration",
+    "artistic_style": "World of Warcraft, hand-painted, stylized",
+    "context": "World of Warcraft game environment concept art: the red fins of the Dakota Hogback and Roxborough as Aerospace Ridge, where wings launch",
+    "text_render": [],
+    "lighting": {
+      "conditions": "bright morning light",
+      "shadows": "soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black"
+    },
+    "aesthetics": {
+      "color_scheme": "Red Rocks red (#FD7276), Red Rocks mark (#DE565D) and State Red ink (#C3002F) in the shade, Red Rocks mist (#FEEFEF) in the air, white and gold wings, a bluebird sky, navy (#001970) as the darkest value",
+      "mood_atmosphere": "bright, luminous, joyful, heroic"
+    }
+  }
+edit_instruction:
+  Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent morning light, in the look of World of Warcraft: Legion's Stormheim and the Halls of Valor. Keep the tall red sandstone fins, the pale lichen-covered rock spire in front, the green valley and the far blue ridges exactly as they are, largest in the frame and clearly recognisable. Add three great white pegasi with wide white-gold wings, like the winged horses of Disney's Hercules and Thor: Ragnarok, launching from the tops of the fins into the sky. Add small Valkyries at work on wings and launch, like the golden valkyrs of World of Warcraft: Legion's Halls of Valor and the Valkyries of Thor: Ragnarok, in bright silver and gold armour with feathered white wings: two riding the pegasi, two on a fin top fitting a feathered flight harness on a young pegasus, one standing on a ledge holding up a gold horn to signal the launch. Make the sky luminous: Red Rocks mist (#FEEFEF) near the horizon and bluebird (#71BFFF) above, with long white-gold flight trails curving up from the fins. Shade everything with soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black. Keep the people small in the frame. No night, no stars on a dark sky, no dark sky. No text, letters, numbers or signs.
+order: the real place first and largest; the creature second; the people small and at work on the craft
+rendered (decision 91): seeds 7 and 11. Sheet: docs/brand-update/units/U23-sheets/pick.jpg. Shipped: dist/regions/aerospace-ridge.jpg, seed 7 (Paul, 2026-12-07: "All A (Recommended)").
+
+NEVER
+black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; any war scene or weapon raised against anyone; the franchise names in any shipped file; franchise art as an input image (decision 44).

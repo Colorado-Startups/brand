@@ -76,7 +76,7 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "lion's tawny body and long tail, shaded in Columbine violet",
         "Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF) and Columbine violet "
         "(#6D47B8), navy (#001970) as the darkest value"),
-    "outdoor-mesa": (
+    "therma-mesa": (
         "a gentle sky brachiosaur standing on all four legs, its very long neck rising steeply so its small head is "
         "high above its body; like the Brachiosaurus of Jurassic Park's first reveal, painted like the dinosaurs of "
         "World of Warcraft's Un'Goro Crater; a warm sandstone gold and terracotta hide like the red rock of the Colorado "
@@ -84,14 +84,14 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "and violet; only one animal with one head",
         "Meadow green (#67A96B)", "sandstone gold and terracotta, cream, sky blue (#71BFFF) and Meadow green (#67A96B), "
         "navy (#001970) as the darkest value"),
-    "aerospace-ridge": (
+    "aero-plateau": (
         "a pegasus rearing to launch, on its hind legs with its forelegs raised and its great feathered wings spread "
         "and raised; like Pegasus of Disney's Hercules, painted like World of Warcraft's winged mounts; a pearl-white "
         "coat, white wings with Aspen Gold (#FFD100) tips, a flowing Aspen Gold mane and tail, shaded in rose and sky "
         "blue; no contrail, no smoke",
         "Red Rocks coral (#D45841)", "pearl white, Aspen Gold (#FFD100), Red Rocks coral (#D45841) and sky blue, navy "
         "(#001970) as the darkest value"),
-    "bioscience-basin": (
+    "genome-basin": (
         "a dawn unicorn rampant, rearing on its hind legs with its forelegs raised; like the Last Unicorn of the 1982 "
         "film, painted like World of Warcraft's creatures; a pearl-white coat blushed with dawn rose, one long spiral "
         "horn of Aspen Gold (#FFD100), and a flowing mane and tail in dawn colors, rose pink, peach and gold, shaded in "
@@ -100,8 +100,8 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "(#067272), navy (#001970) as the darkest value"),
 }
 NAMES = {"colorado-startups": "the master crest", "photon-mountain": "a white dragon of light",
-         "fusion-canyon": "a phoenix", "space-peak": "a griffin", "outdoor-mesa": "a sky brachiosaur",
-         "aerospace-ridge": "a pegasus", "bioscience-basin": "a dawn unicorn"}
+         "fusion-canyon": "a phoenix", "space-peak": "a griffin", "therma-mesa": "a sky brachiosaur",
+         "aero-plateau": "a pegasus", "genome-basin": "a dawn unicorn"}
 
 
 def prompt(symbol: str) -> str:

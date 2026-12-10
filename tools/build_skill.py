@@ -46,8 +46,8 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 DESCRIPTION = (
     "Apply the Colorado Startups brand. Colorado is the land of light, and navy #001970 is the darkest color "
     "anywhere: no black, no near-black, no pure grey, no dark mode. It holds the palette and token roles with hex "
-    "values, and the six regions: Photon Mountain, Fusion Canyon, Space Peak, Outdoor Mesa, Aerospace Ridge and "
-    "Bioscience Basin. It also holds voice and humor rules, "
+    "values, and the six regions: Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and "
+    "Therma Mesa. It also holds voice and humor rules, "
     "banned words, the four image tools, partner logos and the joint line with Colorado Compute. Load it before you "
     "write, design, build or review anything for Colorado Startups or a region. That covers a page, CSS, tokens, a "
     "post, newsletter, slide, template, card, image prompt, email or PR copy, even when the request never says brand."
@@ -443,7 +443,7 @@ def skill_text(src):
         "headquarters or hall (decision 58).")
     add("")
     L += table(("Region", "Site", "Where", "Meaning", "Symbol and logo", "Theme", "Slice"), [
-        (r["name"], r.get("site", "none yet"), r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
+        (r["name"], (r.get("site") or nodes.get(f"region-{r['id']}", {}).get("site") or "none yet").split("//")[-1], r["plain_label"], r["meaning"], nodes[f"region-{r['id']}"]["logo"], r["theme"],
          r["slice_label"] + " (" + ", ".join(f"`{x}`" for x in r["slice"]) + ")") for r in regions])
     add("")
     for r in regions:
@@ -807,6 +807,9 @@ def self_test():
         expect("the plugin copy is byte for byte the skill", files[SKILL_PLUGIN] == skill)
         expect("the real skill names navy and every region",
                "`#001970`" in skill and all(r["name"] in skill for r in src["world"]["regions"]["list"]))
+        expect("every region site in architecture.yaml has its bare domain in the skill",
+               all(n["site"].split("//")[-1] in skill for n in src["architecture"]["nodes"]
+                   if n["id"].startswith("region-") and n.get("site")))
         expect("the real skill holds no color the floor bans",
                all(not floor.failures(INK.hex_rgb(h[1:])) for h in HEX.findall(skill)))
         expect("the block names the source and the plugin", URL in files[BLOCK] and f"{NAME}@{NAME}" in files[BLOCK])

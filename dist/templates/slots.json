@@ -64,7 +64,7 @@
    },
    "template": "event-cover"
   },
-  "event-cover-aerospace-ridge-1600x800.png": {
+  "event-cover-aero-plateau-1600x800.png": {
    "art": [
     {
      "box": [
@@ -73,7 +73,7 @@
       1600,
       720
      ],
-     "source": "dist/regions/aerospace-ridge.jpg"
+     "source": "dist/regions/aero-plateau.jpg"
     }
    ],
    "crest": [
@@ -84,16 +84,20 @@
       230,
       220
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1600,
     800
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -103,69 +107,6 @@
       680
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{date} · {venue}",
-     "size": 36,
-     "valign": "top"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      70,
-      280,
-      800,
-      530
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Demo night",
-     "size": 70,
-     "valign": "top"
-    }
-   },
-   "template": "event-cover"
-  },
-  "event-cover-bioscience-basin-1600x800.png": {
-   "art": [
-    {
-     "box": [
-      940,
-      0,
-      1600,
-      720
-     ],
-     "source": "dist/regions/bioscience-basin.jpg"
-    }
-   ],
-   "crest": [
-    {
-     "box": [
-      60,
-      50,
-      230,
-      220
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "region": "bioscience-basin",
-   "size": [
-    1600,
-    800
-   ],
-   "slots": {
-    "detail": {
-     "align": "left",
-     "box": [
-      70,
-      550,
-      800,
-      680
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -257,7 +198,7 @@
    },
    "template": "event-cover"
   },
-  "event-cover-outdoor-mesa-1600x800.png": {
+  "event-cover-genome-basin-1600x800.png": {
    "art": [
     {
      "box": [
@@ -266,7 +207,7 @@
       1600,
       720
      ],
-     "source": "dist/regions/outdoor-mesa.jpg"
+     "source": "dist/regions/genome-basin.jpg"
     }
    ],
    "crest": [
@@ -277,16 +218,20 @@
       230,
       220
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1600,
     800
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -295,7 +240,7 @@
       800,
       680
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -454,6 +399,73 @@
    },
    "template": "event-cover"
   },
+  "event-cover-therma-mesa-1600x800.png": {
+   "art": [
+    {
+     "box": [
+      940,
+      0,
+      1600,
+      720
+     ],
+     "source": "dist/regions/therma-mesa.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      60,
+      50,
+      230,
+      220
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
+   "size": [
+    1600,
+    800
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      70,
+      550,
+      800,
+      680
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 36,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      70,
+      280,
+      800,
+      530
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 70,
+     "valign": "top"
+    }
+   },
+   "template": "event-cover"
+  },
   "event-poster-1800x2400.png": {
    "art": [],
    "crest": [
@@ -533,7 +545,7 @@
    },
    "template": "event-poster"
   },
-  "event-poster-aerospace-ridge-1800x2400.png": {
+  "event-poster-aero-plateau-1800x2400.png": {
    "art": [],
    "crest": [
     {
@@ -543,17 +555,21 @@
       1200,
       820
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
    "ppi": 100,
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1800,
     2400
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "center",
      "box": [
@@ -563,85 +579,6 @@
       1920
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 3,
-     "sample": "{date} · {venue}",
-     "size": 60,
-     "valign": "top"
-    },
-    "qr": {
-     "box": [
-      1410,
-      2020,
-      1650,
-      2260
-     ],
-     "kind": "image",
-     "use": "a QR code in the QR style (qr-style sheet)"
-    },
-    "title": {
-     "align": "center",
-     "box": [
-      180,
-      1290,
-      1620,
-      1650
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Demo night",
-     "size": 120,
-     "valign": "middle"
-    },
-    "url": {
-     "align": "left",
-     "box": [
-      120,
-      2030,
-      1300,
-      2260
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 2,
-     "sample": "Register at {link}",
-     "size": 56,
-     "valign": "middle"
-    }
-   },
-   "template": "event-poster"
-  },
-  "event-poster-bioscience-basin-1800x2400.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      600,
-      220,
-      1200,
-      820
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "ppi": 100,
-   "region": "bioscience-basin",
-   "size": [
-    1800,
-    2400
-   ],
-   "slots": {
-    "detail": {
-     "align": "center",
-     "box": [
-      180,
-      1670,
-      1620,
-      1920
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 3,
      "sample": "{date} · {venue}",
@@ -774,7 +711,7 @@
    },
    "template": "event-poster"
   },
-  "event-poster-outdoor-mesa-1800x2400.png": {
+  "event-poster-genome-basin-1800x2400.png": {
    "art": [],
    "crest": [
     {
@@ -784,17 +721,21 @@
       1200,
       820
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
    "ppi": 100,
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1800,
     2400
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "center",
      "box": [
@@ -803,7 +744,7 @@
       1620,
       1920
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 3,
      "sample": "{date} · {venue}",
@@ -1019,6 +960,89 @@
    },
    "template": "event-poster"
   },
+  "event-poster-therma-mesa-1800x2400.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      600,
+      220,
+      1200,
+      820
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "ppi": 100,
+   "region": "therma-mesa",
+   "size": [
+    1800,
+    2400
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "center",
+     "box": [
+      180,
+      1670,
+      1620,
+      1920
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{date} · {venue}",
+     "size": 60,
+     "valign": "top"
+    },
+    "qr": {
+     "box": [
+      1410,
+      2020,
+      1650,
+      2260
+     ],
+     "kind": "image",
+     "use": "a QR code in the QR style (qr-style sheet)"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      180,
+      1290,
+      1620,
+      1650
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 120,
+     "valign": "middle"
+    },
+    "url": {
+     "align": "left",
+     "box": [
+      120,
+      2030,
+      1300,
+      2260
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Register at {link}",
+     "size": 56,
+     "valign": "middle"
+    }
+   },
+   "template": "event-poster"
+  },
   "event-signage-2700x1800.png": {
    "art": [],
    "crest": [
@@ -1073,7 +1097,7 @@
    },
    "template": "event-signage"
   },
-  "event-signage-aerospace-ridge-2700x1800.png": {
+  "event-signage-aero-plateau-2700x1800.png": {
    "art": [],
    "crest": [
     {
@@ -1083,17 +1107,21 @@
       980,
       1040
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
    "ppi": 75,
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     2700,
     1800
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -1103,60 +1131,6 @@
       1440
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{room} · {time}",
-     "size": 80,
-     "valign": "top"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      1310,
-      220,
-      2490,
-      1140
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 4,
-     "sample": "Demo night this way",
-     "size": 170,
-     "valign": "middle"
-    }
-   },
-   "template": "event-signage"
-  },
-  "event-signage-bioscience-basin-2700x1800.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      260,
-      320,
-      980,
-      1040
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "ppi": 75,
-   "region": "bioscience-basin",
-   "size": [
-    2700,
-    1800
-   ],
-   "slots": {
-    "detail": {
-     "align": "left",
-     "box": [
-      1310,
-      1160,
-      2490,
-      1440
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{room} · {time}",
@@ -1239,7 +1213,7 @@
    },
    "template": "event-signage"
   },
-  "event-signage-outdoor-mesa-2700x1800.png": {
+  "event-signage-genome-basin-2700x1800.png": {
    "art": [],
    "crest": [
     {
@@ -1249,17 +1223,21 @@
       980,
       1040
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
    "ppi": 75,
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     2700,
     1800
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -1268,7 +1246,7 @@
       2490,
       1440
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{room} · {time}",
@@ -1409,6 +1387,64 @@
    },
    "template": "event-signage"
   },
+  "event-signage-therma-mesa-2700x1800.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      260,
+      320,
+      980,
+      1040
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "ppi": 75,
+   "region": "therma-mesa",
+   "size": [
+    2700,
+    1800
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      1310,
+      1160,
+      2490,
+      1440
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{room} · {time}",
+     "size": 80,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      1310,
+      220,
+      2490,
+      1140
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 4,
+     "sample": "Demo night this way",
+     "size": 170,
+     "valign": "middle"
+    }
+   },
+   "template": "event-signage"
+  },
   "event-table-card-1800x1200.png": {
    "art": [],
    "crest": [
@@ -1463,7 +1499,7 @@
    },
    "template": "event-table-card"
   },
-  "event-table-card-aerospace-ridge-1800x1200.png": {
+  "event-table-card-aero-plateau-1800x1200.png": {
    "art": [],
    "crest": [
     {
@@ -1473,17 +1509,21 @@
       670,
       720
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1800,
     1200
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -1493,60 +1533,6 @@
       970
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 3,
-     "sample": "{host} · {topic}",
-     "size": 60,
-     "valign": "top"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      860,
-      200,
-      1660,
-      700
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Founders table",
-     "size": 110,
-     "valign": "middle"
-    }
-   },
-   "template": "event-table-card"
-  },
-  "event-table-card-bioscience-basin-1800x1200.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      170,
-      220,
-      670,
-      720
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "ppi": 300,
-   "region": "bioscience-basin",
-   "size": [
-    1800,
-    1200
-   ],
-   "slots": {
-    "detail": {
-     "align": "left",
-     "box": [
-      860,
-      720,
-      1660,
-      970
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 3,
      "sample": "{host} · {topic}",
@@ -1629,7 +1615,7 @@
    },
    "template": "event-table-card"
   },
-  "event-table-card-outdoor-mesa-1800x1200.png": {
+  "event-table-card-genome-basin-1800x1200.png": {
    "art": [],
    "crest": [
     {
@@ -1639,17 +1625,21 @@
       670,
       720
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1800,
     1200
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -1658,7 +1648,7 @@
       1660,
       970
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 3,
      "sample": "{host} · {topic}",
@@ -1799,6 +1789,64 @@
    },
    "template": "event-table-card"
   },
+  "event-table-card-therma-mesa-1800x1200.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      170,
+      220,
+      670,
+      720
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "therma-mesa",
+   "size": [
+    1800,
+    1200
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      860,
+      720,
+      1660,
+      970
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{host} · {topic}",
+     "size": 60,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      200,
+      1660,
+      700
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Founders table",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "event-table-card"
+  },
   "member-badge-900x900.png": {
    "art": [],
    "crest": [
@@ -1838,7 +1886,7 @@
    },
    "template": "member-badge"
   },
-  "member-badge-aerospace-ridge-900x900.png": {
+  "member-badge-aero-plateau-900x900.png": {
    "art": [],
    "crest": [
     {
@@ -1848,51 +1896,12 @@
       650,
       520
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "aerospace-ridge",
-   "size": [
-    900,
-    900
-   ],
-   "slots": {
-    "since": {
-     "align": "center",
-     "box": [
-      300,
-      730,
-      600,
-      790
-     ],
-     "color": "#384C8F",
-     "family": "atkinson",
-     "lines": 1,
-     "sample": "Since {year}",
-     "size": 32,
-     "valign": "middle"
-    }
-   },
-   "template": "member-badge"
-  },
-  "member-badge-bioscience-basin-900x900.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      250,
-      120,
-      650,
-      520
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "ppi": 300,
-   "region": "bioscience-basin",
+   "region": "aero-plateau",
    "size": [
     900,
     900
@@ -1955,7 +1964,7 @@
    },
    "template": "member-badge"
   },
-  "member-badge-outdoor-mesa-900x900.png": {
+  "member-badge-genome-basin-900x900.png": {
    "art": [],
    "crest": [
     {
@@ -1965,12 +1974,12 @@
       650,
       520
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     900,
     900
@@ -2072,6 +2081,45 @@
    },
    "template": "member-badge"
   },
+  "member-badge-therma-mesa-900x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      250,
+      120,
+      650,
+      520
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "therma-mesa",
+   "size": [
+    900,
+    900
+   ],
+   "slots": {
+    "since": {
+     "align": "center",
+     "box": [
+      300,
+      730,
+      600,
+      790
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "Since {year}",
+     "size": 32,
+     "valign": "middle"
+    }
+   },
+   "template": "member-badge"
+  },
   "name-badge-1200x900.png": {
    "art": [],
    "crest": [
@@ -2126,7 +2174,7 @@
    },
    "template": "name-badge"
   },
-  "name-badge-aerospace-ridge-1200x900.png": {
+  "name-badge-aero-plateau-1200x900.png": {
    "art": [],
    "crest": [
     {
@@ -2136,17 +2184,21 @@
       270,
       270
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1200,
     900
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -2156,60 +2208,6 @@
       760
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{Company} · {Role}",
-     "size": 54,
-     "valign": "top"
-    },
-    "name": {
-     "align": "left",
-     "box": [
-      60,
-      360,
-      1140,
-      600
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 2,
-     "sample": "{Name}",
-     "size": 110,
-     "valign": "middle"
-    }
-   },
-   "template": "name-badge"
-  },
-  "name-badge-bioscience-basin-1200x900.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      50,
-      50,
-      270,
-      270
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "ppi": 300,
-   "region": "bioscience-basin",
-   "size": [
-    1200,
-    900
-   ],
-   "slots": {
-    "detail": {
-     "align": "left",
-     "box": [
-      60,
-      620,
-      1140,
-      760
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{Company} · {Role}",
@@ -2292,7 +2290,7 @@
    },
    "template": "name-badge"
   },
-  "name-badge-outdoor-mesa-1200x900.png": {
+  "name-badge-genome-basin-1200x900.png": {
    "art": [],
    "crest": [
     {
@@ -2302,17 +2300,21 @@
       270,
       270
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1200,
     900
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -2321,7 +2323,7 @@
       1140,
       760
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{Company} · {Role}",
@@ -2462,6 +2464,64 @@
    },
    "template": "name-badge"
   },
+  "name-badge-therma-mesa-1200x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      50,
+      50,
+      270,
+      270
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "therma-mesa",
+   "size": [
+    1200,
+    900
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      620,
+      1140,
+      760
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{Company} · {Role}",
+     "size": 54,
+     "valign": "top"
+    },
+    "name": {
+     "align": "left",
+     "box": [
+      60,
+      360,
+      1140,
+      600
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "{Name}",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "name-badge"
+  },
   "newsletter-crest-192.png": {
    "crest": [
     {
@@ -2477,6 +2537,10 @@
    ],
    "template": "newsletter"
   },
+  "qr-aeroplateau.co.png": {
+   "template": "qr",
+   "text": "https://aeroplateau.co"
+  },
   "qr-coloradostartups.org.png": {
    "template": "qr",
    "text": "https://coloradostartups.org"
@@ -2484,6 +2548,10 @@
   "qr-fusioncanyon.co.png": {
    "template": "qr",
    "text": "https://fusioncanyon.co"
+  },
+  "qr-genomebasin.co.png": {
+   "template": "qr",
+   "text": "https://genomebasin.co"
   },
   "qr-photonmountain.co.png": {
    "template": "qr",
@@ -2504,29 +2572,11 @@
    "slots": {},
    "template": "qr-style"
   },
-  "slide-closing-aerospace-ridge-1920x1080.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      710,
-      140,
-      1210,
-      640
-     ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
-    }
-   ],
-   "region": "aerospace-ridge",
-   "size": [
-    1920,
-    1080
-   ],
-   "slots": {},
-   "template": "slide-closing"
+  "qr-thermamesa.co.png": {
+   "template": "qr",
+   "text": "https://thermamesa.co"
   },
-  "slide-closing-bioscience-basin-1920x1080.png": {
+  "slide-closing-aero-plateau-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -2536,16 +2586,21 @@
       1210,
       640
      ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "bioscience-basin",
+   "region": "aero-plateau",
    "size": [
     1920,
     1080
    ],
-   "slots": {},
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    }
+   },
    "template": "slide-closing"
   },
   "slide-closing-fusion-canyon-1920x1080.png": {
@@ -2575,7 +2630,7 @@
    },
    "template": "slide-closing"
   },
-  "slide-closing-outdoor-mesa-1920x1080.png": {
+  "slide-closing-genome-basin-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -2585,16 +2640,21 @@
       1210,
       640
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1920,
     1080
    ],
-   "slots": {},
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    }
+   },
    "template": "slide-closing"
   },
   "slide-closing-photon-mountain-1920x1080.png": {
@@ -2639,6 +2699,33 @@
     }
    ],
    "region": "space-peak",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    }
+   },
+   "template": "slide-closing"
+  },
+  "slide-closing-therma-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      710,
+      140,
+      1210,
+      640
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
    "size": [
     1920,
     1080
@@ -2719,7 +2806,7 @@
    },
    "template": "slide-content"
   },
-  "slide-content-aerospace-ridge-1920x1080.png": {
+  "slide-content-aero-plateau-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -2729,79 +2816,11 @@
       168,
       1056
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "aerospace-ridge",
-   "size": [
-    1920,
-    1080
-   ],
-   "slots": {
-    "body": {
-     "align": "left",
-     "box": [
-      120,
-      260,
-      1800,
-      930
-     ],
-     "color": "#001970",
-     "family": "atkinson",
-     "lines": 12,
-     "sample": "Body text, navy on white.",
-     "size": 40,
-     "valign": "top"
-    },
-    "page": {
-     "align": "left",
-     "box": [
-      1640,
-      995,
-      1824,
-      1045
-     ],
-     "color": "#384C8F",
-     "family": "atkinson",
-     "lines": 1,
-     "sample": "{n}",
-     "size": 26,
-     "valign": "middle"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      120,
-      80,
-      1800,
-      220
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 2,
-     "sample": "Slide title",
-     "size": 64,
-     "valign": "top"
-    }
-   },
-   "template": "slide-content"
-  },
-  "slide-content-bioscience-basin-1920x1080.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      96,
-      984,
-      168,
-      1056
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "region": "bioscience-basin",
+   "region": "aero-plateau",
    "size": [
     1920,
     1080
@@ -2923,7 +2942,7 @@
    },
    "template": "slide-content"
   },
-  "slide-content-outdoor-mesa-1920x1080.png": {
+  "slide-content-genome-basin-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -2933,11 +2952,11 @@
       168,
       1056
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1920,
     1080
@@ -3127,6 +3146,74 @@
    },
    "template": "slide-content"
   },
+  "slide-content-therma-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      96,
+      984,
+      168,
+      1056
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "body": {
+     "align": "left",
+     "box": [
+      120,
+      260,
+      1800,
+      930
+     ],
+     "color": "#001970",
+     "family": "atkinson",
+     "lines": 12,
+     "sample": "Body text, navy on white.",
+     "size": 40,
+     "valign": "top"
+    },
+    "page": {
+     "align": "left",
+     "box": [
+      1640,
+      995,
+      1824,
+      1045
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "{n}",
+     "size": 26,
+     "valign": "middle"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      120,
+      80,
+      1800,
+      220
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Slide title",
+     "size": 64,
+     "valign": "top"
+    }
+   },
+   "template": "slide-content"
+  },
   "slide-section-1920x1080.png": {
    "art": [],
    "crest": [
@@ -3180,7 +3267,7 @@
    },
    "template": "slide-section"
   },
-  "slide-section-aerospace-ridge-1920x1080.png": {
+  "slide-section-aero-plateau-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -3190,11 +3277,11 @@
       584,
       740
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1920,
     1080
@@ -3209,59 +3296,6 @@
       380
      ],
      "color": "#C3002F",
-     "family": "atkinson-bold",
-     "lines": 1,
-     "sample": "Part {n}",
-     "size": 44,
-     "valign": "top"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      860,
-      390,
-      1800,
-      780
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Section title",
-     "size": 88,
-     "valign": "top"
-    }
-   },
-   "template": "slide-section"
-  },
-  "slide-section-bioscience-basin-1920x1080.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      184,
-      340,
-      584,
-      740
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "region": "bioscience-basin",
-   "size": [
-    1920,
-    1080
-   ],
-   "slots": {
-    "number": {
-     "align": "left",
-     "box": [
-      860,
-      300,
-      1800,
-      380
-     ],
-     "color": "#067272",
      "family": "atkinson-bold",
      "lines": 1,
      "sample": "Part {n}",
@@ -3339,7 +3373,7 @@
    },
    "template": "slide-section"
   },
-  "slide-section-outdoor-mesa-1920x1080.png": {
+  "slide-section-genome-basin-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -3349,11 +3383,11 @@
       584,
       740
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1920,
     1080
@@ -3367,7 +3401,7 @@
       1800,
       380
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson-bold",
      "lines": 1,
      "sample": "Part {n}",
@@ -3498,7 +3532,60 @@
    },
    "template": "slide-section"
   },
-  "slide-title-aerospace-ridge-1920x1080.png": {
+  "slide-section-therma-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      184,
+      340,
+      584,
+      740
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "number": {
+     "align": "left",
+     "box": [
+      860,
+      300,
+      1800,
+      380
+     ],
+     "color": "#03791F",
+     "family": "atkinson-bold",
+     "lines": 1,
+     "sample": "Part {n}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      390,
+      1800,
+      780
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Section title",
+     "size": 88,
+     "valign": "top"
+    }
+   },
+   "template": "slide-section"
+  },
+  "slide-title-aero-plateau-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -3508,16 +3595,20 @@
       740,
       740
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1920,
     1080
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -3527,59 +3618,6 @@
       920
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{presenter} · {date}",
-     "size": 44,
-     "valign": "top"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      830,
-      380,
-      1800,
-      770
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Deck title",
-     "size": 96,
-     "valign": "middle"
-    }
-   },
-   "template": "slide-title"
-  },
-  "slide-title-bioscience-basin-1920x1080.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      220,
-      220,
-      740,
-      740
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "region": "bioscience-basin",
-   "size": [
-    1920,
-    1080
-   ],
-   "slots": {
-    "detail": {
-     "align": "left",
-     "box": [
-      830,
-      790,
-      1800,
-      920
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{presenter} · {date}",
@@ -3661,7 +3699,7 @@
    },
    "template": "slide-title"
   },
-  "slide-title-outdoor-mesa-1920x1080.png": {
+  "slide-title-genome-basin-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -3671,16 +3709,20 @@
       740,
       740
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1920,
     1080
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -3689,7 +3731,7 @@
       1800,
       920
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{presenter} · {date}",
@@ -3828,6 +3870,63 @@
    },
    "template": "slide-title"
   },
+  "slide-title-therma-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      220,
+      220,
+      740,
+      740
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      830,
+      790,
+      1800,
+      920
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{presenter} · {date}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      830,
+      380,
+      1800,
+      770
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Deck title",
+     "size": 96,
+     "valign": "middle"
+    }
+   },
+   "template": "slide-title"
+  },
   "social-landscape-1200x630.png": {
    "art": [
     {
@@ -3891,7 +3990,7 @@
    },
    "template": "social-landscape"
   },
-  "social-landscape-aerospace-ridge-1200x630.png": {
+  "social-landscape-aero-plateau-1200x630.png": {
    "art": [
     {
      "box": [
@@ -3900,7 +3999,7 @@
       1200,
       560
      ],
-     "source": "dist/regions/aerospace-ridge.jpg"
+     "source": "dist/regions/aero-plateau.jpg"
     }
    ],
    "crest": [
@@ -3911,16 +4010,20 @@
       190,
       180
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1200,
     630
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -3930,69 +4033,6 @@
       530
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{date} · {venue}",
-     "size": 28,
-     "valign": "top"
-    },
-    "title": {
-     "align": "left",
-     "box": [
-      60,
-      230,
-      600,
-      440
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Demo night",
-     "size": 52,
-     "valign": "top"
-    }
-   },
-   "template": "social-landscape"
-  },
-  "social-landscape-bioscience-basin-1200x630.png": {
-   "art": [
-    {
-     "box": [
-      640,
-      0,
-      1200,
-      560
-     ],
-     "source": "dist/regions/bioscience-basin.jpg"
-    }
-   ],
-   "crest": [
-    {
-     "box": [
-      50,
-      40,
-      190,
-      180
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "region": "bioscience-basin",
-   "size": [
-    1200,
-    630
-   ],
-   "slots": {
-    "detail": {
-     "align": "left",
-     "box": [
-      60,
-      450,
-      600,
-      530
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -4084,7 +4124,7 @@
    },
    "template": "social-landscape"
   },
-  "social-landscape-outdoor-mesa-1200x630.png": {
+  "social-landscape-genome-basin-1200x630.png": {
    "art": [
     {
      "box": [
@@ -4093,7 +4133,7 @@
       1200,
       560
      ],
-     "source": "dist/regions/outdoor-mesa.jpg"
+     "source": "dist/regions/genome-basin.jpg"
     }
    ],
    "crest": [
@@ -4104,16 +4144,20 @@
       190,
       180
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1200,
     630
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "left",
      "box": [
@@ -4122,7 +4166,7 @@
       600,
       530
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -4281,6 +4325,73 @@
    },
    "template": "social-landscape"
   },
+  "social-landscape-therma-mesa-1200x630.png": {
+   "art": [
+    {
+     "box": [
+      640,
+      0,
+      1200,
+      560
+     ],
+     "source": "dist/regions/therma-mesa.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      50,
+      40,
+      190,
+      180
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
+   "size": [
+    1200,
+    630
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      450,
+      600,
+      530
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 28,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      60,
+      230,
+      600,
+      440
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 52,
+     "valign": "top"
+    }
+   },
+   "template": "social-landscape"
+  },
   "social-square-1080x1080.png": {
    "art": [],
    "crest": [
@@ -4334,7 +4445,7 @@
    },
    "template": "social-square"
   },
-  "social-square-aerospace-ridge-1080x1080.png": {
+  "social-square-aero-plateau-1080x1080.png": {
    "art": [],
    "crest": [
     {
@@ -4344,16 +4455,20 @@
       750,
       480
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1080,
     1080
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "center",
      "box": [
@@ -4363,59 +4478,6 @@
       935
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{date} · {venue}",
-     "size": 34,
-     "valign": "top"
-    },
-    "title": {
-     "align": "center",
-     "box": [
-      130,
-      705,
-      950,
-      850
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 2,
-     "sample": "Demo night",
-     "size": 60,
-     "valign": "middle"
-    }
-   },
-   "template": "social-square"
-  },
-  "social-square-bioscience-basin-1080x1080.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      330,
-      60,
-      750,
-      480
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "region": "bioscience-basin",
-   "size": [
-    1080,
-    1080
-   ],
-   "slots": {
-    "detail": {
-     "align": "center",
-     "box": [
-      130,
-      860,
-      950,
-      935
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -4497,7 +4559,7 @@
    },
    "template": "social-square"
   },
-  "social-square-outdoor-mesa-1080x1080.png": {
+  "social-square-genome-basin-1080x1080.png": {
    "art": [],
    "crest": [
     {
@@ -4507,16 +4569,20 @@
       750,
       480
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1080,
     1080
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "center",
      "box": [
@@ -4525,7 +4591,7 @@
       950,
       935
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -4664,6 +4730,63 @@
    },
    "template": "social-square"
   },
+  "social-square-therma-mesa-1080x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      330,
+      60,
+      750,
+      480
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
+   "size": [
+    1080,
+    1080
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      860,
+      950,
+      935
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 34,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      705,
+      950,
+      850
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Demo night",
+     "size": 60,
+     "valign": "middle"
+    }
+   },
+   "template": "social-square"
+  },
   "social-story-1080x1920.png": {
    "art": [],
    "crest": [
@@ -4717,7 +4840,7 @@
    },
    "template": "social-story"
   },
-  "social-story-aerospace-ridge-1080x1920.png": {
+  "social-story-aero-plateau-1080x1920.png": {
    "art": [],
    "crest": [
     {
@@ -4727,16 +4850,20 @@
       800,
       820
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     }
    ],
-   "region": "aerospace-ridge",
+   "region": "aero-plateau",
    "size": [
     1080,
     1920
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "center",
      "box": [
@@ -4746,59 +4873,6 @@
       1550
      ],
      "color": "#C3002F",
-     "family": "atkinson",
-     "lines": 2,
-     "sample": "{date} · {venue}",
-     "size": 44,
-     "valign": "top"
-    },
-    "title": {
-     "align": "center",
-     "box": [
-      130,
-      1110,
-      950,
-      1400
-     ],
-     "color": "#001970",
-     "family": "atkinson-bold",
-     "lines": 3,
-     "sample": "Demo night",
-     "size": 80,
-     "valign": "middle"
-    }
-   },
-   "template": "social-story"
-  },
-  "social-story-bioscience-basin-1080x1920.png": {
-   "art": [],
-   "crest": [
-    {
-     "box": [
-      280,
-      300,
-      800,
-      820
-     ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
-    }
-   ],
-   "region": "bioscience-basin",
-   "size": [
-    1080,
-    1920
-   ],
-   "slots": {
-    "detail": {
-     "align": "center",
-     "box": [
-      130,
-      1420,
-      950,
-      1550
-     ],
-     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -4880,7 +4954,7 @@
    },
    "template": "social-story"
   },
-  "social-story-outdoor-mesa-1080x1920.png": {
+  "social-story-genome-basin-1080x1920.png": {
    "art": [],
    "crest": [
     {
@@ -4890,16 +4964,20 @@
       800,
       820
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
-   "region": "outdoor-mesa",
+   "region": "genome-basin",
    "size": [
     1080,
     1920
    ],
    "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
     "detail": {
      "align": "center",
      "box": [
@@ -4908,7 +4986,7 @@
       950,
       1550
      ],
-     "color": "#03791F",
+     "color": "#067272",
      "family": "atkinson",
      "lines": 2,
      "sample": "{date} · {venue}",
@@ -5047,6 +5125,63 @@
    },
    "template": "social-story"
   },
+  "social-story-therma-mesa-1080x1920.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      280,
+      300,
+      800,
+      820
+     ],
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
+    }
+   ],
+   "region": "therma-mesa",
+   "size": [
+    1080,
+    1920
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      1420,
+      950,
+      1550
+     ],
+     "color": "#03791F",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      1110,
+      950,
+      1400
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 80,
+     "valign": "middle"
+    }
+   },
+   "template": "social-story"
+  },
   "swag-sheet-2400x1600.png": {
    "art": [],
    "crest": [
@@ -5127,8 +5262,8 @@
       2115,
       770
      ],
-     "slot": "crest_slot.outdoor-mesa",
-     "source": "dist/crests/outdoor-mesa-1024.png"
+     "slot": "crest_slot.therma-mesa",
+     "source": "dist/crests/therma-mesa-1024.png"
     },
     {
      "box": [
@@ -5137,8 +5272,8 @@
       2265,
       770
      ],
-     "slot": "crest_slot.aerospace-ridge",
-     "source": "dist/crests/aerospace-ridge-1024.png"
+     "slot": "crest_slot.aero-plateau",
+     "source": "dist/crests/aero-plateau-1024.png"
     },
     {
      "box": [
@@ -5147,8 +5282,8 @@
       2190,
       935
      ],
-     "slot": "crest_slot.bioscience-basin",
-     "source": "dist/crests/bioscience-basin-1024.png"
+     "slot": "crest_slot.genome-basin",
+     "source": "dist/crests/genome-basin-1024.png"
     }
    ],
    "region": "statewide",

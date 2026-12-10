@@ -50,23 +50,23 @@
    "emoji": "emoji/space-peak.png",
    "seal": "crests/space-peak-seal-512.png"
   },
-  "outdoor-mesa": {
-   "avatar": "channels/outdoor-mesa-avatar-512.png",
-   "favicons": "favicons/outdoor-mesa/",
-   "emoji": "emoji/outdoor-mesa.png",
-   "seal": "crests/outdoor-mesa-seal-512.png"
+  "therma-mesa": {
+   "avatar": "channels/therma-mesa-avatar-512.png",
+   "favicons": "favicons/therma-mesa/",
+   "emoji": "emoji/therma-mesa.png",
+   "seal": "crests/therma-mesa-seal-512.png"
   },
-  "aerospace-ridge": {
-   "avatar": "channels/aerospace-ridge-avatar-512.png",
-   "favicons": "favicons/aerospace-ridge/",
-   "emoji": "emoji/aerospace-ridge.png",
-   "seal": "crests/aerospace-ridge-seal-512.png"
+  "aero-plateau": {
+   "avatar": "channels/aero-plateau-avatar-512.png",
+   "favicons": "favicons/aero-plateau/",
+   "emoji": "emoji/aero-plateau.png",
+   "seal": "crests/aero-plateau-seal-512.png"
   },
-  "bioscience-basin": {
-   "avatar": "channels/bioscience-basin-avatar-512.png",
-   "favicons": "favicons/bioscience-basin/",
-   "emoji": "emoji/bioscience-basin.png",
-   "seal": "crests/bioscience-basin-seal-512.png"
+  "genome-basin": {
+   "avatar": "channels/genome-basin-avatar-512.png",
+   "favicons": "favicons/genome-basin/",
+   "emoji": "emoji/genome-basin.png",
+   "seal": "crests/genome-basin-seal-512.png"
   }
  },
  "master": {
@@ -79,8 +79,8 @@
   "photon-mountain": "emoji/photon-mountain.png",
   "fusion-canyon": "emoji/fusion-canyon.png",
   "space-peak": "emoji/space-peak.png",
-  "outdoor-mesa": "emoji/outdoor-mesa.png",
-  "aerospace-ridge": "emoji/aerospace-ridge.png",
-  "bioscience-basin": "emoji/bioscience-basin.png"
+  "therma-mesa": "emoji/therma-mesa.png",
+  "aero-plateau": "emoji/aero-plateau.png",
+  "genome-basin": "emoji/genome-basin.png"
  }
 }

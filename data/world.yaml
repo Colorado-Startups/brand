@@ -39,7 +39,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-12-07: six regions; Outdoor Mesa, Aerospace Ridge and Bioscience Basin added with their towns, each fact sourced (decisions 105, 106 and 109)"
+  updated: "2026-12-09: the six regions locked (decision 125): Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and Therma Mesa (Durango and Southwest Colorado), each fact sourced (decisions 105, 106, 109 and 125)"
   hierarchy_note: >-
     Brand visuals follow three layers: Colorado landmarks in daylight first, Colorado
     technology and innovation second, and real-time strategy and turn-based empire-builder
@@ -174,13 +174,13 @@ regions:
   colors_status: >-
     The slice names are Prism hue stems (light and the seven hues). tokens/brand_tokens.yaml
     wins on every hex; its region-<region> tokens and region mode carry each region's slice
-    (decisions 80 and 109). One hue marks one region's map, so Red Rocks is Aerospace
-    Ridge's alone (decision 106).
+    (decisions 80 and 109). One hue marks one region's map, so Red Rocks is Aero
+    Plateau's alone (decision 106).
   neighbors_rule: >-
     Neighbors are regions whose map zones sit side by side with no region between: north to
-    south along the Front Range, Fusion Canyon, Photon Mountain, Aerospace Ridge and Space
-    Peak, with Bioscience Basin east of Denver beside Photon Mountain and Aerospace Ridge.
-    Outdoor Mesa, across the Continental Divide, has none. Neighbors' map marks stay 0.110
+    south along the Front Range, Fusion Canyon, Photon Mountain, Aero Plateau and Space
+    Peak, with Genome Basin east of Denver beside Photon Mountain and Aero Plateau.
+    Therma Mesa, across the Continental Divide in Southwest Colorado, has none. Neighbors' map marks stay 0.110
     apart in every vision (tokens/brand_tokens.yaml separation_check); every region also
     has its own label, pattern and dash (data/map-style.yaml), so hue is never the only cue
     (decision 109).
@@ -198,7 +198,7 @@ regions:
       # Arvada stays a corridor town: on the map and in this list, never a headline city (plan section 7).
       towns: [boulder, golden, arvada, denver]
       geography: the Flatirons
-      neighbors: [fusion-canyon, aerospace-ridge, bioscience-basin]
+      neighbors: [fusion-canyon, aero-plateau, genome-basin]
       meaning: The mountain of light
       symbol: white dragon
       theme: the dragon and angels
@@ -273,7 +273,7 @@ regions:
       meaning: The place of fusion energy, the place of stars
       symbol: phoenix
       theme: gnomes that build things, and gnomes and halflings in nature
-      # Alpenglow alone since decision 106, so Red Rocks marks only Aerospace Ridge's map.
+      # Alpenglow alone since decision 106, so Red Rocks marks only Aero Plateau's map.
       slice: [alpenglow]
       slice_label: Alpenglow
       craft: fire and energy
@@ -338,7 +338,7 @@ regions:
       towns: [colorado-springs, manitou-springs]
       # The name's peak is Pikes Peak, which is Tava, sacred to the Ute (real_places): named, never drawn as decoration.
       geography: Pikes Peak
-      neighbors: [aerospace-ridge]
+      neighbors: [aero-plateau]
       meaning: The peak of flight, the gateway to space
       meaning_source: decisions.md, decision 67
       symbol: griffin, modeled on golden eagles
@@ -395,114 +395,107 @@ regions:
         sources:
           - https://en.wikipedia.org/wiki/Pikes_Peak_granite (read 2026-11-02)
 
-    # The regions decision 105 added, named "Industry" + "Type of Geography" with no repeated word. No site yet.
+    # The regions decisions 105 and 125 locked, named "Industry" + "Type of Geography" with no repeated word
+    # and no repeated landform: Mountain, Canyon, Peak, Basin, Plateau, Mesa. Each site is live (decision 125).
     # Their towns are corridor towns, like Arvada: on the map and in the towns list, with no town band (decision 106).
-    - id: outdoor-mesa
-      name: Outdoor Mesa
-      plain_label: the Colorado Startups chapter for Grand Junction and the Grand Valley
-      towns: [grand-junction, fruita, palisade]
-      geography: Grand Mesa
+    - id: therma-mesa
+      name: Therma Mesa
+      plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
+      site: thermamesa.co
+      towns: [durango, pagosa-springs]
+      geography: Florida Mesa and the San Juan Basin
       neighbors: []
-      meaning: The open land of the Grand Valley, under Grand Mesa
+      meaning: The mesa of geothermal heat, solar and clean tech in Southwest Colorado
       symbol: sky brachiosaur
       theme: gentle giants
       slice: [meadow]
       slice_label: Meadow
-      craft: trails and the open land
-      area_source: decisions.md, decision 105 (Paul's towns, 2026-12-07); no mapped loop yet
+      craft: geothermal energy, solar, space and AI
+      area_source: decisions.md, decision 125 (Paul's locked 6-region names and geography, 2026-12-09)
       note: >-
-        Sacred subjects stay out: no Grand Mesa thunderbird legend and no Ute story in any
-        crest, painting or copy (decision 106; real_places). The sky brachiosaur's real root is
-        the first Brachiosaurus, found on Riggs Hill (places).
+        Sacred subjects stay out: no Ute story in any crest, painting or copy (decision 106;
+        real_places). The v5 region painting keeps the Colorado National Monument art as a
+        labelled placeholder; #248 tracks the optional Durango and Florida Mesa geothermal
+        art refresh.
       industries:
-        - name: outdoor recreation
+        - name: geothermal and solar energy
           fact: >-
-            In a 2022 Colorado Mesa University study, outdoor recreation's direct impact was
-            4.8% of Mesa County's GDP ($321.6 million) and 8.4% of its jobs (7,620). DT Swiss,
-            Leitner-Poma, Loki, QuikR, Rocky Mounts and Mountain Racing Products are among the
-            outdoor companies in the Grand Junction area.
-          source: https://gvorc.org/industry-economics/ (read 2026-12-07)
-        - name: wine
+            The Florida Mesa Enhanced Geothermal Project, run with Bront Energy, is drilling
+            for enhanced geothermal power southwest of Durango, and Pagosa Springs heats
+            buildings downtown with its geothermal heating district, in use since the 1980s.
+            King Energy installs solar for Southwest Colorado businesses.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+        - name: aerospace and AI
           fact: >-
-            The Grand Valley AVA, Colorado's first wine appellation, was set on 1991-11-25. It
-            runs about 24 miles from Palisade to Fruita, and most of Colorado's grapes grow in
-            the Grand Valley.
-          source: https://en.wikipedia.org/wiki/Grand_Valley_AVA (read 2026-12-07)
-        - name: fruit growing
-          fact: >-
-            Palisade is called the "Peach Capital of Colorado", with a 182-day growing season
-            and about 78 percent average sunshine.
-          source: https://en.wikipedia.org/wiki/Palisade,_Colorado (read 2026-12-07)
+            Agile Space Industries builds spacecraft propulsion in Durango, Fort Lewis
+            College runs its AI Institute, and the Southwest Colorado Accelerator Program
+            for Entrepreneurs (SCAPE) backs the region's startups.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
       places:
-        - name: Grand Mesa
-          town: grand-junction
+        - name: Florida Mesa
+          town: durango
           fact: >-
-            About 40 miles east of Grand Junction, roughly 500 square miles and widely called
-            the largest flat-topped mountain in the world. Its basalt cap comes from at least 27
-            lava flows, and more than 300 lakes and reservoirs sit on top.
-          source: https://en.wikipedia.org/wiki/Grand_Mesa (read 2026-12-07)
-        - name: Colorado National Monument
-          town: grand-junction
+            A broad mesa southwest of Durango above the Animas Valley, site of the Florida
+            Mesa Enhanced Geothermal Project.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+        - name: the Animas Valley
+          town: durango
           fact: >-
-            Canyons and sandstone monoliths, Independence Monument among them, on about 20,500
-            acres west of Grand Junction. A national monument since 1911-05-24; John Otto built
-            its first trails and was its first ranger.
-          source: https://en.wikipedia.org/wiki/Colorado_National_Monument (read 2026-12-07)
-        - name: Riggs Hill
-          town: grand-junction
+            The valley of the Animas River running through Durango, in the San Juan Basin
+            of Southwest Colorado.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+        - name: the Pagosa Springs geothermal springs
+          town: pagosa-springs
           fact: >-
-            On 1900-07-04 Harold Menke, on Elmer Riggs's crew from Chicago's Field Columbian
-            Museum, found the first known Brachiosaurus here. Riggs named Brachiosaurus
-            altithorax in 1903, and a plaque marks the quarry.
-          source: >-
-            https://en.wikipedia.org/wiki/Brachiosaurus and
-            https://museumsofwesternco.org/bringing-our-brach-home/ (both read 2026-12-07)
+            The hot springs at Pagosa Springs feed the town's geothermal heating district,
+            one of the few municipal geothermal heating systems in the United States.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
 
-    - id: aerospace-ridge
-      name: Aerospace Ridge
-      plain_label: the Colorado Startups chapter for Centennial, Littleton and Lone Tree
-      towns: [centennial, littleton, lone-tree]
-      geography: the Dakota Hogback
-      neighbors: [photon-mountain, bioscience-basin, space-peak]
-      meaning: The ridge where Colorado builds rockets and spacecraft
+    - id: aero-plateau
+      name: Aero Plateau
+      plain_label: the Colorado Startups chapter for DIA and Watkins through Aurora to Centennial
+      site: aeroplateau.co
+      towns: [centennial, watkins, littleton, lone-tree]
+      geography: the Colorado High Plains plateau
+      neighbors: [photon-mountain, genome-basin, space-peak]
+      meaning: The high-plains plateau where Colorado builds and flies aircraft, rockets and spacecraft
       symbol: pegasus
       theme: valkyries
       slice: [red-rocks]
       slice_label: Red Rocks
       craft: wings and launch
-      area_source: decisions.md, decision 105 (Paul's towns, 2026-12-07); no mapped loop yet
+      area_source: decisions.md, decision 125 (Paul's locked 6-region names and geography, 2026-12-09)
       industries:
-        - name: rockets
+        - name: supersonic and electric aviation
           fact: >-
-            United Launch Alliance, founded on 2006-12-01 as a joint venture of Lockheed Martin
-            and Boeing, has its headquarters in Centennial. Its Vulcan Centaur rocket first flew
-            on 2024-01-08, and it had about 2,700 employees in 2024.
+            Boom Supersonic is building its Overture supersonic airliner program in the
+            Denver metro, and Bye Aerospace, at Centennial Airport, is flying the eFlyer
+            family of all-electric training aircraft.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+        - name: rockets and spacecraft
+          fact: >-
+            United Launch Alliance, founded on 2006-12-01 as a joint venture of Lockheed
+            Martin and Boeing, has its headquarters in Centennial. Its Vulcan Centaur rocket
+            first flew on 2024-01-08.
           source: https://en.wikipedia.org/wiki/United_Launch_Alliance (read 2026-12-07)
-        - name: spacecraft
+        - name: space systems
           fact: >-
-            Lockheed Martin built the OSIRIS-REx spacecraft at its Littleton campus, and in 2016
-            was building the software and computer hardware for NASA's Orion there.
-          source: https://www.space.com/32569-lockheed-martin-space-facility-photo-tour.html (published 2016-04-14, read 2026-12-07)
-        - name: electronics
-          fact: Arrow Electronics, the largest company headquartered in Colorado, is based in Centennial.
-          source: https://en.wikipedia.org/wiki/Centennial,_Colorado (read 2026-12-07)
+            True Anomaly and Sierra Space build spacecraft in the corridor, and Lockheed
+            Martin builds and tests spacecraft at its Waterton Canyon campus near Littleton.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
       places:
-        - name: the Dakota Hogback
-          town: littleton
+        - name: Colorado Air and Space Port
+          town: watkins
           fact: >-
-            A sharp ridge capped by hard Dakota Formation sandstone at the eastern edge of the
-            Rockies, running from southern Wyoming through Colorado into northern New Mexico. It
-            walls the west side of Dakota Ridge, a community in Littleton's 80127 ZIP code.
-          source: >-
-            https://en.wikipedia.org/wiki/Dakota_Hogback and
-            https://en.wikipedia.org/wiki/Dakota_Ridge,_Colorado (both read 2026-12-07)
-        - name: Roxborough State Park
-          town: littleton
+            The spaceport at Watkins, east of Denver International Airport, licensed as a
+            horizontal-launch spaceport on the High Plains.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+        - name: Buckley Space Force Base
+          town: aurora
           fact: >-
-            3,339 acres in Douglas County, with Littleton the nearest city: fins of red Fountain
-            Formation sandstone about 300 million years old, tilted about 60 degrees. A National
-            Natural Landmark since 1980.
-          source: https://en.wikipedia.org/wiki/Roxborough_State_Park (read 2026-12-07)
+            Built in 1942 as Buckley Field, it is Aurora's largest employer, with 12,100
+            people, and flies missile-warning satellites for the Space Force.
+          source: https://en.wikipedia.org/wiki/Aurora,_Colorado (read 2026-12-07)
         - name: Centennial Airport
           town: centennial
           fact: >-
@@ -510,20 +503,28 @@ regions:
             the busiest general aviation airports in the United States, with 337,947 aircraft
             operations in 2018 (FAA data).
           source: https://en.wikipedia.org/wiki/Centennial_Airport (read 2026-12-07)
+        - name: Roxborough State Park
+          town: littleton
+          fact: >-
+            3,339 acres in Douglas County, with Littleton the nearest city: fins of red Fountain
+            Formation sandstone about 300 million years old, tilted about 60 degrees. A National
+            Natural Landmark since 1980.
+          source: https://en.wikipedia.org/wiki/Roxborough_State_Park (read 2026-12-07)
 
-    - id: bioscience-basin
-      name: Bioscience Basin
-      plain_label: the Colorado Startups chapter for Aurora
+    - id: genome-basin
+      name: Genome Basin
+      plain_label: the Colorado Startups chapter for the Fitzsimons and CU Anschutz life-sciences corridor
+      site: genomebasin.co
       towns: [aurora]
       geography: the Denver Basin
-      neighbors: [photon-mountain, aerospace-ridge]
-      meaning: The basin where Colorado's medicine and life science grow
+      neighbors: [photon-mountain, aero-plateau]
+      meaning: The basin where Colorado builds genomics, cell and gene therapy, and life sciences
       symbol: dawn unicorn
       theme: elf healers
       slice: [hanging-lake]
       slice_label: Hanging Lake
-      craft: healing and growth
-      area_source: decisions.md, decision 105 (Paul's towns, 2026-12-07); no mapped loop yet
+      craft: genomics, healing and growth
+      area_source: decisions.md, decision 125 (Paul's locked 6-region names and geography, 2026-12-09)
       industries:
         - name: academic medicine
           fact: >-
@@ -670,40 +671,29 @@ towns:
         - fact: A factory for making sugar from sugar beets was built here in 1903.
           source: https://en.wikipedia.org/wiki/Windsor,_Colorado (read 2026-11-02)
 
-    - id: grand-junction
-      name: Grand Junction
-      region: outdoor-mesa
+    - id: durango
+      name: Durango
+      region: therma-mesa
       facts:
-        - fact: Incorporated on 1882-07-22. "Grand" is the Grand River, renamed the Upper Colorado River in 1921, and "Junction" is where it meets the Gunnison.
-          source: https://en.wikipedia.org/wiki/Grand_Junction,_Colorado (read 2026-12-07)
-        - fact: Western Colorado's largest city, with 65,560 people at the 2020 census, and home of Colorado Mesa University, the largest university in western Colorado.
-          source: https://en.wikipedia.org/wiki/Grand_Junction,_Colorado (read 2026-12-07)
-        - fact: The city's founder, George A. Crawford, planted Colorado's first vineyard near Palisade on the day he incorporated the town.
-          source: https://en.wikipedia.org/wiki/Grand_Junction,_Colorado (read 2026-12-07)
+        - fact: Founded in 1880 by the Denver and Rio Grande Railroad in the Animas Valley, and home of Fort Lewis College.
+          source: https://en.wikipedia.org/wiki/Durango,_Colorado (read 2026-12-09)
+        - fact: Florida Mesa, southwest of the city, is the site of the Florida Mesa Enhanced Geothermal Project.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+        - fact: Agile Space Industries builds spacecraft propulsion in the city, and the Southwest Colorado Accelerator Program for Entrepreneurs (SCAPE) backs its startups.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
 
-    - id: fruita
-      name: Fruita
-      region: outdoor-mesa
+    - id: pagosa-springs
+      name: Pagosa Springs
+      region: therma-mesa
       facts:
-        - fact: Founded in 1884 by William Pabor and incorporated on 1894-04-18.
-          source: https://en.wikipedia.org/wiki/Fruita,_Colorado (read 2026-12-07)
-        - fact: Dinosaur Hill, near the town, gave up nearly two-thirds of a Brontosaurus skeleton in 1901.
-          source: https://en.wikipedia.org/wiki/Fruita,_Colorado (read 2026-12-07)
-        - fact: Each May the town holds a festival for Mike the Headless Chicken, who lived 18 months after losing his head.
-          source: https://en.wikipedia.org/wiki/Fruita,_Colorado (read 2026-12-07)
-
-    - id: palisade
-      name: Palisade
-      region: outdoor-mesa
-      facts:
-        - fact: Incorporated on 1904-04-04 on the north side of the Colorado River, about 11 miles east of Grand Junction, and named for the cliffs near the town site.
-          source: https://en.wikipedia.org/wiki/Palisade,_Colorado (read 2026-12-07)
-        - fact: Known as the "Peach Capital of Colorado".
-          source: https://en.wikipedia.org/wiki/Palisade,_Colorado (read 2026-12-07)
+        - fact: The town sits on the San Juan River in the San Juan Basin, east of Durango, named for its hot springs.
+          source: https://en.wikipedia.org/wiki/Pagosa_Springs,_Colorado (read 2026-12-09)
+        - fact: Its geothermal heating district has heated buildings downtown since the 1980s, one of the few municipal geothermal heating systems in the United States.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
 
     - id: centennial
       name: Centennial
-      region: aerospace-ridge
+      region: aero-plateau
       facts:
         - fact: Incorporated on 2001-02-07 after a 2000-09-12 vote with about 77% in favor. With over 100,000 people, it was the largest incorporation in U.S. history at the time.
           source: https://en.wikipedia.org/wiki/Centennial,_Colorado (read 2026-12-07)
@@ -712,7 +702,7 @@ towns:
 
     - id: littleton
       name: Littleton
-      region: aerospace-ridge
+      region: aero-plateau
       facts:
         - fact: Named for Richard Sullivan Little, a New Hampshire engineer who came west to build irrigation systems and settled here in 1862. It incorporated on 1890-03-13 with 245 people.
           source: https://en.wikipedia.org/wiki/Littleton,_Colorado (read 2026-12-07)
@@ -723,16 +713,23 @@ towns:
 
     - id: lone-tree
       name: Lone Tree
-      region: aerospace-ridge
+      region: aero-plateau
       facts:
         - fact: Incorporated in November 1995 by a vote of 676 to 165, in northern Douglas County.
           source: https://en.wikipedia.org/wiki/Lone_Tree,_Colorado (read 2026-12-07)
         - fact: Sky Ridge Medical Center opened here in 2003 as Douglas County's first hospital. RidgeGate Parkway, opened in 2019, is the southernmost stop on RTD light rail.
           source: https://en.wikipedia.org/wiki/Lone_Tree,_Colorado (read 2026-12-07)
 
+    - id: watkins
+      name: Watkins
+      region: aero-plateau
+      facts:
+        - fact: A High Plains town east of Denver International Airport, home of Colorado Air and Space Port, a licensed horizontal-launch spaceport.
+          source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+
     - id: aurora
       name: Aurora
-      region: bioscience-basin
+      region: genome-basin
       facts:
         - fact: Began in 1890 as the town of Fletcher, incorporated on 1903-05-05, and renamed Aurora by its voters in 1907.
           source: https://en.wikipedia.org/wiki/Aurora,_Colorado (read 2026-12-07)
@@ -745,15 +742,16 @@ towns:
 
 crests:
   status: >-
-    Each region's creature crest is its logo, and its site's logo where it has a site
-    (decision 72): the white dragon for photonmountain.co, the phoenix for
-    fusioncanyon.co and the griffin for spacepeak.co. All six crests ship in dist/crests/
-    as <region>-1024.png and -512.png, on light grounds, each a FIBO 2.0 edit of the
-    light master crest, crest A (dist/logo/emblem-1024.png; decision 89). Photon
-    Mountain, Fusion Canyon and Space Peak are Paul's picks from #169 (decisions 89 and
-    105). Outdoor Mesa's sky brachiosaur, Aerospace Ridge's pegasus and Bioscience
-    Basin's dawn unicorn shipped in #184 (decision 107); none of those regions has a
-    site yet. Town crests wait; a town adds a row, not a new design.
+    Each region's creature crest is its logo, and its site's logo (decision 72): the
+    white dragon for photonmountain.co, the phoenix for fusioncanyon.co, the griffin
+    for spacepeak.co, the sky brachiosaur for thermamesa.co, the pegasus for
+    aeroplateau.co and the dawn unicorn for genomebasin.co. All six crests ship in
+    dist/crests/ as <region>-1024.png and -512.png, on light grounds, each a FIBO 2.0
+    edit of the light master crest, crest A (dist/logo/emblem-1024.png; decision 89).
+    Photon Mountain, Fusion Canyon and Space Peak are Paul's picks from #169 (decisions
+    89 and 105). Therma Mesa's sky brachiosaur, Aero Plateau's pegasus and Genome
+    Basin's dawn unicorn shipped in #184 (decision 107) and carry the locked names of
+    decision 125. Town crests wait; a town adds a row, not a new design.
   retired_site_marks:
     - mark: the Summit Sun
       region: photon-mountain
@@ -782,17 +780,17 @@ crests:
         chest; it replaces the ring of fire. Space Peak: a gold and violet griffin rampant,
         golden eagle head, wings and talons on a mountain lion body, one star above, and no
         peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places).
-        Outdoor Mesa: a sky brachiosaur. Aerospace Ridge: a pegasus. Bioscience Basin: a
-        dawn unicorn. All three shipped in unit U21b (decision 107), and none carries a
-        Grand Mesa thunderbird or a Ute story (decision 106).
+        Therma Mesa: a sky brachiosaur. Aero Plateau: a pegasus. Genome Basin: a
+        dawn unicorn. All three shipped in unit U21b (decision 107), carry the locked
+        names of decision 125, and none carries a sacred story (decision 106).
         Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
         Town crests only, and only at 64 px and up: a ledge under the field in the rim
         ink, carrying the town's real name in Core type. Below that size the town crest
         is its region's crest. Only the five cities carry a band (decisions 105 and 106).
-        Corridor towns get none: Arvada, Manitou Springs and every town of Outdoor Mesa,
-        Aerospace Ridge and Bioscience Basin. Loveland and Windsor get none while on hold.
+        Corridor towns get none: Arvada, Manitou Springs and every town of Therma Mesa,
+        Aero Plateau and Genome Basin. Loveland and Windsor get none while on hold.
       towns: [boulder, denver, golden, fort-collins, colorado-springs]
   variation:
     allowed: [the field slice (one per region), the charge (one per region), the town name on the band]
@@ -1006,19 +1004,19 @@ region_art:
     caption: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines
     credit: Public-domain photo by Fish Cop, edited
     source_url: https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG
-  - file: regions/outdoor-mesa.jpg
-    region: Outdoor Mesa
-    caption: The Colorado National Monument with Grand Mesa beyond, sky brachiosaurs, gentle giants building a trail
+  - file: regions/therma-mesa.jpg
+    region: Therma Mesa
+    caption: Sky brachiosaurs and gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 (the optional Durango and Florida Mesa geothermal art refresh)
     credit: Public-domain photo by Victoria Stauffenberg (NPS), edited
     source_url: https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg
-  - file: regions/aerospace-ridge.jpg
-    region: Aerospace Ridge
+  - file: regions/aero-plateau.jpg
+    region: Aero Plateau
     caption: The red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn
     credit: Photo by Thomas Shahan, CC BY 2.0, cropped and edited
     licence_url: https://creativecommons.org/licenses/by/2.0/
     source_url: https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg
-  - file: regions/bioscience-basin.jpg
-    region: Bioscience Basin
+  - file: regions/genome-basin.jpg
+    region: Genome Basin
     caption: The plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens
     credit: Public-domain photo by Stephanie Raine (USFWS Mountain-Prairie), edited
     source_url: https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg

@@ -10,9 +10,9 @@ crest_slot:
   photon-mountain: crests/photon-mountain-1024.png
   fusion-canyon: crests/fusion-canyon-1024.png
   space-peak: crests/space-peak-1024.png
-  outdoor-mesa: crests/outdoor-mesa-1024.png
-  aerospace-ridge: crests/aerospace-ridge-1024.png
-  bioscience-basin: crests/bioscience-basin-1024.png
+  therma-mesa: crests/therma-mesa-1024.png
+  aero-plateau: crests/aero-plateau-1024.png
+  genome-basin: crests/genome-basin-1024.png
 
 # The painting a region's landscape pieces carry beside their text; focus is the crop's left-right position, 0 to 1,
 # set so the region's creature stays in the crop. Each region shows its own painting from dist/regions/ (decision 91);
@@ -23,9 +23,9 @@ art:
   photon-mountain: {file: regions/photon-mountain.jpg, focus: 0.5}
   fusion-canyon: {file: regions/fusion-canyon.jpg, focus: 0.5}
   space-peak: {file: regions/space-peak.jpg, focus: 0.5}
-  outdoor-mesa: {file: regions/outdoor-mesa.jpg, focus: 0.1}
-  aerospace-ridge: {file: regions/aerospace-ridge.jpg, focus: 0.25}
-  bioscience-basin: {file: regions/bioscience-basin.jpg, focus: 0.2}
+  therma-mesa: {file: regions/therma-mesa.jpg, focus: 0.1}
+  aero-plateau: {file: regions/aero-plateau.jpg, focus: 0.25}
+  genome-basin: {file: regions/genome-basin.jpg, focus: 0.2}
 
 # The colored light behind a crest. A region's is its own glow (region-fill); statewide fill is navy, which fills
 # controls only, so statewide takes Hanging Lake, one of the two hues that lead there (plan section 6, region mode).
@@ -75,19 +75,19 @@ templates:
     use: "Section and content slides, statewide and for each region; title and closing slides for a region's deck, with its crest, and the joint line once the region has a site. Light grounds, for any deck tool"
     files: [templates/slide-section-1920x1080.png, templates/slide-section-photon-mountain-1920x1080.png,
             templates/slide-section-fusion-canyon-1920x1080.png, templates/slide-section-space-peak-1920x1080.png,
-            templates/slide-section-outdoor-mesa-1920x1080.png, templates/slide-section-aerospace-ridge-1920x1080.png,
-            templates/slide-section-bioscience-basin-1920x1080.png, templates/slide-content-1920x1080.png,
+            templates/slide-section-therma-mesa-1920x1080.png, templates/slide-section-aero-plateau-1920x1080.png,
+            templates/slide-section-genome-basin-1920x1080.png, templates/slide-content-1920x1080.png,
             templates/slide-content-photon-mountain-1920x1080.png,
             templates/slide-content-fusion-canyon-1920x1080.png, templates/slide-content-space-peak-1920x1080.png,
-            templates/slide-content-outdoor-mesa-1920x1080.png, templates/slide-content-aerospace-ridge-1920x1080.png,
-            templates/slide-content-bioscience-basin-1920x1080.png,
+            templates/slide-content-therma-mesa-1920x1080.png, templates/slide-content-aero-plateau-1920x1080.png,
+            templates/slide-content-genome-basin-1920x1080.png,
             templates/slide-title-photon-mountain-1920x1080.png, templates/slide-title-fusion-canyon-1920x1080.png,
-            templates/slide-title-space-peak-1920x1080.png, templates/slide-title-outdoor-mesa-1920x1080.png,
-            templates/slide-title-aerospace-ridge-1920x1080.png, templates/slide-title-bioscience-basin-1920x1080.png,
+            templates/slide-title-space-peak-1920x1080.png, templates/slide-title-therma-mesa-1920x1080.png,
+            templates/slide-title-aero-plateau-1920x1080.png, templates/slide-title-genome-basin-1920x1080.png,
             templates/slide-closing-photon-mountain-1920x1080.png,
             templates/slide-closing-fusion-canyon-1920x1080.png, templates/slide-closing-space-peak-1920x1080.png,
-            templates/slide-closing-outdoor-mesa-1920x1080.png, templates/slide-closing-aerospace-ridge-1920x1080.png,
-            templates/slide-closing-bioscience-basin-1920x1080.png]
+            templates/slide-closing-therma-mesa-1920x1080.png, templates/slide-closing-aero-plateau-1920x1080.png,
+            templates/slide-closing-genome-basin-1920x1080.png]
   - {id: email, name: Email signature, size: 600 px wide, use: "Paste into the mail client; replace NAME and ROLE", files: [templates/email-signature.html]}
   - id: social-square
     name: Social square
@@ -95,49 +95,49 @@ templates:
     use: "Posts on LinkedIn, Slack and Luma: the crest, the name and a white card for the title"
     files: [templates/social-square-1080x1080.png, templates/social-square-photon-mountain-1080x1080.png,
             templates/social-square-fusion-canyon-1080x1080.png, templates/social-square-space-peak-1080x1080.png,
-            templates/social-square-outdoor-mesa-1080x1080.png, templates/social-square-aerospace-ridge-1080x1080.png,
-            templates/social-square-bioscience-basin-1080x1080.png]
+            templates/social-square-therma-mesa-1080x1080.png, templates/social-square-aero-plateau-1080x1080.png,
+            templates/social-square-genome-basin-1080x1080.png]
   - id: social-landscape
     name: Social landscape
     size: 1200 × 630
     use: "Link and feed posts: the title beside the region's painting, or its crest"
     files: [templates/social-landscape-1200x630.png, templates/social-landscape-photon-mountain-1200x630.png,
             templates/social-landscape-fusion-canyon-1200x630.png, templates/social-landscape-space-peak-1200x630.png,
-            templates/social-landscape-outdoor-mesa-1200x630.png,
-            templates/social-landscape-aerospace-ridge-1200x630.png,
-            templates/social-landscape-bioscience-basin-1200x630.png]
+            templates/social-landscape-therma-mesa-1200x630.png,
+            templates/social-landscape-aero-plateau-1200x630.png,
+            templates/social-landscape-genome-basin-1200x630.png]
   - id: social-story
     name: Social story
     size: 1080 × 1920
     use: "Stories: the words sit clear of the app's own top and bottom controls"
     files: [templates/social-story-1080x1920.png, templates/social-story-photon-mountain-1080x1920.png,
             templates/social-story-fusion-canyon-1080x1920.png, templates/social-story-space-peak-1080x1920.png,
-            templates/social-story-outdoor-mesa-1080x1920.png, templates/social-story-aerospace-ridge-1080x1920.png,
-            templates/social-story-bioscience-basin-1080x1920.png]
+            templates/social-story-therma-mesa-1080x1920.png, templates/social-story-aero-plateau-1080x1920.png,
+            templates/social-story-genome-basin-1080x1920.png]
   - id: event-cover
     name: Event cover
     size: 1600 × 800
     use: "The 2:1 cover on an event page; a square event image takes the social square"
     files: [templates/event-cover-1600x800.png, templates/event-cover-photon-mountain-1600x800.png,
             templates/event-cover-fusion-canyon-1600x800.png, templates/event-cover-space-peak-1600x800.png,
-            templates/event-cover-outdoor-mesa-1600x800.png, templates/event-cover-aerospace-ridge-1600x800.png,
-            templates/event-cover-bioscience-basin-1600x800.png]
+            templates/event-cover-therma-mesa-1600x800.png, templates/event-cover-aero-plateau-1600x800.png,
+            templates/event-cover-genome-basin-1600x800.png]
   - id: event-poster
     name: Event poster
     size: 1800 × 2400
     use: "Print 18 × 24 in at 100 ppi, or 12 × 16 in at 150 ppi; a white tile holds the QR code"
     files: [templates/event-poster-1800x2400.png, templates/event-poster-photon-mountain-1800x2400.png,
             templates/event-poster-fusion-canyon-1800x2400.png, templates/event-poster-space-peak-1800x2400.png,
-            templates/event-poster-outdoor-mesa-1800x2400.png, templates/event-poster-aerospace-ridge-1800x2400.png,
-            templates/event-poster-bioscience-basin-1800x2400.png]
+            templates/event-poster-therma-mesa-1800x2400.png, templates/event-poster-aero-plateau-1800x2400.png,
+            templates/event-poster-genome-basin-1800x2400.png]
   - id: event-signage
     name: Event signage
     size: 2700 × 1800
     use: "Print 36 × 24 in at 75 ppi: welcome and direction signs"
     files: [templates/event-signage-2700x1800.png, templates/event-signage-photon-mountain-2700x1800.png,
             templates/event-signage-fusion-canyon-2700x1800.png, templates/event-signage-space-peak-2700x1800.png,
-            templates/event-signage-outdoor-mesa-2700x1800.png, templates/event-signage-aerospace-ridge-2700x1800.png,
-            templates/event-signage-bioscience-basin-2700x1800.png]
+            templates/event-signage-therma-mesa-2700x1800.png, templates/event-signage-aero-plateau-2700x1800.png,
+            templates/event-signage-genome-basin-2700x1800.png]
   - id: event-table-card
     name: Table card
     size: 1800 × 1200
@@ -145,25 +145,25 @@ templates:
     files: [templates/event-table-card-1800x1200.png, templates/event-table-card-photon-mountain-1800x1200.png,
             templates/event-table-card-fusion-canyon-1800x1200.png,
             templates/event-table-card-space-peak-1800x1200.png,
-            templates/event-table-card-outdoor-mesa-1800x1200.png,
-            templates/event-table-card-aerospace-ridge-1800x1200.png,
-            templates/event-table-card-bioscience-basin-1800x1200.png]
+            templates/event-table-card-therma-mesa-1800x1200.png,
+            templates/event-table-card-aero-plateau-1800x1200.png,
+            templates/event-table-card-genome-basin-1800x1200.png]
   - id: name-badge
     name: Name badge
     size: 1200 × 900
     use: "Print 4 × 3 in at 300 ppi for a badge sleeve; the name and company go on the white"
     files: [templates/name-badge-1200x900.png, templates/name-badge-photon-mountain-1200x900.png,
             templates/name-badge-fusion-canyon-1200x900.png, templates/name-badge-space-peak-1200x900.png,
-            templates/name-badge-outdoor-mesa-1200x900.png, templates/name-badge-aerospace-ridge-1200x900.png,
-            templates/name-badge-bioscience-basin-1200x900.png]
+            templates/name-badge-therma-mesa-1200x900.png, templates/name-badge-aero-plateau-1200x900.png,
+            templates/name-badge-genome-basin-1200x900.png]
   - id: member-badge
     name: Member badge
     size: 900 × 900
     use: "A 3 in round sticker or button at 300 ppi, and a profile badge: Startuper, the crest and a ring of light"
     files: [templates/member-badge-900x900.png, templates/member-badge-photon-mountain-900x900.png,
             templates/member-badge-fusion-canyon-900x900.png, templates/member-badge-space-peak-900x900.png,
-            templates/member-badge-outdoor-mesa-900x900.png, templates/member-badge-aerospace-ridge-900x900.png,
-            templates/member-badge-bioscience-basin-900x900.png]
+            templates/member-badge-therma-mesa-900x900.png, templates/member-badge-aero-plateau-900x900.png,
+            templates/member-badge-genome-basin-900x900.png]
   - id: swag-sheet
     name: Swag print sheet
     size: 2400 × 1600
@@ -173,7 +173,7 @@ templates:
     name: QR codes
     size: 1700 × 1000 sheet
     use: "The QR style, navy modules on white, and one code for each site"
-    files: [templates/qr-style-1700x1000.png, templates/qr-coloradostartups.org.png, templates/qr-photonmountain.co.png, templates/qr-fusioncanyon.co.png, templates/qr-spacepeak.co.png]
+    files: [templates/qr-style-1700x1000.png, templates/qr-coloradostartups.org.png, templates/qr-photonmountain.co.png, templates/qr-fusioncanyon.co.png, templates/qr-spacepeak.co.png, templates/qr-genomebasin.co.png, templates/qr-aeroplateau.co.png, templates/qr-thermamesa.co.png]
   - id: newsletter
     name: Startupers newsletter
     size: 600 px wide

@@ -98,7 +98,7 @@ meta:
     - id: web-d45
       what: Website decision 45 (2026-10-18). The first regions, Photon Mountain, Space Peak and Fusion Canyon, and their cities.
     - id: d105
-      what: Decision 105 (2026-12-07). Paul set six regions, adding Outdoor Mesa, Aerospace Ridge and Bioscience Basin.
+      what: Decision 105 (2026-12-07), locked by decision 125 (2026-12-09). Paul set six regions; Genome Basin, Aero Plateau and Therma Mesa join the first three.
     - id: web-d46
       what: Website decision 46 (2026-10-18). Founders first; the positioning line and the tagline.
     - id: web-d67
@@ -525,7 +525,7 @@ boilerplates:
   facts_used:
     - fact: Paul Foley founded Colorado Startups in 2014, and Colorado Startups, Ltd. runs it from Denver.
       source: web-llms
-    - fact: The six regions are Photon Mountain, Fusion Canyon, Space Peak, Outdoor Mesa, Aerospace Ridge and Bioscience Basin, from Fort Collins to Colorado Springs and Grand Junction.
+    - fact: The six regions are Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and Therma Mesa, from Fort Collins to Colorado Springs and Durango.
       source: [web-d45, d105]
   items:
     - id: short
@@ -808,7 +808,7 @@ glossary:
       means: The sentence each keeper carries wherever it appears, copied word for word from dwarves.yaml.
       source: [dwarves, claude-md]
     - term: region
-      means: "The website's word for each of the six areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor), Space Peak (Colorado Springs, Fountain), Outdoor Mesa (Grand Junction, Fruita, Palisade), Aerospace Ridge (Centennial, Littleton, Lone Tree) and Bioscience Basin (Aurora)."
+      means: "The website's word for each of the six areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor), Space Peak (Colorado Springs, Fountain), Therma Mesa (Durango, Pagosa Springs), Aero Plateau (Centennial, Watkins, Littleton, Lone Tree) and Genome Basin (Aurora)."
       source: [web-d45, d105]
     - term: seat
       means: A role a person fills, such as moderator, organizer, Slack Community Lead or Connector. Keepers never hold one.

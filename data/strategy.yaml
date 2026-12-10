@@ -403,7 +403,7 @@ messaging:
           source: { url: "https://www.launchpass.com/colorado-startups", read: "2026-11-02" }
         - text: "Three weekly threads: Monday Welcome, Wednesday Asks and Offers, and Friday Colorado Wins."
           source: { url: "https://coloradostartups.org/community/", read: "2026-11-02" }
-        - text: "Six regions, from Fort Collins to Colorado Springs and Grand Junction: Photon Mountain, Fusion Canyon, Space Peak, Outdoor Mesa, Aerospace Ridge and Bioscience Basin."
+        - text: "Six regions, from Fort Collins to Colorado Springs and Durango: Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and Therma Mesa."
           source: { path: "decisions.md", note: "Decision 105, Paul's six regions", read: "2026-12-07" }
         - text: "Photon Mountain, Space Peak and Fusion Canyon each have a seat for a person to organize it."
           source: { url: "https://coloradostartups.org/community/", read: "2026-11-02" }
@@ -462,7 +462,7 @@ landscape:
       x: 90
       y: 90
       rhythm: "Every day (the Slack), weekly threads, a newsletter every other Tuesday"
-      reach: "Statewide online; six regions, five on the Front Range and Outdoor Mesa on the Western Slope"
+      reach: "Statewide online; six regions, five on the Front Range and Therma Mesa in Southwest Colorado"
       x_why: "Founders first; the people who back them are welcome second."
       y_why: "The Slack is free to join through an invite form; a person approves each LinkedIn Group member."
       source:

@@ -122,19 +122,19 @@ CRESTS = {
         "what": "a winged gold crest: a golden griffin rampant under one white star on a sky-blue field",
         "ref": "the Wildhammer gryphons of World of Warcraft's Aerie Peak",
         "moves": f"The griffin does not move. Only the small white star above it twinkles softly, and {GLEAM}."},
-    "crest-outdoor-mesa": {
-        "still": "dist/crests/outdoor-mesa-1024.png", "name": "Outdoor Mesa's crest, the sky brachiosaur (decision 107)",
+    "crest-therma-mesa": {
+        "still": "dist/crests/therma-mesa-1024.png", "name": "Therma Mesa's crest, the sky brachiosaur (decision 107)",
         "what": "a winged gold crest: a long-necked brachiosaur on a green field, a small white cloud beside its head",
         "ref": "the Brachiosaurus of Jurassic Park, painted like the dinosaurs of World of Warcraft's Un'Goro Crater",
         "moves": f"The dinosaur does not move. Only the small white cloud billows gently in place, and {GLEAM}."},
-    "crest-aerospace-ridge": {
-        "still": "dist/crests/aerospace-ridge-1024.png", "name": "Aerospace Ridge's crest, the pegasus (decision 107)",
+    "crest-aero-plateau": {
+        "still": "dist/crests/aero-plateau-1024.png", "name": "Aero Plateau's crest, the pegasus (decision 107)",
         "what": "a winged gold crest: a white winged horse leaping on a coral field",
         "ref": "Pegasus of Disney's Hercules, painted like World of Warcraft's winged mounts",
         "moves": "The horse holds its leap and its wings stay still. Only its golden mane and tail stir gently in a light "
                  f"breeze, and {GLEAM}."},
-    "crest-bioscience-basin": {
-        "still": "dist/crests/bioscience-basin-1024.png", "name": "Bioscience Basin's crest, the dawn unicorn (decision 107)",
+    "crest-genome-basin": {
+        "still": "dist/crests/genome-basin-1024.png", "name": "Genome Basin's crest, the dawn unicorn (decision 107)",
         "what": "a winged gold crest: a rearing white unicorn with a pink mane on a deep teal field",
         "ref": "the Last Unicorn of the 1982 film, painted like World of Warcraft's creatures",
         "moves": "The unicorn keeps its pose. Only its pink mane and tail stir gently in a light breeze, and its golden "
