@@ -22,6 +22,9 @@ What it writes, and from what:
                                 each region crest. The master's is dist/templates/square-512.png
   dist/channels/luma-cover-1400x400.png
                                 the Luma calendar cover at Luma's 3.5:1, laid out like Paul's LinkedIn cover
+  dist/channels/luma-sharing-1200x630.png
+                                the Luma social sharing preview at 1.91:1: the statewide social-landscape template
+                                (templates/build.py) with its title and detail slots filled, never the blank template
   dist/channels/channels.json   which file goes on which channel, with each channel's own size rule
 
 Inputs are committed files only: dist/crests/, dist/logo/emblem-1024.png, art/render/linkedin-cover-master.png
@@ -73,6 +76,7 @@ CHANNELS = [  # each channel's own rule, read 2026-12-07; the files are filled i
      "rule": "Workspace icon: cropped square on upload; no banner. Custom emoji: square, under 128 KB, transparent",
      "source": "https://slack.com/help/articles/204379773-Upload-a-Slack-icon"},
     {"channel": "Luma", "avatar": "templates/square-512.png", "banner": "channels/luma-cover-1400x400.png",
+     "sharing": "channels/luma-sharing-1200x630.png",
      "rule": "Calendar cover drawn at 3.5:1 (1250 x 357 on the live calendar page); event covers are square, 800 x 800 or more",
      "source": "https://help.luma.com/p/event-cover-images"},
     {"channel": "GitHub", "avatar": "templates/square-512.png", "banner": None,
@@ -205,6 +209,20 @@ def luma_cover():
     return img.convert("RGB")
 
 
+def luma_sharing():
+    """The Luma social sharing preview at 1200 x 630 (1.91:1): never the blank template, but the statewide
+    social-landscape of templates/build.py with its slots filled, exactly as `build.py fill` draws them."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("templates_build", pathlib.Path(__file__).with_name("build.py"))
+    tb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tb)
+    brand = tb.Brand()
+    c = tb.render(brand, "social-landscape", "statewide")
+    c.draw_slot("title", "Colorado Startups events")
+    c.draw_slot("detail", "Founders gathering across Colorado.")
+    return c.img.convert("RGB"), tb.xmp_merge(list(dict.fromkeys(c.sources)))
+
+
 def bare(e):
     """An emoji without its variation selector, so the text and emoji forms of one glyph compare equal."""
     return e.replace("\ufe0f", "")
@@ -267,6 +285,8 @@ def build():
         for s in (1024, 512):
             out[f"crests/towns/{tid}-{s}.png"] = (town if s == 1024 else resize(town, (s, s)), xmp_of(crests[t["region"]]))
     out["channels/luma-cover-1400x400.png"] = (luma_cover(), xmp_of(LUMA_ART))
+    sharing, sharing_xmp = luma_sharing()
+    out["channels/luma-sharing-1200x630.png"] = (sharing, sharing_xmp)
     emoji_json, problems, crest_emoji = emoji_list(regions)
     out["emoji/emoji.json"] = (emoji_json, None)
     out["channels/channels.json"] = (json.dumps({

@@ -20,6 +20,7 @@
    "channel": "Luma",
    "avatar": "templates/square-512.png",
    "banner": "channels/luma-cover-1400x400.png",
+   "sharing": "channels/luma-sharing-1200x630.png",
    "rule": "Calendar cover drawn at 3.5:1 (1250 x 357 on the live calendar page); event covers are square, 800 x 800 or more",
    "source": "https://help.luma.com/p/event-cover-images"
   },

@@ -269,6 +269,7 @@ Channel avatars and the Luma cover, with `channels.json` as the manifest.
 |---|---|
 | `<region>-avatar-512.png` | Six region 512 px square avatars |
 | `luma-cover-1400x400.png` | Luma calendar cover |
+| `luma-sharing-1200x630.png` | Luma calendar social sharing preview, 1200 x 630, 1.91:1 |
 | `channels.json` | Channel rules, file paths and sources |
 
 ## 3D crests (`3d/`, glTF binary, decision 92)

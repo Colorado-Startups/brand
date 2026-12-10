@@ -1,6 +1,6 @@
 # Brand update: the land of light, one screen
 
-Rev 4, approved by Paul on 2026-11-28; status on 2026-12-07. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
+Rev 4, approved by Paul on 2026-11-28; status on 2026-12-09. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
 
 **Core idea:** Colorado is the land of light; light makes color, so the brand has no black (decisions 68, 69, 77).
 
@@ -11,7 +11,7 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-07. Full text: [`plan-r
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
   B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["✅ rc.1"])
-  RC --> W3["W3 consumers<br/>✅ C6, C7 · 🔄 C1 · ⬜ C2 to C5, next"] --> R(["⬜ v5.0.0"])
+  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["rc.2"]) --> W3["W3 consumers<br/>✅ C6, C7 · ⬜ C1 to C5 on rc.2, next"] --> R(["⬜ v5.0.0"])
   R --> W4["⬜ W4 · U40 to U42"]
 ```
 
@@ -25,17 +25,17 @@ flowchart LR
 | Comfy Cloud credits | 4,175 after one 13-credit test render | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 1,340 credits · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 8: `alpha.2` to `alpha.7`, `beta.1` (`cd5a0cc`), `rc.1` (`ae89516`, 4 assets) | | `git tag -l 'v5.0.0-*'` |
+| Tags published | 9: `alpha.2` to `alpha.7`, `beta.1`, `rc.1` (`ae89516`, 4 assets), `rc.2` | | `git tag -l 'v5.0.0-*'` |
 
 ## What is left
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
 | C1 | space-peak, canary, live | Space Peak session | board 5 |
-| C2 to C5 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, each pinned to `rc.1` | Nothing: next up | board 5; `progress.md` Resume here |
+| C2 to C5 | photon-mountain, fusion-canyon, coloradostartups.org, coloradostartups-site, each pinned to `rc.2` | Nothing: next up | board 5; `progress.md` Resume here |
 | U40 · U41 · U42 | Quality feature tabs · Claude, Figma, Canva templates · final scan | `v5.0.0` | #92 · #91, #151 · #149 |
-| Follow-up | Luma social preview image | Paul's yes on the image | #226 |
-| Bug | Rive `replay` input does nothing; the guide's Replay uses the runtime's `reset` meanwhile | Not an rc.1 gate | #227 |
+| Follow-up | `dist/channels/luma-sharing-1200x630.png` ready for Luma upload | Upload in Luma Settings > Display > Sharing | #226 |
+| Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Paul's call; $0 lane only | #248 |
 
 Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: plan section 12.
 
@@ -45,8 +45,8 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 |---|---|---|---|
 | A1 to A2 | `alpha.2` to `alpha.7` | Verify, contrast, rasters, rendered audit; builder and franchise gate | ✅ `984718f` to `0d7a0af` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
-| RC | `rc.1` | Rasters pass; 3D loads; clips pass the frame check | ✅ clips (#218); posters 18 of 18 and GLBs 7 of 7 (#225, `units/RC1.md`); `ae89516`, published with 4 assets (decision 122) |
-| R | `v5.0.0` | Every consumer green on `rc.1`; changelog lists "Consumers must" | ⬜ |
+| RC | `rc.1`, `rc.2` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: clips (#218); posters 18 of 18 and GLBs 7 of 7 (#225, `units/RC1.md`); `ae89516`, published with 4 assets (decision 122). rc.2: audit sweep plus the 6-region lock with live `.co` domains (#249, decision 125), signed tag on its release PR |
+| R | `v5.0.0` | Every consumer green on `rc.2`; changelog lists "Consumers must" | ⬜ |
 | Done | | Plan section 15 | ⬜ |
 
 ## Paul's calls

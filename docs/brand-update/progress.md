@@ -12,12 +12,12 @@ pie showData title 46 units on 2026-12-07
 
 ## Resume here: the handoff
 
-State on 2026-12-07: `rc.1` is out at `ae89516`. Its [release](https://github.com/Colorado-Startups/brand/releases/tag/v5.0.0-rc.1) is published with 4 assets by [run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730) (decision 122), and `shasum -a 256 -c SHA256SUMS` passes all three kits. Gate RC passed: [#218](https://github.com/Colorado-Startups/brand/pull/218) for the clips, [#225](https://github.com/Colorado-Startups/brand/pull/225) for the posters and GLBs ([`units/RC1.md`](units/RC1.md)). Next: C2 to C5.
+State on 2026-12-09: `rc.2` ships on its release PR as a signed tag. The audit sweep is in: four repo social cards rebuilt Solarpunk Frontier (#239), kit CC BY credits and bracketed URIs (#240), the 2014 shield and derived marks at CC0 1.0 (#241, decision 124), all 11 Rive scenes replaying natively (#242, closes #227), the guide polished (#244), the docs synced visual first (#243), the Luma sharing preview built (#226) and the 6 regions locked with live `.co` domains: Genome Basin, Aero Plateau and Therma Mesa (#249, decision 125). Next: C1 to C5 on `rc.2`.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  A(["✅ rc.1<br/>4 assets"]) --> B["C2 to C5<br/>pin rc.1"] --> C["every consumer<br/>green on rc.1"] --> D(["v5.0.0"]) --> E["U40 to U42"]
+  A(["✅ rc.1<br/>4 assets"]) --> S["✅ audit sweep<br/>#239 to #244, #226, #249"] --> R2(["rc.2<br/>signed tag on its PR"]) --> B["C1 to C5<br/>pin rc.2"] --> C["every consumer<br/>green on rc.2"] --> D(["v5.0.0"]) --> E["U40 to U42"]
 ```
 
 | Step | Do | Check |
@@ -74,6 +74,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | `alpha.7` | `0d7a0af` | U12b, U26, U29 first pass; gate A1 passed; Denver credit fixed |
 | `beta.1` | `cd5a0cc` | Gate B1: Paul's picks (decisions 88, 105, 111); symbols pass rasters (decision 90, #208); templates rebuilt (decision 112). No kits: immutable releases refused them (#216) |
 | `rc.1` | `ae89516` | Gate RC: rasters pass; 3D loads; clips pass the frame check (decisions 119 and 121). The first release `release.yml` publishes, with three kits and `SHA256SUMS` (decision 122) |
+| `rc.2` | signed tag on the rc.2 release PR | Audit sweep: social cards (#239), kit credits (#240), shield CC0 1.0 (#241, decision 124), Rive `replay` (#242, closes #227), guide (#244), docs (#243); Luma sharing preview (#226); 6 regions locked with live `.co` domains: Genome Basin, Aero Plateau, Therma Mesa (#249, decision 125) |
 
 ## Decision numbers
 
