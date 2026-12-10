@@ -25,12 +25,12 @@ The six "state of" pillars, each with its Prism hue and real Colorado proof (`da
 
 | Pillar | Hue | Proof |
 |---|---|---|
-| ☀️ The state of light | aspen-gold | NIST's Boulder campus is home to the NIST primary standard atomic clock. |
-| ⚖️ The state of open weight | columbine | NSF NCAR, headquartered in Boulder, links the open weights of CAMulator, an AI emulator of its CAM6 atmosphere model, from its CREDIT page. |
-| 🔓 The state of open source | bluebird | WRF, the weather model developed at NSF NCAR in Boulder, is in the public domain, its licence says. |
-| 🌞 The state of renewable energy, like solar | meadow | Solar made about 0.5% of Colorado's electricity in 2015 and nearly 10% in 2025, The Colorado Sun reported from EIA data. |
-| ♨️ The state of clean energy, like geothermal | alpenglow | The Colorado Energy Office awarded $12.4 million to seven geothermal projects, Renewable Energy Magazine reported on 2026-04-21. |
-| ⭐ The state of star energy, like fusion | red-rocks | CSU broke ground on its ATLAS laser facility on the Foothills Campus in October 2024, optics.org reported. |
+| ☀️ The state of light | aspen-gold | JILA, a joint institute of NIST and CU Boulder, conducts leading research on precision optical and X-ray lasers and quantum measurement. |
+| ⚖️ The state of open weight | columbine | Colorado Compute publishes its public AI Power Scorecard and open-weight policy for Colorado. |
+| 🔓 The state of open source | bluebird | System76 in Denver builds open-source Linux computers, Pop!_OS, and the Rust-built COSMIC desktop environment. |
+| 🌞 The state of renewable energy, like solar | meadow | Renewable energy generated at least 43% of Colorado's electricity in 2025, with solar growing from 0.5% in 2015 to nearly 10% in 2025, The Colorado Sun reported from EIA data. |
+| ♨️ The state of clean energy, like geothermal | alpenglow | The Colorado Energy Office awarded $12.4 million to seven geothermal projects in April 2026, Renewable Energy Magazine reported. |
+| ⭐ The state of star energy, like fusion | red-rocks | Colorado State University and Marvel Fusion's $160 million ATLAS laser fusion facility in Fort Collins topped out in April 2026 and is due to open in early 2027, BizWest reported. |
 
 ## No black: the navy floor
 

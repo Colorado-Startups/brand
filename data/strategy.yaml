@@ -172,65 +172,66 @@ state_of:
       hue: aspen-gold
       status: proven
       proof:
-        - text: "NIST's Boulder campus is home to the NIST primary standard atomic clock."
-          source: { url: "https://www.nist.gov/states/colorado", read: "2026-11-28" }
-        - text: "JILA in Boulder researches precision optical and X-ray lasers, NIST reports."
-          source: { url: "https://www.nist.gov/states/colorado", read: "2026-11-28" }
+        - text: "JILA, a joint institute of NIST and CU Boulder, conducts leading research on precision optical and X-ray lasers and quantum measurement."
+          source: { url: "https://www.nist.gov/states/colorado", read: "2026-12-09" }
+        - text: "Elevate Quantum, the federal Tech Hub for quantum in Colorado and the Mountain West, received more than $127 million in federal and state funding."
+          source: { url: "https://www.elevatequantum.org/news/elevate-quantum-awarded-127-million-to-secure-us-leadership-in-quantum-technology", read: "2026-12-09" }
     - id: open-weight
       name: "The state of open weight"
       emoji: "⚖️"
       hue: columbine
       status: proven
       proof:
-        - text: "NSF NCAR, headquartered in Boulder, links the open weights of CAMulator, an AI emulator of its CAM6 atmosphere model, from its CREDIT page."
+        - text: "Colorado Compute publishes its public AI Power Scorecard and open-weight policy for Colorado."
           source:
-            - { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-11-28" }
-            - { url: "https://huggingface.co/willychap/camulator", read: "2026-11-28", note: "The linked weights, Apache 2.0, on a CREDIT author's account" }
-            - { url: "https://ncar.ucar.edu/who-we-are", read: "2026-11-28" }
-        - text: "This brand's stills come from FIBO 2.0, an open-weight model (briaai/Fibo-2.0-dev)."
-          source: { path: "art/LICENSES.md", read: "2026-11-28" }
+            - { url: "https://coloradoai.us/", read: "2026-12-09" }
+            - { url: "https://github.com/Colorado-Compute/colorado-compute-policies/blob/main/policies/open_weight_transparency_mandate.md", read: "2026-12-09" }
+        - text: "NSF NCAR in Boulder publishes open-weight AI Earth-system models through its CREDIT platform, and this brand's stills come from open-weight FIBO 2.0."
+          source:
+            - { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-12-09" }
+            - { path: "art/LICENSES.md", read: "2026-12-09" }
     - id: open-source
       name: "The state of open source"
       emoji: "🔓"
       hue: bluebird
       status: proven
       proof:
-        - text: "WRF, the weather model developed at NSF NCAR in Boulder, is in the public domain, its licence says."
+        - text: "System76 in Denver builds open-source Linux computers, Pop!_OS, and the Rust-built COSMIC desktop environment."
           source:
-            - { url: "https://github.com/wrf-model/WRF/blob/master/LICENSE.txt", read: "2026-11-28" }
-            - { url: "https://ncar.ucar.edu/who-we-are", read: "2026-11-28" }
-        - text: "NSF NCAR's CREDIT platform for AI Earth system models is open source from end to end."
-          source: { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-11-28" }
-        - text: "This brand is CC0 in a public repo."
-          source: { path: "LICENSE", read: "2026-11-28" }
+            - { url: "https://github.com/pop-os/cosmic-epoch", read: "2026-12-09" }
+            - { url: "https://system76.com/cosmic", read: "2026-12-09" }
+        - text: "Colorado Startups ships its brand under CC0 alongside public startup, investor, event and resource catalogs and MCP tools."
+          source:
+            - { path: "LICENSE", read: "2026-12-09" }
+            - { url: "https://github.com/Colorado-Startups", read: "2026-12-09" }
     - id: solar
       name: "The state of renewable energy, like solar"
       emoji: "🌞"
       hue: meadow
       status: proven
       proof:
-        - text: "Solar made about 0.5% of Colorado's electricity in 2015 and nearly 10% in 2025, The Colorado Sun reported from EIA data."
-          source: { url: "https://coloradosun.com/2026/04/10/colorado-renewable-energy/", read: "2026-11-28" }
-        - text: "The national lab in Golden became the National Laboratory of the Rockies on 2025-12-01, the Department of Energy announced."
-          source: { url: "https://www.energy.gov/cmei/articles/energy-department-renames-nrel-national-lab-rockies", read: "2026-11-28" }
+        - text: "Renewable energy generated at least 43% of Colorado's electricity in 2025, with solar growing from 0.5% in 2015 to nearly 10% in 2025, The Colorado Sun reported from EIA data."
+          source: { url: "https://coloradosun.com/2026/04/10/colorado-renewable-energy/", read: "2026-12-09" }
+        - text: "Golden is home to the National Laboratory of the Rockies, renamed from NREL on 2025-12-01."
+          source: { url: "https://www.energy.gov/cmei/articles/energy-department-renames-nrel-national-lab-rockies", read: "2026-12-09" }
     - id: geothermal
       name: "The state of clean energy, like geothermal"
       emoji: "♨️"
       hue: alpenglow
       status: proven
       proof:
-        - text: "The Colorado Energy Office awarded $12.4 million to seven geothermal projects, Renewable Energy Magazine reported on 2026-04-21."
-          source: { url: "https://www.renewableenergymagazine.com/geothermal/polis-administration-awards-12-4-million-to-20260421", read: "2026-11-28" }
+        - text: "The Colorado Energy Office awarded $12.4 million to seven geothermal projects in April 2026, Renewable Energy Magazine reported."
+          source: { url: "https://www.renewableenergymagazine.com/geothermal/polis-administration-awards-12-4-million-to-20260421", read: "2026-12-09" }
+        - text: "Pagosa Springs heats downtown buildings with a municipal geothermal heating district."
+          source: { url: "https://en.wikipedia.org/wiki/Pagosa_Springs,_Colorado", read: "2026-12-09" }
     - id: fusion
       name: "The state of star energy, like fusion"
       emoji: "⭐"
       hue: red-rocks
       status: proven
       proof:
-        - text: "CSU broke ground on its ATLAS laser facility on the Foothills Campus in October 2024, optics.org reported."
-          source: { url: "https://optics.org/news/15/10/37", read: "2026-11-28" }
-        - text: "Laser-driven fusion as a clean energy source is a key focus of research there, the same report says."
-          source: { url: "https://optics.org/news/15/10/37", read: "2026-11-28" }
+        - text: "Colorado State University and Marvel Fusion's $160 million ATLAS laser fusion facility in Fort Collins topped out in April 2026 and is due to open in early 2027, BizWest reported."
+          source: { url: "https://bizwest.com/2026/05/10/csus-new-atlas-facility-aims-to-accelerate-fusion-energy-breakthrough/", read: "2026-12-09" }
 
 pyramid:
   order: [purpose, vision, mission, values, positioning, promise]
