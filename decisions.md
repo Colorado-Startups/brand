@@ -1346,3 +1346,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + SQLite DO, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+136. **2026-12-10, Paul. Name the open-source self-hostable perks hub and `$99` store setup add-on Perkules (`PERK-yoo-leez`, Perk + Hercules, `org.coloradostartups.perkulesapp`) on the strict three-ecosystem stack (`GitHub + Cloudflare + AI Desktop App`), keeping `Perkus` as Colorado Startups' own Perks Keeper on `/perks/` and `/mcp/perkus`.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Launch `Colorado-Startups/perkules` (Apache-2.0 open-source Perks Hub on Cloudflare Workers, D1, R2, and `/mcp`) and private `Colorado-Startups/perkules-pro` (`Perkules App`, `$99` once on Mac App Store & Microsoft Store, `org.coloradostartups.perkulesapp`) | `Colorado-Startups/perkules`, `Colorado-Startups/perkules-pro`, `Colorado-Startups/website`, `TRADEMARKS.md`, `decisions.md` | Packages verified startup credits (`startup-credits` / `Perkus` pattern), trap warnings, eligibility matching, and member-gated sponsor deals into an add-on sold alongside Webseidon, Legallas, Linken, Guildalf, and Assistwen while keeping `Perkus` as Colorado Startups' Perks Keeper | Archive the new repos and revert this decision's PR |
+    | Add **`Perks Maintainer`** (`perks-maintainer`) to `/get-involved/` & `/get-involved/apply/` and unlisted `/perkules-app/` preview page (`CHECKOUT = closed`) on `coloradostartups.org` | `Colorado-Startups/website` | Unifies volunteer stewardship for `Colorado-Startups/startup-credits` and `Colorado-Startups/perkules` with the `/get-involved/apply/` Option 1 flow and prepares the `$99` store page without opening checkout prematurely | Revert the `Colorado-Startups/website` PR and migrate `applications` |
+    | Track `dist/social/perkules.jpg` portrait rendering and navy-point grading in `Colorado-Startups/brand#274` before adding `Perkules` to `data/world.yaml` and `/agents/` | `Colorado-Startups/brand#274`, `data/world.yaml` | Keeps `dist/brand.json` free of unrendered portrait references until portrait art passes `tools/navy_point.py` | Add `Perkules` to `data/world.yaml` alongside `dist/social/perkules.jpg` |
+
+    - Spend: `$0` extra monthly cost (`Workers Paid` + `D1`/`R2` Free Tier ready, `$0` render calls).
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
