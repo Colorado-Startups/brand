@@ -1326,3 +1326,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + SQLite DO, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+135. **2026-12-10, Paul, superseding decision 133. Rename `Mailadriel` / `Mailadriel App` to `Assistwen` / `Assistwen App` (`uh-SIST-wen`, `org.coloradostartups.assistwenapp`, `$99` once Mac App Store & Microsoft Store), expanding positioning to full Executive Assistant across Inbox Zero, Chrono Calendar, Contacts, and Drive Scrolls.** (Decision `134` is reserved by open PR `Colorado-Startups/brand#271`.)
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Rename `Colorado-Startups/mailadriel` to `Colorado-Startups/assistwen` (`Assistwen`) and private `Colorado-Startups/mailadriel-pro` to `Colorado-Startups/assistwen-pro` (`Assistwen App`) | `Colorado-Startups/assistwen`, `Colorado-Startups/assistwen-pro`, `Colorado-Startups/website`, `TRADEMARKS.md`, `decisions.md` | Reflects full Executive Assistant scope (inbox triage, calendar scheduling, contacts, Drive attachments) with an `Assist-` prefix and sunlit starlight elf steward archetype joining `Legallas`, `Linken`, `Webseidon`, and `Guildalf` | Revert the rename across repos and restore previous names |
+    | Deliver Mirror Spire v2 sunlit Executive Assistant HUD (`<15 KB` startup JS, `#FFFFFF` / `#001970`, WCAG `Pause motion` / `Hide Game HUD`), Chrono Calendar 70% load cap, Drive Scroll external-leak guards, `$0` Cloudflare SQLite DO Worker (`AssistwenSpire`) + Remote `/mcp`, and SHA-256 plain-text Wax Seal approvals with 10s Recall Undo | `Colorado-Startups/assistwen` (`v1.1.0`), `Colorado-Startups/assistwen-pro`, `Colorado-Startups/website` (`/assistwen-app/`) | Gamifies real executive-assistant outcomes (Inbox Zero, important replies, fast calendar scheduling, contact hygiene, safe Drive attachments) with zero autonomous send, delete, or unsubscribe | Disable Mirror Spire HUD module or restore previous assistant view |
+    | Update portrait tracking issue `Colorado-Startups/brand#269` to `dist/social/assistwen.jpg` before surfacing `Assistwen` in `data/world.yaml` and `/agents/` | `Colorado-Startups/brand#269`, `data/world.yaml` | Keeps `dist/brand.json` free of unrendered portrait references until `dist/social/assistwen.jpg` is generated and navy-point graded via `tools/navy_point.py` | Add `Assistwen` to `data/world.yaml` alongside `dist/social/assistwen.jpg` |
+
+    - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + SQLite DO, `$0` render calls).
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
