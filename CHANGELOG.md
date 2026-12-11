@@ -4,6 +4,14 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-10
+
+Adds `Assistwen` (`Colorado-Startups/assistwen`, decision 135, `#269`) and `Perkules` (`Colorado-Startups/perkules`, decision 136, `#274`) with `agents_page: true` and ships navy-point graded social cards `dist/social/assistwen.jpg` and `dist/social/perkules.jpg`.
+
+| Issue | Decision | Change |
+|---|---|---|
+| `#269`, `#274` | `135`, `136` | Render and navy-point grade `dist/social/assistwen.jpg` and `dist/social/perkules.jpg`, register `Assistwen` and `Perkules` in `data/world.yaml` with `agents_page: true`, update `dist/README.md`, and rebuild `dist/brand.json` and `dist/skill/` |
+
 ## [5.3.2] - 2026-12-10
 
 Unifies the community AI keeper display identity under `Guildalf` (decision 134, `#271`) while keeping internal `id: communitas` and portraits unchanged at `$0` spend, and records decision 135 (`#272`) renaming `Mailadriel` / `Mailadriel App` to `Assistwen` / `Assistwen App`.

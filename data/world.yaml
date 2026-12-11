@@ -1059,3 +1059,15 @@ characters:
     repo: Colorado-Startups/guildalf
     agents_page: true
     disclosure: Guildalf is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or GitHub changes before shipping.
+  - name: Assistwen
+    card: social/assistwen.jpg
+    what: A starlight elf steward
+    repo: Colorado-Startups/assistwen
+    agents_page: true
+    disclosure: Assistwen is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so always verify email, calendar, contact, and Drive approvals before sending.
+  - name: Perkules
+    card: social/perkules.jpg
+    what: A mountain-forge vault champion
+    repo: Colorado-Startups/perkules
+    agents_page: true
+    disclosure: Perkules is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify eligibility terms, trap warnings, and Cloudflare changes before publishing.
