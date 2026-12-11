@@ -22,7 +22,7 @@ The art lands in the same colors as the UI, so a picture and the page around it 
 | `bronze`, `bronze-deep` | Hammered bronze doors, pillars and rails |
 | `brass` | Gnome gears, gauges and instruments, Resourcus |
 | `text` | Navy, the darkest value in any image: the core of the deepest shadow and line art. Never a warm black |
-| `community` | The one cool note: high sky, Communitas |
+| `community` | The one cool note: high sky, Guildalf (`id: communitas`) |
 | `pine` | Evergreens and Resourcus, used sparingly |
 | `night`, `night-ceiling` | Deprecated: they stay one major as a light band (decision 69). No art uses them, and the night-stone tile retires (Part 11) |
 | `region-<region>` | The region's fill, ink and ground from its slice ([Part 12](12-light-and-color.md#the-slices-per-region)), once U10 moves them from the stone-era values of decision 64 |

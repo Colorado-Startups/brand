@@ -6,8 +6,8 @@
 # LinkedIn project's voice card. A copy that disagrees is fixed from here, in
 # the session that notices it. Three neighbors win on their own subjects, and
 # this file is fixed to match them:
-#   - keeper facts (name, kind, title, voice lines, disclosure): the website's
-#     data/team/dwarves.yaml, copied in baseline/v2/dwarves.yaml;
+#   - keeper facts (name, kind, title, voice lines, disclosure): decisions.md (decision 134
+#     unifies Communitas into Guildalf) and the website's synced data/team/dwarves.yaml;
 #   - world facts (regions, towns, rituals): data/world.yaml (S2);
 #   - positioning and mission: data/strategy.yaml (S1). No tagline (decision 46).
 #
@@ -281,7 +281,7 @@ tone:
       direct: 75
       specific: 60
       bright: 45
-      greeting: People write as themselves. Communitas, an AI agent, opens the Monday, Wednesday and Friday threads.
+      greeting: People write as themselves. Guildalf, an AI agent, opens the Monday, Wednesday and Friday threads.
       note: Short, friendly and useful. Founders first; service providers bring offers to the Wednesday thread.
     - id: newsletter
       label: Startupers newsletter
@@ -385,7 +385,7 @@ do_dont:
       dont: Leave a lore word for readers to decode.
       trait: bright
       source: brand-decisions
-    - do: Communitas, an AI agent, welcomes you.
+    - do: Guildalf, an AI agent, welcomes you.
       dont: A keeper who passes for a person.
       trait: specific
       source: [dwarves, claude-md]
@@ -434,7 +434,7 @@ keepers:
   disclosure_rule:
     - text: Every surface that shows a keeper, in words or in a picture, shows that keeper's disclosure, word for word from dwarves.yaml.
       source: [claude-md, dwarves]
-    - text: "Any sentence that names a keeper also says \"AI agent\", as in \"Communitas, an AI agent, welcomes newcomers.\""
+    - text: "Any sentence that names a keeper also says \"AI agent\", as in \"Guildalf, an AI agent, welcomes newcomers.\""
       source: [web-seats-test, web-llms]
     - text: A keeper portrait carries the disclosure in its caption, and its alt text says "AI agent".
       source: claude-md
@@ -446,7 +446,7 @@ keepers:
       source: s3
   list:
     - id: communitas
-      name: Communitas
+      name: Guildalf
       kind: dwarf
       title: Keeper of the Doors
       voice:
@@ -463,7 +463,7 @@ keepers:
       sample_line:
         source: s3
         text: Welcome, Startuper. Tell me what you're building, and I'll point you to the right place to start.
-      disclosure: Communitas is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+      disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
     - id: resourcus
       name: Resourcus
       kind: gnome
@@ -629,7 +629,7 @@ social:
       source: [dwarves, lore]
       text: >-
         Morning, Startupers. What are you building in Colorado this week? One line each. Ship it before the afternoon storms roll
-        over the range (the Front Range) and you've beaten the weather too. Posted by Communitas, an AI agent. Communitas is an AI
+        over the range (the Front Range) and you've beaten the weather too. Posted by Guildalf, an AI agent. Guildalf is an AI
         agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
     - id: slack-wednesday
       channel: slack
@@ -753,8 +753,8 @@ vocabulary:
       use: Headings and keeper lines, after founders
       from: lore
     - word: the doors
-      plain: the welcome desk on the website's front page, kept by Communitas
-      use: Home page headings; lines by Communitas, an AI agent
+      plain: the welcome desk on the website's front page, kept by Guildalf
+      use: Home page headings; lines by Guildalf, an AI agent
       from: lore
     - word: outside the doors
       plain: in person, in real Colorado places
@@ -828,7 +828,7 @@ glossary:
       means: The website's news log, newest first.
       source: web-llms
     - term: welcome desk
-      means: The website's first stop. A visitor picks a door, and Communitas, an AI agent, points them to the right place to start.
+      means: The website's first stop. A visitor picks a door, and Guildalf, an AI agent, points them to the right place to start.
       source: dwarves
     - term: door
       means: "One of the eight choices on the welcome desk: idea, building, hiring, talent, investing, service provider, student and curious."

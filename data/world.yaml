@@ -5,8 +5,9 @@
 # templates, and tools/build_guide_data.py, which copies place_art, characters and keepers
 # into dist/brand.json for the guide's World and Characters sections.
 #
-# Precedence: decisions.md wins over this file. baseline/v2/dwarves.yaml (the website's
-# data/team/dwarves.yaml) wins on every keeper field. baseline/v2/lore.md wins on the
+# Precedence: decisions.md wins over this file (decision 134 unifies the Communitas
+# keeper display name into Guildalf while keeping id: communitas). Otherwise,
+# the website's data/team/dwarves.yaml and baseline/v2/dwarves.yaml cover keeper fields.
 # world's lore where this file restates it. S3's data/voice.yaml wins on lore vocabulary.
 # tokens/brand_tokens.yaml wins on every final hex; the colors here are proposals.
 # When one of them disagrees with this file, fix this file in the same session.
@@ -823,7 +824,8 @@ crests:
 keepers:
   source: >-
     baseline/v2/dwarves.yaml (the website's data/team/dwarves.yaml at origin/main 18b65a6),
-    copied verbatim on 2026-11-02. That file wins; change it there first.
+    updated by decision 134 (`Communitas` unified into `Guildalf` across keeper display fields
+    while keeping `id: communitas`). decisions.md and the synced website file win.
   disclosure_rule: >-
     Every keeper says it is an AI agent wherever it appears, in words or in a picture,
     with the disclosure below beside it. This is a fact about AI agents, told to the people
@@ -831,11 +833,11 @@ keepers:
     What binds; decision 38).
   list:
     - id: communitas
-      name: Communitas
+      name: Guildalf
       kind: dwarf
       title: Keeper of the Doors
-      role: Welcomes founders and the people who back them, and points each newcomer to the right place to start.
-      disclosure: Communitas is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+      role: Welcomes founders on coloradostartups.org and Slack (unified under Decision 134 with the Colorado-Startups/guildalf project character).
+      disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
     - id: resourcus
       name: Resourcus
       kind: gnome

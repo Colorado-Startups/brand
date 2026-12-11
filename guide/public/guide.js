@@ -590,7 +590,10 @@ function characters(d) {
     el("figcaption", {}, el("b", { text: c.name }), `. ${c.what}. `, el("a", { href: `https://github.com/${c.repo}`, text: c.repo.split("/")[1] })))));
   const out = $("#keeper-detail");
   out.textContent = "Pick a keeper.";
-  chips($("#keepers"), d.keepers, (k) => k.name, (k) => { out.textContent = `${k.name}, ${k.title}. ${end(k.role)} ${k.disclosure}`; }, "aria-pressed", false);
+  chips($("#keepers"), d.keepers, (k) => k.name, (k) => {
+    const scope = k.id === "communitas" ? " (hosted site and Slack keeper, unified with the Guildalf project engine above)" : "";
+    out.textContent = `${k.name}${scope}, ${k.title}. ${end(k.role)} ${k.disclosure}`;
+  }, "aria-pressed", false);
 }
 
 function family(d) {

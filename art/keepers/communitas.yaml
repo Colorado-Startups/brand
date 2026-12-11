@@ -5,10 +5,9 @@
 # (art/prompts/keeper.vgl.json) and any hero or scene. Only `location` and
 # `relationship`, plus the fields in `per_image`, are written per image.
 #
-# Precedence: who the keeper is, and its disclosure, come from
-# baseline/v2/dwarves.yaml (the website's data/team/dwarves.yaml at 18b65a6).
-# If that file and this one disagree, that file wins; fix this one in the same
-# session. Colors are token roles; tokens/brand_tokens.yaml sets the values.
+# Precedence: decisions.md (decision 134 unifying Communitas into Guildalf) and
+# the website's data/team/dwarves.yaml win on keeper display fields while id: communitas
+# and the shipped assets remain at $0 spend. Colors are token roles; tokens/brand_tokens.yaml sets the values.
 # Direction: art/DIRECTION.md, "The keepers".
 #
 # Keys
@@ -27,11 +26,11 @@
 #   craft_notes            what keeps a picture reading as this keeper
 
 id: communitas
-name: Communitas
+name: Guildalf
 kind: dwarf
 title: Keeper of the Doors
 
-disclosure: Communitas is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
 disclosure_source: baseline/v2/dwarves.yaml, entry communitas, field disclosure (website data/team/dwarves.yaml at 18b65a6)
 
 restyle: Done (decisions 53 and 117). The game-look render of decision 53 (FIBO 2.0, seed 8, dist/website/communitas.png) is the restyle. Decision 117 cuts it from its ground into one layer and rigs it in Rive (dist/rive/keeper-communitas.riv). The color words below still describe the website's first pick; the next render of this keeper sets them by the roles in tokens/brand_tokens.yaml.
@@ -64,7 +63,7 @@ portrait:
     small: {ratio: "1:1", size: [320, 320], use: avatars at 40 to 96 px, goal: true}
     source: baseline/v2/art-DIRECTION.md, Portrait files (website art/DIRECTION.md at 18b65a6, read 2026-11-02)
 
-alt_text: "Communitas, Keeper of the Doors, an AI agent run by Colorado Startups, pictured as a dwarf holding a lantern at open bronze doors."
+alt_text: "Guildalf, Keeper of the Doors, an AI agent run by Colorado Startups, pictured as a dwarf holding a lantern at open bronze doors."
 
 continuity:
   follows: keeper-communitas-3, the shipped pick (website art/concepts/batch-1.md, picked 2026-10-18)
