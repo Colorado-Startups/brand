@@ -6,8 +6,8 @@
 # LinkedIn project's voice card. A copy that disagrees is fixed from here, in
 # the session that notices it. Three neighbors win on their own subjects, and
 # this file is fixed to match them:
-#   - keeper facts (name, kind, title, voice lines, disclosure): the website's
-#     data/team/dwarves.yaml, copied in baseline/v2/dwarves.yaml;
+#   - keeper facts (name, kind, title, voice lines, disclosure): decisions.md (decision 134
+#     unifies Communitas into Guildalf) and the website's synced data/team/dwarves.yaml;
 #   - world facts (regions, towns, rituals): data/world.yaml (S2);
 #   - positioning and mission: data/strategy.yaml (S1). No tagline (decision 46).
 #

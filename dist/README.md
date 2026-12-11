@@ -117,7 +117,7 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 | File | What | Size |
 |---|---|---|
-| `communitas.png`, `communitas-small.png` | Communitas, Keeper of the Doors: a dwarf woman, copper braids, sky-blue cloak, keys, lantern on a pole | 960 × 1200; 320 × 320 |
+| `communitas.png`, `communitas-small.png` | Guildalf (formerly Communitas), Keeper of the Doors: a dwarf woman, copper braids, sky-blue cloak, keys, lantern on a pole | 960 × 1200; 320 × 320 |
 | `resourcus.png`, `resourcus-small.png` | Resourcus: an elder gnome mapkeeper, white beard, tall brass hat with goggles, pine-green coat, compass and blank map | 960 × 1200; 320 × 320 |
 | `publicus.png`, `publicus-small.png` | Publicus, Herald of Colorado Startups: a dwarf herald, copper braided beard, feathered red cap, ember tabard, blank broadsheet | 960 × 1200; 320 × 320 |
 | `passage.jpg` | The 404 scene: a cog railway in a pink-granite passage ends at a blank wall | 1344 × 756 |

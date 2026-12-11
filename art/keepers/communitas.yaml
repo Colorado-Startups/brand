@@ -5,10 +5,9 @@
 # (art/prompts/keeper.vgl.json) and any hero or scene. Only `location` and
 # `relationship`, plus the fields in `per_image`, are written per image.
 #
-# Precedence: who the keeper is, and its disclosure, come from
-# baseline/v2/dwarves.yaml (the website's data/team/dwarves.yaml at 18b65a6).
-# If that file and this one disagree, that file wins; fix this one in the same
-# session. Colors are token roles; tokens/brand_tokens.yaml sets the values.
+# Precedence: decisions.md (decision 134 unifying Communitas into Guildalf) and
+# the website's data/team/dwarves.yaml win on keeper display fields while id: communitas
+# and the shipped assets remain at $0 spend. Colors are token roles; tokens/brand_tokens.yaml sets the values.
 # Direction: art/DIRECTION.md, "The keepers".
 #
 # Keys
