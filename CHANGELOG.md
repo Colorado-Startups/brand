@@ -4,6 +4,15 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.3.2] - 2026-12-10
+
+Unifies the community AI keeper display identity under `Guildalf` (decision 134, `#271`) while keeping internal `id: communitas` and portraits unchanged at `$0` spend, and records decision 135 (`#272`) renaming `Mailadriel` / `Mailadriel App` to `Assistwen` / `Assistwen App`.
+
+| PR | Decision | Change |
+|---|---|---|
+| `#271` | `134` | Retire the `Communitas` keeper display name across `data/`, `art/`, `guide/`, `TRADEMARKS.md`, and `dist/brand.json` while keeping internal `id: communitas` (`dist/website/communitas*.png`, `dist/rive/keeper-communitas.*`) at `$0` spend |
+| `#272` | `135` | Rename `Mailadriel` / `Mailadriel App` to `Assistwen` / `Assistwen App` (`org.coloradostartups.assistwenapp`) in `decisions.md` and `TRADEMARKS.md` (deferred from `data/world.yaml` pending `dist/social/assistwen.jpg`, `#269`) |
+
 ## [5.2.0] - 2026-12-10
 
 Adds Guildalf (`Colorado-Startups/guildalf`, decision 132) with its `/agents/` flagship card active (`agents_page: true`) and renders `dist/social/guildalf.jpg` graded through `tools/navy_point.py`.
