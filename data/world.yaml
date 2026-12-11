@@ -834,7 +834,7 @@ keepers:
       name: Guildalf
       kind: dwarf
       title: Keeper of the Doors
-      role: Welcomes founders and the people who back them, and points each newcomer to the right place to start.
+      role: Welcomes founders on coloradostartups.org and Slack (unified under Decision 134 with the Colorado-Startups/guildalf project character).
       disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
     - id: resourcus
       name: Resourcus

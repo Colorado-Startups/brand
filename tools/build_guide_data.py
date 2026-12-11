@@ -133,7 +133,7 @@ def build(blobs):
         "places": w["place_art"],
         "regions_art": w["region_art"],
         "characters": w["characters"],
-        "keepers": [{k: x[k] for k in ("name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
+        "keepers": [{k: x[k] for k in ("id", "name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
         "architecture": {
             "nodes": [{"id": n["id"], "name": n["name"], "plain": n["plain_label"], "parent": n["parent"]} for n in a["nodes"]],
             "registers": {k: {x: a["registers"][k][x] for x in ("plain_label", "holds", "serves")} for k in ("core", "community")},
