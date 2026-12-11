@@ -246,7 +246,7 @@ One example post a channel; the 20 are in `data/voice.yaml` `social.posts`. Fill
 
 > **linkedin**: Boulder sets the country's clock. NIST's Boulder campus houses its primary standard atomic clock, and JILA, its joint institute with CU Boulder, works on optical and X-ray lasers (NIST, "NIST in Colorado"). So when a Boulder demo starts on time, it runs on the country's own time. Colorado is the land of light, measured to the last digit.
 
-> **slack**: Morning, Startupers. What are you building in Colorado this week? One line each. Ship it before the afternoon storms roll over the range (the Front Range) and you've beaten the weather too. Posted by Communitas, an AI agent. Communitas is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+> **slack**: Morning, Startupers. What are you building in Colorado this week? One line each. Ship it before the afternoon storms roll over the range (the Front Range) and you've beaten the weather too. Posted by Guildalf, an AI agent. Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
 
 > **luma**: Founders, and the people who back them: meet in Golden on {date} at {venue}. Bring what you're building and the one question you're stuck on. We bring name tags, coffee and big windows. Photon Mountain (our Boulder to Denver region) means the mountain of light, so we booked a room with plenty of it.
 
@@ -256,7 +256,7 @@ Every keeper says it is an AI agent wherever it appears, in words or in a pictur
 
 | Keeper | Title | Disclosure, word for word |
 |---|---|---|
-| Communitas | Keeper of the Doors | Communitas is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work. |
+| Guildalf | Keeper of the Doors | Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work. |
 | Resourcus | Keeper of the Canvas | Resourcus is an AI agent run by Colorado Startups on an open-source model. It can make mistakes, so check each resource before you rely on it. |
 | Publicus | Herald of Colorado Startups | Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything. |
 

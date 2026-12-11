@@ -1326,3 +1326,12 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + SQLite DO, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+134. **2026-12-10, Paul, reversing the `Communitas` preservation clause of decision 132. Unify Colorado Startups' community AI keeper and community platform under the single name `Guildalf`, retiring the `Communitas` display name across Brand, Website, and Website Private at `$0` spend.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Retire the `Communitas` keeper display name and serve the Welcome Desk, Slack app, and open-source community forum under the single hero name `Guildalf` | `decisions.md`, `data/world.yaml`, `data/voice.yaml`, `data/architecture.yaml`, `art/keepers/communitas.yaml`, `TRADEMARKS.md`, `Colorado-Startups/website`, `Colorado-Startups/website-private` | Visitors saw two community identities (`Communitas` on `/community/` and `Guildalf` on `/founders/`, `/agents/`, and `/guildalf-app/`). Standardizes **1 tab = 1 repo = 1 hero = 1 app** while keeping internal slugs (`id: communitas`), shipped portraits (`dist/website/communitas*.png`), and Rive assets (`dist/rive/keeper-communitas.*`) unchanged at `$0` spend | Revert this decision's PR (`Colorado-Startups/brand`) and restore `Communitas` display copy |
+
+    - Spend: `$0`. Reuses all existing keeper portraits and Rive scenes under `id: communitas` without triggering a re-render.
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).

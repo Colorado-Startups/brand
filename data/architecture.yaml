@@ -133,7 +133,7 @@ nodes:
     source: baseline/v2/dwarves.yaml; baseline/v2/lore.md
 
   - id: communitas
-    name: Communitas
+    name: Guildalf
     plain_label: AI helper for the welcome desk and Slack
     parent: keepers
     aaker: sub-brand
@@ -427,7 +427,7 @@ nodes:
     lockups: [primary]
     members:
       - name: the welcome desk
-        plain_label: the website's start-here desk, with one door for each kind of visitor, kept by Communitas
+        plain_label: the website's start-here desk, with one door for each kind of visitor, kept by Guildalf
       - name: Startup Resources
         plain_label: the Ecosystem Canvas of programs, providers and investors, kept by Resourcus
       - name: the Leaderboard
@@ -849,9 +849,9 @@ naming:
   - id: keeper-names
     rule: >-
       A new keeper's name is its job's plain word with a Latin-style ending, as
-      Communitas, Resourcus and Publicus are, and it passes the never list in
+      Guildalf, Resourcus and Publicus are, and it passes the never list in
       data/words.yaml before use.
-    example: Communitas (community), Resourcus (resources), Publicus (publishing)
+    example: Guildalf (community), Resourcus (resources), Publicus (publishing)
     counterexample: A name taken from any game, film or book
     source: baseline/v2/dwarves.yaml
 

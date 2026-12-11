@@ -2,7 +2,7 @@
 
 **Precedence.** Decisions 65 and 124 set this page. [`LICENSING.md`](LICENSING.md) covers copyright.
 
-Nothing is reserved (decisions 65 and 124). Anyone may use the name **Colorado Startups**, its logo (the emblem, banner, wordmark and icon in `dist/logo/`, decisions 48 and 59), its crests and lockups. The same goes for the keepers' and characters' names and likenesses (Communitas, Resourcus, Publicus, Claudius, Linken, Legallas) and the visual identity as a system. Colorado Startups will not enforce rights in any of them (Paul, 2026-11-12: "we're not gonna try and enforce it").
+Nothing is reserved (decisions 65 and 124). Anyone may use the name **Colorado Startups**, its logo (the emblem, banner, wordmark and icon in `dist/logo/`, decisions 48 and 59), its crests and lockups. The same goes for the keepers' and characters' names and likenesses (Guildalf, Resourcus, Publicus, Claudius, Linken, Legallas, Webseidon, Mailadriel) and the visual identity as a system. Colorado Startups will not enforce rights in any of them (Paul, 2026-11-12: "we're not gonna try and enforce it").
 
 ## Fine without asking
 

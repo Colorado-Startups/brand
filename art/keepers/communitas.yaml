@@ -27,11 +27,11 @@
 #   craft_notes            what keeps a picture reading as this keeper
 
 id: communitas
-name: Communitas
+name: Guildalf
 kind: dwarf
 title: Keeper of the Doors
 
-disclosure: Communitas is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
 disclosure_source: baseline/v2/dwarves.yaml, entry communitas, field disclosure (website data/team/dwarves.yaml at 18b65a6)
 
 restyle: Done (decisions 53 and 117). The game-look render of decision 53 (FIBO 2.0, seed 8, dist/website/communitas.png) is the restyle. Decision 117 cuts it from its ground into one layer and rigs it in Rive (dist/rive/keeper-communitas.riv). The color words below still describe the website's first pick; the next render of this keeper sets them by the roles in tokens/brand_tokens.yaml.
@@ -64,7 +64,7 @@ portrait:
     small: {ratio: "1:1", size: [320, 320], use: avatars at 40 to 96 px, goal: true}
     source: baseline/v2/art-DIRECTION.md, Portrait files (website art/DIRECTION.md at 18b65a6, read 2026-11-02)
 
-alt_text: "Communitas, Keeper of the Doors, an AI agent run by Colorado Startups, pictured as a dwarf holding a lantern at open bronze doors."
+alt_text: "Guildalf, Keeper of the Doors, an AI agent run by Colorado Startups, pictured as a dwarf holding a lantern at open bronze doors."
 
 continuity:
   follows: keeper-communitas-3, the shipped pick (website art/concepts/batch-1.md, picked 2026-10-18)
