@@ -4,6 +4,20 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.5.0] - 2026-12-11
+
+Enables `Legallas` (`Colorado-Startups/legallas`, decision 64, `#278`) with `agents_page: true` in `data/world.yaml` and rebuilds `dist/brand.json` so `/agents/` lists all 7 open-source characters.
+
+| Measure | `v5.4.0` | `v5.5.0` |
+|---|---:|---:|
+| Brand characters flagged on `/agents/` (`agents_page: true`) | `6` | `7` (`+ Legallas`) |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| `#278` (decision 64) | `data/world.yaml`, `dist/brand.json` | Set `Legallas` `agents_page: true`, update `agents_page_note` (`Colorado-Startups/legallas` public since `2026-11-17`), and regenerate `dist/brand.json` via `tools/build_guide_data.py` |
+
 ## [5.4.0] - 2026-12-10
 
 Adds `Assistwen` (`Colorado-Startups/assistwen`, decision 135, `#269`) and `Perkules` (`Colorado-Startups/perkules`, decision 136, `#274`) with `agents_page: true` and ships navy-point graded social cards `dist/social/assistwen.jpg` and `dist/social/perkules.jpg`.
