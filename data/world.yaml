@@ -1095,3 +1095,9 @@ characters:
     repo: Colorado-Startups/calendriel
     agents_page: true
     disclosure: Calendriel is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify event dates, times, locations, and organizer links before attending.
+  - name: Resourzeus
+    card: social/resourzeus.jpg
+    what: An alpine atlas resource keeper
+    repo: Colorado-Startups/resourzeus
+    agents_page: true
+    disclosure: Resourzeus is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify listing links, categories, and coverage before publishing.
