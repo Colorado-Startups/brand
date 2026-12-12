@@ -1368,3 +1368,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + SQLite DO, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+138. **2026-12-11, Paul. Name the open-source dual-pillar leaderboard engine and `$99` Store App Leaderbeard (`LEE-der-beerd`, `org.coloradostartups.leaderbeardapp`) on the three-ecosystem stack (`GitHub + Cloudflare Free Edge + 13 AI Desktops`) and register the three Colorado leaderboard keepers: Ascendus (Startups), Venturus (Investors), and Sponsorus (Sponsors).**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Launch `Colorado-Startups/leaderbeard` (Apache-2.0 open-source dual-pillar Proof `$` + Community Karma leaderboard engine, 5-Quest setup UI, dual-spec `/mcp`, and free Linux desktop app) and private `Colorado-Startups/leaderbeard-pro` (`Leaderbeard App`, `$99` once on Mac App Store & Microsoft Store only) | `Colorado-Startups/leaderbeard`, `Colorado-Startups/leaderbeard-pro`, `TRADEMARKS.md`, `decisions.md` | Gives communities an open-source A-to-Z directory, annual 3-year Proof (`$`) ranking, and always-on Community Karma engine on `$0` Cloudflare Free Tier while giving back free Linux desktop releases | Archive the new repos and revert this decision's PR |
+    | Register `Leaderbeard` in `data/world.yaml` with `agents_page: false` and `card: null` until navy-point graded `dist/social/leaderbeard.jpg` lands; filter `d.characters` on `c.card` in `guide/public/guide.js` | `data/world.yaml`, `guide/public/guide.js`, `dist/brand.json` | Records the Leaderbeard character identity early without emitting unrendered portrait paths or broken images in the guide or `/agents/` | Flip `agents_page: true` and set `card: social/leaderbeard.jpg` once graded art ships |
+    | Register keepers `Ascendus` (`Colorado-Startups/startup-leaderboard`, `/mcp/ascendus`), `Venturus` (`Colorado-Startups/investor-leaderboard`, `/mcp/venturus`), and `Sponsorus` (`Colorado-Startups/sponsor-leaderboard`, `/mcp/sponsorus`, Core-register UI with zero keeper art beside sponsor logos) | `data/world.yaml`, `TRADEMARKS.md`, `dist/brand.json`, `dist/skill/colorado-startups-brand/SKILL.md`, `plugin/skills/colorado-startups-brand/SKILL.md` | Gives each Colorado leaderboard instance a disclosed read-only AI keeper in the brand truth and skill exports (`$0` spend); influence notes stay out of shipped `data/` and `TRADEMARKS.md` per `tools/franchise_gate.py` | Revert this decision's PR (`Colorado-Startups/brand`) |
+
+    - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + D1/R2, `$0` render calls).
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
