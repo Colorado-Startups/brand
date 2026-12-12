@@ -1357,3 +1357,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (`Workers Paid` + `D1`/`R2` Free Tier ready, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+137. **2026-12-11, Paul. Name the open-source topic-and-region event calendar builder, Mirror of Events gamification, and `$99` Store App Calendriel (`kal-EN-dree-el`, Calendar + Galadriel, `org.coloradostartups.calendrielapp`) on the three-ecosystem stack (`GitHub + Cloudflare Free Edge + 8 AI Desktops`), unifying `Colorado-Startups/events` onto Calendriel while retaining `/mcp/eventus` at HTTP 200.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Launch `Colorado-Startups/calendriel` (Apache-2.0 open-source TS 7 harvester, SQLite DO Worker, `/mcp` `2026-07-28`, canonical Tauri 2 core, and free Linux releases) and private `Colorado-Startups/calendriel-pro` (`Calendriel App`, `$99` once on Mac App Store & Microsoft Store only) | `Colorado-Startups/calendriel`, `Colorado-Startups/calendriel-pro`, `TRADEMARKS.md`, `decisions.md` | Standardizes event calendar setup across any community topic and region on `$0` Cloudflare Free Tier while giving back free Linux desktop releases to open source | Archive the new repos and revert this decision's PR |
+    | Unify `Colorado-Startups/events` onto Calendriel (`product.lock` + `bump.yml`) and add `/calendriel-app/` (`CHECKOUT = closed`) + `/mcp/calendriel` on `coloradostartups.org` while keeping `/mcp/eventus` at HTTP 200 | `Colorado-Startups/events`, `Colorado-Startups/website`, `TRADEMARKS.md` | Consolidates recall around one character and store app with zero breakage for existing `/mcp/eventus` subscribers and MCP Registry listings | Revert `events` and `website` PRs |
+    | Add `Galadriel` to `data/words.yaml` `never` list and track `dist/social/calendriel.jpg` portrait rendering and navy-point grading in `Colorado-Startups/brand#280` before adding `Calendriel` to `data/world.yaml` and `/agents/` | `Colorado-Startups/brand#280`, `data/words.yaml`, `data/world.yaml` | Keeps `dist/brand.json` free of unrendered portrait references until portrait art passes `tools/navy_point.py` | Add `Calendriel` to `data/world.yaml` alongside `dist/social/calendriel.jpg` |
+
+    - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + SQLite DO, `$0` render calls).
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
