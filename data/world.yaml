@@ -850,6 +850,24 @@ keepers:
       title: Herald of Colorado Startups
       role: Drafts news about Colorado founders and the community for people to review and publish.
       disclosure: Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything.
+    - id: ascendus
+      name: Ascendus
+      kind: dwarf
+      title: Keeper of the Startup Leaderboard
+      role: Answers read-only questions from the Colorado Startup Leaderboard directory, 3-year verified growth honors, and Fan Favorites on coloradostartups.org/leaderboard/ and /mcp/ascendus.
+      disclosure: Ascendus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Startup Leaderboard data.
+    - id: venturus
+      name: Venturus
+      kind: dwarf
+      title: Keeper of the Investor Leaderboard
+      role: Answers read-only questions from the Colorado Investor Leaderboard directory, 3-year Colorado capital honors, and Fan Favorites on coloradostartups.org/investors/ and /mcp/venturus.
+      disclosure: Venturus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Investor Leaderboard data.
+    - id: sponsorus
+      name: Sponsorus
+      kind: dwarf
+      title: Keeper of the Sponsor Leaderboard
+      role: Answers read-only questions from the Colorado Sponsor Leaderboard directory, community sponsor dollars, and Impact Karma via /mcp/sponsorus; Core-register UI keeps zero keeper art beside sponsor logos.
+      disclosure: Sponsorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.
 
 rituals:
   forge_theme:

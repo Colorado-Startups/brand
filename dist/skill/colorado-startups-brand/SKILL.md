@@ -259,6 +259,9 @@ Every keeper says it is an AI agent wherever it appears, in words or in a pictur
 | Guildalf | Keeper of the Doors | Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work. |
 | Resourcus | Keeper of the Canvas | Resourcus is an AI agent run by Colorado Startups on an open-source model. It can make mistakes, so check each resource before you rely on it. |
 | Publicus | Herald of Colorado Startups | Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything. |
+| Ascendus | Keeper of the Startup Leaderboard | Ascendus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Startup Leaderboard data. |
+| Venturus | Keeper of the Investor Leaderboard | Venturus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Investor Leaderboard data. |
+| Sponsorus | Keeper of the Sponsor Leaderboard | Sponsorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Sponsor Leaderboard data. |
 
 ## Words to keep out
 
