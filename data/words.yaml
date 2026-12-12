@@ -443,6 +443,10 @@ never:
     pattern: '\blegolas\b'
     case_sensitive: false
     franchise: tolkien
+  - term: Galadriel
+    pattern: '\bgaladriel\b'
+    case_sensitive: false
+    franchise: tolkien
   - term: Pokémon
     pattern: '\bpok[eé]mon\b'
     case_sensitive: false
@@ -553,6 +557,7 @@ never_samples:
     - Smaug the Golden.
     - Samwise carries the pack.
     - A Legolas-style ranger.
+    - Galadriel's mirror shines.
     - Mimiron's workshop.
     - Halduron's rangers.
     - A rock serpent like Onix.
@@ -578,6 +583,7 @@ never_samples:
     - Mount Blue Sky glows tonight.
     - Gimli is a town in Manitoba.
     - Thorin joined as a volunteer.
+    - Calendriel reads public feeds.
     - Majora Carter spoke at the summit.
     - Mithril Capital led the round.
     - The misty mountains at dawn.
