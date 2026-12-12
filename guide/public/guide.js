@@ -586,7 +586,7 @@ function world(d) {
 }
 
 function characters(d) {
-  $("#cards").replaceChildren(...d.characters.filter((c) => c.card).map((c) => el("figure", {}, el("img", { src: `dist/${c.card}`, alt: `${c.name}, ${c.what.toLowerCase()}. AI-made image.`, loading: "lazy", width: 1280, height: 640 }),
+  $("#cards").replaceChildren(...d.characters.map((c) => el("figure", {}, el("img", { src: `dist/${c.card}`, alt: `${c.name}, ${c.what.toLowerCase()}. AI-made image.`, loading: "lazy", width: 1280, height: 640 }),
     el("figcaption", {}, el("b", { text: c.name }), `. ${c.what}. `, el("a", { href: `https://github.com/${c.repo}`, text: c.repo.split("/")[1] })))));
   const out = $("#keeper-detail");
   out.textContent = "Pick a keeper.";

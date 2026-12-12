@@ -1089,10 +1089,3 @@ characters:
     repo: Colorado-Startups/perkules
     agents_page: true
     disclosure: Perkules is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify eligibility terms, trap warnings, and Cloudflare changes before publishing.
-  - name: Leaderbeard
-    card: null
-    what: A carved-stone mountain chronicle warden and leaderboard builder
-    repo: Colorado-Startups/leaderbeard
-    agents_page: false
-    agents_page_note: Portrait dist/social/leaderbeard.jpg is not rendered yet; keep agents_page false until navy-point graded art lands.
-    disclosure: Leaderbeard is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify scoring rules, directory entries, and Cloudflare changes before publishing.
