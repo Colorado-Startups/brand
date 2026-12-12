@@ -1089,3 +1089,9 @@ characters:
     repo: Colorado-Startups/perkules
     agents_page: true
     disclosure: Perkules is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify eligibility terms, trap warnings, and Cloudflare changes before publishing.
+  - name: Calendriel
+    card: social/calendriel.jpg
+    what: A starlight calendar keeper
+    repo: Colorado-Startups/calendriel
+    agents_page: true
+    disclosure: Calendriel is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify event dates, times, locations, and organizer links before attending.
