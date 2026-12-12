@@ -1379,3 +1379,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (Cloudflare Free Tier Worker + D1/R2, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+139. **2026-12-11, Paul. Name the open-source topic-agnostic exhaustive resource directory engine, Atlas Mastery gamification, and `$99` Store App Resourzeus (`re-SOR-zoos`, Resource + Zeus, `org.coloradostartups.resourzeusapp`) on the three-ecosystem stack (`GitHub + Cloudflare Free Edge + 8 AI Desktops`), keeping `Resourcus` as Colorado Startups' own Resources Keeper on `Colorado-Startups/resources`.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Launch `Colorado-Startups/resourzeus` (Apache-2.0 open-source erasable TypeScript core, 4 topic starter packs, Atlas Mastery HUD, Cloudflare `$0` Static Assets + stateless `/mcp` `2026-07-28`, Local Builder MCP, and free Linux `.AppImage`/`.deb` releases) and private `Colorado-Startups/resourzeus-pro` (`Resourzeus App`, `$99` once on Mac App Store & Microsoft Store only) | `Colorado-Startups/resourzeus`, `Colorado-Startups/resourzeus-pro`, `TRADEMARKS.md`, `decisions.md` | Standardizes exhaustive community resource directory setup across any topic (`Startups`, `Investors`, `Sponsors`, `Custom`) on `$0` Cloudflare Free Tier while giving back free Linux desktop releases to open source | Archive the new repos and revert this decision's PR |
+    | Dogfood `Resourzeus` in `Colorado-Startups/resources` (`product.lock` + pure TypeScript consolidation) and add `/resourzeus-app/` (`CHECKOUT = closed`) on `coloradostartups.org` while keeping `Resourcus`, `/ecosystem-canvas/`, and `/mcp/resourcus` live | `Colorado-Startups/resources`, `Colorado-Startups/website`, `TRADEMARKS.md` | Consolidates directory tooling around one character engine without breaking `Colorado-Startups/resources` (`616` records), `/ecosystem-canvas/`, or `/mcp/resourcus` subscribers | Revert `resources` and `website` PRs |
+    | Defer `Resourzeus` from `data/world.yaml` `characters` and `/agents/` until navy-point graded `dist/social/resourzeus.jpg` portrait art lands (`Colorado-Startups/brand#285`) | `Colorado-Startups/brand#285`, `data/world.yaml`, `dist/brand.json` | Keeps `dist/brand.json` free of unrendered portrait references until portrait art passes `tools/navy_point.py` | Add `Resourzeus` to `data/world.yaml` alongside `dist/social/resourzeus.jpg` |
+
+    - Spend: `$0` extra monthly cost (Cloudflare Unlimited Static Assets + Free `/mcp` Worker, `$0` render calls).
+    - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
