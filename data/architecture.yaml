@@ -246,7 +246,7 @@ nodes:
     logo: the phoenix crest; it replaces the two-walls mark, now retired (decision 72)
     rules:
       - Named for the canyon. Its place art is Poudre Canyon at Fort Collins, with the town built into the canyon floor (decisions 44 and 45).
-      - Fort Collins leads every surface. Loveland and Windsor get no art, crest or lore while on hold (decision 84).
+      - Fort Collins leads every surface. Loveland, Windsor and Greeley get no art, crest or lore while on hold (decision 84).
     source: >-
       Area: website data/regions/fusion-canyon.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09).
       Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
