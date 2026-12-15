@@ -810,7 +810,7 @@ glossary:
       means: The sentence each keeper carries wherever it appears, copied word for word from dwarves.yaml.
       source: [dwarves, claude-md]
     - term: region
-      means: "The website's word for each of the six areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor), Space Peak (Colorado Springs, Fountain), Therma Mesa (Durango, Pagosa Springs), Aero Plateau (Centennial, Watkins, Littleton, Lone Tree) and Genome Basin (Aurora)."
+      means: "The website's word for each of the six areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor, Greeley), Space Peak (Colorado Springs, Fountain), Therma Mesa (Durango, Bayfield, Ignacio), Aero Plateau (Centennial, Watkins, Littleton, Lone Tree) and Genome Basin (Aurora)."
       source: [web-d45, d105]
     - term: seat
       means: A role a person fills, such as moderator, organizer, Slack Community Lead or Connector. Keepers never hold one.

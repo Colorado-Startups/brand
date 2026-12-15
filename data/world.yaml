@@ -261,11 +261,11 @@ regions:
       name: Fusion Canyon
       plain_label: the Colorado Startups chapter for Fort Collins
       site: fusioncanyon.co
-      # Fort Collins leads every surface. Loveland and Windsor stay on the map with no
-      # fantasy branding (on hold, decision 84). Greeley is not in the region.
-      towns: [fort-collins, loveland, windsor]
+      # Fort Collins leads every surface. Loveland, Windsor and Greeley stay on the map with no
+      # fantasy branding (on hold, decision 84, website#254).
+      towns: [fort-collins, loveland, windsor, greeley]
       lead_town: fort-collins
-      on_hold: [loveland, windsor]
+      on_hold: [loveland, windsor, greeley]
       on_hold_rule: >-
         On hold means the town stays on the region's map and in its towns list, as a real
         place with its real facts, and gets no art, crest or lore of its own.
@@ -403,7 +403,7 @@ regions:
       name: Therma Mesa
       plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
       site: thermamesa.co
-      towns: [durango, pagosa-springs]
+      towns: [durango, bayfield, ignacio]
       geography: Florida Mesa and the San Juan Basin
       neighbors: []
       meaning: The mesa of geothermal heat, solar and clean tech in Southwest Colorado
@@ -672,6 +672,14 @@ towns:
         - fact: A factory for making sugar from sugar beets was built here in 1903.
           source: https://en.wikipedia.org/wiki/Windsor,_Colorado (read 2026-11-02)
 
+    - id: greeley
+      name: Greeley
+      region: fusion-canyon
+      branding: on hold, so no art, crest or lore; it stays on the region's map (decision 84, website#254)
+      facts:
+        - fact: 108,795 residents at the 2020 U.S. Census, on the US-34 Bus and US-85 corridor east of Windsor.
+          source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 (verified 2026-12-11)
+
     - id: durango
       name: Durango
       region: therma-mesa
@@ -682,6 +690,20 @@ towns:
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
         - fact: Agile Space Industries builds spacecraft propulsion in the city, and the Southwest Colorado Accelerator Program for Entrepreneurs (SCAPE) backs its startups.
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+
+    - id: bayfield
+      name: Bayfield
+      region: therma-mesa
+      facts:
+        - fact: Eastern hub on US-160 and CR 526 in the Therma Mesa corridor east of Durango.
+          source: https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-11)
+
+    - id: ignacio
+      name: Ignacio
+      region: therma-mesa
+      facts:
+        - fact: Southern corridor anchor on CR 334, CO-151 and CO-172 in the Therma Mesa loop.
+          source: https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-11)
 
     - id: pagosa-springs
       name: Pagosa Springs
