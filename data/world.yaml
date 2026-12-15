@@ -261,11 +261,11 @@ regions:
       name: Fusion Canyon
       plain_label: the Colorado Startups chapter for Fort Collins
       site: fusioncanyon.co
-      # Fort Collins leads every surface. Loveland and Windsor stay on the map with no
-      # fantasy branding (on hold, decision 84). Greeley is not in the region.
-      towns: [fort-collins, loveland, windsor]
+      # Fort Collins leads every surface. Loveland, Windsor and Greeley stay on the map with no
+      # fantasy branding (on hold, decision 84, website#254).
+      towns: [fort-collins, loveland, windsor, greeley]
       lead_town: fort-collins
-      on_hold: [loveland, windsor]
+      on_hold: [loveland, windsor, greeley]
       on_hold_rule: >-
         On hold means the town stays on the region's map and in its towns list, as a real
         place with its real facts, and gets no art, crest or lore of its own.
@@ -403,7 +403,7 @@ regions:
       name: Therma Mesa
       plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
       site: thermamesa.co
-      towns: [durango, pagosa-springs]
+      towns: [durango, bayfield, ignacio]
       geography: Florida Mesa and the San Juan Basin
       neighbors: []
       meaning: The mesa of geothermal heat, solar and clean tech in Southwest Colorado
@@ -672,6 +672,14 @@ towns:
         - fact: A factory for making sugar from sugar beets was built here in 1903.
           source: https://en.wikipedia.org/wiki/Windsor,_Colorado (read 2026-11-02)
 
+    - id: greeley
+      name: Greeley
+      region: fusion-canyon
+      branding: on hold, so no art, crest or lore; it stays on the region's map (decision 84, website#254)
+      facts:
+        - fact: 108,795 residents at the 2020 U.S. Census, on the US-34 Bus and US-85 corridor east of Windsor.
+          source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 and https://github.com/Colorado-Startups/website/pull/254 (verified 2026-12-11)
+
     - id: durango
       name: Durango
       region: therma-mesa
@@ -683,9 +691,24 @@ towns:
         - fact: Agile Space Industries builds spacecraft propulsion in the city, and the Southwest Colorado Accelerator Program for Entrepreneurs (SCAPE) backs its startups.
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
 
+    - id: bayfield
+      name: Bayfield
+      region: therma-mesa
+      facts:
+        - fact: 2,838 residents at the 2020 U.S. Census, a corridor town on US-160 east of Durango.
+          source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 (GEOID 0805265) and https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-15)
+
+    - id: ignacio
+      name: Ignacio
+      region: therma-mesa
+      facts:
+        - fact: 852 residents at the 2020 U.S. Census, on CO-151 and CO-172 in the southern Therma Mesa loop.
+          source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 (GEOID 0838535) and https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-15)
+
     - id: pagosa-springs
       name: Pagosa Springs
       region: therma-mesa
+      status: nearby town (website#260; geothermal anchor per decision 125)
       facts:
         - fact: The town sits on the San Juan River in the San Juan Basin, east of Durango, named for its hot springs.
           source: https://en.wikipedia.org/wiki/Pagosa_Springs,_Colorado (read 2026-12-09)
@@ -791,7 +814,7 @@ crests:
         ink, carrying the town's real name in Core type. Below that size the town crest
         is its region's crest. Only the five cities carry a band (decisions 105 and 106).
         Corridor towns get none: Arvada, Manitou Springs and every town of Therma Mesa,
-        Aero Plateau and Genome Basin. Loveland and Windsor get none while on hold.
+        Aero Plateau and Genome Basin. Loveland, Windsor and Greeley get none while on hold.
       towns: [boulder, denver, golden, fort-collins, colorado-springs]
   variation:
     allowed: [the field slice (one per region), the charge (one per region), the town name on the band]

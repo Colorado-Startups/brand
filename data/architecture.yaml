@@ -237,8 +237,8 @@ nodes:
     reason: The community hat of the Fusion Canyon name. See naming.one-name-two-hats.
     same_name_as: project-fusion-canyon
     lockups: [region, colorado-compute]
-    # Fort Collins leads. Loveland and Windsor stay on the map with no fantasy branding (on hold); Greeley is out.
-    towns: [fort-collins, loveland, windsor]
+    # Fort Collins leads. Loveland, Windsor and Greeley stay on the map with no fantasy branding (on hold).
+    towns: [fort-collins, loveland, windsor, greeley]
     site: https://fusioncanyon.co
     # In this order, as lockups.colorado-compute.fixed_order sets: Colorado Startups first.
     built_by: [colorado-startups, colorado-compute]
@@ -246,7 +246,7 @@ nodes:
     logo: the phoenix crest; it replaces the two-walls mark, now retired (decision 72)
     rules:
       - Named for the canyon. Its place art is Poudre Canyon at Fort Collins, with the town built into the canyon floor (decisions 44 and 45).
-      - Fort Collins leads every surface. Loveland and Windsor get no art, crest or lore while on hold (decision 84).
+      - Fort Collins leads every surface. Loveland, Windsor and Greeley get no art, crest or lore while on hold (decision 84).
     source: >-
       Area: website data/regions/fusion-canyon.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09).
       Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
@@ -260,7 +260,7 @@ nodes:
     aaker: branded-house
     reason: A region only, named for its industry and its landform (decisions 105 and 125). See naming.region-names.
     lockups: [region, colorado-compute]
-    towns: [durango, pagosa-springs]
+    towns: [durango, bayfield, ignacio]
     site: https://thermamesa.co
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
