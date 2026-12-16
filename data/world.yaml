@@ -1124,3 +1124,9 @@ characters:
     repo: Colorado-Startups/resourzeus
     agents_page: true
     disclosure: Resourzeus is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify listing links, categories, and coverage before publishing.
+  - name: Gameia
+    card: social/gameia.jpg
+    what: A primordial game-forge creator (ga-MAY-uh)
+    repo: Colorado-Startups/gameia
+    agents_page: true
+    disclosure: Gameia is an open-source AI agent character app studio from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify generated repos, Cloudflare Workers, and game logic before shipping.
