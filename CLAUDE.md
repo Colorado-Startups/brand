@@ -15,7 +15,7 @@ This public, open-source repo is the one source of the Colorado Startups brand: 
 | Seat | Does |
 |---|---|
 | Paul | Vision, community, money, sign-ins, irreversible actions, and approval of every outside contributor's PR (decision 34) |
-| Devin Desktop | Autonomous execution: planning, code, design, research, assets, verification and release preparation |
+| Devin | Autonomous Agentic Adaptive Developer: planning, code, design, research, assets, verification, backlog hygiene and release preparation |
 | Independent AI reviewers | Fresh review at the pinned head SHA before merge |
 | AI agents | Every logo, mark, template and asset (decision 5); none holds a maintainer seat |
 
@@ -38,6 +38,15 @@ This public, open-source repo is the one source of the Colorado Startups brand: 
 | Influence names | `art/` prompts may name influences for their look (decision 44); shipped files may not |
 
 Everything else is the executing agent's design judgment, logged in `decisions.md` (decision 38).
+
+## Work tracking
+
+| Area | Rule |
+|---|---|---|
+| Project cards | Session-sized mini-plans for features, improvements and substantial refactors: outcome, scope and non-goals, dependencies, acceptance checks |
+| Issues | Bounded quick fixes, bugs and errors: reproduction or evidence, expected versus actual, acceptance |
+| Backlog hygiene | Read full bodies, comments and linked PRs before consolidating; preserve each still-needed obligation in its canonical card or Issue; defects stay Issues even when linked to a refactor card |
+| Deletion | Remove history-only board items rather than archive them, but only after the exact targets, reasons and replacement mappings are confirmed; removing a card never deletes the underlying Issue |
 
 ## Data conventions
 
