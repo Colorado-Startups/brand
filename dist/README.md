@@ -98,16 +98,17 @@ Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banne
 
 ## Region crests (`crests/`, decisions 60, 89, 90 and 107)
 
-One creature crest per region, on a light ground. Each ships as `<region>-1024.png`, `<region>-512.png`, `<region>-seal-1024.png` and `<region>-seal-512.png`: 24 files. `crests/towns/` adds Boulder, Denver, Golden, Fort Collins and Colorado Springs at 1024 and 512 px: 10 files. All are CC0 1.0 (decisions 65 and 124).
+One creature crest per region, on a light ground (plus a geometric Bluebird mesa shield placeholder for Helios Mesa pending #295). Each ships as `<region>-1024.png`, `<region>-512.png`, `<region>-seal-1024.png` and `<region>-seal-512.png`: 28 files. `crests/towns/` adds Boulder, Denver, Golden, Fort Collins and Colorado Springs at 1024 and 512 px: 10 files. All are CC0 1.0 (decisions 65, 124 and 140).
 
 | Region | Charge | Slice |
 |---|---|---|
 | Photon Mountain | White dragon | White and Aspen Gold |
 | Fusion Canyon | Phoenix | Alpenglow |
-| Space Peak | Griffin | Bluebird and Columbine |
+| Space Peak | Griffin | Columbine |
 | Therma Caldera | Sky brachiosaur | Meadow |
 | Aero Plateau | Pegasus | Red Rocks |
 | Genome Basin | Dawn unicorn | Hanging Lake |
+| Helios Mesa | Geometric mesa shield (placeholder, #295) | Bluebird |
 
 | Use | Rule |
 |---|---|
@@ -229,7 +230,8 @@ One hero painting per region: the real place first and largest, the region's cre
 | `photon-mountain.jpg` | Photon Mountain: the Flatirons above Boulder, a white dragon of light, angels with a prism and mirrors | Photo by Arjun Gopalakrishna, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ([source](https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png)), cropped and edited |
 | `fusion-canyon.jpg` | Fusion Canyon: the Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop | Photo by USDA NRCS, public domain ([source](https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg)), edited |
 | `space-peak.jpg` | Space Peak: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines | Photo by Fish Cop, public domain ([source](https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG)), edited |
-| `therma-caldera.jpg` | Therma Caldera: sky brachiosaurs, gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
+| `therma-caldera.jpg` | Therma Caldera: sky brachiosaurs, gentle giants building a trail; placeholder painting pending Durango geothermal art refresh (#295) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
+| `helios-mesa.jpg` | Helios Mesa: Colorado National Monument and the Grand Valley below Grand Mesa (decision 140) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
 | `aero-plateau.jpg` | Aero Plateau: the red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn | Photo by Thomas Shahan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg)), cropped and edited |
 | `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
 

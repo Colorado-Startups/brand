@@ -888,8 +888,9 @@ crests:
         golden eagle head, wings and talons on a mountain lion body, one star above, and no
         peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places).
         Therma Caldera: a sky brachiosaur. Aero Plateau: a pegasus. Genome Basin: a
-        dawn unicorn. Helios Mesa: a Bluebird shield crest placeholder pending custom art. All three shipped in unit U21b (decision 107), carry the locked
-        names of decision 125, and none carries a sacred story (decision 106).
+        dawn unicorn. Helios Mesa: a geometric Bluebird mesa shield placeholder pending custom art.
+        Therma Caldera, Aero Plateau and Genome Basin shipped in unit U21b (decision 107);
+        Helios Mesa ships under decision 140. None carries a sacred story (decision 106).
         Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
