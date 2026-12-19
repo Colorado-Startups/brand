@@ -922,7 +922,7 @@ crests:
       rendered with FIBO 2.0 like every image (decisions 73 and 84). It replaces the
       earlier rule that no one-color variant is made.
     reversed: Not made. Crests sit on light grounds only, and there is no dark mode (decision 69).
-  source: decisions.md, decisions 11, 12, 59, 60, 69, 72, 73, 84, 105 and 106
+  source: decisions.md, decisions 11, 12, 59, 60, 69, 72, 73, 84 and 105
 
 keepers:
   source: >-
