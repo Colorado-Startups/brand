@@ -871,19 +871,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Correction, owned: the first city question offered fantasy "places-v2" for all five and did not say Boulder and Golden were already Solarpunk. The second question fixed it before any render.
     - Reverse: Paul's word in chat.
 
-106. **2026-12-07, Claude (orchestrator), under decision 4. The new regions' hues, crafts and units.** Applies decision 105.
-
-    | Call | Where | Why | Reverse |
-    |---|---|---|---|
-    | Outdoor Mesa takes Meadow, Bioscience Basin takes Hanging Lake, Aerospace Ridge takes Red Rocks | `tokens/brand_tokens.yaml` regions (U33) | One Prism hue marks one region's map. Red Rocks for the tilted red Fountain Formation sandstone of Roxborough State Park near Littleton (en.wikipedia.org/wiki/Roxborough_State_Park, read 2026-12-07), and for rocket fire. Neighbors on the metro map (gold, red, teal, blue) stay far apart in hue | Swap hues |
-    | Fusion Canyon becomes Alpenglow alone: its ink and map mark move from Red Rocks to Alpenglow (`#9A4901` ink, `#D26600` mark) | same | Otherwise two regions share a red map mark. Its crest finalist A has an Alpenglow peach field, `#FDD8B2` (#169) | Restore `red-rocks.ink` and `red-rocks.mark` |
-    | Space Peak keeps Bluebird and Columbine | same | No conflict | None |
-    | Crafts: Outdoor Mesa "trails and the open land", Aerospace Ridge "wings and launch", Bioscience Basin "healing and growth" | `data/world.yaml` regions (U33) | Each region's people are painted at work on its craft (craft_rule) | Edit `craft` |
-    | Sacred subjects stay out: no Grand Mesa thunderbird, no Ute story in any new crest or painting | U21b, U23 briefs | The Tava rule (decision 84) applied to the Western Slope | None |
-    | Town bands go to the five cities only; the new regions' towns are corridor towns, like Arvada | `data/world.yaml` | Paul's city list | Add a band |
-    | Units and their reserved decision numbers: U21 exports A, A, A (89); U21b three new crests (107); U23 six region paintings (91); U24 seven 3D crests after Meshy (92); U25 seven crest loops (93); U29 downloads (108); U33 new regions' data and tokens (109); U34 city Solarpunk pass (110) | `docs/brand-update-plan.md` | Parallel sessions never take the same number | Renumber |
-
-    - Reverse: revert this decision's PR.
+106. **Removed 2026-12-19 (Paul).** Agent-made decision retired as no longer needed.
 
 107. **2026-12-07, Claude (unit U21b), under decision 4, applying decisions 70, 88, 89, 105 and 106. The three new region crests on light grounds, one per region, picked and shipped.** Evidence: `docs/brand-update/units/U21b.md`; sheets in `docs/brand-update/units/U21b-sheets/`.
 

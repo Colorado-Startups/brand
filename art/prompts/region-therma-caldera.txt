@@ -39,4 +39,4 @@ order: the real place first and largest; the creature second; the people small a
 rendered (decision 91): seeds 7 and 11. Sheet: docs/brand-update/units/U23-sheets/pick.jpg. Shipped: dist/regions/outdoor-mesa.jpg, seed 11 (Paul, 2026-12-07: "All A (Recommended)").
 
 NEVER
-black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; the Grand Mesa thunderbird or any Ute story (decision 106); the franchise names in any shipped file; franchise art as an input image (decision 44).
+black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; the franchise names in any shipped file; franchise art as an input image (decision 44).

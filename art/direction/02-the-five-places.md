@@ -12,7 +12,7 @@ Each region is real Colorado first, with its theme on top (plan section 7). Its 
 | Meaning | The mountain of light | The place of fusion energy, the place of stars | The peak of flight, the gateway to space (decision 67) |
 | Symbol and logo | White dragon | Phoenix | Griffin, modeled on golden eagles |
 | Theme | The dragon and angels | Gnomes that build things; gnomes and halflings in nature | Dwarves, dwarven flying machines, griffins |
-| Slice ([Part 12](12-light-and-color.md#the-slices-per-region)) | White and Aspen Gold | Alpenglow (decision 106) | Bluebird and Columbine |
+| Slice ([Part 12](12-light-and-color.md#the-slices-per-region)) | White and Aspen Gold | Alpenglow | Bluebird and Columbine |
 | Real Colorado in the art | The Flatirons at first light; a bighorn ram's horns on the dragon; Fountain Formation sandstone under the statue | Poudre Canyon; a red-tailed hawk's build; Stout sandstone under the statue | The golden eagle and the mountain lion in the griffin; the bluebird sky; Cheyenne Mountain |
 | References (art/ only) | The Light Fury of How to Train Your Dragon: The Hidden World with World of Warcraft: Dragonflight's dragons; the Kyrian of World of Warcraft: Shadowlands with Diablo's archangels | World of Warcraft's New Tinkertown with The Lord of the Rings' Shire (decision 44); Al'ar, World of Warcraft's phoenix | World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie (decision 44); the Wildhammer gryphons with the Great Eagles' heads |
 | Prompts | [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | [`region-fusion-canyon.txt`](../prompts/region-fusion-canyon.txt) | [`region-space-peak.txt`](../prompts/region-space-peak.txt) |
@@ -28,7 +28,7 @@ Decision 105 added three regions, locked by decision 125 as Therma Caldera, Aero
 | Theme | Gentle giants | Valkyries | Elf healers |
 | Slice | Meadow | Red Rocks | Hanging Lake |
 | Crest | Shipped, decisions 107 and 125 | Shipped, decisions 107 and 125 | Shipped, decisions 107 and 125 |
-| Held | No Ute story (decision 106); Durango geothermal art optional, #248 | None | None |
+| Held | Durango geothermal art optional, #248 | None | None |
 
 | Crest rule | Detail | Source |
 |---|---|---|
