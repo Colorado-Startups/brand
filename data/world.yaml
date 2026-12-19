@@ -176,7 +176,7 @@ regions:
     The slice names are Prism hue stems (light and the seven hues). tokens/brand_tokens.yaml
     wins on every hex; its region-<region> tokens and region mode carry each region's slice
     (decisions 80 and 109). One hue marks one region's map, so Red Rocks is Aero
-    Plateau's alone (decision 106).
+    Plateau's alone.
   neighbors_rule: >-
     Neighbors are regions whose map zones sit side by side with no region between: north to
     south along the Front Range, Fusion Canyon, Photon Mountain, Aero Plateau and Space
@@ -274,7 +274,7 @@ regions:
       meaning: The place of fusion energy, the place of stars
       symbol: phoenix
       theme: gnomes that build things, and gnomes and halflings in nature
-      # Alpenglow alone since decision 106, so Red Rocks marks only Aero Plateau's map.
+      # Alpenglow alone, so Red Rocks marks only Aero Plateau's map.
       slice: [alpenglow]
       slice_label: Alpenglow
       craft: fire and energy
@@ -398,7 +398,7 @@ regions:
 
     # The regions decisions 105 and 125 locked, named "Industry" + "Type of Geography" with no repeated word
     # and no repeated landform: Mountain, Canyon, Peak, Basin, Plateau, Mesa. Each site is live (decision 125).
-    # Their towns are corridor towns, like Arvada: on the map and in the towns list, with no town band (decision 106).
+    # Their towns are corridor towns, like Arvada: on the map and in the towns list, with no town band.
     - id: therma-caldera
       name: Therma Caldera
       plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
@@ -414,8 +414,7 @@ regions:
       craft: geothermal energy, solar, space and AI
       area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
       note: >-
-        Sacred subjects stay out: no Ute story in any crest, painting or copy (decision 106;
-        real_places). The v5 region painting keeps the Colorado National Monument art as a
+        The v5 region painting keeps the Colorado National Monument art as a
         labelled placeholder; #248 tracks the optional Durango and Florida Mesa geothermal
         art refresh.
       industries:
@@ -467,9 +466,7 @@ regions:
       craft: solar energy, thermal networks, clean tech and Western Slope startups
       area_source: decisions.md, decision 140 (Paul's 7th region, 2026-12-19)
       note: >-
-        Sacred subjects stay out: no Grand Mesa thunderbird legend and no Ute story in any
-        crest, painting or copy (decision 106; real_places). Custom Helios Mesa crest art
-        is tracked separately; the clean Bluebird crest ships at $0 spend.
+        Custom Helios Mesa crest art is tracked separately; the clean Bluebird crest ships at $0 spend.
       industries:
         - name: thermal energy networks and higher education
           fact: >-
@@ -890,13 +887,12 @@ crests:
         Therma Caldera: a sky brachiosaur. Aero Plateau: a pegasus. Genome Basin: a
         dawn unicorn. Helios Mesa: a geometric Bluebird mesa shield placeholder pending custom art.
         Therma Caldera, Aero Plateau and Genome Basin shipped in unit U21b (decision 107);
-        Helios Mesa ships under decision 140. None carries a sacred story (decision 106).
-        Never a sun, never a project mark, never letters. Only the master crest carries the C.
+        Helios Mesa ships under decision 140. Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
         Town crests only, and only at 64 px and up: a ledge under the field in the rim
         ink, carrying the town's real name in Core type. Below that size the town crest
-        is its region's crest. Only the five cities carry a band (decisions 105 and 106).
+        is its region's crest. Only the five cities carry a band (decision 105).
         Corridor towns get none: Arvada, Manitou Springs and every town of Therma Caldera,
         Aero Plateau, Genome Basin and Helios Mesa. Loveland, Windsor and Greeley get none while on hold.
       towns: [boulder, denver, golden, fort-collins, colorado-springs]
