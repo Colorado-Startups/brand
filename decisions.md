@@ -1390,3 +1390,16 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra monthly cost (Cloudflare Unlimited Static Assets + Free `/mcp` Worker, `$0` render calls).
     - Reverse: revert this decision's PR (`Colorado-Startups/brand`).
+
+140. **2026-12-19, Paul. Rename the Durango region from Therma Mesa (`therma-mesa`) to Therma Caldera (`therma-caldera`, `thermacaldera.co`) and add Helios Mesa (`helios-mesa`, `heliosmesa.co`) as the 7th Colorado Startups region in Grand Junction, Fruita, and Palisade.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Rename `therma-mesa` -> `therma-caldera` (`Therma Caldera`, `thermacaldera.co`; `thermamesa.co` 301-redirects once registered) | `data/world.yaml`, `data/architecture.yaml`, `data/map-style.yaml`, `tokens/`, `dist/` | Paul's 2026-12-19 directive renaming the Durango and Southwest Colorado region | Revert this decision's PR |
+    | Add `helios-mesa` (`Helios Mesa`, `heliosmesa.co`) as the 7th region covering Grand Junction, Fruita, and Palisade (with nearby Clifton, Orchard Mesa, Redlands, Loma, Rifle, Delta, Montrose, Glenwood Springs, Parachute, Silt) | `data/world.yaml`, `data/architecture.yaml`, `data/map-style.yaml`, `data/emoji.yaml`, `tokens/`, `dist/` | Restores a dedicated Western Slope region in Grand Junction alongside the six existing regions (seven distinct landforms: Mountain, Canyon, Peak, Basin, Plateau, Caldera, Mesa) | Revert this decision's PR |
+    | Assign **Bluebird** (`#71BFFF` glow, `#0568A4` ink, `#EBF5FE` mist, `#0689D7` mark) to Helios Mesa, move Space Peak's `region-fill` from `bluebird.glow` to `columbine.glow` (`#B296FF`), and keep **Meadow** (`#75E07C`) on Therma Caldera | `tokens/brand_tokens.yaml`, `data/map-style.yaml` | Gives each of the seven regions its own dedicated Prism hue with zero collision | Swap hues in `tokens/brand_tokens.yaml` |
+    | Reuse existing Colorado National Monument painting (`regions/helios-mesa.jpg`) for Helios Mesa and ship a clean Bluebird shield crest/seal/avatar/favicon/emoji/social card at `$0` spend; keep Therma Caldera's existing painting and Sky Brachiosaur crest as labelled placeholders until custom art ships | `dist/crests/helios-mesa*`, `dist/regions/helios-mesa.jpg`, `dist/social/helios-mesa.jpg` | `$0` spend ship now; custom Helios Mesa crest and Durango geothermal art tracked in a follow-up issue | Commission custom art and swap the files |
+
+    - Spend: `$0` render calls, `$0` credits.
+    - Domains: Paul registers `thermacaldera.co` and `heliosmesa.co` in Cloudflare Registrar (~`$60/yr` total); `thermamesa.co` stays as a 301 redirect to `https://thermacaldera.co`.
+    - Reverse: revert this decision's PR.

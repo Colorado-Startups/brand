@@ -54,12 +54,14 @@ The rule: each role takes the Prism step nearest its old hue that does its job (
 | pine-wash | #E9EFEB | #0B1C11 | #E8F9E7 | meadow.mist | The ground for pine ink |
 | **region-photon-mountain** | **#4A2C84** | #A58FE6 | **#FFD100** | aspen-gold.glow | The region's slice, white and Aspen Gold; a fill under navy text |
 | on-region-photon-mountain | #FFFFFF | #000A33 | #001970 | navy | Navy on the glow, 10.47 |
-| **region-space-peak** | **#C67273** | #E8A3B4 | **#71BFFF** | bluebird.glow | The region's slice, Bluebird and Columbine |
-| on-region-space-peak | #000A33 | #000A33 | #001970 | navy | Was below the floor; navy on the glow, 7.72 |
+| **region-space-peak** | **#C67273** | #E8A3B4 | **#B296FF** | columbine.glow | The region's dedicated slice, Columbine (decision 140) |
+| on-region-space-peak | #000A33 | #000A33 | #001970 | navy | Was below the floor; navy on the glow, 6.34 |
 | **region-fusion-canyon** | **#7A2A1E** | #D9703F | **#FF9B5A** | alpenglow.glow | The region's slice, Alpenglow alone since decision 109 |
 | on-region-fusion-canyon | #FFFFFF | #000A33 | #001970 | navy | Navy on the glow, 7.35 |
-| region-therma-mesa | none, new | none | **#75E07C** | meadow.glow | New with the region (decision 109); its slice, Meadow |
-| on-region-therma-mesa | none, new | none | #001970 | navy | Navy on the glow, 9.26 |
+| region-therma-caldera | none, new | none | **#75E07C** | meadow.glow | Renamed from therma-mesa (decision 140); its slice, Meadow |
+| on-region-therma-caldera | none, new | none | #001970 | navy | Navy on the glow, 9.26 |
+| region-helios-mesa | none, new | none | **#71BFFF** | bluebird.glow | New 7th region in Grand Junction (decision 140); its slice, Bluebird |
+| on-region-helios-mesa | none, new | none | #001970 | navy | Navy on the glow, 7.72 |
 | region-aero-plateau | none, new | none | **#FD7276** | red-rocks.glow | New with the region (decision 109); its slice, Red Rocks |
 | on-region-aero-plateau | none, new | none | #001970 | navy | Navy on the glow, 5.71 |
 | region-genome-basin | none, new | none | **#14DFE0** | hanging-lake.glow | New with the region (decision 109); its slice, Hanging Lake |
@@ -87,15 +89,16 @@ The rule: each role takes the Prism step nearest its old hue that does its job (
 | Names | What |
 |---|---|
 | `--cs-<hue>-mist`, `-glow`, `-mark`, `-ink` (28), `--cs-light`, `--cs-navy` | The Prism. The hues: `red-rocks`, `alpenglow`, `aspen-gold`, `meadow`, `hanging-lake`, `bluebird`, `columbine` |
-| `--cs-region-fill`, `--cs-region-ink`, `--cs-region-ground`, `--cs-on-region-fill` | Region mode: statewide on `:root`, each region under `[data-region="photon-mountain"]`, `fusion-canyon`, `space-peak`, `therma-mesa`, `aero-plateau`, `genome-basin` |
+| `--cs-region-fill`, `--cs-region-ink`, `--cs-region-ground`, `--cs-on-region-fill` | Region mode: statewide on `:root`, each region under `[data-region="photon-mountain"]`, `fusion-canyon`, `space-peak`, `therma-caldera`, `aero-plateau`, `genome-basin`, `helios-mesa` |
 
 | Region | Fill | Ink | Ground | Map mark |
 |---|---|---|---|---|
 | Statewide | navy, white text | navy | white | the master mark |
 | Photon Mountain | Aspen Gold glow | Aspen Gold ink | Aspen Gold mist | the gold glow inside a navy keyline |
 | Fusion Canyon | Alpenglow glow | Alpenglow ink | Alpenglow mist | Alpenglow mark #D26600 |
-| Space Peak | Bluebird glow | Columbine ink | Columbine mist | Columbine mark #926FE3 |
-| Therma Mesa | Meadow glow | Meadow ink | Meadow mist | Meadow mark #269836 |
+| Space Peak | Columbine glow | Columbine ink | Columbine mist | Columbine mark #926FE3 |
+| Therma Caldera | Meadow glow | Meadow ink | Meadow mist | Meadow mark #269836 |
+| Helios Mesa | Bluebird glow | Bluebird ink | Bluebird mist | Bluebird mark #0689D7 |
 | Aero Plateau | Red Rocks glow | Red Rocks ink | Red Rocks mist | Red Rocks ink #C3002F |
 | Genome Basin | Hanging Lake glow | Hanging Lake ink | Hanging Lake mist | Hanging Lake mark #059394 |
 

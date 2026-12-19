@@ -98,7 +98,7 @@ meta:
     - id: web-d45
       what: Website decision 45 (2026-10-18). The first regions, Photon Mountain, Space Peak and Fusion Canyon, and their cities.
     - id: d105
-      what: Decision 105 (2026-12-07), locked by decision 125 (2026-12-09). Paul set six regions; Genome Basin, Aero Plateau and Therma Mesa join the first three.
+      what: "Decision 105 (2026-12-07), locked by decision 125 (2026-12-09), updated by decision 140 (2026-12-19). Seven regions: Therma Mesa renamed Therma Caldera and Helios Mesa added in Grand Junction."
     - id: web-d46
       what: Website decision 46 (2026-10-18). Founders first; the positioning line and the tagline.
     - id: web-d67
@@ -527,7 +527,7 @@ boilerplates:
   facts_used:
     - fact: Paul Foley founded Colorado Startups in 2014, and Colorado Startups, Ltd. runs it from Denver.
       source: web-llms
-    - fact: The six regions are Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and Therma Mesa, from Fort Collins to Colorado Springs and Durango.
+    - fact: The seven regions are Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau, Therma Caldera and Helios Mesa, from Fort Collins to Colorado Springs, Durango and Grand Junction.
       source: [web-d45, d105]
   items:
     - id: short
@@ -541,7 +541,7 @@ boilerplates:
     - id: long
       target_words: 100
       goal: true
-      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Six regions connect founders from Fort Collins to Colorado Springs and Durango. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
+      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Seven regions connect founders from Fort Collins to Colorado Springs, Durango and Grand Junction. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
     - id: light
       note: One line to add after any of the three, or to use alone where a page needs the idea in one sentence (decision 77).
       source: [d77, d68]
@@ -810,7 +810,7 @@ glossary:
       means: The sentence each keeper carries wherever it appears, copied word for word from dwarves.yaml.
       source: [dwarves, claude-md]
     - term: region
-      means: "The website's word for each of the six areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor, Greeley), Space Peak (Colorado Springs, Fountain), Therma Mesa (Durango, Bayfield, Ignacio), Aero Plateau (Centennial, Watkins, Littleton, Lone Tree) and Genome Basin (Aurora)."
+      means: "The website's word for each of the seven areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor, Greeley), Space Peak (Colorado Springs, Fountain), Therma Caldera (Durango, Bayfield, Ignacio), Aero Plateau (Centennial, Watkins, Littleton, Lone Tree), Genome Basin (Aurora) and Helios Mesa (Grand Junction, Fruita, Palisade)."
       source: [web-d45, d105]
     - term: seat
       means: A role a person fills, such as moderator, organizer, Slack Community Lead or Connector. Keepers never hold one.
@@ -861,7 +861,7 @@ glossary:
       means: "The website's page at /agents/, labelled \"AI agents\", for the community's open-source AI agent projects."
       source: b0
     - term: tally
-      means: A figure for one region, such as members or gatherings. Region tallies rank the six regions `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition.
+      means: A figure for one region, such as members or gatherings. Region tallies rank the seven regions `#1` to `#7` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition.
       source: [b0, brand-decisions]
     - term: real-places rule
       means: Places that matter to the Ute and other tribes, such as Garden of the Gods, are never fantasy decoration.
@@ -944,6 +944,6 @@ site_words:
   region_figures:
     name: Region Games
     plain_label: region tallies
-    rule: Region Games rank the six regions `#1` to `#6` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition (decisions 126 and 131).
+    rule: Region Games rank the seven regions `#1` to `#7` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition (decisions 126 and 131).
     never: []
-  leaderboard_note: The Leaderboard ranks companies, never people. Region Games rank the six regions separately, and Community Karma (`Sparks`) resets on 30-day and quarterly cycles with opt-out controls (decisions 126 and 131).
+  leaderboard_note: The Leaderboard ranks companies, never people. Region Games rank the seven regions separately, and Community Karma (`Sparks`) resets on 30-day and quarterly cycles with opt-out controls (decisions 126 and 131).

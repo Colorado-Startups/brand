@@ -635,7 +635,7 @@ def self_test():
         ("a role pair under its min", lambda d: d["contrast"][0].update(min=20), "is under 20"),
         ("an ink under 4.5 on white", lambda d: hue(d, "alpenglow").update(ink=step("#D26600")), "contrast matrix"),
         ("a mark under 3 on white", lambda d: hue(d, "columbine").update(mark=step("#B296FF")), "contrast matrix"),
-        ("navy under 4.5 on a glow", lambda d: hue(d, "columbine").update(glow=step("#8F70E6")), "navy on columbine.glow"),
+        ("navy under 4.5 on a glow", lambda d: (hue(d, "columbine").update(glow=step("#8F70E6")), d["contrast"].remove(next(r for r in d["contrast"] if r["bg"] == "region-space-peak"))), "navy on columbine.glow"),
         ("a mist too dark", lambda d: hue(d, "red-rocks").update(mist=step("#FAD2D2")), "red-rocks.mist"),
         ("white text on a region glow", lambda d: region(d, "space-peak").update({"on-region-fill": "light"}), "region_mode.space-peak"),
         ("a region value that is not a step", lambda d: region(d, "fusion-canyon").update({"region-ink": "#C3002F"}), "not a spectrum step"),
@@ -651,7 +651,7 @@ def self_test():
         ("mark minimum lowered to 1", lambda d: lowered(d, "mark", 1, lambda e: hue(e, "columbine").update(mark=step("#B296FF"))),
          "columbine.mark on light 2.41 < 3"),
         ("navy-on-glow minimum lowered to 1",
-         lambda d: lowered(d, "navy-on-glow", 1, lambda e: hue(e, "columbine").update(glow=step("#8F70E6"))), "columbine.glow 4.10 < 4.5"),
+         lambda d: lowered(d, "navy-on-glow", 1, lambda e: (hue(e, "columbine").update(glow=step("#8F70E6")), e["contrast"].remove(next(r for r in e["contrast"] if r["bg"] == "region-space-peak")))), "columbine.glow 4.10 < 4.5"),
         ("navy-on-mist minimum lowered to 1",
          lambda d: lowered(d, "navy-on-mist", 1, lambda e: hue(e, "red-rocks").update(mist=step("#F8EDED"))), "red-rocks.mist 13."),
         ("mist lightness minimum lowered to 0.5",
@@ -674,10 +674,10 @@ def self_test():
 
     bad_world = [  # (what, how to break data/world.yaml's neighbors, words the failure must contain)
         ("neighbors that are not symmetric", lambda w: world_region(w, "space-peak")["neighbors"].clear(), "not symmetric"),
-        ("a neighbor that is not a region", lambda w: world_region(w, "therma-mesa")["neighbors"].append("durango"),
+        ("a neighbor that is not a region", lambda w: world_region(w, "therma-caldera")["neighbors"].append("durango"),
          "not another region"),
-        ("a new neighbor pair with no record", lambda w: (world_region(w, "therma-mesa")["neighbors"].append("fusion-canyon"),
-                                                          world_region(w, "fusion-canyon")["neighbors"].append("therma-mesa")),
+        ("a new neighbor pair with no record", lambda w: (world_region(w, "therma-caldera")["neighbors"].append("fusion-canyon"),
+                                                          world_region(w, "fusion-canyon")["neighbors"].append("therma-caldera")),
          "each neighbor pair"),
     ]
     cases = [(0, *c) for c in bad] + [(3, *c) for c in bad_world]  # 0 breaks the tokens, 3 breaks data/world.yaml

@@ -155,10 +155,10 @@
    }
   }
  },
- "crest-therma-mesa": {
+ "crest-therma-caldera": {
   "pass": true,
   "project_sha256": "21792938e6ec28d064eaa7b3ad8aadcad57ecef1cecbd7cfe4b9725df3d2111a",
-  "scene": "crest-therma-mesa",
+  "scene": "crest-therma-caldera",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,

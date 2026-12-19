@@ -265,6 +265,73 @@
    },
    "template": "event-cover"
   },
+  "event-cover-helios-mesa-1600x800.png": {
+   "art": [
+    {
+     "box": [
+      940,
+      0,
+      1600,
+      720
+     ],
+     "source": "dist/regions/helios-mesa.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      60,
+      50,
+      230,
+      220
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1600,
+    800
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      70,
+      550,
+      800,
+      680
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 36,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      70,
+      280,
+      800,
+      530
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 70,
+     "valign": "top"
+    }
+   },
+   "template": "event-cover"
+  },
   "event-cover-photon-mountain-1600x800.png": {
    "art": [
     {
@@ -399,7 +466,7 @@
    },
    "template": "event-cover"
   },
-  "event-cover-therma-mesa-1600x800.png": {
+  "event-cover-therma-caldera-1600x800.png": {
    "art": [
     {
      "box": [
@@ -408,7 +475,7 @@
       1600,
       720
      ],
-     "source": "dist/regions/therma-mesa.jpg"
+     "source": "dist/regions/therma-caldera.jpg"
     }
    ],
    "crest": [
@@ -419,11 +486,11 @@
       230,
       220
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1600,
     800
@@ -794,6 +861,89 @@
    },
    "template": "event-poster"
   },
+  "event-poster-helios-mesa-1800x2400.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      600,
+      220,
+      1200,
+      820
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "ppi": 100,
+   "region": "helios-mesa",
+   "size": [
+    1800,
+    2400
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "center",
+     "box": [
+      180,
+      1670,
+      1620,
+      1920
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{date} · {venue}",
+     "size": 60,
+     "valign": "top"
+    },
+    "qr": {
+     "box": [
+      1410,
+      2020,
+      1650,
+      2260
+     ],
+     "kind": "image",
+     "use": "a QR code in the QR style (qr-style sheet)"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      180,
+      1290,
+      1620,
+      1650
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 120,
+     "valign": "middle"
+    },
+    "url": {
+     "align": "left",
+     "box": [
+      120,
+      2030,
+      1300,
+      2260
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Register at {link}",
+     "size": 56,
+     "valign": "middle"
+    }
+   },
+   "template": "event-poster"
+  },
   "event-poster-photon-mountain-1800x2400.png": {
    "art": [],
    "crest": [
@@ -960,7 +1110,7 @@
    },
    "template": "event-poster"
   },
-  "event-poster-therma-mesa-1800x2400.png": {
+  "event-poster-therma-caldera-1800x2400.png": {
    "art": [],
    "crest": [
     {
@@ -970,12 +1120,12 @@
       1200,
       820
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
    "ppi": 100,
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1800,
     2400
@@ -1271,6 +1421,64 @@
    },
    "template": "event-signage"
   },
+  "event-signage-helios-mesa-2700x1800.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      260,
+      320,
+      980,
+      1040
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "ppi": 75,
+   "region": "helios-mesa",
+   "size": [
+    2700,
+    1800
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      1310,
+      1160,
+      2490,
+      1440
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{room} · {time}",
+     "size": 80,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      1310,
+      220,
+      2490,
+      1140
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 4,
+     "sample": "Demo night this way",
+     "size": 170,
+     "valign": "middle"
+    }
+   },
+   "template": "event-signage"
+  },
   "event-signage-photon-mountain-2700x1800.png": {
    "art": [],
    "crest": [
@@ -1387,7 +1595,7 @@
    },
    "template": "event-signage"
   },
-  "event-signage-therma-mesa-2700x1800.png": {
+  "event-signage-therma-caldera-2700x1800.png": {
    "art": [],
    "crest": [
     {
@@ -1397,12 +1605,12 @@
       980,
       1040
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
    "ppi": 75,
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     2700,
     1800
@@ -1673,6 +1881,64 @@
    },
    "template": "event-table-card"
   },
+  "event-table-card-helios-mesa-1800x1200.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      170,
+      220,
+      670,
+      720
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "helios-mesa",
+   "size": [
+    1800,
+    1200
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      860,
+      720,
+      1660,
+      970
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 3,
+     "sample": "{host} · {topic}",
+     "size": 60,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      200,
+      1660,
+      700
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Founders table",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "event-table-card"
+  },
   "event-table-card-photon-mountain-1800x1200.png": {
    "art": [],
    "crest": [
@@ -1789,7 +2055,7 @@
    },
    "template": "event-table-card"
   },
-  "event-table-card-therma-mesa-1800x1200.png": {
+  "event-table-card-therma-caldera-1800x1200.png": {
    "art": [],
    "crest": [
     {
@@ -1799,12 +2065,12 @@
       670,
       720
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1800,
     1200
@@ -2003,6 +2269,45 @@
    },
    "template": "member-badge"
   },
+  "member-badge-helios-mesa-900x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      250,
+      120,
+      650,
+      520
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "helios-mesa",
+   "size": [
+    900,
+    900
+   ],
+   "slots": {
+    "since": {
+     "align": "center",
+     "box": [
+      300,
+      730,
+      600,
+      790
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "Since {year}",
+     "size": 32,
+     "valign": "middle"
+    }
+   },
+   "template": "member-badge"
+  },
   "member-badge-photon-mountain-900x900.png": {
    "art": [],
    "crest": [
@@ -2081,7 +2386,7 @@
    },
    "template": "member-badge"
   },
-  "member-badge-therma-mesa-900x900.png": {
+  "member-badge-therma-caldera-900x900.png": {
    "art": [],
    "crest": [
     {
@@ -2091,12 +2396,12 @@
       650,
       520
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     900,
     900
@@ -2348,6 +2653,64 @@
    },
    "template": "name-badge"
   },
+  "name-badge-helios-mesa-1200x900.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      50,
+      50,
+      270,
+      270
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "ppi": 300,
+   "region": "helios-mesa",
+   "size": [
+    1200,
+    900
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      620,
+      1140,
+      760
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{Company} · {Role}",
+     "size": 54,
+     "valign": "top"
+    },
+    "name": {
+     "align": "left",
+     "box": [
+      60,
+      360,
+      1140,
+      600
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "{Name}",
+     "size": 110,
+     "valign": "middle"
+    }
+   },
+   "template": "name-badge"
+  },
   "name-badge-photon-mountain-1200x900.png": {
    "art": [],
    "crest": [
@@ -2464,7 +2827,7 @@
    },
    "template": "name-badge"
   },
-  "name-badge-therma-mesa-1200x900.png": {
+  "name-badge-therma-caldera-1200x900.png": {
    "art": [],
    "crest": [
     {
@@ -2474,12 +2837,12 @@
       270,
       270
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
    "ppi": 300,
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1200,
     900
@@ -2553,6 +2916,10 @@
    "template": "qr",
    "text": "https://genomebasin.co"
   },
+  "qr-heliosmesa.co.png": {
+   "template": "qr",
+   "text": "https://heliosmesa.co"
+  },
   "qr-photonmountain.co.png": {
    "template": "qr",
    "text": "https://photonmountain.co"
@@ -2572,9 +2939,9 @@
    "slots": {},
    "template": "qr-style"
   },
-  "qr-thermamesa.co.png": {
+  "qr-thermacaldera.co.png": {
    "template": "qr",
-   "text": "https://thermamesa.co"
+   "text": "https://thermacaldera.co"
   },
   "slide-closing-aero-plateau-1920x1080.png": {
    "art": [],
@@ -2657,6 +3024,33 @@
    },
    "template": "slide-closing"
   },
+  "slide-closing-helios-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      710,
+      140,
+      1210,
+      640
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    }
+   },
+   "template": "slide-closing"
+  },
   "slide-closing-photon-mountain-1920x1080.png": {
    "art": [],
    "crest": [
@@ -2711,7 +3105,7 @@
    },
    "template": "slide-closing"
   },
-  "slide-closing-therma-mesa-1920x1080.png": {
+  "slide-closing-therma-caldera-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -2721,11 +3115,11 @@
       1210,
       640
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1920,
     1080
@@ -3010,6 +3404,74 @@
    },
    "template": "slide-content"
   },
+  "slide-content-helios-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      96,
+      984,
+      168,
+      1056
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "body": {
+     "align": "left",
+     "box": [
+      120,
+      260,
+      1800,
+      930
+     ],
+     "color": "#001970",
+     "family": "atkinson",
+     "lines": 12,
+     "sample": "Body text, navy on white.",
+     "size": 40,
+     "valign": "top"
+    },
+    "page": {
+     "align": "left",
+     "box": [
+      1640,
+      995,
+      1824,
+      1045
+     ],
+     "color": "#384C8F",
+     "family": "atkinson",
+     "lines": 1,
+     "sample": "{n}",
+     "size": 26,
+     "valign": "middle"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      120,
+      80,
+      1800,
+      220
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Slide title",
+     "size": 64,
+     "valign": "top"
+    }
+   },
+   "template": "slide-content"
+  },
   "slide-content-photon-mountain-1920x1080.png": {
    "art": [],
    "crest": [
@@ -3146,7 +3608,7 @@
    },
    "template": "slide-content"
   },
-  "slide-content-therma-mesa-1920x1080.png": {
+  "slide-content-therma-caldera-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -3156,11 +3618,11 @@
       168,
       1056
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1920,
     1080
@@ -3426,6 +3888,59 @@
    },
    "template": "slide-section"
   },
+  "slide-section-helios-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      184,
+      340,
+      584,
+      740
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "number": {
+     "align": "left",
+     "box": [
+      860,
+      300,
+      1800,
+      380
+     ],
+     "color": "#0568A4",
+     "family": "atkinson-bold",
+     "lines": 1,
+     "sample": "Part {n}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      860,
+      390,
+      1800,
+      780
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Section title",
+     "size": 88,
+     "valign": "top"
+    }
+   },
+   "template": "slide-section"
+  },
   "slide-section-photon-mountain-1920x1080.png": {
    "art": [],
    "crest": [
@@ -3532,7 +4047,7 @@
    },
    "template": "slide-section"
   },
-  "slide-section-therma-mesa-1920x1080.png": {
+  "slide-section-therma-caldera-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -3542,11 +4057,11 @@
       584,
       740
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1920,
     1080
@@ -3756,6 +4271,63 @@
    },
    "template": "slide-title"
   },
+  "slide-title-helios-mesa-1920x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      220,
+      220,
+      740,
+      740
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1920,
+    1080
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      830,
+      790,
+      1800,
+      920
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{presenter} · {date}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      830,
+      380,
+      1800,
+      770
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Deck title",
+     "size": 96,
+     "valign": "middle"
+    }
+   },
+   "template": "slide-title"
+  },
   "slide-title-photon-mountain-1920x1080.png": {
    "art": [],
    "crest": [
@@ -3870,7 +4442,7 @@
    },
    "template": "slide-title"
   },
-  "slide-title-therma-mesa-1920x1080.png": {
+  "slide-title-therma-caldera-1920x1080.png": {
    "art": [],
    "crest": [
     {
@@ -3880,11 +4452,11 @@
       740,
       740
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1920,
     1080
@@ -4191,6 +4763,73 @@
    },
    "template": "social-landscape"
   },
+  "social-landscape-helios-mesa-1200x630.png": {
+   "art": [
+    {
+     "box": [
+      640,
+      0,
+      1200,
+      560
+     ],
+     "source": "dist/regions/helios-mesa.jpg"
+    }
+   ],
+   "crest": [
+    {
+     "box": [
+      50,
+      40,
+      190,
+      180
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1200,
+    630
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "left",
+     "box": [
+      60,
+      450,
+      600,
+      530
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 28,
+     "valign": "top"
+    },
+    "title": {
+     "align": "left",
+     "box": [
+      60,
+      230,
+      600,
+      440
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 52,
+     "valign": "top"
+    }
+   },
+   "template": "social-landscape"
+  },
   "social-landscape-photon-mountain-1200x630.png": {
    "art": [
     {
@@ -4325,7 +4964,7 @@
    },
    "template": "social-landscape"
   },
-  "social-landscape-therma-mesa-1200x630.png": {
+  "social-landscape-therma-caldera-1200x630.png": {
    "art": [
     {
      "box": [
@@ -4334,7 +4973,7 @@
       1200,
       560
      ],
-     "source": "dist/regions/therma-mesa.jpg"
+     "source": "dist/regions/therma-caldera.jpg"
     }
    ],
    "crest": [
@@ -4345,11 +4984,11 @@
       190,
       180
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1200,
     630
@@ -4616,6 +5255,63 @@
    },
    "template": "social-square"
   },
+  "social-square-helios-mesa-1080x1080.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      330,
+      60,
+      750,
+      480
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1080,
+    1080
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      860,
+      950,
+      935
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 34,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      705,
+      950,
+      850
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 2,
+     "sample": "Demo night",
+     "size": 60,
+     "valign": "middle"
+    }
+   },
+   "template": "social-square"
+  },
   "social-square-photon-mountain-1080x1080.png": {
    "art": [],
    "crest": [
@@ -4730,7 +5426,7 @@
    },
    "template": "social-square"
   },
-  "social-square-therma-mesa-1080x1080.png": {
+  "social-square-therma-caldera-1080x1080.png": {
    "art": [],
    "crest": [
     {
@@ -4740,11 +5436,11 @@
       750,
       480
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1080,
     1080
@@ -5011,6 +5707,63 @@
    },
    "template": "social-story"
   },
+  "social-story-helios-mesa-1080x1920.png": {
+   "art": [],
+   "crest": [
+    {
+     "box": [
+      280,
+      300,
+      800,
+      820
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
+    }
+   ],
+   "region": "helios-mesa",
+   "size": [
+    1080,
+    1920
+   ],
+   "slots": {
+    "_joint_line": {
+     "fixed": true,
+     "text": "Built jointly by Colorado Startups and Colorado Compute."
+    },
+    "detail": {
+     "align": "center",
+     "box": [
+      130,
+      1420,
+      950,
+      1550
+     ],
+     "color": "#0568A4",
+     "family": "atkinson",
+     "lines": 2,
+     "sample": "{date} · {venue}",
+     "size": 44,
+     "valign": "top"
+    },
+    "title": {
+     "align": "center",
+     "box": [
+      130,
+      1110,
+      950,
+      1400
+     ],
+     "color": "#001970",
+     "family": "atkinson-bold",
+     "lines": 3,
+     "sample": "Demo night",
+     "size": 80,
+     "valign": "middle"
+    }
+   },
+   "template": "social-story"
+  },
   "social-story-photon-mountain-1080x1920.png": {
    "art": [],
    "crest": [
@@ -5125,7 +5878,7 @@
    },
    "template": "social-story"
   },
-  "social-story-therma-mesa-1080x1920.png": {
+  "social-story-therma-caldera-1080x1920.png": {
    "art": [],
    "crest": [
     {
@@ -5135,11 +5888,11 @@
       800,
       820
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     }
    ],
-   "region": "therma-mesa",
+   "region": "therma-caldera",
    "size": [
     1080,
     1920
@@ -5262,8 +6015,8 @@
       2115,
       770
      ],
-     "slot": "crest_slot.therma-mesa",
-     "source": "dist/crests/therma-mesa-1024.png"
+     "slot": "crest_slot.therma-caldera",
+     "source": "dist/crests/therma-caldera-1024.png"
     },
     {
      "box": [
@@ -5277,13 +6030,23 @@
     },
     {
      "box": [
-      2070,
+      1995,
       815,
-      2190,
+      2115,
       935
      ],
      "slot": "crest_slot.genome-basin",
      "source": "dist/crests/genome-basin-1024.png"
+    },
+    {
+     "box": [
+      2145,
+      815,
+      2265,
+      935
+     ],
+     "slot": "crest_slot.helios-mesa",
+     "source": "dist/crests/helios-mesa-1024.png"
     }
    ],
    "region": "statewide",

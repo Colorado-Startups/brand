@@ -67,12 +67,14 @@
   --color-pine-wash: #E8F9E7;
   --color-region-photon-mountain: #FFD100;
   --color-on-region-photon-mountain: #001970;
-  --color-region-space-peak: #71BFFF;
+  --color-region-space-peak: #B296FF;
   --color-on-region-space-peak: #001970;
   --color-region-fusion-canyon: #FF9B5A;
   --color-on-region-fusion-canyon: #001970;
-  --color-region-therma-mesa: #75E07C;
-  --color-on-region-therma-mesa: #001970;
+  --color-region-therma-caldera: #75E07C;
+  --color-on-region-therma-caldera: #001970;
+  --color-region-helios-mesa: #71BFFF;
+  --color-on-region-helios-mesa: #001970;
   --color-region-aero-plateau: #FD7276;
   --color-on-region-aero-plateau: #001970;
   --color-region-genome-basin: #14DFE0;
@@ -96,15 +98,21 @@
   --color-on-region-fill: #001970;
 }
 [data-region="space-peak"] {
-  --color-region-fill: #71BFFF;
+  --color-region-fill: #B296FF;
   --color-region-ink: #6D47B8;
   --color-region-ground: #F4F1FF;
   --color-on-region-fill: #001970;
 }
-[data-region="therma-mesa"] {
+[data-region="therma-caldera"] {
   --color-region-fill: #75E07C;
   --color-region-ink: #03791F;
   --color-region-ground: #E8F9E7;
+  --color-on-region-fill: #001970;
+}
+[data-region="helios-mesa"] {
+  --color-region-fill: #71BFFF;
+  --color-region-ink: #0568A4;
+  --color-region-ground: #EBF5FE;
   --color-on-region-fill: #001970;
 }
 [data-region="aero-plateau"] {

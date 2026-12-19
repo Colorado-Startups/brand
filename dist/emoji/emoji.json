@@ -31,11 +31,18 @@
    "meaning": "Space Peak"
   },
   {
-   "id": "therma-mesa",
-   "slack": ":therma-mesa:",
-   "file": "emoji/therma-mesa.png",
+   "id": "therma-caldera",
+   "slack": ":therma-caldera:",
+   "file": "emoji/therma-caldera.png",
    "stand_in": "🦕",
-   "meaning": "Therma Mesa"
+   "meaning": "Therma Caldera"
+  },
+  {
+   "id": "helios-mesa",
+   "slack": ":helios-mesa:",
+   "file": "emoji/helios-mesa.png",
+   "stand_in": "🏜️",
+   "meaning": "Helios Mesa"
   },
   {
    "id": "aero-plateau",

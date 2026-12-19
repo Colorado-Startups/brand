@@ -122,8 +122,8 @@ CRESTS = {
         "what": "a winged gold crest: a golden griffin rampant under one white star on a sky-blue field",
         "ref": "the Wildhammer gryphons of World of Warcraft's Aerie Peak",
         "moves": f"The griffin does not move. Only the small white star above it twinkles softly, and {GLEAM}."},
-    "crest-therma-mesa": {
-        "still": "dist/crests/therma-mesa-1024.png", "name": "Therma Mesa's crest, the sky brachiosaur (decision 107)",
+    "crest-therma-caldera": {
+        "still": "dist/crests/therma-caldera-1024.png", "name": "Therma Caldera's crest, the sky brachiosaur (decision 107)",
         "what": "a winged gold crest: a long-necked brachiosaur on a green field, a small white cloud beside its head",
         "ref": "the Brachiosaurus of Jurassic Park, painted like the dinosaurs of World of Warcraft's Un'Goro Crater",
         "moves": f"The dinosaur does not move. Only the small white cloud billows gently in place, and {GLEAM}."},

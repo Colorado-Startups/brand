@@ -76,7 +76,7 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "lion's tawny body and long tail, shaded in Columbine violet",
         "Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF) and Columbine violet "
         "(#6D47B8), navy (#001970) as the darkest value"),
-    "therma-mesa": (
+    "therma-caldera": (
         "a gentle sky brachiosaur standing on all four legs, its very long neck rising steeply so its small head is "
         "high above its body; like the Brachiosaurus of Jurassic Park's first reveal, painted like the dinosaurs of "
         "World of Warcraft's Un'Goro Crater; a warm sandstone gold and terracotta hide like the red rock of the Colorado "
@@ -100,7 +100,7 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "(#067272), navy (#001970) as the darkest value"),
 }
 NAMES = {"colorado-startups": "the master crest", "photon-mountain": "a white dragon of light",
-         "fusion-canyon": "a phoenix", "space-peak": "a griffin", "therma-mesa": "a sky brachiosaur",
+         "fusion-canyon": "a phoenix", "space-peak": "a griffin", "therma-caldera": "a sky brachiosaur",
          "aero-plateau": "a pegasus", "genome-basin": "a dawn unicorn"}
 
 

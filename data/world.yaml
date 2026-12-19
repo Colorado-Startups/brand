@@ -19,10 +19,10 @@
 #                translation and where each lands
 #   colorado_cues  fresh and overused Colorado cues
 #   materials    what the world's magic is made of (from baseline/v2/lore.md)
-#   regions      the six regions: meaning, symbol, theme, spectrum slice, real industries
+#   regions      the seven regions: meaning, symbol, theme, spectrum slice, real industries
 #                and real places, each sourced, and the stones of Photon Mountain, Fusion Canyon
 #                and Space Peak
-#   towns        every town in the six regions, with sourced facts
+#   towns        every town in the seven regions, with sourced facts
 #   crests       how each region and town crest is built from the master crest (decisions 60, 72, 84)
 #   keepers      name, kind, title, role and disclosure, copied from baseline/v2/dwarves.yaml
 #   rituals      the monthly forge theme, the newcomer's stone and honors
@@ -40,7 +40,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-12-09: the six regions locked (decision 125): Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau and Therma Mesa (Durango and Southwest Colorado), each fact sourced (decisions 105, 106, 109 and 125)"
+  updated: "2026-12-19: seven regions locked (decision 140): Therma Mesa renamed Therma Caldera (thermacaldera.co) and Helios Mesa added in Grand Junction, Fruita and Palisade (heliosmesa.co, Bluebird)"
   hierarchy_note: >-
     Brand visuals follow three layers: Colorado landmarks in daylight first, Colorado
     technology and innovation second, and real-time strategy and turn-based empire-builder
@@ -181,7 +181,7 @@ regions:
     Neighbors are regions whose map zones sit side by side with no region between: north to
     south along the Front Range, Fusion Canyon, Photon Mountain, Aero Plateau and Space
     Peak, with Genome Basin east of Denver beside Photon Mountain and Aero Plateau.
-    Therma Mesa, across the Continental Divide in Southwest Colorado, has none. Neighbors' map marks stay 0.110
+    Therma Caldera and Helios Mesa, across the Continental Divide, have none. Neighbors' map marks stay 0.110
     apart in every vision (tokens/brand_tokens.yaml separation_check); every region also
     has its own label, pattern and dash (data/map-style.yaml), so hue is never the only cue
     (decision 109).
@@ -399,14 +399,14 @@ regions:
     # The regions decisions 105 and 125 locked, named "Industry" + "Type of Geography" with no repeated word
     # and no repeated landform: Mountain, Canyon, Peak, Basin, Plateau, Mesa. Each site is live (decision 125).
     # Their towns are corridor towns, like Arvada: on the map and in the towns list, with no town band (decision 106).
-    - id: therma-mesa
-      name: Therma Mesa
+    - id: therma-caldera
+      name: Therma Caldera
       plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
-      site: thermamesa.co
+      site: thermacaldera.co
       towns: [durango, bayfield, ignacio]
-      geography: Florida Mesa and the San Juan Basin
+      geography: San Juan Calderas, Florida Mesa, and the San Juan Basin
       neighbors: []
-      meaning: The mesa of geothermal heat, solar and clean tech in Southwest Colorado
+      meaning: The caldera and basin of geothermal heat, solar and clean tech in Southwest Colorado
       symbol: sky brachiosaur
       theme: gentle giants
       slice: [meadow]
@@ -451,6 +451,61 @@ regions:
             The hot springs at Pagosa Springs feed the town's geothermal heating district,
             one of the few municipal geothermal heating systems in the United States.
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+
+    - id: helios-mesa
+      name: Helios Mesa
+      plain_label: the Colorado Startups chapter for Grand Junction, Fruita, Palisade and the Western Slope
+      site: heliosmesa.co
+      towns: [grand-junction, fruita, palisade]
+      geography: Grand Mesa and the Grand Valley
+      neighbors: []
+      meaning: The mesa of solar energy, thermal innovation, and Western Slope founders
+      symbol: solar falcon
+      theme: sunward builders
+      slice: [bluebird]
+      slice_label: Bluebird
+      craft: solar energy, thermal networks, clean tech and Western Slope startups
+      area_source: decisions.md, decision 140 (Paul's 7th region, 2026-12-19)
+      note: >-
+        Sacred subjects stay out: no Grand Mesa thunderbird legend and no Ute story in any
+        crest, painting or copy (decision 106; real_places). Custom Helios Mesa crest art
+        is tracked separately; the clean Bluebird crest ships at $0 spend.
+      industries:
+        - name: thermal energy networks and higher education
+          fact: >-
+            Colorado Mesa University in Grand Junction runs a campus-scale geo-exchange thermal
+            energy network connecting major campus buildings via underground borehole fields.
+          source: https://www.coloradomesa.edu/sustainability/initiatives/geo-grid.html (read 2026-12-19)
+        - name: startup incubation and regional capital
+          fact: >-
+            The Business Incubator Center, Grand Junction Economic Partnership, West Slope
+            Angels, and Western Colorado SBDC support founders across Mesa County.
+          source: https://www.gjep.org/ and https://www.westslopeangels.com/ (read 2026-12-19)
+        - name: modular energy-efficient construction and clean tech
+          fact: >-
+            Phoenix Haus manufactures prefabricated energy-efficient custom homes and ADUs in
+            Grand Junction, serving homeowners and builders across the West.
+          source: https://www.phoenixhaus.com/ (read 2026-12-19)
+      places:
+        - name: Grand Mesa
+          town: grand-junction
+          fact: >-
+            About 40 miles east of Grand Junction, roughly 500 square miles and widely called
+            the largest flat-topped mountain in the world, capped by basalt flows and over 300
+            lakes and reservoirs.
+          source: https://en.wikipedia.org/wiki/Grand_Mesa (read 2026-12-07)
+        - name: Colorado National Monument
+          town: fruita
+          fact: >-
+            National Park Service monument established in 1911 on the western edge of Grand
+            Junction and Fruita featuring red sandstone canyons and Rim Rock Drive.
+          source: https://www.nps.gov/colm/index.htm (read 2026-12-19)
+        - name: the Grand Valley
+          town: palisade
+          fact: >-
+            A broad valley along the Colorado River encompassing Grand Junction, Fruita, and
+            Palisade, home to the Grand Valley AVA and Palisade fruit growing.
+          source: https://en.wikipedia.org/wiki/Grand_Valley_AVA (read 2026-12-07)
 
     - id: aero-plateau
       name: Aero Plateau
@@ -570,7 +625,7 @@ regions:
 
   elsewhere:
     name: Elsewhere in Colorado
-    plain_label: founders outside the six regions
+    plain_label: founders outside the seven regions
     rule: Shown with the master mark and no crest or slice color.
     source: website decision 45
 
@@ -682,7 +737,7 @@ towns:
 
     - id: durango
       name: Durango
-      region: therma-mesa
+      region: therma-caldera
       facts:
         - fact: Founded in 1880 by the Denver and Rio Grande Railroad in the Animas Valley, and home of Fort Lewis College.
           source: https://en.wikipedia.org/wiki/Durango,_Colorado (read 2026-12-09)
@@ -693,27 +748,54 @@ towns:
 
     - id: bayfield
       name: Bayfield
-      region: therma-mesa
+      region: therma-caldera
       facts:
         - fact: 2,838 residents at the 2020 U.S. Census, a corridor town on US-160 east of Durango.
           source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 (GEOID 0805265) and https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-15)
 
     - id: ignacio
       name: Ignacio
-      region: therma-mesa
+      region: therma-caldera
       facts:
-        - fact: 852 residents at the 2020 U.S. Census, on CO-151 and CO-172 in the southern Therma Mesa loop.
+        - fact: 852 residents at the 2020 U.S. Census, on CO-151 and CO-172 in the southern Therma Caldera loop.
           source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 (GEOID 0838535) and https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-15)
 
     - id: pagosa-springs
       name: Pagosa Springs
-      region: therma-mesa
+      region: therma-caldera
       status: nearby town (website#260; geothermal anchor per decision 125)
       facts:
         - fact: The town sits on the San Juan River in the San Juan Basin, east of Durango, named for its hot springs.
           source: https://en.wikipedia.org/wiki/Pagosa_Springs,_Colorado (read 2026-12-09)
         - fact: Its geothermal heating district has heated buildings downtown since the 1980s, one of the few municipal geothermal heating systems in the United States.
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
+
+    - id: grand-junction
+      name: Grand Junction
+      region: helios-mesa
+      facts:
+        - fact: Incorporated on 1882-07-22 where the Upper Colorado River meets the Gunnison River.
+          source: https://en.wikipedia.org/wiki/Grand_Junction,_Colorado (read 2026-12-07)
+        - fact: Western Colorado's largest city, with 65,560 people at the 2020 census, and home of Colorado Mesa University.
+          source: https://en.wikipedia.org/wiki/Grand_Junction,_Colorado (read 2026-12-07)
+
+    - id: fruita
+      name: Fruita
+      region: helios-mesa
+      facts:
+        - fact: Founded in 1884 by William Pabor and incorporated on 1894-04-18.
+          source: https://en.wikipedia.org/wiki/Fruita,_Colorado (read 2026-12-07)
+        - fact: Gateway city to Colorado National Monument and the Kokopelli trail system.
+          source: https://www.nps.gov/colm/index.htm (read 2026-12-19)
+
+    - id: palisade
+      name: Palisade
+      region: helios-mesa
+      facts:
+        - fact: Incorporated on 1904-04-04 on the north side of the Colorado River, about 11 miles east of Grand Junction.
+          source: https://en.wikipedia.org/wiki/Palisade,_Colorado (read 2026-12-07)
+        - fact: Known as the "Peach Capital of Colorado".
+          source: https://en.wikipedia.org/wiki/Palisade,_Colorado (read 2026-12-07)
 
     - id: centennial
       name: Centennial
@@ -768,12 +850,13 @@ crests:
   status: >-
     Each region's creature crest is its logo, and its site's logo (decision 72): the
     white dragon for photonmountain.co, the phoenix for fusioncanyon.co, the griffin
-    for spacepeak.co, the sky brachiosaur for thermamesa.co, the pegasus for
-    aeroplateau.co and the dawn unicorn for genomebasin.co. All six crests ship in
+    for spacepeak.co, the sky brachiosaur for thermacaldera.co, the pegasus for
+    aeroplateau.co, the dawn unicorn for genomebasin.co, and the Bluebird shield
+    crest for heliosmesa.co. All seven crests ship in
     dist/crests/ as <region>-1024.png and -512.png, on light grounds, each a FIBO 2.0
     edit of the light master crest, crest A (dist/logo/emblem-1024.png; decision 89).
     Photon Mountain, Fusion Canyon and Space Peak are Paul's picks from #169 (decisions
-    89 and 105). Therma Mesa's sky brachiosaur, Aero Plateau's pegasus and Genome
+    89 and 105). Therma Caldera's sky brachiosaur, Aero Plateau's pegasus and Genome
     Basin's dawn unicorn shipped in #184 (decision 107) and carry the locked names of
     decision 125. Town crests wait; a town adds a row, not a new design.
   retired_site_marks:
@@ -804,17 +887,18 @@ crests:
         chest; it replaces the ring of fire. Space Peak: a gold and violet griffin rampant,
         golden eagle head, wings and talons on a mountain lion body, one star above, and no
         peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places).
-        Therma Mesa: a sky brachiosaur. Aero Plateau: a pegasus. Genome Basin: a
-        dawn unicorn. All three shipped in unit U21b (decision 107), carry the locked
-        names of decision 125, and none carries a sacred story (decision 106).
+        Therma Caldera: a sky brachiosaur. Aero Plateau: a pegasus. Genome Basin: a
+        dawn unicorn. Helios Mesa: a geometric Bluebird mesa shield placeholder pending custom art.
+        Therma Caldera, Aero Plateau and Genome Basin shipped in unit U21b (decision 107);
+        Helios Mesa ships under decision 140. None carries a sacred story (decision 106).
         Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
         Town crests only, and only at 64 px and up: a ledge under the field in the rim
         ink, carrying the town's real name in Core type. Below that size the town crest
         is its region's crest. Only the five cities carry a band (decisions 105 and 106).
-        Corridor towns get none: Arvada, Manitou Springs and every town of Therma Mesa,
-        Aero Plateau and Genome Basin. Loveland, Windsor and Greeley get none while on hold.
+        Corridor towns get none: Arvada, Manitou Springs and every town of Therma Caldera,
+        Aero Plateau, Genome Basin and Helios Mesa. Loveland, Windsor and Greeley get none while on hold.
       towns: [boulder, denver, golden, fort-collins, colorado-springs]
   variation:
     allowed: [the field slice (one per region), the charge (one per region), the town name on the band]
@@ -1028,7 +1112,7 @@ place_art:
     people: energy researchers, founders and makers
     mount: timber footbridges and river paths
 
-# The six shipped region paintings (decision 105, unit U23), in generic words. Files are in dist/; credits link to
+# The seven shipped region paintings (decision 105, unit U23), in generic words. Files are in dist/; credits link to
 # each photo's source in art/render/src/SOURCES.md.
 region_art:
   - file: regions/photon-mountain.jpg
@@ -1047,9 +1131,14 @@ region_art:
     caption: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines
     credit: Public-domain photo by Fish Cop, edited
     source_url: https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG
-  - file: regions/therma-mesa.jpg
-    region: Therma Mesa
-    caption: Sky brachiosaurs and gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 (the optional Durango and Florida Mesa geothermal art refresh)
+  - file: regions/therma-caldera.jpg
+    region: Therma Caldera
+    caption: Sky brachiosaurs and gentle giants building a trail; placeholder painting pending Durango geothermal art refresh
+    credit: Public-domain photo by Victoria Stauffenberg (NPS), edited
+    source_url: https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg
+  - file: regions/helios-mesa.jpg
+    region: Helios Mesa
+    caption: Colorado National Monument and the Grand Valley below Grand Mesa
     credit: Public-domain photo by Victoria Stauffenberg (NPS), edited
     source_url: https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg
   - file: regions/aero-plateau.jpg
