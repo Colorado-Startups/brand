@@ -60,8 +60,8 @@ import qr  # noqa: E402
 
 NAVY_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)))
 
-REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak", "therma-mesa", "aero-plateau",
-           "genome-basin")  # decisions 105 and 125: statewide and the six locked regions
+REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak", "therma-caldera", "aero-plateau",
+           "genome-basin", "helios-mesa")  # decisions 105, 125 and 140: statewide and the seven locked regions
 SPECTRUM = ("red-rocks", "alpenglow", "aspen-gold", "meadow", "hanging-lake", "bluebird", "columbine")
 DRIFT_LEVELS, DRIFT_SHARE = 8, 0.001  # --check: a cross-platform rasterizer may move a few pixels a few levels
 
@@ -794,7 +794,7 @@ def qr_image(b, text, module=20, fit_px=None):
 
 
 def qr_style(c):
-    """The QR style sheet: all 7 sites on a white tile with each region's keyline, in two centered rows."""
+    """The QR style sheet: all 8 sites on a white tile with each region's keyline, in two centered rows."""
     b, kit = c.b, c.b.kit["qr"]
     c.text((100, 48), "QR codes", "aileron", 54)
     y = 118
@@ -804,7 +804,7 @@ def qr_style(c):
     rows = (b.sites[:4], b.sites[4:])
     for row_i, row in enumerate(rows):
         for i, rid in enumerate(row):
-            x = (220 if row_i == 0 else 395) + i * 350
+            x = 220 + i * 350
             ty = 290 if row_i == 0 else 620
             reg = b.regions[rid]
             code = qr_image(b, "https://" + reg.site, fit_px=186)

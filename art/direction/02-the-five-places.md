@@ -18,9 +18,9 @@ Each region is real Colorado first, with its theme on top (plan section 7). Its 
 | Prompts | [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | [`region-fusion-canyon.txt`](../prompts/region-fusion-canyon.txt) | [`region-space-peak.txt`](../prompts/region-space-peak.txt) |
 | Held | Arvada is a corridor town, never a headline city | Loveland and Windsor: no art, crest or lore while on hold (decision 84) | No peak in the crest: Pikes Peak is Tava, sacred to the Ute |
 
-Decision 105 added three regions, locked by decision 125 as Therma Mesa, Aero Plateau and Genome Basin, each with corridor towns and a live `.co` site. Their sourced industries and places are in `data/world.yaml` `regions`.
+Decision 105 added three regions, locked by decision 125 as Therma Caldera, Aero Plateau and Genome Basin, each with corridor towns and a live `.co` site. Their sourced industries and places are in `data/world.yaml` `regions`.
 
-| | 🦕 Therma Mesa | 🪽 Aero Plateau | 🦄 Genome Basin |
+| | 🦕 Therma Caldera | 🪽 Aero Plateau | 🦄 Genome Basin |
 |---|---|---|---|
 | Where | Durango, Pagosa Springs | Centennial, Watkins, Littleton, Lone Tree | Aurora |
 | Meaning | The mesa of geothermal heat, solar and clean tech in Southwest Colorado | The high-plains plateau where Colorado builds and flies aircraft, rockets and spacecraft | The basin where Colorado builds genomics, cell and gene therapy, and life sciences |

@@ -606,8 +606,8 @@
     },
     "region-space-peak": {
       "$type": "color",
-      "$value": "{spectrum.bluebird.glow}",
-      "$description": "Space Peak's fill: Bluebird glow, its slice of the spectrum (Bluebird and Columbine)."
+      "$value": "{spectrum.columbine.glow}",
+      "$description": "Space Peak's fill: Columbine glow, its dedicated slice of the spectrum (decision 140)."
     },
     "on-region-space-peak": {
       "$type": "color",
@@ -624,15 +624,25 @@
       "$value": "{spectrum.navy}",
       "$description": "Navy text on Fusion Canyon's fill."
     },
-    "region-therma-mesa": {
+    "region-therma-caldera": {
       "$type": "color",
       "$value": "{spectrum.meadow.glow}",
-      "$description": "Therma Mesa's fill: Meadow glow, its slice of the spectrum (Meadow)."
+      "$description": "Therma Caldera's fill: Meadow glow, its slice of the spectrum (Meadow)."
     },
-    "on-region-therma-mesa": {
+    "on-region-therma-caldera": {
       "$type": "color",
       "$value": "{spectrum.navy}",
-      "$description": "Navy text on Therma Mesa's fill."
+      "$description": "Navy text on Therma Caldera's fill."
+    },
+    "region-helios-mesa": {
+      "$type": "color",
+      "$value": "{spectrum.bluebird.glow}",
+      "$description": "Helios Mesa's fill: Bluebird glow, its slice of the spectrum (Bluebird)."
+    },
+    "on-region-helios-mesa": {
+      "$type": "color",
+      "$value": "{spectrum.navy}",
+      "$description": "Navy text on Helios Mesa's fill."
     },
     "region-aero-plateau": {
       "$type": "color",

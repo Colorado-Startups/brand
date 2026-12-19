@@ -92,15 +92,15 @@ REGIONS = {
             "brass telescope at the sky. Make the sky luminous and high: Bluebird (#71BFFF) above the horizon deepening to "
             "Columbine mist and violet (#B296FF) at the very top, the gateway to space, with one white-gold star shining "
             "in the lit sky. No black space, no starfield.")},
-    "therma-mesa": {
-        "name": "Therma Mesa", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
+    "therma-caldera": {
+        "name": "Therma Caldera", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
         "photo": "colorado-national-monument-nps-pd.jpg", "crop": (0.0, 0.03, 1.0, 0.78),
         "credit": "Colorado National Monument: Victoria Stauffenberg, NPS, public domain; repainted",
         "light": "bright morning light",
         "color_scheme": ("Meadow green (#75E07C), Meadow mark (#269836) and ink (#03791F) in the pines and junipers, "
                          "Meadow mist (#E8F9E7) in the air, warm red canyon rock, a bluebird sky, navy (#001970) as the "
                          "darkest value"),
-        "context": "World of Warcraft game environment concept art: the canyons of the Colorado National Monument below Grand Mesa as Therma Mesa, the open land",
+        "context": "World of Warcraft game environment concept art: the canyons of the Colorado National Monument below Grand Mesa as Therma Caldera, the open land",
         "instruction": (
             "morning light, in the look of World of Warcraft's Un'Goro Crater and Thousand Needles. Keep the red rock "
             "canyon, its cliffs, spires and ledges exactly as they are, largest in the frame and clearly recognisable. Keep "
@@ -240,12 +240,12 @@ def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
 
 # Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
 # stay in the gitignored out/, and the sheet is their record.
-PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-mesa": 11, "aero-plateau": 7,
+PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-caldera": 11, "aero-plateau": 7,
          "genome-basin": 7}
 
 # The approved U23 raw renders on disk carry the pre-rename slugs (decision 125); a re-render under the new
 # slug wins when both exist.
-RAW_SLUG = {"therma-mesa": "outdoor-mesa", "aero-plateau": "aerospace-ridge", "genome-basin": "bioscience-basin"}
+RAW_SLUG = {"therma-caldera": "outdoor-mesa", "aero-plateau": "aerospace-ridge", "genome-basin": "bioscience-basin"}
 
 
 def ship(dest: str = "dist/regions"):

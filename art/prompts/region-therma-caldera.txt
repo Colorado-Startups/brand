@@ -1,9 +1,9 @@
-region-therma-mesa.txt: the region art for Therma Mesa, and later its crest and 3D statue (owner S7, decisions 91 and 106).
+region-therma-caldera.txt: the region art for Therma Caldera, and later its crest and 3D statue (owner S7, decisions 91 and 106).
 
-This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The region art below is copied from art/render/region_art.py REGIONS["therma-mesa"], which wins on what a render was told. The crest comes with unit U21b (decision 107) and the statue with unit U24.
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The region art below is copied from art/render/region_art.py REGIONS["therma-caldera"], which wins on what a render was told. The crest comes with unit U21b (decision 107) and the statue with unit U24.
 
 REGION (data/world.yaml regions; tokens/brand_tokens.yaml wins on every hex)
-name: Therma Mesa
+name: Therma Caldera
 where: the v5 painting carries forward under the new slug pending #248 (decision 125); Durango and Southwest Colorado
 meaning: The mesa of geothermal heat, solar and clean tech in Southwest Colorado
 symbol: sky brachiosaur

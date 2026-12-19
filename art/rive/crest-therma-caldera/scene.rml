@@ -1,9 +1,9 @@
 <Rive version="1" kind="fragment">
-    <Artboard defaultStateMachineId="0:8" viewModelId="0:4" viewModelInstanceId="0:7" styleId="0:3" width="512" height="512" name="Crest Therma Mesa" id="0:2">
+    <Artboard defaultStateMachineId="0:8" viewModelId="0:4" viewModelInstanceId="0:7" styleId="0:3" width="512" height="512" name="Crest Therma Caldera" id="0:2">
         <LayoutComponentStyle name="Artboard Style" id="0:3"/>
         <CustomPropertyGroup name="Provenance">
             <CustomPropertyString propertyValue="AI-made: FIBO 2.0 art (Bria), cut into layers and animated in Rive (Colorado Startups brand, decision 117)" name="label"/>
-            <CustomPropertyString propertyValue="dist/crests/therma-mesa-1024.png" name="source"/>
+            <CustomPropertyString propertyValue="dist/crests/therma-caldera-1024.png" name="source"/>
         </CustomPropertyGroup>
         <RootBone x="256" y="260" length="0" name="Lift" id="0:11">
         <RootBone x="0" y="0" length="0" name="Core" id="0:12">

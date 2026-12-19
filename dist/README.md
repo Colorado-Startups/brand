@@ -43,7 +43,7 @@ Built from the same checked tokens by `tools/build_exports.py`, through `tools/b
 | `tokens.tailwind.css` | Tailwind v4: `@import "tailwindcss";` then `@import` this file. Its `@theme` drops Tailwind's default palette, so `bg-bluebird-mist`, `text-navy` and `bg-region-fill` compile and black never does |
 | `tailwind.preset.js` | Tailwind v3: `presets: [require("./tailwind.preset.js")]`. The same colors; `theme.colors` replaces the default palette |
 | `figma/base.tokens.json` | Figma: import into a new collection named "Colorado Startups" (one mode) |
-| `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak`, `therma-mesa`, `aero-plateau`, `genome-basin` | Figma: drop all seven into a second collection, "Region", for its seven modes. Each value aliases a base variable |
+| `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak`, `therma-caldera`, `aero-plateau`, `genome-basin`, `helios-mesa` | Figma: drop all eight into a second collection, "Region", for its eight modes. Each value aliases a base variable |
 | `quality-tokens.css` | Git Crafter's Quality and Process pages: a repo's `quality/config.json` names it in `tokens_css`. Navy text on white; the page's strong fill is navy |
 
 ## Brand skill (`skill/`, decision 87)
@@ -80,7 +80,7 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `fusion-canyon.jpg` | Fort Collins: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
 | `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens (decision 126) | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
 | `aero-plateau.jpg` | Aero Plateau: the red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn (decision 126) | Photo by Thomas Shahan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg)), cropped and edited |
-| `therma-mesa.jpg` | Therma Mesa: sky brachiosaurs, gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 (decision 126) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
+| `therma-caldera.jpg` | Therma Caldera: sky brachiosaurs, gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 (decision 126) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
 | `startup-credits.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 
 ## Logo (`logo/`, decisions 50, 59 and 88)
@@ -105,7 +105,7 @@ One creature crest per region, on a light ground. Each ships as `<region>-1024.p
 | Photon Mountain | White dragon | White and Aspen Gold |
 | Fusion Canyon | Phoenix | Alpenglow |
 | Space Peak | Griffin | Bluebird and Columbine |
-| Therma Mesa | Sky brachiosaur | Meadow |
+| Therma Caldera | Sky brachiosaur | Meadow |
 | Aero Plateau | Pegasus | Red Rocks |
 | Genome Basin | Dawn unicorn | Hanging Lake |
 
@@ -186,7 +186,7 @@ The crest loops (decision 93) are square, on a white ground, with the shield and
 | `crest-photon-mountain.webm`, `.mp4` | Photon Mountain, the white dragon: the rays behind it brighten, the wings sweep | 110 KB, 124 KB | `crest-photon-mountain-poster.jpg` |
 | `crest-fusion-canyon.webm`, `.mp4` | Fusion Canyon, the phoenix: its flame feathers flicker, the star in its chest glows | 55 KB, 67 KB | `crest-fusion-canyon-poster.jpg` |
 | `crest-space-peak.webm`, `.mp4` | Space Peak, the griffin: the star above it twinkles, a gleam slides along the rim | 65 KB, 81 KB | `crest-space-peak-poster.jpg` |
-| `crest-therma-mesa.webm`, `.mp4` | Therma Mesa, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB | `crest-therma-mesa-poster.jpg` |
+| `crest-therma-caldera.webm`, `.mp4` | Therma Caldera, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB | `crest-therma-caldera-poster.jpg` |
 | `crest-aero-plateau.webm`, `.mp4` | Aero Plateau, the pegasus: its mane and tail stir, a gleam slides along the rim | 70 KB, 80 KB | `crest-aero-plateau-poster.jpg` |
 | `crest-genome-basin.webm`, `.mp4` | Genome Basin, the unicorn: its mane and tail stir, the horn glints | 57 KB, 66 KB | `crest-genome-basin-poster.jpg` |
 
@@ -229,7 +229,7 @@ One hero painting per region: the real place first and largest, the region's cre
 | `photon-mountain.jpg` | Photon Mountain: the Flatirons above Boulder, a white dragon of light, angels with a prism and mirrors | Photo by Arjun Gopalakrishna, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ([source](https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png)), cropped and edited |
 | `fusion-canyon.jpg` | Fusion Canyon: the Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop | Photo by USDA NRCS, public domain ([source](https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg)), edited |
 | `space-peak.jpg` | Space Peak: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines | Photo by Fish Cop, public domain ([source](https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG)), edited |
-| `therma-mesa.jpg` | Therma Mesa: sky brachiosaurs, gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
+| `therma-caldera.jpg` | Therma Caldera: sky brachiosaurs, gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
 | `aero-plateau.jpg` | Aero Plateau: the red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn | Photo by Thomas Shahan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg)), cropped and edited |
 | `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
 
@@ -292,7 +292,7 @@ One model per symbol: the master crest and each region's creature, standing on a
 | `photon-mountain.glb` | The white dragon of light |
 | `fusion-canyon.glb` | The phoenix rising |
 | `space-peak.glb` | The griffin rampant |
-| `therma-mesa.glb` | The sky brachiosaur |
+| `therma-caldera.glb` | The sky brachiosaur |
 | `aero-plateau.glb` | The pegasus rearing |
 | `genome-basin.glb` | The dawn unicorn |
 | `<symbol>-poster.jpg` | The graded statue the model was made from, 512 px, AI-made label in its XMP: the still a page shows while the model loads or where WebGL2 is missing |

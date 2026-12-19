@@ -30,7 +30,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-12-09: the six regions locked with live .co sites (decision 125): Genome Basin, Aero Plateau and Therma Mesa, with biosciencebasin.co 301-redirecting to genomebasin.co (decisions 105, 106, 109 and 125)"
+  updated: "2026-12-19: seven regions locked (decision 140): Therma Caldera (thermacaldera.co; thermamesa.co 301-redirects) and Helios Mesa (heliosmesa.co) join the lineup"
   decided_by: Claude, under decision 4 (Claude makes every design call and logs it)
   sources_note: >-
     "Read 2026-11-02" means the session opened the page or file that day. Local files
@@ -253,19 +253,35 @@ nodes:
 
   # The regions decisions 105 and 125 locked. Each is a region only, with no project hat; all three sites are
   # live, so each carries the joint line (decision 76). Their towns are corridor towns, with no town band (decision 106).
-  - id: region-therma-mesa
-    name: Therma Mesa
+  - id: region-therma-caldera
+    name: Therma Caldera
     plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decisions 105 and 125). See naming.region-names.
+    reason: A region only, named for its industry and its landform (decisions 105, 125 and 140). See naming.region-names.
     lockups: [region, colorado-compute]
     towns: [durango, bayfield, ignacio]
-    site: https://thermamesa.co
+    site: https://thermacaldera.co
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
-    logo: the sky brachiosaur crest, shipped in unit U21b (decisions 106 and 107), carrying the locked name of decision 125
-    source: decisions.md, decisions 105, 106, 109, 125 and 127; Colorado-Startups/website#217 (032238c185707b151e566e0430f29c73b5cc8f1b), read 2026-12-09
+    logo: the sky brachiosaur crest, shipped in unit U21b (decisions 106 and 107), renamed under decision 140
+    rules:
+      - thermamesa.co 301-redirects to thermacaldera.co (decision 140).
+    source: decisions.md, decisions 105, 106, 109, 125, 127 and 140, read 2026-12-19
+
+  - id: region-helios-mesa
+    name: Helios Mesa
+    plain_label: the Colorado Startups chapter for Grand Junction, Fruita, Palisade and the Western Slope
+    parent: regions
+    aaker: branded-house
+    reason: A region only, named for its industry and its landform (decision 140). See naming.region-names.
+    lockups: [region, colorado-compute]
+    towns: [grand-junction, fruita, palisade]
+    site: https://heliosmesa.co
+    built_by: [colorado-startups, colorado-compute]
+    joint_line: Built jointly by Colorado Startups and Colorado Compute.
+    logo: Bluebird shield crest placeholder pending custom art (decision 140)
+    source: decisions.md, decision 140, read 2026-12-19
 
   - id: region-aero-plateau
     name: Aero Plateau

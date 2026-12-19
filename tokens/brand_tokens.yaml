@@ -79,8 +79,9 @@ region_mode:
   statewide:        {region-fill: navy, on-region-fill: light, region-ink: navy, region-ground: light}
   photon-mountain:  {region-fill: aspen-gold.glow, on-region-fill: navy, region-ink: aspen-gold.ink, region-ground: aspen-gold.mist, map-mark: aspen-gold.glow, keyline: navy}
   fusion-canyon:    {region-fill: alpenglow.glow, on-region-fill: navy, region-ink: alpenglow.ink, region-ground: alpenglow.mist, map-mark: alpenglow.mark}
-  space-peak:       {region-fill: bluebird.glow, on-region-fill: navy, region-ink: columbine.ink, region-ground: columbine.mist, map-mark: columbine.mark}
-  therma-mesa:     {region-fill: meadow.glow, on-region-fill: navy, region-ink: meadow.ink, region-ground: meadow.mist, map-mark: meadow.mark}
+  space-peak:       {region-fill: columbine.glow, on-region-fill: navy, region-ink: columbine.ink, region-ground: columbine.mist, map-mark: columbine.mark}
+  therma-caldera:   {region-fill: meadow.glow, on-region-fill: navy, region-ink: meadow.ink, region-ground: meadow.mist, map-mark: meadow.mark}
+  helios-mesa:      {region-fill: bluebird.glow, on-region-fill: navy, region-ink: bluebird.ink, region-ground: bluebird.mist, map-mark: bluebird.mark}
   aero-plateau:  {region-fill: red-rocks.glow, on-region-fill: navy, region-ink: red-rocks.ink, region-ground: red-rocks.mist, map-mark: red-rocks.ink}
   genome-basin: {region-fill: hanging-lake.glow, on-region-fill: navy, region-ink: hanging-lake.ink, region-ground: hanging-lake.mist, map-mark: hanging-lake.mark}
 
@@ -153,12 +154,14 @@ color:
   # lone map mark; the region's name always rides beside it. Map marks and region inks are in region_mode above.
   region-photon-mountain:    {value: aspen-gold.glow, why: "Photon Mountain's fill: Aspen Gold glow, its slice of the spectrum (white and Aspen Gold)."}
   on-region-photon-mountain: {value: navy, why: "Navy text on Photon Mountain's fill."}
-  region-space-peak:         {value: bluebird.glow, why: "Space Peak's fill: Bluebird glow, its slice of the spectrum (Bluebird and Columbine)."}
+  region-space-peak:         {value: columbine.glow, why: "Space Peak's fill: Columbine glow, its dedicated slice of the spectrum (decision 140)."}
   on-region-space-peak:      {value: navy, why: "Navy text on Space Peak's fill."}
   region-fusion-canyon:      {value: alpenglow.glow, why: "Fusion Canyon's fill: Alpenglow glow, its slice of the spectrum (Alpenglow alone since decision 109)."}
   on-region-fusion-canyon:   {value: navy, why: "Navy text on Fusion Canyon's fill."}
-  region-therma-mesa:       {value: meadow.glow, why: "Therma Mesa's fill: Meadow glow, its slice of the spectrum (Meadow)."}
-  on-region-therma-mesa:    {value: navy, why: "Navy text on Therma Mesa's fill."}
+  region-therma-caldera:     {value: meadow.glow, why: "Therma Caldera's fill: Meadow glow, its slice of the spectrum (Meadow)."}
+  on-region-therma-caldera:  {value: navy, why: "Navy text on Therma Caldera's fill."}
+  region-helios-mesa:        {value: bluebird.glow, why: "Helios Mesa's fill: Bluebird glow, its slice of the spectrum (Bluebird)."}
+  on-region-helios-mesa:     {value: navy, why: "Navy text on Helios Mesa's fill."}
   region-aero-plateau:    {value: red-rocks.glow, why: "Aero Plateau's fill: Red Rocks glow, its slice of the spectrum (Red Rocks)."}
   on-region-aero-plateau: {value: navy, why: "Navy text on Aero Plateau's fill."}
   region-genome-basin:   {value: hanging-lake.glow, why: "Genome Basin's fill: Hanging Lake glow, its slice of the spectrum (Hanging Lake)."}
@@ -267,8 +270,9 @@ contrast:  # every text and UI pairing the components use; min 4.5 for text, 3 f
   - { fg: focus, bg: stone, ratio: 12.49, min: 3 }
   - { fg: focus-on-night, bg: night, ratio: 13.86, min: 3 }
   - { fg: on-region-photon-mountain, bg: region-photon-mountain, ratio: 10.47, min: 4.5 }
-  - { fg: on-region-space-peak, bg: region-space-peak, ratio: 7.72, min: 4.5 }
+  - { fg: on-region-space-peak, bg: region-space-peak, ratio: 6.34, min: 4.5 }
   - { fg: on-region-fusion-canyon, bg: region-fusion-canyon, ratio: 7.35, min: 4.5 }
-  - { fg: on-region-therma-mesa, bg: region-therma-mesa, ratio: 9.26, min: 4.5 }
+  - { fg: on-region-therma-caldera, bg: region-therma-caldera, ratio: 9.26, min: 4.5 }
+  - { fg: on-region-helios-mesa, bg: region-helios-mesa, ratio: 7.72, min: 4.5 }
   - { fg: on-region-aero-plateau, bg: region-aero-plateau, ratio: 5.71, min: 4.5 }
   - { fg: on-region-genome-basin, bg: region-genome-basin, ratio: 9.22, min: 4.5 }

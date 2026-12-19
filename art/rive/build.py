@@ -35,7 +35,7 @@ CRESTS = {
     "photon-mountain": ("dist/crests/photon-mountain-1024.png", "Photon Mountain"),
     "fusion-canyon": ("dist/crests/fusion-canyon-1024.png", "Fusion Canyon"),
     "space-peak": ("dist/crests/space-peak-1024.png", "Space Peak"),
-    "therma-mesa": ("dist/crests/therma-mesa-1024.png", "Therma Mesa"),
+    "therma-caldera": ("dist/crests/therma-caldera-1024.png", "Therma Caldera"),
     "aero-plateau": ("dist/crests/aero-plateau-1024.png", "Aero Plateau"),
     "genome-basin": ("dist/crests/genome-basin-1024.png", "Genome Basin"),
 }
