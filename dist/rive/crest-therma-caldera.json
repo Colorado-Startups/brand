@@ -1,10 +1,10 @@
 {
- "scene": "crest-therma-mesa",
- "file": "crest-therma-mesa.riv",
+ "scene": "crest-therma-caldera",
+ "file": "crest-therma-caldera.riv",
  "bytes": 233690,
  "sha256": "ba1c7c418435a4466b5461145a0e7c9a67ef907109e0d195c36529373e4bcae7",
  "artboard": {
-  "name": "Crest Therma Mesa",
+  "name": "Crest Therma Caldera",
   "width": 512,
   "height": 512
  },
@@ -35,7 +35,7 @@
   ]
  },
  "use": "Idle plays once on load (4 s) and holds. Hover follows the pointer, or set `hover`; `replay` plays idle again.",
- "source": "dist/crests/therma-mesa-1024.png",
+ "source": "dist/crests/therma-caldera-1024.png",
  "source_sha256": "51cffed0c3cf829dd679b5ea665c9ab40ad64d3e96c563e4950f4feaa79ede1a",
  "source_system": "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev",
  "source_licence": "Bria FIBO 2 Free plan",
@@ -44,13 +44,13 @@
  "textures": {
   "crest.webp": 206494
  },
- "built_by": "art/rive/build.py writes the RML project art/rive/crest-therma-mesa/; Rive CLI 1.14.0 compiles it with `rive art/rive/crest-therma-mesa --publish=local --output-dir=../../../dist/rive`",
+ "built_by": "art/rive/build.py writes the RML project art/rive/crest-therma-caldera/; Rive CLI 1.14.0 compiles it with `rive art/rive/crest-therma-caldera --publish=local --output-dir=../../../dist/rive`",
  "frame_check": {
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
   "project_sha256": "21792938e6ec28d064eaa7b3ad8aadcad57ecef1cecbd7cfe4b9725df3d2111a",
-  "scene": "crest-therma-mesa",
+  "scene": "crest-therma-caldera",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,

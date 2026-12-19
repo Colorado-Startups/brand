@@ -1,10 +1,10 @@
 {
- "clip": "crest-therma-mesa",
- "crest": "Therma Mesa's crest, the sky brachiosaur (decisions 107 and 125)",
- "still": "dist/crests/therma-mesa-1024.png",
+ "clip": "crest-therma-caldera",
+ "crest": "Therma Caldera's crest, the sky brachiosaur (decisions 107 and 125)",
+ "still": "dist/crests/therma-caldera-1024.png",
  "still_sha256": "51cffed0c3cf829dd679b5ea665c9ab40ad64d3e96c563e4950f4feaa79ede1a",
  "ground": "#FFFFFF",
- "poster": "dist/clips/crest-therma-mesa-poster.jpg",
+ "poster": "dist/clips/crest-therma-caldera-poster.jpg",
  "references": "named in the prompt sent to the model and kept in art/render/ltx_clips.py CRESTS (decision 70); the prompt here leaves them out, as dist/ carries no franchise name",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
  "lane": "huggingface.co/spaces/paul-co-startups/brand-ltx, ZeroGPU on the HF PRO quota; encoded on paul-co-startups/brand-clips (free CPU)",
@@ -232,17 +232,17 @@
   ],
   "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
   "from_sha256": {
-   "crest-therma-mesa.mp4": "786897a1d80878e98d0fc3490a2398a2b3ff92ca2ac7b6318aa3cac8cf263d2f",
-   "crest-therma-mesa.webm": "a0f2a69da74ec27e0300720d507fbff48f91eba19ec0f96fd22819b064c6d701"
+   "crest-therma-caldera.mp4": "786897a1d80878e98d0fc3490a2398a2b3ff92ca2ac7b6318aa3cac8cf263d2f",
+   "crest-therma-caldera.webm": "a0f2a69da74ec27e0300720d507fbff48f91eba19ec0f96fd22819b064c6d701"
   },
   "headroom": {
-   "crest-therma-mesa.mp4": {
+   "crest-therma-caldera.mp4": {
     "target_L": 0.2972,
     "raised_px": 0,
     "share": "0.00%",
     "darkest_L": 1.0
    },
-   "crest-therma-mesa.webm": {
+   "crest-therma-caldera.webm": {
     "target_L": 0.2972,
     "raised_px": 0,
     "share": "0.00%",
@@ -250,17 +250,17 @@
    }
   },
   "settle_rounds": {
-   "crest-therma-mesa.mp4": 3,
-   "crest-therma-mesa.webm": 3
+   "crest-therma-caldera.mp4": 3,
+   "crest-therma-caldera.webm": 3
   },
   "worst_frame": {
-   "crest-therma-mesa.mp4": {
+   "crest-therma-caldera.mp4": {
     "under": "0.0212%",
     "patch_px": 13,
     "under_bt601": "0.0188%",
     "patch_px_bt601": 10
    },
-   "crest-therma-mesa.webm": {
+   "crest-therma-caldera.webm": {
     "under": "0.0397%",
     "patch_px": 12,
     "under_bt601": "0.0309%",
@@ -269,7 +269,7 @@
   }
  },
  "files": {
-  "crest-therma-mesa.webm": {
+  "crest-therma-caldera.webm": {
    "bytes": 76444,
    "sha256": "03864fd8d1bec602983605ef1b7a533b5c5860cb9a3aa5f83d209e77d7b3eece",
    "seconds": 4.04,
@@ -285,7 +285,7 @@
     "color_transfer": "bt709"
    }
   },
-  "crest-therma-mesa.mp4": {
+  "crest-therma-caldera.mp4": {
    "bytes": 90517,
    "sha256": "2f713645597e8a7a8ab8cc0f1b339f57b68e86c8a2e23df864b97daf63edb737",
    "seconds": 4.04,
