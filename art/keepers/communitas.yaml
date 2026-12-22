@@ -33,26 +33,26 @@ title: Keeper of the Doors
 disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
 disclosure_source: baseline/v2/dwarves.yaml, entry communitas, field disclosure (website data/team/dwarves.yaml at 18b65a6)
 
-restyle: Done (decisions 53 and 117). The game-look render of decision 53 (FIBO 2.0, seed 8, dist/website/communitas.png) is the restyle. Decision 117 cuts it from its ground into one layer and rigs it in Rive (dist/rive/keeper-communitas.riv). The color words below still describe the website's first pick; the next render of this keeper sets them by the roles in tokens/brand_tokens.yaml.
+restyle: Reconciled (decision 141, 2026-12-22). The canonical standing Guildalf mountain wizard still (`dist/website/communitas.png`, `dist/website/communitas-small.png`, Gemini Image Generation) replaces the old red-haired hooded Communitas portrait so every surface matches `dist/social/guildalf.jpg` and `character-kit/avatars/guildalf-1024.png`. Rive RML (`art/rive/keeper-communitas/`) and `dist/rive/keeper-communitas-poster.jpg` are updated; republishing `dist/rive/keeper-communitas.riv` awaits one `rive login` run.
 
 sheet:
-  kind: dwarf woman
-  age: middle-aged
-  beard_or_hair: dark chestnut-brown hair in a thick crown of braids, freckles, no beard
-  clothing: a clear sky-blue hooded wool cloak with narrow gold trim, over a cream shirt and a brown leather vest; a wide belt; sturdy boots
+  kind: mountain wizard
+  age: older
+  beard_or_hair: trimmed silver-grey beard, mustache, and grey hair beneath a pointed slate-grey hat
+  clothing: a weathered slate-grey felt wizard hat with braided leather band, brown-grey traveling cloak with simple metal clasp, and deep royal-blue robes with gold geometric embroidery trim
   color_anchor:
     token: community
-    in_words: clear Colorado sky blue, as on the shipped pick; the restyle sets the words by role
-  prop: a glowing brass lantern on a short pole, raised in one hand; a big ring of brass keys at her belt
-  silhouette: broad and stout, the peaked shape of a hooded cloak, a lantern held up high
+    in_words: deep royal blue and warm gold trim, matching dist/social/guildalf.jpg
+  prop: a gnarled wooden walking staff topped with a glowing brass trail lantern held in his right hand
+  silhouette: pointed wizard hat, clasped traveling cloak, upright glowing lantern staff
 
 objects_entry:
-  description: A cheerful, middle-aged stout dwarf woman who keeps the doors. She has dark chestnut-brown hair in a thick crown of braids, freckles and a wide, welcoming smile. She holds up a glowing brass lantern on a short pole, and a big ring of brass keys hangs from her belt.
-  shape_and_color: A broad, stout figure wrapped in a large sky-blue hooded cloak, the one cool color on her, with small gold and brass accents.
-  texture: soft wool, worn leather and polished brass
-  clothing: A clear sky-blue hooded wool cloak with narrow gold trim over a cream shirt and a brown leather vest, a wide leather belt and sturdy boots.
-  appearance_details: The lantern's warm glow lights her face from below.
-  gender: female
+  description: A kindly, wise older mountain wizard who keeps the doors. He wears a pointed slate-grey felt wizard hat with a braided leather band, has a trimmed silver-grey beard and mustache, and holds a gnarled wooden staff topped with a glowing brass trail lantern.
+  shape_and_color: A robed wizard in royal blue and gold trim beneath a weathered brown-grey cloak.
+  texture: felt, wool, worn leather, gnarled wood, and polished brass
+  clothing: A slate-grey pointed wizard hat, brown-grey clasped traveling cloak, and royal-blue robes with gold geometric embroidery.
+  appearance_details: The lantern casts a soft golden glow and faint pale-blue sparkles along his left side.
+  gender: male
 
 per_image: [location, relationship, relative_size, orientation, pose, expression, action]
 

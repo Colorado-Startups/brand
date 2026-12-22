@@ -1391,3 +1391,17 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Spend: `$0` render calls, `$0` credits.
     - Domains: Paul registers `thermacaldera.co` and `heliosmesa.co` in Cloudflare Registrar (~`$60/yr` total); `thermamesa.co` stays as a 301 redirect to `https://thermacaldera.co`.
     - Reverse: revert this decision's PR.
+
+141. **2026-12-22, Paul. Reconcile all drifted character art across Brand, Character Kit, Website, Colympus, and character repos under one single-source-of-truth pipeline (`Brand` -> `Character Kit` -> downstream).**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Upgrade **Linken** from the old green-hat gnome and unstyled 3D render to the hand-painted cobalt-tunic elf scout style matching Legallas, Perkules, Calendriel, and Gameia | `dist/social/link.jpg`, `data/world.yaml`, `art/direction/04-characters-and-cards.md`, `art/render/fibo_cards.py`, `Colorado-Startups/character-kit/avatars/linken-*.png`, `linken`, `linken-app`, `website`, `colympus` | Eliminates the 2-way split between Linken repos and upstream Brand/Character Kit | Revert this PR and downstream sync PRs |
+    | Replace the old red-haired hooded **Communitas** keeper still with the canonical **Guildalf** mountain wizard portrait (Decision 134); rebuild and `--verify` `art/rive/keeper-communitas/` RML and `keeper-communitas-poster.jpg`; republish `keeper-communitas.riv` after one `rive login` run (follow-up issue) | `dist/website/communitas.png`, `dist/website/communitas-small.png`, `art/keepers/communitas.yaml`, `art/rive/build.py`, `dist/rive/keeper-communitas-poster.jpg`, `website` | Completes visual unification of Guildalf on `/` and `/founders/` with zero old-woman flash | Revert this PR and re-enable the previous Rive overlay |
+    | Replace **Resourzeus** wide card with the canonical armored lightning-staff look matching `Character Kit` and store icons | `dist/social/resourzeus.jpg`, `data/world.yaml`, `website`, `resourzeus` | Ends the split between sage card and armored lightning-staff portrait | Revert `dist/social/resourzeus.jpg` |
+    | Promote **Leaderbeard** (`dist/social/leaderbeard.jpg`, `data/world.yaml`) into Brand (closing the deferral in Decision 138) so `Website` pulls it via `brand.lock.json` | `dist/social/leaderbeard.jpg`, `data/world.yaml`, `dist/brand.json`, `website`, `leaderbeard` | Removes Website's bypass of `brand.lock.json` and adds Leaderbeard's frosted Brand plate | Revert this PR |
+    | Establish canonical sync order: `Brand` (wide cards, keeper stills, Rive) -> `Character Kit` (`512`/`1024` gold-octagon avatars + SHA-256 manifest) -> `Website` / `Colympus` / all 10 character OSS and Store repos | `Brand`, `Character Kit`, `Website`, all 12 live wikis | Prevents future cross-repo character drift | Revert docs |
+
+    - Spend: `$0` extra cost (Gemini Image Generation included quota; `0` Bria API calls used).
+    - Pending human step: run `rive login` once and execute `rive art/rive/keeper-communitas --publish=local --output-dir=../../../dist/rive` to publish the compiled Guildalf `.riv`.
+    - Reverse: revert this decision's PR.
