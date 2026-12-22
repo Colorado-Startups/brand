@@ -1162,7 +1162,7 @@ characters:
     disclosure: Claudius is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so check its work.
   - name: Linken
     card: social/link.jpg
-    what: A gnome hero
+    what: A cobalt-tunic elf hero
     repo: Colorado-Startups/linken
     agents_page: true
     disclosure: Linken is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so check its work before anything posts.
@@ -1205,10 +1205,16 @@ characters:
     disclosure: Calendriel is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify event dates, times, locations, and organizer links before attending.
   - name: Resourzeus
     card: social/resourzeus.jpg
-    what: An alpine atlas resource keeper
+    what: An armored alpine atlas resource keeper with a lightning staff
     repo: Colorado-Startups/resourzeus
     agents_page: true
     disclosure: Resourzeus is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify listing links, categories, and coverage before publishing.
+  - name: Leaderbeard
+    card: social/leaderbeard.jpg
+    what: A mountain blacksmith and leaderboard keeper
+    repo: Colorado-Startups/leaderbeard
+    agents_page: true
+    disclosure: Leaderbeard is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify leaderboard scores, nominations, and Cloudflare changes before publishing.
   - name: Gameia
     card: social/gameia.jpg
     what: A primordial game-forge creator (ga-MAY-uh)

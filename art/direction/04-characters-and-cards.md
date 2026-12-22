@@ -11,7 +11,7 @@ Each project card is a character (decision 39). The master-brand cards and the f
 | `coloradostartups.org` | Boulder place art | Part 2 |
 | `brand` | Golden place art | Part 2 |
 | `claudius` | Claudius, a gnome engineer and loyal companion | Samwise (the loyal companion) and Mimiron (the titan-forged master engineer) (decision 40) |
-| `link` | Linken, a gnome hero | Ocarina of Time's Link and World of Warcraft's gnome Linken; the name also reads as short for LinkedIn (decision 39) |
+| `link` | Linken, a cobalt-tunic elf hero | A cobalt-tunic elf scout hero; the name also reads as short for LinkedIn (decisions 39 and 141) |
 | `legallas` | Legallas, an elf ranger | The Lord of the Rings' Legolas and Silvermoon's Ranger-General, Halduron Brightwing (decision 39) |
 | `photon-mountain`, `space-peak`, `fusion-canyon`, `startup-credits` | The Denver, Colorado Springs, Fort Collins and Golden paintings | Part 2 (decision 50) |
 
@@ -19,7 +19,7 @@ The characters borrow costume cues and carry their own gear (decision 39):
 
 | Character | Gear and cues |
 |---|---|
-| Linken | A green cap and tunic, a sword, a shield and a boomerang |
+| Linken | A beaded cobalt-blue cap, stitched cobalt tunic with cream trim, laced cream shirt, leather crossbody straps, crimson carved belt, and brown leather gauntlets (decision 141) |
 | Legallas | Platinum hair, a longbow and twin knives |
 | Claudius | Brass goggles and gauntlet, a tool belt of gadgets, and a thin slate of glowing light for the agent's work |
 
@@ -28,7 +28,7 @@ The characters borrow costume cues and carry their own gear (decision 39):
 | Item | State |
 |---|---|
 | The three character cards in `v3.0.0-alpha.4` | A first pass in a cinematic, realistic style, replaced in the next release |
-| Characters in the game style | Done (decision 50): Claudius, Linken and Legallas, re-rendered like the places, with their cards recomposed |
+| Characters reconciled (decision 141) | Done (2026-12-22): Linken upgraded to hand-painted cobalt-tunic elf, Guildalf wizard replaces Communitas keeper still (Rive `.riv` awaits `rive login`), Resourzeus uses armored lightning-staff look, and Leaderbeard promoted to `dist/social/leaderbeard.jpg` + `data/world.yaml` |
 | Region crests | Shipped: all six regions in `dist/crests/` (decisions 89 and 107) |
 | Region paintings | Shipped: all six regions in `dist/regions/` (decision 91) |
 | Keeper Rive rigs | Shipped: all three keepers in `dist/rive/` (decision 117) |

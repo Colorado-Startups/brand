@@ -210,9 +210,9 @@ def xmp(source, system=None, licence=None, kind="compositeWithTrainedAlgorithmic
     ).encode()
 
 
-def webp_bytes(img, source, quality=88, system=None, licence=None):
+def webp_bytes(img, source, quality=88, system=None, licence=None, kind="compositeWithTrainedAlgorithmicMedia"):
     buf = io.BytesIO()
-    img.save(buf, "WEBP", quality=quality, method=6, exact=False, xmp=xmp(source, system, licence))
+    img.save(buf, "WEBP", quality=quality, method=6, exact=False, xmp=xmp(source, system, licence, kind))
     return buf.getvalue()
 
 
@@ -557,16 +557,19 @@ def figure_mesh(alpha, spacing, eyes):
 # (half the source) and radians.
 KEEPERS = {
     "communitas": {
-        "name": "Communitas", "glow": (215, 200, 150, 195), "cut_bottom": True,
-        "root": (505, 1192), "spine": (505, 900), "chest": (505, 640), "head": (505, 420),
-        "chain": [("chest", 640), ("spine", 900), ("root", 1100)],
-        "head_shapes": [("ell", 515, 265, 135, 175, 40)],
-        "eyes": [{"iris": (476.5, 266.5, 8), "open": (468.5, 264, 16.5, 12)},
-                 {"iris": (551, 266.5, 8), "open": (554.5, 264, 22.5, 12)}],
+        "name": "Guildalf", "glow": (110, 270, 120, 175), "cut_bottom": True,
+        "system": "Gemini Image Generation (Google)", "licence": "Google Gemini", "kind": "trainedAlgorithmicMedia",
+        "decision": "decision 141",
+        "label": "AI-made: Gemini Image Generation (Google), cut into layers and rigged in Rive (Colorado Startups brand, decisions 117 and 141)",
+        "root": (530, 1192), "spine": (530, 900), "chest": (520, 620), "head": (495, 445),
+        "chain": [("chest", 620), ("spine", 900), ("root", 1100)],
+        "head_shapes": [("ell", 525, 290, 225, 210, 40)],
+        "eyes": [{"iris": (432, 362, 7.5), "open": (432, 362, 16, 10)},
+                 {"iris": (506, 353, 7.5), "open": (506, 353, 18, 10)}],
         "look": {"ax": 1.5, "ay": 1.0, "hx": 2.0, "hy": 1.5, "hr": 0.025},
         # The lantern pole stands on the bottom edge, so it turns about its foot and the cut edge never moves.
-        "prop": {"name": "Lantern", "parent": "root", "pivot": (182, 1195),
-                 "shapes": [("rect", 95, 20, 335, 400, 20), ("rect", 145, 380, 250, 1200, 14), ("ell", 205, 520, 55, 50, 20)],
+        "prop": {"name": "Lantern", "parent": "root", "pivot": (218, 1195),
+                 "shapes": [("rect", 45, 90, 265, 510, 20), ("rect", 130, 490, 250, 1200, 14), ("ell", 185, 765, 65, 60, 20)],
                  "greet": [(0, 0.0), (30, -0.02), (80, 0.0)], "think": 0.006,
                  "celebrate": [(0, 0.0), (15, -0.025), (45, 0.015), (75, -0.015), (100, 0.0)], "move": "rotation"},
     },
@@ -609,8 +612,13 @@ def keeper(kid):
     rgb = np.array(Image.open(os.path.join(ROOT, src)).convert("RGB"))
     rgba = key_ground(rgb, K["glow"])
     H, W = rgba.shape[:2]
-    files = {"figure.webp": webp_bytes(Image.fromarray(rgba, "RGBA"),
-                                       f"{src} ({K['name']}, decision 53), cut from its ground")}
+    files = {"figure.webp": webp_bytes(
+        Image.fromarray(rgba, "RGBA"),
+        f"{src} ({K['name']}, {K.get('decision', 'decision 53')}), cut from its ground",
+        system=K.get("system"),
+        licence=K.get("licence"),
+        kind=K.get("kind", "compositeWithTrainedAlgorithmicMedia"),
+    )}
     verts, tris = figure_mesh(rgba[..., 3], 24, K["eyes"])
     px, py = verts[:, 0], verts[:, 1]
 
@@ -676,7 +684,7 @@ def keeper(kid):
     L.append(f'    <Artboard {attrs(defaultStateMachineId=sm, viewModelId=vm, viewModelInstanceId=vm_inst, styleId=style, width=AW, height=AH, name=K["name"], id=ab)}>')
     L.append(f'        <LayoutComponentStyle name="Artboard Style" id="{style}"/>')
     L.append('        <CustomPropertyGroup name="Provenance">')
-    L.append(f'            <CustomPropertyString {attrs(propertyValue=LABEL, name="label")}/>')
+    L.append(f'            <CustomPropertyString {attrs(propertyValue=K.get("label", LABEL), name="label")}/>')
     L.append(f'            <CustomPropertyString {attrs(propertyValue=src, name="source")}/>')
     L.append("        </CustomPropertyGroup>")
 

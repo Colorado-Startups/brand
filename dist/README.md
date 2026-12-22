@@ -66,7 +66,7 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `coloradostartups.org.jpg` | Boulder: the Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs; open white mist behind the name (decisions 57, 100, and 101) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `brand.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass (decisions 100 and 101) | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 | `claudius.jpg` | Claudius, a gnome engineer and loyal companion, in the game style (decision 50) | AI-made, no photo |
-| `link.jpg` | Linken, a gnome hero, in the game style | AI-made, no photo |
+| `link.jpg` | Linken, a cobalt-tunic elf scout hero on a sunlit Colorado foothills trail with golden aspens, in the game style (decision 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `legallas.jpg` | Legallas, an elf ranger, in the game style | AI-made, no photo |
 | `webseidon.jpg` | Webseidon, a harbor warden, in the game style | AI-made, no photo |
 | `guildalf.jpg` | Guildalf, a mountain wizard, in the game style | AI-made, no photo |
@@ -74,7 +74,8 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `perkules.jpg` | Perkules, a mountain-forge vault champion holding credit tokens and a golden vault key in a sandstone hall, in the game style | AI-made, no photo |
 | `calendriel.jpg` | Calendriel, a starlight calendar keeper holding a golden astrolabe and sundial beside a constellation mirror basin in golden Colorado aspens, in the game style | AI-made, no photo |
 | `gameia.jpg` | Gameia (`ga-MAY-uh`), a primordial game-forge creator cradling a glowing holographic 3D polyhedron overlooking a sunlit Colorado mountain valley, in the game style | AI-made, no photo |
-| `resourzeus.jpg` | Resourzeus, an alpine atlas resource keeper holding an open illuminated atlas and compass tablet overlooking a sunlit Colorado mountain valley, in the game style | AI-made, no photo |
+| `resourzeus.jpg` | Resourzeus, an armored alpine atlas resource keeper holding a glowing golden lightning-halo staff overlooking a sunlit Colorado mountain valley, in the game style (decision 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
+| `leaderbeard.jpg` | Leaderbeard, a braided red-beard mountain blacksmith and leaderboard keeper holding a golden trophy in a sunlit stone hall, in the game style (decisions 138 and 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `photon-mountain.jpg` | Denver: the downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
 | `space-peak.jpg` | Colorado Springs: Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
 | `fusion-canyon.jpg` | Fort Collins: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
@@ -123,7 +124,7 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 
 | File | What | Size |
 |---|---|---|
-| `communitas.png`, `communitas-small.png` | Guildalf (formerly Communitas), Keeper of the Doors: a dwarf woman, copper braids, sky-blue cloak, keys, lantern on a pole | 960 × 1200; 320 × 320 |
+| `communitas.png`, `communitas-small.png` | Guildalf (formerly Communitas), Keeper of the Doors: a mountain wizard in slate-grey hat, brown-grey cloak, and gold-trimmed royal-blue robes holding a glowing brass lantern staff (decision 141) | 960 × 1200; 320 × 320 |
 | `resourcus.png`, `resourcus-small.png` | Resourcus: an elder gnome mapkeeper, white beard, tall brass hat with goggles, pine-green coat, compass and blank map | 960 × 1200; 320 × 320 |
 | `publicus.png`, `publicus-small.png` | Publicus, Herald of Colorado Startups: a dwarf herald, copper braided beard, feathered red cap, ember tabard, blank broadsheet | 960 × 1200; 320 × 320 |
 | `passage.jpg` | The 404 scene: a cog railway in a pink-granite passage ends at a blank wall | 1344 × 756 |
@@ -237,7 +238,7 @@ One hero painting per region: the real place first and largest, the region's cre
 
 ## Rive motion (`rive/`, decisions 117 and 121)
 
-Eleven shipped scenes: 7 crests, 3 keepers and `hero-golden`. Each scene ships its `.riv`, provenance sidecar `.json` and first-frame `-poster.jpg`.
+Eleven shipped scenes: 7 crests, 3 keepers and `hero-golden`. Each scene ships its `.riv`, provenance sidecar `.json` and first-frame `-poster.jpg`. Note (decision 141): `art/rive/keeper-communitas/` RML and `keeper-communitas-poster.jpg` are rebuilt for the Guildalf mountain wizard still; republishing `keeper-communitas.riv` awaits one `rive login` run.
 
 | Files | Count | Holds |
 |---|---:|---|

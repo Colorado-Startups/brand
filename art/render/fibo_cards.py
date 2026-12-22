@@ -445,11 +445,11 @@ CHARACTERS = {
         "aesthetics": {"composition": "wide 2:1; the gnome in the right half; the left 45 percent is the calm, softly lit depth of the workshop and canyon", "color_scheme": "deep navy shadows (#001970), warm gold lamplight (#ffd100), brass, garden green, the blue glow of the slate and teal cores", "mood_atmosphere": "warm, loyal, clever, homely"},
         **CHAR_STYLE},
     "link": {
-        "short_description": "Linken, a small gnome warrior hero, on a trail in the red-rock foothills of Colorado",
-        "objects": [{"description": "a small, sturdy gnome warrior hero with large pointed ears, a big friendly nose, bright eyes and tousled sandy-blond hair, a forest-green tunic and a long green pointed cap, a brown leather belt, bracers and boots, a short sword of original design, a round wooden shield with a brass rim and a carved columbine flower, a curved wooden boomerang at his hip, a brass chain-link pendant on his chest, brave and cheerful",
-                     "location": "right half, full figure", "relationship": "the hero of the frame, on the trail", "relative_size": "large within frame"}],
-        "background_setting": "Colorado's Front Range foothills: tilted red sandstone slabs, golden aspens and dark pines, a winding dirt trail, a wide open sky",
-        "aesthetics": {"composition": "wide 2:1; the gnome hero in the right half; the left 45 percent is open sky above soft distant foothills", "color_scheme": "deep navy upper sky (#001970) fading to gold (#ffd100), forest green, red sandstone, aspen gold", "mood_atmosphere": "adventurous, plucky, bright, a little funny"},
+        "short_description": "Linken, a cobalt-tunic elf scout hero, on a trail in the red-rock foothills of Colorado",
+        "objects": [{"description": "a nimble young adult male elf scout hero with pointed ears, tousled golden-blond hair, bright cobalt-blue eyes and a friendly confident smile, a textured cobalt-blue adventure cap and beaded headband with trailing blue cloth tail, a stitched cobalt-blue tunic with cream geometric sleeve trim, a laced cream inner collared shirt, dark-brown leather crossbody straps with brass buckles, an ornate crimson carved belt with brass buckle, and carved brown leather gauntlets with red cuffs",
+                     "location": "right half, three-quarter figure", "relationship": "the hero of the frame, on the trail", "relative_size": "large within frame"}],
+        "background_setting": "Colorado's Front Range foothills: red-rock dirt trail, golden autumn aspens, dark pines, and snow-capped distant peaks beneath a wide open sky",
+        "aesthetics": {"composition": "wide 2:1; the elf scout hero in the right half; the left 45 percent is open sky above soft distant foothills", "color_scheme": "deep royal-blue upper sky (#001970) fading to warm gold (#ffd100), cobalt blue, cream, crimson leather, red rock, aspen gold", "mood_atmosphere": "adventurous, welcoming, bright, heroic"},
         **CHAR_STYLE},
     "legallas": {
         "short_description": "Legallas, an elf ranger, in a golden aspen grove below snowy Colorado peaks",
