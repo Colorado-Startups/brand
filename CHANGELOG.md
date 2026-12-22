@@ -16,6 +16,12 @@ Bundles Decisions 137 to 142 at `$0` extra spend: expands the brand to `413` `di
 | Registered AI keepers (`data/world.yaml`) | `3` | `9` (`+ Ascendus`, `+ Venturus`, `+ Sponsorus`, `+ Mentorus`, `+ Eventus`, `+ Perkus`) |
 | Billed in dollars across all lanes | `$0` | `$0` |
 
+### Consumer migration notes
+
+- Shipped as `v5.6.0` per owner directive (`Colorado-Startups/website` already tracks commit `34f8ecf` with `therma-caldera`). Consumers upgrading from `v5.5.0` should update `brand.lock.json` and replace the `36` renamed `therma-mesa` `dist/` paths with `therma-caldera` (`Decision 140`, `#294`).
+- Update Space Peak's map fill from `bluebird.glow` to `columbine.glow` (`#B296FF`); `bluebird` now belongs to `helios-mesa` (`Decision 140`, `#294`).
+- Remove `Claudius` from active Brand character listings (`SoulCraft-Org/tekton`, `Decision 142`, `#302`).
+
 ### Added
 
 | PR | Where | What |
@@ -36,7 +42,7 @@ Bundles Decisions 137 to 142 at `$0` extra spend: expands the brand to `413` `di
 | `#296`, `#297` | `decisions.md`, `data/`, `dist/skill/`, `plugin/skills/` | Retire Decision 106, remove remaining active citations, and rebuild the brand skill |
 | `#301` (decision 141) | `data/world.yaml`, `dist/social/`, `dist/website/`, `art/rive/keeper-communitas/`, `dist/rive/keeper-communitas-poster.jpg`, `dist/brand.json` | Reconcile Linken, Guildalf (`communitas`), Resourzeus, and Leaderbeard art under the single-source-of-truth pipeline; promote `Leaderbeard` (`agents_page: true`); update `art/rive/keeper-communitas/` RML and poster (`.riv` publish tracked in `#300`) |
 | `#302` (decision 142) | `data/world.yaml`, `TRADEMARKS.md`, `dist/brand.json`, `dist/skill/`, `plugin/skills/` | Retire `Claudius` from active Brand characters (transferred to `SoulCraft-Org/tekton`, leaving 10 active characters) and register AI keepers `Mentorus`, `Eventus`, and `Perkus` (`9` keepers total) |
-| `#277`, `#293`, `#298` | `.github/workflows/`, `/art/render/ltx-space` | Bump GitHub Actions workflow dependencies (`#277`, `#293`) and `transformers` `5.15.0` to `5.25.0` (`#298`) |
+| `#277`, `#293`, `#298` | `.github/workflows/`, `art/render/ltx-space/requirements.txt` | Bump GitHub Actions workflow dependencies (`#277`, `#293`) and `diffusers` (`>=0.42.0`), `huggingface_hub` (`>=2.4.0,<3.0`), and `transformers` (`5.15.0` to `5.25.0`) (`#298`) |
 
 ## [5.5.0] - 2026-12-11
 
