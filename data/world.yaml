@@ -971,6 +971,24 @@ keepers:
       title: Keeper of the Sponsor Leaderboard
       role: Answers read-only questions from the Colorado Sponsor Leaderboard directory, community sponsor dollars, and Impact Karma via /mcp/sponsorus; Core-register UI keeps zero keeper art beside sponsor logos.
       disclosure: Sponsorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.
+    - id: mentorus
+      name: Mentorus
+      kind: dwarf
+      title: Keeper of the Mentor Leaderboard
+      role: Answers read-only questions about Colorado mentor programs, Time Mentored standings, and World Impact Karma on coloradostartups.org/mentors/ and /mcp/mentorus.
+      disclosure: Mentorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado mentor program data.
+    - id: eventus
+      name: Eventus
+      kind: dwarf
+      title: Keeper of the Calendar
+      role: Answers read-only questions about Colorado startup events, regional schedules, and calendar subscribe links on coloradostartups.org/events/ and /mcp/eventus.
+      disclosure: Eventus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup event data.
+    - id: perkus
+      name: Perkus
+      kind: dwarf
+      title: Keeper of the Vault
+      role: Answers read-only questions about free startup credit programs, perk comparisons, and eligibility traps on coloradostartups.org/perks/ and /mcp/perkus.
+      disclosure: Perkus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup perk catalog data.
 
 rituals:
   forge_theme:
@@ -1154,12 +1172,6 @@ region_art:
 # page (/agents/, data/voice.yaml site_words) with its card, and with its disclosure beside it, word for word.
 # Like a keeper, a character is never shown beside sponsors and never speaks for the community.
 characters:
-  - name: Claudius
-    card: social/claudius.jpg
-    what: A gnome engineer and loyal companion
-    repo: Colorado-Startups/claudius
-    agents_page: true
-    disclosure: Claudius is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so check its work.
   - name: Linken
     card: social/link.jpg
     what: A cobalt-tunic elf hero

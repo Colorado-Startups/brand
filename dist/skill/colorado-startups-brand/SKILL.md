@@ -266,6 +266,9 @@ Every keeper says it is an AI agent wherever it appears, in words or in a pictur
 | Ascendus | Keeper of the Startup Leaderboard | Ascendus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Startup Leaderboard data. |
 | Venturus | Keeper of the Investor Leaderboard | Venturus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Investor Leaderboard data. |
 | Sponsorus | Keeper of the Sponsor Leaderboard | Sponsorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Sponsor Leaderboard data. |
+| Mentorus | Keeper of the Mentor Leaderboard | Mentorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado mentor program data. |
+| Eventus | Keeper of the Calendar | Eventus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup event data. |
+| Perkus | Keeper of the Vault | Perkus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup perk catalog data. |
 
 ## Words to keep out
 
