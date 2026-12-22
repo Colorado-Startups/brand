@@ -4,6 +4,28 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.6.1] - 2026-12-22
+
+Patch release on `v5.6.0` at `$0` extra spend: publishes the compiled Guildalf `keeper-communitas.riv` scene (`#306`), records the Unit U42 final scan and fixes the `quality/process.html` favicon (`#304`), unifies `AGENTS.md` with Decision 22 style guidance and modernized governance docs (`#305`), and bumps `transformers` to `5.25.0` in `art/render/space/requirements.txt` (`#307`).
+
+### Consumer migration notes
+
+- Consumers pinned to `v5.6.0` or commit `ce98575` (including `Colorado-Startups/website`) should update `brand.lock.json` to signed tag `v5.6.1` and sync the updated `dist/brand.json` (plus `dist/rive/keeper-communitas.*` when upgrading from `v5.6.0`).
+
+### Fixed
+
+| PR | Where | What |
+|---|---|---|
+| `#304` (closes `#149`) | `docs/brand-update/units/U42.md`, `docs/brand-update/progress.md`, `docs/brand-update-plan.md`, `.github/workflows/pages.yml` | Record final U42 scan report for `v5.6.0` and inject `<link rel="icon" href="/brand/favicon.ico" sizes="32x32">` into `site/quality/process.html` |
+| `#307` | `art/render/space/requirements.txt` | Bump `transformers` from `5.21.1` to `5.25.0`, clearing Dependabot alert `#2` (`CVE-2026-145808`) |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| `#305` | `AGENTS.md`, `CLAUDE.md`, `data/`, `dist/brand.json`, `dist/skill/`, `plugin/skills/`, `governance/`, `quality/`, `tools/` | Unify `AGENTS.md`, align em-dash style guidance with Decision 22 (retiring `tools/check_dashes.py`), modernize governance docs, and rebuild `dist/brand.json` and the brand skill |
+| `#306` (closes `#300`) | `dist/rive/keeper-communitas.riv`, `dist/rive/keeper-communitas-poster.jpg`, `dist/rive/keeper-communitas.json`, `art/rive/frame-check.json`, `dist/brand.json` | Publish compiled Guildalf `keeper-communitas.riv` (`272,321 B`, 5/5 states verified) |
+
 ## [5.6.0] - 2026-12-22
 
 Bundles Decisions 137 to 142 at `$0` extra spend: expands the brand to `413` `dist/` files (`408` tracked downloads), `7` locked regions (`Therma Mesa` renamed to `Therma Caldera`, plus `Helios Mesa`), `10` active brand characters (`agents_page: true`), and `9` registered AI keepers, retires `Claudius` to `SoulCraft-Org/tekton`, reconciles character art under one source-of-truth pipeline, and includes dependency maintenance (`#277`, `#293`, `#298`).
