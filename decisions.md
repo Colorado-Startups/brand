@@ -1405,3 +1405,13 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Spend: `$0` extra cost (Gemini Image Generation included quota; `0` Bria API calls used).
     - Pending human step: run `rive login` once and execute `rive art/rive/keeper-communitas --publish=local --output-dir=../../../dist/rive` to publish the compiled Guildalf `.riv`.
     - Reverse: revert this decision's PR.
+
+142. **2026-12-22, Paul. Retire Claudius from active Brand characters (transferred to `SoulCraft-Org/tekton`) and register Mentorus, Eventus, and Perkus as keepers in `data/world.yaml` and `dist/brand.json`.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Remove **Claudius** from `data/world.yaml` `characters` (`10` active characters remain) and note its transfer to `SoulCraft-Org/tekton` in `TRADEMARKS.md` | `data/world.yaml`, `TRADEMARKS.md`, `dist/brand.json` | `Colorado-Startups/claudius` redirects to `SoulCraft-Org/tekton`; keeps active Brand characters aligned with the 10 Colympus teammates | Restore the `Claudius` entry in `data/world.yaml` |
+    | Register keepers **Mentorus** (`/mcp/mentorus`), **Eventus** (`/mcp/eventus`), and **Perkus** (`/mcp/perkus`) in `data/world.yaml` `keepers.list` (`9` keepers total) and add `Mentorus`, `Eventus`, and `Gameia` to `TRADEMARKS.md` | `data/world.yaml`, `TRADEMARKS.md`, `dist/brand.json`, `dist/skill/colorado-startups-brand/SKILL.md`, `plugin/skills/colorado-startups-brand/SKILL.md` | Brings Brand truth and skill exports into parity with live read-only AI keepers on `coloradostartups.org` | Remove the three keeper entries and regenerate |
+
+    - Spend: `$0` extra cost (`0` render calls).
+    - Reverse: revert this decision's PR.
