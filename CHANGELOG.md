@@ -4,6 +4,40 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.6.0] - 2026-12-22
+
+Bundles Decisions 137 to 142 at `$0` extra spend: expands the brand to `413` `dist/` files (`408` tracked downloads), `7` locked regions (`Therma Mesa` renamed to `Therma Caldera`, plus `Helios Mesa`), `10` active brand characters (`agents_page: true`), and `9` registered AI keepers, retires `Claudius` to `SoulCraft-Org/tekton`, reconciles character art under one source-of-truth pipeline, and includes dependency maintenance (`#277`, `#293`, `#298`).
+
+| Measure | `v5.5.0` | `v5.6.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `382` (`377`) | `413` (`408`) |
+| Locked regions | `6` | `7` (`Therma Caldera`, `+ Helios Mesa`) |
+| Active brand characters (`agents_page: true`) | `7` | `10` (`+ Calendriel`, `+ Resourzeus`, `+ Leaderbeard`, `+ Gameia`, `- Claudius` retired) |
+| Registered AI keepers (`data/world.yaml`) | `3` | `9` (`+ Ascendus`, `+ Venturus`, `+ Sponsorus`, `+ Mentorus`, `+ Eventus`, `+ Perkus`) |
+| Billed in dollars across all lanes | `$0` | `$0` |
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| `#282` (decision 137) | `decisions.md`, `TRADEMARKS.md`, `data/words.yaml` | Register `Calendriel` / `Calendriel App` and expand the `data/words.yaml` franchise gate |
+| `#284` (decision 138) | `decisions.md`, `data/world.yaml`, `TRADEMARKS.md`, `dist/brand.json`, skill exports | Register `Leaderbeard` / `Leaderbeard App` and leaderboard AI keepers `Ascendus`, `Venturus`, and `Sponsorus` |
+| `#286` (decision 139) | `decisions.md`, `TRADEMARKS.md` | Register `Resourzeus` / `Resourzeus App` |
+| `#287`, `#288` | `data/world.yaml`, `dist/social/calendriel.jpg`, `dist/social/resourzeus.jpg`, `dist/brand.json` | Render and navy-point grade `Calendriel` and `Resourzeus` social cards and enable both with `agents_page: true` |
+| `#290` | `data/world.yaml`, `dist/social/gameia.jpg`, `dist/brand.json` | Register `Gameia` (`ga-MAY-uh`) character and graded social card |
+| `#294` (decision 140) | `data/world.yaml`, `data/architecture.yaml`, `data/map-style.yaml`, `data/emoji.yaml`, `tokens/`, `dist/` | Rename `Therma Mesa` to `Therma Caldera` (`thermacaldera.co`) and add 7th region `Helios Mesa` (`heliosmesa.co`) with Bluebird palette, crests, social card, tokens, and `dist/` outputs |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| `#289` | `data/world.yaml`, `dist/brand.json` | Sync Fusion Canyon (`+Greeley`) and Therma Mesa (`+Bayfield`, `+Ignacio`) cities |
+| `#291`, `#292` | `CLAUDE.md`, `GOVERNANCE.md`, `MAINTAINERS.md` | Update work-tracking workflow and Devin seat alignment |
+| `#296`, `#297` | `decisions.md`, `data/`, `dist/skill/`, `plugin/skills/` | Retire Decision 106, remove remaining active citations, and rebuild the brand skill |
+| `#301` (decision 141) | `data/world.yaml`, `dist/social/`, `dist/website/`, `art/rive/keeper-communitas/`, `dist/rive/keeper-communitas-poster.jpg`, `dist/brand.json` | Reconcile Linken, Guildalf (`communitas`), Resourzeus, and Leaderbeard art under the single-source-of-truth pipeline; promote `Leaderbeard` (`agents_page: true`); update `art/rive/keeper-communitas/` RML and poster (`.riv` publish tracked in `#300`) |
+| `#302` (decision 142) | `data/world.yaml`, `TRADEMARKS.md`, `dist/brand.json`, `dist/skill/`, `plugin/skills/` | Retire `Claudius` from active Brand characters (transferred to `SoulCraft-Org/tekton`, leaving 10 active characters) and register AI keepers `Mentorus`, `Eventus`, and `Perkus` (`9` keepers total) |
+| `#277`, `#293`, `#298` | `.github/workflows/`, `/art/render/ltx-space` | Bump GitHub Actions workflow dependencies (`#277`, `#293`) and `transformers` `5.15.0` to `5.25.0` (`#298`) |
+
 ## [5.5.0] - 2026-12-11
 
 Enables `Legallas` (`Colorado-Startups/legallas`, decision 64, `#278`) with `agents_page: true` in `data/world.yaml` and rebuilds `dist/brand.json` so `/agents/` lists all 7 open-source characters.
