@@ -1,12 +1,12 @@
 # data
 
-| File | Holds | Owner |
+| File | Holds | Area |
 |---|---|---|
-| `strategy.yaml` | Purpose, mission, vision, values, audiences | S1 |
-| `architecture.yaml`, `world.yaml` | Brand tree, lockups, regions, towns, real places | S2 |
-| `map-style.yaml` | The region map style, built to `dist/map-style.json` | S2 |
-| `voice.yaml`, `words.yaml` | Voice, tone, vocabulary, banned words | S3 |
-| `emoji.yaml` | Crest emoji, everyday emoji meanings and banned black glyphs | S13, U22 |
-| `kpis.yaml` | Brand health measures | S11 |
+| `strategy.yaml` | Purpose, mission, vision, values, audiences | Strategy |
+| `architecture.yaml`, `world.yaml` | Brand tree, lockups, regions, towns, real places, keepers | Architecture and world |
+| `map-style.yaml` | The region map style, built to `dist/map-style.json` | Architecture and world |
+| `voice.yaml`, `words.yaml` | Voice, tone, vocabulary, banned words, style guidance | Voice and words |
+| `emoji.yaml` | Crest emoji, everyday emoji meanings, and banned black glyphs | Logo and symbols |
+| `kpis.yaml` | Brand health measures | Governance and measurement |
 
-Every figure carries `source:` or `goal: true`.
+Style guidance (avoiding em dashes, sourcing figures) follows decision 22; it is not CI-blocked.

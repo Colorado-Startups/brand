@@ -237,7 +237,7 @@ Social copy and the humor rules (`data/voice.yaml` `social.rules`):
 - "Where light breaks into color." is a line of copy for posts and pages, used once a post at most and in 3 of the 20 examples below. It never rides with the logo or goes on a card (decision 46).
 - Every figure in a post names its source in its sentence, or it is cut.
 - A post that names a keeper says "AI agent" and carries that keeper's disclosure word for word.
-- No em dashes or spaced en dashes, one exclamation mark a page at most, no engagement bait, no black emoji, and never the phrase data/words.yaml bans in banned_phrases.
+- Avoid em dashes and spaced en dashes (style guidance, decision 22), one exclamation mark a page at most, no engagement bait, no black emoji, and never the phrase data/words.yaml bans in banned_phrases.
 - The examples use {braces} for names, dates and venues. Fill each with a real one and its source before posting; never post a brace.
 
 Greeting: "Hi Startupers," Closing, for big moments only: "The future is bright 🔆"
@@ -273,7 +273,7 @@ Every keeper says it is an AI agent wherever it appears, in words or in a pictur
 ## Words to keep out
 
 - Write "Colorado", never "CO".
-- No em dashes and no spaced en dashes. Use a comma, semicolon, period or parentheses. An unspaced en dash in a range is fine.
+- Avoid em dashes and spaced en dashes; use a comma, semicolon, period or parentheses. An unspaced en dash in a range is fine. Style guidance only, not CI-blocked (decision 22).
 - One idea per sentence. Split any sentence past 30 words.
 - Every figure carries its source in the same sentence, or the word "goal".
 - At most one exclamation mark on a page.
@@ -289,7 +289,7 @@ Every keeper says it is an AI agent wherever it appears, in words or in a pictur
 - Hedges: arguably, perhaps, somewhat, potentially, seemingly, essentially, basically, virtually, sort of, more or less, to some extent. Cut the hedge. Say the thing, or say you do not know.
 - Off-limits topics: Political or election content. Fund talk, or anything that asks people to invest. The terms of the leadership transition. Unattributed member counts. Any claim that a partner or government backs Colorado Startups, unless it is signed.
 - Seat words (Volunteer seat titles, seat pages, the seat application form and seat entries on the Team page): paid, pay, salary, stipend, hiring, hire, job.
-- Franchise names: 91 are listed in `data/words.yaml` `never`, and none goes into a shipped file or site (decision 70). Art prompts may name their references. Say it in generic words: a fantasy MMO's dwarves and gnomes and their forge city; a classic adventure game's fire mountain and its town; high fantasy's mountain dwarves; a creature-collecting game's linked-boulder serpent; a wizard school story's crimson-and-gold phoenix. Check with `python3 -I tools/franchise_gate.py --dir <folder>`; check dashes with `python3 -I tools/check_dashes.py --dir <folder>`.
+- Franchise names: 91 are listed in `data/words.yaml` `never`, and none goes into a shipped file or site (decision 70). Art prompts may name their references. Say it in generic words: a fantasy MMO's dwarves and gnomes and their forge city; a classic adventure game's fire mountain and its town; high fantasy's mountain dwarves; a creature-collecting game's linked-boulder serpent; a wizard school story's crimson-and-gold phoenix. Check with `python3 -I tools/franchise_gate.py --dir <folder>`.
 
 ## Images: four tools
 
@@ -341,14 +341,14 @@ Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy 
 | `dist/3d/` | Meshy 3D crest models and poster stills |
 | `art/DIRECTION.md`, `art/LICENSES.md` | Art direction; models, lanes and their duties |
 | `decisions.md` | Every call: who made it, when, why and how to reverse it |
-| `tools/check_ink.py`, `tools/franchise_gate.py`, `tools/check_dashes.py` | The checks; `tools/verify.sh` runs them all |
+| `tools/check_ink.py`, `tools/franchise_gate.py` | The checks; `tools/verify.sh` runs them all |
 | `tools/build_skill.py` | Builds this skill and its plugin |
 | https://colorado-startups.github.io/brand/ | The interactive brand guide, public |
 
 ## Before you ship
 
 - [ ] Every color comes from a token, and the navy floor check passes with `--block`.
-- [ ] No em dash or spaced en dash, and no franchise name in a shipped file.
+- [ ] No franchise name in a shipped file; avoid em dashes and spaced en dashes as plain style guidance (decision 22).
 - [ ] The first sentence names a real Colorado place, person, industry or fact; every lore word rides beside its plain label.
 - [ ] Every figure names its source in its own sentence, or says goal.
 - [ ] Every image came from one of the four tools and carries its AI-made label.

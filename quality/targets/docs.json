@@ -9,27 +9,27 @@
         },
         {
           "glob": "baseline/**",
-          "why": "a read-only copy of the v2 brand; never edited (CLAUDE.md)"
+          "why": "a read-only copy of the v2 brand; never edited (AGENTS.md)"
         },
         {
           "glob": "concepts/README.md",
-          "why": "a placeholder for a folder Wave 2 fills; mapped once it holds files"
+          "why": "notes why the three concepts were cut (decision 49)"
         },
         {
           "glob": "dist/README.md",
-          "why": "a placeholder for a folder Wave 2 fills; mapped once it holds files"
+          "why": "catalog of generated brand outputs under dist/; covered by README.md and tools/build_guide_data.py"
         },
         {
           "glob": "logo/README.md",
-          "why": "a placeholder for a folder Wave 2 fills; mapped once it holds files"
+          "why": "notes on logo tiers; shipped raster tiers live in dist/logo/"
         },
         {
           "glob": "templates/README.md",
-          "why": "a placeholder for a folder Wave 2 fills; mapped once it holds files"
+          "why": "template build guide and file catalog for templates/ and dist/templates/"
         },
         {
           "glob": "tokens/README.md",
-          "why": "a placeholder for a folder Wave 2 fills; mapped once it holds files"
+          "why": "token authoring guide for tokens/"
         },
         {
           "glob": "decisions.md",
@@ -37,7 +37,7 @@
         },
         {
           "glob": "CODE_OF_CONDUCT.md",
-          "why": "the Contributor Covenant 2.1, kept verbatim"
+          "why": "the Contributor Covenant 3.0, kept verbatim"
         },
         {
           "glob": "research/strategy/candidates.md",
@@ -65,7 +65,7 @@
           ]
         },
         {
-          "doc": "CLAUDE.md",
+          "doc": "AGENTS.md",
           "area": [
             ".claude/",
             ".github/workflows/",
@@ -73,9 +73,9 @@
           ]
         },
         {
-          "doc": "AGENTS.md",
+          "doc": "CLAUDE.md",
           "area": [
-            "CLAUDE.md"
+            "AGENTS.md"
           ]
         },
         {

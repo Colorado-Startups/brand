@@ -44,16 +44,16 @@ Built from the same checked tokens by `tools/build_exports.py`, through `tools/b
 | `tailwind.preset.js` | Tailwind v3: `presets: [require("./tailwind.preset.js")]`. The same colors; `theme.colors` replaces the default palette |
 | `figma/base.tokens.json` | Figma: import into a new collection named "Colorado Startups" (one mode) |
 | `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak`, `therma-caldera`, `aero-plateau`, `genome-basin`, `helios-mesa` | Figma: drop all eight into a second collection, "Region", for its eight modes. Each value aliases a base variable |
-| `quality-tokens.css` | Git Crafter's Quality and Process pages: a repo's `quality/config.json` names it in `tokens_css`. Navy text on white; the page's strong fill is navy |
+| `quality-tokens.css` | Bastion's Quality and Process pages: a repo's `quality/config.json` names it in `tokens_css`. Navy text on white; the page's strong fill is navy |
 
 ## Brand skill (`skill/`, decision 87)
 
-The brand as a skill any Claude session loads, built by `tools/build_skill.py` from `data/`, `brand.json` and `tokens.json`. Every hex in it is read from the tokens, and a color under navy is left out by name.
+The brand as a skill any AI session loads, built by `tools/build_skill.py` from `data/`, `brand.json` and `tokens.json`. Every hex in it is read from the tokens, and a color under navy is left out by name.
 
 | File | Use |
 |---|---|
 | `skill/colorado-startups-brand/SKILL.md` | The skill. The plugin ships a byte copy in `plugin/skills/`, because a plugin loads nothing outside its own folder |
-| `skill/CLAUDE-block.md` | The block a consumer repo pastes into its `CLAUDE.md`: this repo is the source and wins, and the plugin's install line |
+| `skill/CLAUDE-block.md` | The block a consumer repo pastes into its `AGENTS.md` (or `CLAUDE.md`): this repo is the source and wins, and the plugin's install line |
 
 Install in a session: `/plugin marketplace add Colorado-Startups/brand`, then `/plugin install colorado-startups-brand@colorado-startups-brand`.
 
@@ -65,7 +65,7 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 |---|---|---|
 | `coloradostartups.org.jpg` | Boulder: the Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs; open white mist behind the name (decisions 57, 100, and 101) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `brand.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass (decisions 100 and 101) | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
-| `claudius.jpg` | Claudius, a gnome engineer and loyal companion, in the game style (decision 50) | AI-made, no photo |
+| `claudius.jpg` | Retired/archived (decision 142, transferred to `SoulCraft-Org/tekton`): Claudius, a gnome engineer and loyal companion, in the game style (decision 50) | AI-made, no photo |
 | `link.jpg` | Linken, a cobalt-tunic elf scout hero on a sunlit Colorado foothills trail with golden aspens, in the game style (decision 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `legallas.jpg` | Legallas, an elf ranger, in the game style | AI-made, no photo |
 | `webseidon.jpg` | Webseidon, a harbor warden, in the game style | AI-made, no photo |
@@ -82,6 +82,7 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens (decision 126) | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
 | `aero-plateau.jpg` | Aero Plateau: the red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn (decision 126) | Photo by Thomas Shahan, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg)), cropped and edited |
 | `therma-caldera.jpg` | Therma Caldera: sky brachiosaurs, gentle giants building a trail; the Colorado National Monument v5 painting carries forward as a placeholder pending #248 (decision 126) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
+| `helios-mesa.jpg` | Helios Mesa: Colorado National Monument and the Grand Valley below Grand Mesa (decision 140) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
 | `startup-credits.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 
 ## Logo (`logo/`, decisions 50, 59 and 88)
@@ -95,7 +96,7 @@ Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banne
 | `wordmark-blue.png` (primary; `wordmark-white.png` kept for compatibility) | Wordmark: Aileron under the State red rule, transparent | Decks, banners, sponsor, State and press pieces on light grounds, any width |
 | `favicon.ico` (16, 32, 48), `icon-192.png`, `icon-512.png` | Icon: the winged shield in navy `#001970` with a white C, on a transparent ground | Favicon, the web manifest, tiny avatars |
 | `apple-touch-icon.png` (180), `icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico` (16, 32, 48) | Icon on a plain white tile, the mark 78% of the width | App icons and home screens. iOS fills a transparent touch icon with black, so it is always a tile |
-| `claudius-icon-1024.png` | Claudius's icon: his head and shoulders from his card art (decision 50), on navy | The Claudius plugin's directory listing |
+| `claudius-icon-1024.png` | Retired/archived (decision 142, transferred to `SoulCraft-Org/tekton`): Claudius's icon on navy (decision 50) | Retained for compatibility; transferred to Tekton |
 
 ## Region crests (`crests/`, decisions 60, 89, 90 and 107)
 
@@ -132,11 +133,11 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 | `guides.jpg` | Two founders plan a route on a picture map with no writing, in a study above Denver and the Front Range | 1344 × 756 |
 | `stone.png` | A warm sandstone texture tile | 1024 × 1024 |
 
-The keepers are AI agents: every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
+The keepers are AI agents (`9` total in `data/world.yaml`, decision 142): every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
 ## Templates (`templates/`, decisions 54, 96, 100, 101, 102 and 112)
 
-Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/regions/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the six regions, from the region mode roles, each region with its crest and its painting from `dist/regions/`; a region with a site carries the joint line (decisions 102 and 112). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
+Built by `templates/build.py` from committed files (`art/render/solarpunk-cover-master.png`, `art/render/linkedin-cover-master.png`, `dist/logo/`, `dist/places/`, `dist/regions/`, `dist/crests/`), with no model call. Every file is on a light ground with navy type and no pixel under navy. The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101). The rest of the kit comes statewide and in the seven regions, from the region mode roles, each region with its crest and its painting from `dist/regions/`; a region with a site carries the joint line (decisions 102 and 112). The guide's Files section lists them from `templates/kit.yaml`; `templates/README.md` has every file, size and command.
 
 | Files | Size | Where it goes |
 |---|---|---|
@@ -257,7 +258,7 @@ Twelve flat navy `#001970` icons, each at 256 and 64 px, with `icons.json` as th
 
 ## Favicons (`favicons/`, decision 90)
 
-Six region folders, one per region.
+Seven region folders, one per region.
 
 | File | Use |
 |---|---|
@@ -267,11 +268,11 @@ Six region folders, one per region.
 
 ## Emoji (`emoji/`, decision 90)
 
-Seven transparent 128 px Slack crest emoji PNGs plus `emoji.json`, built from `data/emoji.yaml`.
+Eight transparent 128 px Slack crest emoji PNGs plus `emoji.json`, built from `data/emoji.yaml`.
 
 | File | Holds |
 |---|---|
-| `colorado-startups.png` and the six `<region>.png` files | Slack custom emoji |
+| `colorado-startups.png` and the seven `<region>.png` files | Slack custom emoji |
 | `emoji.json` | Slack names, plain-emoji stand-ins and meanings |
 
 ## Channels (`channels/`, decision 90)
@@ -280,7 +281,7 @@ Channel avatars and the Luma cover, with `channels.json` as the manifest.
 
 | File | Use |
 |---|---|
-| `<region>-avatar-512.png` | Six region 512 px square avatars |
+| `<region>-avatar-512.png` | Seven region 512 px square avatars |
 | `luma-cover-1400x400.png` | Luma calendar cover |
 | `luma-sharing-1200x630.png` | Luma calendar social sharing preview, 1200 x 630, 1.91:1 |
 | `channels.json` | Channel rules, file paths and sources |
