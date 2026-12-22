@@ -31,9 +31,8 @@ flowchart LR
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
-| U40 | Quality feature tabs (`C4` `website#402`, `C5`, `U41` `#256`, and `U42` `#149` Done) | Post-`v5.6.0` | #92 |
-| Post-`v5.6.0` issues | Helios Mesa custom art (`#295`) · `keeper-communitas.riv` publish (`#300`, `rive whoami` = `Not logged in`) | `$0` lane · owner `rive login` | #295 · #300 |
-| Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Deferred post-`v5.0.0` (`$0` lane, Paul `2026-12-09`) | #248 |
+| U40 | Quality feature tabs (`C4` `website#417` `v5.6.1`, `C5`, `U41` `#256`, and `U42` `#149` Done) | Post-`v5.6.1` | #92 |
+| Open follow-ups | Helios Mesa custom art (`#295`, consolidates `#248`) · Pillow `CVE-2026-137940` upgrade tracker (`#308`, dismissed `not_used`) | `$0` lane · upstream Pillow fix | #295 · #308 |
 
 Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: plan section 12.
 
@@ -45,7 +44,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
 | RC | `rc.1`, `rc.2`, `rc.3` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: `ae89516`, 4 assets ([run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730)). rc.2: `f30d325`, signed tag `7ba9319` (`true valid`), 4 verified assets ([run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716)); audit sweep + 6-region lock (#249, decision 125). rc.3: `e3a4d60`, signed tag `2276154` (`true valid`), 4 verified assets ([run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)); Decision 126 ranking + 3 region social cards (#250, #252) |
 | R | `v5.0.0` | Gate R cleared (Decisions 127 to 129 merged `#257`..`#260`; all 6 place repos + `C6` + `C7` live); `CHANGELOG.md` lists `Consumers must` | ✅ Releasing on signed `v5.0.0` tag |
-| Done | | Plan section 15 | ✅ `v5.6.0` ([`U42.md`](brand-update/units/U42.md)) |
+| Done | | Plan section 15 | ✅ `v5.6.1` (`dd744bc`, signed tag `9cd8eb42`; `U42` [`U42.md`](brand-update/units/U42.md), `#300` closed via `#306`) |
 
 ## Paul's calls
 
