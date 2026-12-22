@@ -2,7 +2,7 @@
     <Artboard defaultStateMachineId="0:11" viewModelId="0:4" viewModelInstanceId="0:5" styleId="0:3" width="480" height="600" name="Guildalf" id="0:2">
         <LayoutComponentStyle name="Artboard Style" id="0:3"/>
         <CustomPropertyGroup name="Provenance">
-            <CustomPropertyString propertyValue="AI-made: FIBO 2.0 art (Bria), cut into layers and animated in Rive (Colorado Startups brand, decision 117)" name="label"/>
+            <CustomPropertyString propertyValue="AI-made: Gemini Image Generation (Google), cut into layers and rigged in Rive (Colorado Startups brand, decisions 117 and 141)" name="label"/>
             <CustomPropertyString propertyValue="dist/website/communitas.png" name="source"/>
         </CustomPropertyGroup>
         <RootBone x="265" y="596" length="0" name="Root" id="0:15">

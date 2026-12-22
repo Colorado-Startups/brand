@@ -57,13 +57,13 @@ objects_entry:
 per_image: [location, relationship, relative_size, orientation, pose, expression, action]
 
 portrait:
-  background_setting: The tall hammered bronze doors of the welcome desk stand open behind her, carved with straight-line chevron relief. Between them, golden aspens and the Front Range peaks glow in golden-hour light. The background is soft and low in detail.
+  background_setting: The tall hammered bronze doors of the welcome desk stand open behind him, carved with straight-line chevron relief. Between them, golden aspens and the Front Range peaks glow in golden-hour light. The background is soft and low in detail.
   crops:
     large: {ratio: "4:5", size: [960, 1200], use: team page and keeper panels, goal: true}
     small: {ratio: "1:1", size: [320, 320], use: avatars at 40 to 96 px, goal: true}
     source: baseline/v2/art-DIRECTION.md, Portrait files (website art/DIRECTION.md at 18b65a6, read 2026-11-02)
 
-alt_text: "Guildalf, Keeper of the Doors, an AI agent run by Colorado Startups, pictured as a dwarf holding a lantern at open bronze doors."
+alt_text: "Guildalf, Keeper of the Doors, an AI agent run by Colorado Startups, pictured as a mountain wizard holding a glowing lantern staff."
 
 continuity:
   follows: keeper-communitas-3, the shipped pick (website art/concepts/batch-1.md, picked 2026-10-18)
@@ -84,6 +84,6 @@ continuity:
       why: The three keepers now read apart by age as well as color (middle-aged, old, young).
 
 craft_notes:
-  - The props are the lantern and the keys. A weapon, armor or a helmet would break the silhouette of a hooded cloak and a raised lantern.
-  - The cloak and the doors stay plain. Letters, runes or an emblem would compete with her one cool color.
-  - She has no beard, which also sets her apart from the bearded keepers at 64 px.
+  - The props are the gnarled wooden staff and glowing brass trail lantern. A weapon or heavy plate armor would break the silhouette of the mountain wizard.
+  - Keep the pointed slate-grey hat with braided leather band, brown-grey clasped cloak, and royal-blue robes with gold geometric embroidery consistent with `dist/social/guildalf.jpg` and `character-kit/avatars/guildalf-1024.png`.
+  - His trimmed silver-grey beard and slate hat keep Guildalf instantly readable at 64 px alongside Resourcus and Publicus.

@@ -210,9 +210,9 @@ def xmp(source, system=None, licence=None, kind="compositeWithTrainedAlgorithmic
     ).encode()
 
 
-def webp_bytes(img, source, quality=88, system=None, licence=None):
+def webp_bytes(img, source, quality=88, system=None, licence=None, kind="compositeWithTrainedAlgorithmicMedia"):
     buf = io.BytesIO()
-    img.save(buf, "WEBP", quality=quality, method=6, exact=False, xmp=xmp(source, system, licence))
+    img.save(buf, "WEBP", quality=quality, method=6, exact=False, xmp=xmp(source, system, licence, kind))
     return buf.getvalue()
 
 
@@ -558,6 +558,9 @@ def figure_mesh(alpha, spacing, eyes):
 KEEPERS = {
     "communitas": {
         "name": "Guildalf", "glow": (110, 270, 120, 175), "cut_bottom": True,
+        "system": "Gemini Image Generation (Google)", "licence": "Google Gemini", "kind": "trainedAlgorithmicMedia",
+        "decision": "decision 141",
+        "label": "AI-made: Gemini Image Generation (Google), cut into layers and rigged in Rive (Colorado Startups brand, decisions 117 and 141)",
         "root": (530, 1192), "spine": (530, 900), "chest": (520, 620), "head": (495, 445),
         "chain": [("chest", 620), ("spine", 900), ("root", 1100)],
         "head_shapes": [("ell", 525, 290, 225, 210, 40)],
@@ -609,8 +612,13 @@ def keeper(kid):
     rgb = np.array(Image.open(os.path.join(ROOT, src)).convert("RGB"))
     rgba = key_ground(rgb, K["glow"])
     H, W = rgba.shape[:2]
-    files = {"figure.webp": webp_bytes(Image.fromarray(rgba, "RGBA"),
-                                       f"{src} ({K['name']}, decision 53), cut from its ground")}
+    files = {"figure.webp": webp_bytes(
+        Image.fromarray(rgba, "RGBA"),
+        f"{src} ({K['name']}, {K.get('decision', 'decision 53')}), cut from its ground",
+        system=K.get("system"),
+        licence=K.get("licence"),
+        kind=K.get("kind", "compositeWithTrainedAlgorithmicMedia"),
+    )}
     verts, tris = figure_mesh(rgba[..., 3], 24, K["eyes"])
     px, py = verts[:, 0], verts[:, 1]
 
@@ -676,7 +684,7 @@ def keeper(kid):
     L.append(f'    <Artboard {attrs(defaultStateMachineId=sm, viewModelId=vm, viewModelInstanceId=vm_inst, styleId=style, width=AW, height=AH, name=K["name"], id=ab)}>')
     L.append(f'        <LayoutComponentStyle name="Artboard Style" id="{style}"/>')
     L.append('        <CustomPropertyGroup name="Provenance">')
-    L.append(f'            <CustomPropertyString {attrs(propertyValue=LABEL, name="label")}/>')
+    L.append(f'            <CustomPropertyString {attrs(propertyValue=K.get("label", LABEL), name="label")}/>')
     L.append(f'            <CustomPropertyString {attrs(propertyValue=src, name="source")}/>')
     L.append("        </CustomPropertyGroup>")
 
