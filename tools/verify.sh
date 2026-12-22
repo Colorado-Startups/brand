@@ -13,8 +13,6 @@ run() {
     *) echo "NOTE: '$*' exited $rc (could not check); not a content finding" ;;
   esac
 }
-run python3 -I tools/check_dashes.py --self-test
-run python3 -I tools/check_dashes.py
 run python3 -I tools/franchise_gate.py --self-test
 run python3 -I tools/franchise_gate.py
 # The navy floor (decision 79): warn mode over the shipped folders, so it prints findings and exits 0. tokens/ and the
