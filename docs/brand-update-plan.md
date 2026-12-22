@@ -19,7 +19,7 @@ flowchart LR
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done · doing · to do | 46 · 0 · 3 | 49 | `progress.md`, 2026-12-22 (`U42` `#149` and `website#402` Done; `U40` `#92`, `#295`, `#300` open) |
+| Units done · doing · to do | 48 · 0 · 1 | 49 | `progress.md`, 2026-12-22 (`C4` `website#402`, `C5`, and `U42` `#149` Done; `U40` `#92` To do) |
 | FIBO calls, December | 71 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | crest loops 8 of 12 (decision 93); place clips 9 of 10 (decision 119) | | `progress.md` Spend |
 | Comfy Cloud credits | 4,175 after one 13-credit test render | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
@@ -31,9 +31,8 @@ flowchart LR
 
 | Unit | What | Waits for | Where |
 |---|---|---|---|
-| C4 · C5 | coloradostartups.org (`#232` clips + `brand.lock.json`) and coloradostartups-site pin `v5.0.0` | `v5.0.0` tag live (`6` place repos + `C6` `.github` + `C7` `startup-credits` Done) | board 5; `progress.md` Resume here |
-| U40 | Quality feature tabs (`U41` `#256` and `U42` `#149` Done; `website#402` pinned `v5.6.0`) | Post-`v5.6.0` | #92 |
-| `#295` · `#300` | Helios Mesa custom art · `keeper-communitas.riv` publish (`rive whoami` = `Not logged in`) | `$0` lane · owner `rive login` | #295 · #300 |
+| U40 | Quality feature tabs (`C4` `website#402`, `C5`, `U41` `#256`, and `U42` `#149` Done) | Post-`v5.6.0` | #92 |
+| Post-`v5.6.0` issues | Helios Mesa custom art (`#295`) · `keeper-communitas.riv` publish (`#300`, `rive whoami` = `Not logged in`) | `$0` lane · owner `rive login` | #295 · #300 |
 | Follow-up | Optional Therma Mesa art refresh: Durango and Florida Mesa geothermal painting | Deferred post-`v5.0.0` (`$0` lane, Paul `2026-12-09`) | #248 |
 
 Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: plan section 12.
