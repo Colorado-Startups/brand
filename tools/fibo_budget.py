@@ -109,6 +109,23 @@ def _save_shared_state(state_path, data):
     _atomic_write(state_path, json.dumps(data, sort_keys=True) + "\n")
 
 
+def _read_state_entry(shared, key, ledger_val):
+    """Merge tracked ledger_val with shared state record {used, ledger_high}.
+
+    If ledger_val exceeds ledger_high, a remote/manual bump landed (e.g. git pull),
+    so raise used to max(used, ledger_val) and advance ledger_high. Otherwise honor
+    the shared used value so sibling reservations and releases stay authoritative.
+    """
+    rec = shared.get(key)
+    if rec is None:
+        return ledger_val, ledger_val
+    if not isinstance(rec, dict) or not isinstance(rec.get("used"), int) or not isinstance(rec.get("ledger_high"), int):
+        raise ValueError(f"corrupt fibo_budget state entry for {key!r}: {rec!r}")
+    if ledger_val > rec["ledger_high"]:
+        return max(rec["used"], ledger_val), ledger_val
+    return rec["used"], rec["ledger_high"]
+
+
 def load(path):
     with open(path) as f:
         text = f.read()
@@ -122,21 +139,30 @@ def save(path, text, months):
     _atomic_write(path, updated)
 
 
+def _commit_ledger_and_state(path, original_text, new_ledger_text, state_path, shared):
+    _atomic_write(path, new_ledger_text)
+    try:
+        _save_shared_state(state_path, shared)
+    except BaseException:
+        _atomic_write(path, original_text)
+        raise
+
+
 def reserve(path, n, month):
     lock_path = _resolve_lock_path(path)
     state_path = _shared_state_path(lock_path)
     with _file_lock(lock_path):
         text, limit, months = load(path)
         shared = _load_shared_state(state_path)
-        used = int(shared[month]) if month in shared else months.get(month, 0)
+        used, ledger_high = _read_state_entry(shared, month, months.get(month, 0))
         if used + n > limit:
             print(f"fibo_budget: refused: {month} has {used}, +{n} passes {limit}")
             return 1
         new_used = used + n
         months[month] = new_used
-        shared[month] = new_used
-        save(path, text, months)
-        _save_shared_state(state_path, shared)
+        shared[month] = {"used": new_used, "ledger_high": max(ledger_high, new_used)}
+        new_text = re.sub(r"^months:.*$", "months: " + json.dumps(months, sort_keys=True), text, flags=re.M)
+        _commit_ledger_and_state(path, text, new_text, state_path, shared)
         print(f"fibo_budget: {month} {used} -> {new_used} of {limit}")
         return 0
 
@@ -147,12 +173,12 @@ def release(path, n, month):
     with _file_lock(lock_path):
         text, limit, months = load(path)
         shared = _load_shared_state(state_path)
-        used = int(shared[month]) if month in shared else months.get(month, 0)
+        used, ledger_high = _read_state_entry(shared, month, months.get(month, 0))
         new_used = max(0, used - n)
         months[month] = new_used
-        shared[month] = new_used
-        save(path, text, months)
-        _save_shared_state(state_path, shared)
+        shared[month] = {"used": new_used, "ledger_high": max(ledger_high, used)}
+        new_text = re.sub(r"^months:.*$", "months: " + json.dumps(months, sort_keys=True), text, flags=re.M)
+        _commit_ledger_and_state(path, text, new_text, state_path, shared)
         print(f"fibo_budget: {month} {used} -> {new_used} of {limit} (released {used - new_used})")
         return 0
 
@@ -165,14 +191,14 @@ def reserve_bria(path, n):
             text = f.read()
         cap, price, spent = (int(re.search(rf"^{k}:\s*(\d+)", text, re.M).group(1)) for k in ("cap_mills", "price_mills", "spent_mills"))
         shared = _load_shared_state(state_path)
-        effective_spent = int(shared["spent_mills"]) if "spent_mills" in shared else spent
+        effective_spent, ledger_high = _read_state_entry(shared, "spent_mills", spent)
         if effective_spent + n * price > cap:
             print(f"fibo_budget: refused: Bria credit spent ${effective_spent / 1000:.3f}, +{n} calls passes ${cap / 1000:.2f}")
             return 1
         new_spent = effective_spent + n * price
-        shared["spent_mills"] = new_spent
-        _atomic_write(path, re.sub(r"^spent_mills:.*$", f"spent_mills: {new_spent}", text, flags=re.M))
-        _save_shared_state(state_path, shared)
+        shared["spent_mills"] = {"used": new_spent, "ledger_high": max(ledger_high, new_spent)}
+        new_text = re.sub(r"^spent_mills:.*$", f"spent_mills: {new_spent}", text, flags=re.M)
+        _commit_ledger_and_state(path, text, new_text, state_path, shared)
         print(f"fibo_budget: Bria credit ${effective_spent / 1000:.3f} -> ${new_spent / 1000:.3f} of ${cap / 1000:.2f}")
         return 0
 
@@ -244,6 +270,42 @@ def self_test():
             assert release(wt_ledger, 2, "2026-12") == 0
             assert reserve(main_ledger, 5, "2026-12") == 0
             assert reserve(wt_ledger, 1, "2026-12") == 1
+
+            # Upstream git pull / manual ledger bump test (must not fail open).
+            pull_ledger = os.path.join(td, "pull.yaml")
+            with open(pull_ledger, "w") as f:
+                f.write("limit: 1950\nmonths: {\"2026-12\": 10}\n")
+            assert reserve(pull_ledger, 5, "2026-12") == 0
+            with open(pull_ledger, "w") as f:
+                f.write("limit: 1950\nmonths: {\"2026-12\": 1900}\n")
+            assert reserve(pull_ledger, 100, "2026-12") == 1, "overwrote upstream bump"
+            assert reserve(pull_ledger, 50, "2026-12") == 0
+            assert load(pull_ledger)[2]["2026-12"] == 1950
+
+            # Failed ledger write must not consume shared budget.
+            ro_dir = os.path.join(td, "ro")
+            os.makedirs(ro_dir, exist_ok=True)
+            ro_ledger = os.path.join(ro_dir, "fibo-calls.yaml")
+            with open(ro_ledger, "w") as f:
+                f.write("limit: 10\nmonths: {\"2026-12\": 0}\n")
+            orig_lock_dir = os.environ.get("FIBO_BUDGET_LOCK_DIR")
+            os.environ["FIBO_BUDGET_LOCK_DIR"] = os.path.join(td, "locks")
+            try:
+                os.chmod(ro_dir, 0o555)
+                failed = False
+                try:
+                    reserve(ro_ledger, 10, "2026-12")
+                except OSError:
+                    failed = True
+                finally:
+                    os.chmod(ro_dir, 0o755)
+                assert failed, "expected OSError on read-only ledger dir"
+                assert reserve(ro_ledger, 10, "2026-12") == 0, "failed write consumed shared budget"
+            finally:
+                if orig_lock_dir is None:
+                    os.environ.pop("FIBO_BUDGET_LOCK_DIR", None)
+                else:
+                    os.environ["FIBO_BUDGET_LOCK_DIR"] = orig_lock_dir
     finally:
         if saved_override is not None:
             os.environ["FIBO_BUDGET_LOCK_DIR"] = saved_override
