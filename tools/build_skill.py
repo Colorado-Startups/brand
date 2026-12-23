@@ -557,7 +557,7 @@ def skill_text(src):
     L += table(("Path", "Holds"), [
         ("`data/strategy.yaml`", "The idea, the six pillars, purpose to promise, audiences, messaging"),
         ("`data/voice.yaml`", "Traits, tone by channel, social rules, the 20 example posts, boilerplates, glossary"),
-        ("`data/words.yaml`", "Banned words and phrases, AI tells, hedges, style rules"),
+        ("`data/words.yaml`", "Banned franchise/seat words, off-limits topics, style rules"),
         ("`data/world.yaml`", "Regions, towns, real places, crests, keepers"),
         ("`data/architecture.yaml`", "The brand tree, every lockup, the joint line, naming rules"),
         ("`tokens/brand_tokens.yaml`", "The token source; `dist/tokens.css` and `dist/tokens.json` are built from it"),

@@ -15,7 +15,7 @@
 # measurement. Each mapping that holds one also says goal: true. Facts about
 # the world carry a source instead, by id from meta.sources.
 #
-# Banned words, AI tells, hedges and style rules live in data/words.yaml.
+# Banned franchise/seat words, off-limits topics and style rules live in data/words.yaml.
 #
 # Top-level keys:
 #   meta          version, owner, date, and the sources the rest cites by id.
