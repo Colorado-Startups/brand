@@ -42,7 +42,7 @@ import sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DIST = os.path.join(ROOT, "dist")
 REPO = "https://github.com/Colorado-Startups/brand"
-DOWNLOAD_TYPES = (".jpg", ".png", ".ico", ".css", ".js", ".json", ".html", ".webm", ".mp4", ".glb", ".riv", ".zip")
+DOWNLOAD_TYPES = (".jpg", ".png", ".ico", ".svg", ".css", ".js", ".json", ".html", ".webm", ".mp4", ".glb", ".riv", ".zip")
 EXT = "org.coloradostartups.brand"  # reverse-domain key for $extensions in tokens.json
 HEX = re.compile(r"#[0-9A-F]{6}")
 
@@ -85,8 +85,37 @@ def downloads(blobs):
             for rel, blob in sorted(found.items()) if rel != "brand.json" and rel.endswith(DOWNLOAD_TYPES)]
 
 
+def check_ascent_badges(v, w):
+    """Ensure L0-L5 ascent SVG crest badges match voice.yaml tiers and mirror logo/ascent/ byte-for-byte."""
+    tiers = [(t["id"], t["name"]) for t in v["site_words"]["founder_levels"]["tiers"]]
+    items = w["ascent_badges"]["items"]
+    got = [(item["id"], item["name"]) for item in items]
+    if got != tiers:
+        raise SystemExit(f"build_guide_data: ascent_badges tiers {got} do not match data/voice.yaml {tiers}")
+    expected_src = {os.path.basename(item["source_file"]) for item in items}
+    expected_dst = {os.path.basename(item["file"]) for item in items}
+    actual_src = {f for f in os.listdir(os.path.join(ROOT, "logo", "ascent")) if f.endswith(".svg")}
+    actual_dst = {f for f in os.listdir(os.path.join(DIST, "crests", "ascent")) if f.endswith(".svg")}
+    if actual_src != expected_src or actual_dst != expected_dst:
+        raise SystemExit(
+            f"build_guide_data: ascent badge files drift from data/world.yaml "
+            f"(src={sorted(actual_src ^ expected_src)}, dst={sorted(actual_dst ^ expected_dst)})"
+        )
+    for item in items:
+        src_path = os.path.join(ROOT, item["source_file"])
+        dst_path = os.path.join(DIST, item["file"])
+        if not os.path.isfile(src_path):
+            raise SystemExit(f"build_guide_data: missing ascent badge source {item['source_file']}")
+        if not os.path.isfile(dst_path):
+            raise SystemExit(f"build_guide_data: missing ascent badge dist/{item['file']}")
+        with open(src_path, "rb") as sf, open(dst_path, "rb") as df:
+            if sf.read() != df.read():
+                raise SystemExit(f"build_guide_data: dist/{item['file']} differs from {item['source_file']}")
+
+
 def build(blobs):
     s, v, a, w = (load(f"data/{n}.yaml") for n in ("strategy", "voice", "architecture", "world"))
+    check_ascent_badges(v, w)
     state, typ = load("research/color/state.yaml"), load("tokens/type.yaml")
     layers = []
     for key in s["pyramid"]["order"]:
@@ -132,6 +161,7 @@ def build(blobs):
         "type": [{"role": role, **{k: typ[role][k] for k in ("family", "use", "licence")}} for role in ("display", "body", "text", "mono") if role in typ],
         "places": w["place_art"],
         "regions_art": w["region_art"],
+        "ascent_badges": w["ascent_badges"],
         "characters": w["characters"],
         "keepers": [{k: x[k] for k in ("id", "name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
         "architecture": {

@@ -562,7 +562,7 @@ def skill_text(src):
         ("`data/architecture.yaml`", "The brand tree, every lockup, the joint line, naming rules"),
         ("`tokens/brand_tokens.yaml`", "The token source; `dist/tokens.css` and `dist/tokens.json` are built from it"),
         ("`dist/brand.json`", "The guide's data, with every `dist/` file and its sha256"),
-        ("`dist/logo/`, `dist/crests/`", "The logo tiers and the region crests"),
+        ("`dist/logo/`, `dist/crests/`", "The logo tiers, region crests, and `crests/ascent/` L0-L5 founder ascent SVG crest badges (decisions 131 and 143)"),
         ("`dist/regions/`, `dist/places/`", "Region hero paintings and the five Solarpunk Frontier place paintings"),
         ("`dist/photos/`", "Real Colorado photography with credits"),
         ("`dist/templates/`, `dist/lockups/`", "Event, slide, social, sponsor and partner artwork"),

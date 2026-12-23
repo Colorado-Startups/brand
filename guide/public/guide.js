@@ -297,6 +297,7 @@ const stemName = (f) => f.split("/").pop().replace(SIZE, "").replace(/\.\w+$/, "
 // The crest family: the master crest and each region's, read at the size picked, on white or its own mist.
 const SLOTS = [
   { what: "Seals", unit: "U22", re: /^(logo|crests|seals)\/[^/]*seal[^/]*\.(png|webp)$/i, show: "img" },
+  { what: "Ascent badges", unit: "D131", re: /^crests\/ascent\/l[0-5]-[^/]+\.svg$/i, show: "img" },
   { what: "Icons", unit: "U22", re: /^icons\/[^/]+\.(png|webp)$/i, show: "icon" },
   { what: "Town bands", unit: "U22", re: /^(crests\/towns|crests|bands|towns)\/(boulder|denver|golden|fort-collins|colorado-springs)[-.][^/]*\.(png|webp)$/i, show: "img" },
   { what: "Crest loops", unit: "U25", re: /^clips\/[^/]*crest[^/]*\.(webm|mp4)$/i, show: "video" },
