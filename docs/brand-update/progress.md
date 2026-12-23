@@ -10,21 +10,20 @@ pie showData title 49 units on 2026-12-23
 
 ## Resume here: the handoff
 
-State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** `U40` per-feature Quality, Speed and Consumption tabs shipped in [`#314`](https://github.com/Colorado-Startups/brand/pull/314) (`73cc1e7`, [`units/U40.md`](units/U40.md)), closing [`#92`](https://github.com/Colorado-Startups/brand/issues/92) and bringing all 10 brand feature tabs and 10 own process maps live on the Quality and Process pages. **`v5.6.1` (`dd744bc`, SSH-signed tag `9cd8eb42`) released and verified** (bundles `#304` U42 scan + `process.html` favicon, `#305` unified `AGENTS.md` + Decision 22, `#306` Guildalf `keeper-communitas.riv` closing `#300`, and `#307` `transformers==5.25.0` clearing Dependabot alert `#2`; `U42` `#149` Done in [`units/U42.md`](units/U42.md)). `C4` (`website`, re-pinned to `v5.6.1` via [`website#417`](https://github.com/Colorado-Startups/website/pull/417)) and `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) are Done. Remaining post-plan items outside the `49`-unit count: `#295` (optional `$0` custom region art), `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts), and Board `#5` card `Design L0-L5 ascent SVG crest badges` (Decision 131).
+State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** `U40` per-feature Quality, Speed and Consumption tabs shipped in [`#314`](https://github.com/Colorado-Startups/brand/pull/314) (`73cc1e7`, [`units/U40.md`](units/U40.md)), closing [`#92`](https://github.com/Colorado-Startups/brand/issues/92) and bringing all 10 brand feature tabs and 10 own process maps live on the Quality and Process pages. The six `L0`-`L5` ascent SVG crest badges (Decisions 131 and 143) shipped in [`#317`](https://github.com/Colorado-Startups/brand/pull/317) (`243d7aa`, Board `#5` Done, live on GitHub Pages at `dist/crests/ascent/`). **`v5.6.1` (`dd744bc`, SSH-signed tag `9cd8eb42`) released and verified** (bundles `#304` U42 scan + `process.html` favicon, `#305` unified `AGENTS.md` + Decision 22, `#306` Guildalf `keeper-communitas.riv` closing `#300`, and `#307` `transformers==5.25.0` clearing Dependabot alert `#2`; `U42` `#149` Done in [`units/U42.md`](units/U42.md)). `C4` (`website`, re-pinned to `v5.6.1` via [`website#417`](https://github.com/Colorado-Startups/website/pull/417)) and `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) are Done. Remaining post-plan items outside the `49`-unit count: `#295` (optional `$0` custom region art) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts).
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V561(["✅ v5.6.1 Release<br/>Signed Tag & 4 Kits"]) --> W4C["✅ C4 (#417) · C5 · U42 (#149)<br/>#304..#307 · #309"] --> W4["✅ U40 (#314 · 49/49)<br/>Post-plan: #295 · #308 · L0-L5"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V561(["✅ v5.6.1 Release<br/>Signed Tag & 4 Kits"]) --> W4C["✅ C4 (#417) · C5 · U42 (#149)<br/>#304..#307 · #309"] --> W4["✅ U40 (#314 · 49/49)<br/>Post-plan: #295 · #308 (L0-L5 #317 Done)"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
 | 2 | Run optional `$0` custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau ([#295](https://github.com/Colorado-Startups/brand/issues/295)) | balances before and after |
-| 3 | Design L0-L5 ascent SVG crest badges (Board `#5`, Decision 131) | `bash tools/verify.sh` |
-| 4 | Watch for an upstream Pillow release past `13.0.0` fixing `CVE-2026-137940` ([#308](https://github.com/Colorado-Startups/brand/issues/308), dismissed `not_used`) | `gh api repos/Colorado-Startups/brand/dependabot/alerts` |
-| 5 | Confirm signed release `v5.6.1` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.6.1 --json assets`: 4 assets |
+| 3 | Watch for an upstream Pillow release past `13.0.0` fixing `CVE-2026-137940` ([#308](https://github.com/Colorado-Startups/brand/issues/308), dismissed `not_used`) | `gh api repos/Colorado-Startups/brand/dependabot/alerts` |
+| 4 | Confirm signed release `v5.6.1` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.6.1 --json assets`: 4 assets |
 
 Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
