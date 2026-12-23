@@ -1,0 +1,61 @@
+[
+  {
+    "id": "co-brand.lockup_issues",
+    "tab": "co-brand",
+    "kind": "quality",
+    "group": "Lockups",
+    "label": "Co-brand lockup manifest issues",
+    "means": "Missing lockup PNGs, invalid sizes, missing clear space or x-height, or logo boxes escaping their plates.",
+    "unit": "issues",
+    "goal": 0,
+    "near": 3,
+    "direction": "lower",
+    "goal_source": "Decisions 75 and 97 (decisions.md, 2026-11-28): every partner and sponsor lockup keeps equal weight, clear space, and valid slot plates. Near, 3, is a brand goal",
+    "source": "pure Node check of dist/lockups/slots.json and dist/lockups/ as checked out; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23",
+    "params": {
+      "python": "python3",
+      "script": "templates/lockups.py",
+      "lockups_dir": "dist/lockups",
+      "slots_json": "dist/lockups/slots.json",
+      "runs": 1,
+      "rows": 10
+    }
+  },
+  {
+    "id": "co-brand.check_seconds",
+    "tab": "co-brand",
+    "kind": "speed",
+    "group": "Lockups",
+    "label": "Lockup check time",
+    "means": "Seconds templates/lockups.py --check takes to rebuild and diff dist/lockups/ in memory.",
+    "unit": "s",
+    "goal": 5,
+    "near": 15,
+    "direction": "lower",
+    "goal_source": "Nielsen Norman Group, Response Times: The 3 Important Limits (1993-01-01, read 2026-11-28): under 5 s keeps automated checks responsive. Near, 15 s",
+    "source": "median seconds of params.runs run(s) of python3 -I templates/lockups.py --check; not measured when Pillow or PyYAML is missing (exit 3)",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  },
+  {
+    "id": "co-brand.lockups_bytes",
+    "tab": "co-brand",
+    "kind": "consumption",
+    "group": "Lockups",
+    "label": "Co-brand lockups total size",
+    "means": "Sum of raw bytes across all PNG files in dist/lockups/.",
+    "unit": "bytes",
+    "goal": 1572864,
+    "near": 3145728,
+    "direction": "lower",
+    "goal_source": "Decision 97 (decisions.md, 2026-11-28): keep partner and sponsor lockup PNGs compact. Goal 1.5 MiB (1,572,864 bytes); near 3 MiB",
+    "source": "sum of PNG file bytes in dist/lockups/ as checked out, read now; detail lists each PNG largest first",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  }
+]

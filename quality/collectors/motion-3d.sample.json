@@ -1,0 +1,22 @@
+{
+  "motion-3d.asset_issues": {
+    "value": 0,
+    "detail": [],
+    "source": "structural check of dist/3d, dist/clips, and dist/rive as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "motion-3d.check_seconds": {
+    "could_not_check": "python3 -I tools/check_glb.py exited 3: check_glb: structure and size checked; the texel test needs Pillow (could not check)",
+    "source": "median seconds of 1 run(s) of python3 -I tools/check_glb.py"
+  },
+  "motion-3d.max_glb_bytes": {
+    "value": 4113084,
+    "detail": [
+      { "label": "fusion-canyon.glb", "value": 4113084, "unit": "bytes" },
+      { "label": "aero-plateau.glb", "value": 3972176, "unit": "bytes" },
+      { "label": "space-peak.glb", "value": 3812352, "unit": "bytes" }
+    ],
+    "source": "largest .glb in dist/3d/ as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  }
+}

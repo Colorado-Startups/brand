@@ -1,0 +1,30 @@
+{
+  "guide.core_issues": {
+    "value": 0,
+    "detail": [],
+    "source": "check of guide/public/ and dist/brand.json as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "guide.judge_selftest_seconds": {
+    "value": 0.036,
+    "detail": [
+      { "label": "run 1", "value": 0.037, "unit": "s" },
+      { "label": "run 2", "value": 0.036, "unit": "s" },
+      { "label": "run 3", "value": 0.035, "unit": "s" }
+    ],
+    "source": "median seconds of 3 run(s) of python3 -I tools/render-audit/judge.py --self-test",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "guide.shell_bytes": {
+    "value": 100349,
+    "detail": [
+      { "label": "index.html (raw / 4061 B gzip)", "value": 14156, "unit": "bytes" },
+      { "label": "guide.css (raw / 5879 B gzip)", "value": 23089, "unit": "bytes" },
+      { "label": "guide.js (raw / 16279 B gzip)", "value": 47624, "unit": "bytes" },
+      { "label": "turntable.js (raw / 5970 B gzip)", "value": 15073, "unit": "bytes" },
+      { "label": "manifest.webmanifest (raw / 222 B gzip)", "value": 407, "unit": "bytes" }
+    ],
+    "source": "raw bytes of five core shell files in guide/public/ as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  }
+}

@@ -8,7 +8,12 @@
     "source": "quality/collectors/tokens-export.mjs"
   },
   "tokens-export.quality_tokens_css_bytes": {
-    "could_not_check": "not measured: this first version reads no file; the size of dist/quality-tokens.css comes with the tab's first reading",
-    "source": "quality/collectors/tokens-export.mjs"
+    "value": 4741,
+    "detail": [
+      { "label": "raw", "value": 4741, "unit": "bytes" },
+      { "label": "gzip", "value": 1810, "unit": "bytes" }
+    ],
+    "source": "size of dist/quality-tokens.css as checked out, with its gzip size",
+    "read_at": "2026-12-23T10:00:00.000Z"
   }
 }

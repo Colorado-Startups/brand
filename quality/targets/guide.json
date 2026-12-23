@@ -1,0 +1,60 @@
+[
+  {
+    "id": "guide.core_issues",
+    "tab": "guide",
+    "kind": "quality",
+    "group": "Brand guide",
+    "label": "Guide shell and manifest issues",
+    "means": "Missing guide files, broken manifest or brand.json, or dark-scheme selectors in the light-only guide.",
+    "unit": "issues",
+    "goal": 0,
+    "near": 3,
+    "direction": "lower",
+    "goal_source": "Decisions 69 and 115 (decisions.md, 2026-12-07): the Brand Guide is light-only and ships complete shell files with valid brand.json. Near, 3, is a brand goal",
+    "source": "pure Node check of guide/public/ and dist/brand.json as checked out; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23",
+    "params": {
+      "python": "python3",
+      "script": "tools/render-audit/judge.py",
+      "guide_dir": "guide/public",
+      "brand_json": "dist/brand.json",
+      "runs": 3
+    }
+  },
+  {
+    "id": "guide.judge_selftest_seconds",
+    "tab": "guide",
+    "kind": "speed",
+    "group": "Rendered audit",
+    "label": "Audit judge self-test time",
+    "means": "Seconds tools/render-audit/judge.py --self-test takes to verify the rendered color audit judge.",
+    "unit": "s",
+    "goal": 1,
+    "near": 5,
+    "direction": "lower",
+    "goal_source": "Nielsen Norman Group, Response Times: The 3 Important Limits (1993-01-01, read 2026-11-28): 1 s keeps flow of thought. Near, 5 s, is a brand goal",
+    "source": "median seconds of params.runs run(s) of python3 -I tools/render-audit/judge.py --self-test; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  },
+  {
+    "id": "guide.shell_bytes",
+    "tab": "guide",
+    "kind": "consumption",
+    "group": "Brand guide",
+    "label": "Guide shell size",
+    "means": "Total raw bytes of index.html, guide.css, guide.js, turntable.js, and manifest.webmanifest in guide/public/.",
+    "unit": "bytes",
+    "goal": 153600,
+    "near": 256000,
+    "direction": "lower",
+    "goal_source": "Decision 115 (decisions.md, 2026-12-07): keep the static Brand Guide shell fast on phones. Goal 150 KiB (153,600 bytes) raw; near 250 KiB",
+    "source": "sum of raw bytes for the five core guide shell files under guide/public/ as checked out, with gzip sizes in detail",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  }
+]

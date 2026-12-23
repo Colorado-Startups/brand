@@ -1,0 +1,22 @@
+{
+  "symbols.manifest_issues": {
+    "value": 0,
+    "detail": [],
+    "source": "check of dist/emoji/emoji.json, dist/channels/channels.json, and dist/favicons/ as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "symbols.check_seconds": {
+    "could_not_check": "python3 -I templates/symbols.py --check exited 3: symbols.py: needs Pillow, numpy and PyYAML (tools/requirements.txt); not checked",
+    "source": "median seconds of 1 run(s) of python3 -I templates/symbols.py --check"
+  },
+  "symbols.max_emoji_bytes": {
+    "value": 40883,
+    "detail": [
+      { "label": "photon-mountain.png", "value": 40883, "unit": "bytes" },
+      { "label": "space-peak.png", "value": 40505, "unit": "bytes" },
+      { "label": "fusion-canyon.png", "value": 37837, "unit": "bytes" }
+    ],
+    "source": "largest PNG in dist/emoji/ as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  }
+}

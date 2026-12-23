@@ -1,0 +1,18 @@
+{
+  "ideal": "Every partner lockup preserves clear space and valid logo plates, checks within five seconds, and ships under 1.5 MiB total.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decisions 75 and 97, co-branding and partner lockups",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "Every lockup PNG matches slots.json with clear space and partner logo boxes inside their white plates.",
+  "speed": "The lockup rebuild check finishes within five seconds when Pillow and PyYAML are installed.",
+  "consumption": "All co-brand lockup PNGs stay under 1.5 MiB combined."
+}

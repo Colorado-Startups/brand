@@ -1,0 +1,61 @@
+[
+  {
+    "id": "asset-library.manifest_mismatches",
+    "tab": "asset-library",
+    "kind": "quality",
+    "group": "Asset library",
+    "label": "Asset manifest mismatches",
+    "means": "Rows in dist/brand.json downloads whose file is missing or disagrees in byte size or SHA-256.",
+    "unit": "files",
+    "goal": 0,
+    "near": 5,
+    "direction": "lower",
+    "goal_source": "Decisions 10 and 116 (decisions.md, 2026-12-07): every file in dist/brand.json matches its recorded size and SHA-256 hash. Near, 5, is a brand goal",
+    "source": "pure Node SHA-256 and byte-size check of every downloads row in dist/brand.json as checked out; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23",
+    "params": {
+      "python": "python3",
+      "script": "tools/build_kits.py",
+      "brand_json": "dist/brand.json",
+      "dist_dir": "dist",
+      "runs": 1,
+      "rows": 10
+    }
+  },
+  {
+    "id": "asset-library.kits_selftest_seconds",
+    "tab": "asset-library",
+    "kind": "speed",
+    "group": "Release kits",
+    "label": "Kit build self-test time",
+    "means": "Seconds tools/build_kits.py --self-test takes to assemble and verify all three release kits in scratch storage.",
+    "unit": "s",
+    "goal": 5,
+    "near": 15,
+    "direction": "lower",
+    "goal_source": "Nielsen Norman Group, Response Times: The 3 Important Limits (1993-01-01, read 2026-11-28): under 5 s keeps automated checks responsive. Near, 15 s",
+    "source": "median seconds of params.runs run(s) of python3 -I tools/build_kits.py --self-test; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  },
+  {
+    "id": "asset-library.dist_bytes",
+    "tab": "asset-library",
+    "kind": "consumption",
+    "group": "Asset library",
+    "label": "Shipped downloads total size",
+    "means": "Sum of bytes across all downloads rows in dist/brand.json, packaged into brand-kit.zip.",
+    "unit": "bytes",
+    "goal": 157286400,
+    "near": 209715200,
+    "direction": "lower",
+    "goal_source": "Decision 116 (decisions.md, 2026-12-07): keep the full brand kit practical to fetch on releases. Goal 150 MiB (157,286,400 bytes); near 200 MiB",
+    "source": "sum of bytes across all downloads rows in dist/brand.json; detail lists the ten largest dist/ subfolders",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  }
+]

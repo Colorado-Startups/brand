@@ -1,0 +1,26 @@
+{
+  "asset-library.manifest_mismatches": {
+    "value": 0,
+    "detail": [],
+    "source": "size and SHA-256 check of downloads rows in dist/brand.json",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "asset-library.kits_selftest_seconds": {
+    "value": 0.404,
+    "detail": [
+      { "label": "run 1", "value": 0.404, "unit": "s" }
+    ],
+    "source": "median seconds of 1 run(s) of python3 -I tools/build_kits.py --self-test",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "asset-library.dist_bytes": {
+    "value": 129807410,
+    "detail": [
+      { "label": "templates", "value": 39266089, "unit": "bytes" },
+      { "label": "3d", "value": 25574915, "unit": "bytes" },
+      { "label": "crests", "value": 16352442, "unit": "bytes" }
+    ],
+    "source": "sum of bytes across downloads rows in dist/brand.json",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  }
+}

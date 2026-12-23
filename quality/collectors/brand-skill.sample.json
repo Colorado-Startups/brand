@@ -1,0 +1,28 @@
+{
+  "brand-skill.parity_issues": {
+    "value": 0,
+    "detail": [],
+    "source": "parity and manifest check of dist/skill/colorado-startups-brand/SKILL.md, plugin/skills/colorado-startups-brand/SKILL.md, dist/skill/CLAUDE-block.md, plugin/.claude-plugin/plugin.json, and .claude-plugin/marketplace.json",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "brand-skill.check_seconds": {
+    "value": 0.174,
+    "detail": [
+      { "label": "run 1", "value": 0.176, "unit": "s" },
+      { "label": "run 2", "value": 0.174, "unit": "s" },
+      { "label": "run 3", "value": 0.171, "unit": "s" }
+    ],
+    "source": "median seconds of 3 run(s) of python3 -I tools/build_skill.py --check",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "brand-skill.skill_lines": {
+    "value": 347,
+    "detail": [
+      { "label": "SKILL.md lines", "value": 347, "unit": "lines" },
+      { "label": "SKILL.md bytes", "value": 35388, "unit": "bytes" },
+      { "label": "CLAUDE-block.md bytes", "value": 2128, "unit": "bytes" }
+    ],
+    "source": "line count of plugin/skills/colorado-startups-brand/SKILL.md as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  }
+}

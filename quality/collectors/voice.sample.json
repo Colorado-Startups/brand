@@ -1,0 +1,27 @@
+{
+  "voice.franchise_findings": {
+    "value": 0,
+    "detail": [],
+    "source": "python3 -I tools/franchise_gate.py, default scan of shipped folders",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "voice.gate_seconds": {
+    "value": 0.462,
+    "detail": [
+      { "label": "run 1", "value": 0.47, "unit": "s" },
+      { "label": "run 2", "value": 0.462, "unit": "s" },
+      { "label": "run 3", "value": 0.458, "unit": "s" }
+    ],
+    "source": "median seconds of 3 run(s) of python3 -I tools/franchise_gate.py",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "voice.data_bytes": {
+    "value": 69372,
+    "detail": [
+      { "label": "data/voice.yaml (raw / 15042 B gzip)", "value": 46635, "unit": "bytes" },
+      { "label": "data/words.yaml (raw / 6687 B gzip)", "value": 22737, "unit": "bytes" }
+    ],
+    "source": "raw bytes of data/voice.yaml and data/words.yaml as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  }
+}

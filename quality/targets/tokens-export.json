@@ -14,7 +14,10 @@
     "source": "Not measured here. The compile runs in the cloud: gh workflow run cloud-test.yml -f script=tailwind-exports, which installs Tailwind 3 and 4 from npm. A state read at the last run",
     "needs": "none",
     "chart": "bar",
-    "defined": "2026-12-07"
+    "defined": "2026-12-07",
+    "params": {
+      "quality_tokens_css": "dist/quality-tokens.css"
+    }
   },
   {
     "id": "tokens-export.build_seconds",
@@ -45,9 +48,9 @@
     "near": 28000,
     "direction": "lower",
     "goal_source": "web.dev, Extract critical CSS (no date shown, read 2026-11-28): keep above-the-fold content under 14 KB compressed, what the first round trip carries. The goal counts raw bytes, stricter than the compressed size; near is two round trips",
-    "source": "Not measured here. The collector reads no file yet; a size read now of dist/quality-tokens.css as checked out comes with the tab's first reading",
+    "source": "size in bytes of dist/quality-tokens.css as checked out, read now, with its gzip size as a detail row",
     "needs": "none",
     "chart": "bar",
-    "defined": "2026-12-07"
+    "defined": "2026-12-23"
   }
 ]

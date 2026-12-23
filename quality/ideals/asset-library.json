@@ -1,0 +1,18 @@
+{
+  "ideal": "Every shipped asset matches its SHA-256 hash in brand.json, the release kit check finishes quickly, and the library stays under 150 MiB.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decisions 10 and 116, pinned hashes and release kits",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "Every row in brand.json downloads matches the exact file size and SHA-256 digest on disk.",
+  "speed": "The release kit builder self-test finishes within five seconds.",
+  "consumption": "All shipped downloads in dist/brand.json stay under 150 MiB total."
+}

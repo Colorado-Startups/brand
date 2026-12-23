@@ -1,0 +1,18 @@
+{
+  "ideal": "The generated brand skill stays identical in dist and plugin, validates within a second, and stays within 400 lines.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decision 87, brand skill and plugin",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "The dist and plugin skill copies match byte for byte with valid plugin and marketplace manifests.",
+  "speed": "The skill freshness check finishes within one second when PyYAML is installed.",
+  "consumption": "The generated skill stays at or under 400 lines to keep agent context lean."
+}
