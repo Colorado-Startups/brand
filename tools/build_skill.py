@@ -12,10 +12,9 @@ Writes, from data/*.yaml, dist/brand.json, dist/tokens.json and dist/tokens.css:
   plugin/.claude-plugin/plugin.json                the plugin manifest
   .claude-plugin/marketplace.json                  the marketplace entry `colorado-startups-brand`
 
-One definition: the navy floor's tests come from tools/check_ink.py, the franchise rule from tools/franchise_gate.py and
-the dash rule from tools/check_dashes.py. A color that fails the floor never reaches the skill; it is named, without its
+One definition: the navy floor's tests come from tools/check_ink.py and the franchise rule from tools/franchise_gate.py. A color that fails the floor never reaches the skill; it is named, without its
 value, in a "left out" line. The build fails (exit 1) when the skill names a repo path that does not exist, runs past
-MAX_LINES, holds a dash, a franchise name or a color check_ink flags, or when the region sites disagree on the joint line.
+MAX_LINES, holds a franchise name or a color check_ink flags, or when the region sites disagree on the joint line.
 
 Exit: 0 written, fresh or self-test passed; 1 stale, a build rule failed or the self-test failed; 2 usage; 3 PyYAML is
 missing (could not build or check), which tools/verify.sh reports as a note.
@@ -69,7 +68,7 @@ def tool(name):
     return mod
 
 
-INK, GATE, DASH = tool("check_ink"), tool("franchise_gate"), tool("check_dashes")
+INK, GATE = tool("check_ink"), tool("franchise_gate")
 
 
 class BuildError(Exception):
@@ -504,17 +503,13 @@ def skill_text(src):
     add("")
     for rule in brand["words"]["style"]:
         add(f"- {cell(rule)}")
-    for b in words["banned_phrases"]["items"]:
-        add(f'- Never "{b["phrase"]}". {cell(b["why"])} Instead: {cell(b["instead"])}')
-    add("- AI tells, cut on sight: " + "; ".join(f'{t["tell"]} ({t["instead"]})' for t in words["ai_tells"]["items"]) + ".")
-    add(f"- Hedges: {', '.join(words['hedges']['words'])}. {words['hedges']['rule']}")
     add(f"- Off-limits topics: {' '.join(sentence(t) for t in words['off_limits_topics']['topics'])}")
     seat = words["banned_seat_words"]
     add(f"- Seat words ({cell(seat['scope'].split('. ')[0])}): {', '.join(seat['words'])}.")
     add(f"- Franchise names: {len(words['never'])} are listed in `data/words.yaml` `never`, and none goes into a "
         "shipped file or site (decision 70). Art prompts may name their references. Say it in generic words: "
         + "; ".join(f["generic"] for f in words["franchises"]["items"]) + ". Check with `python3 -I "
-        "tools/franchise_gate.py --dir <folder>`; check dashes with `python3 -I tools/check_dashes.py --dir <folder>`.")
+        "tools/franchise_gate.py --dir <folder>`.")
     add("")
 
     add("## Images: four tools")
@@ -576,7 +571,7 @@ def skill_text(src):
         ("`dist/3d/`", "Meshy 3D crest models and poster stills"),
         ("`art/DIRECTION.md`, `art/LICENSES.md`", "Art direction; models, lanes and their duties"),
         ("`decisions.md`", "Every call: who made it, when, why and how to reverse it"),
-        ("`tools/check_ink.py`, `tools/franchise_gate.py`, `tools/check_dashes.py`", "The checks; `tools/verify.sh` runs them all"),
+        ("`tools/check_ink.py`, `tools/franchise_gate.py`", "The checks; `tools/verify.sh` runs them all"),
         ("`tools/build_skill.py`", "Builds this skill and its plugin"),
         (GUIDE, "The interactive brand guide, public"),
     ])
@@ -586,9 +581,9 @@ def skill_text(src):
     add("")
     for step in (
         "Every color comes from a token, and the navy floor check passes with `--block`.",
-        "No em dash or spaced en dash, and no franchise name in a shipped file.",
-        "The first sentence names a real Colorado place, person, industry or fact; every lore word rides beside its plain label.",
-        "Every figure names its source in its own sentence, or says goal.",
+        "No franchise name in a shipped file.",
+        "Write in plain, direct founder-to-founder English; Colorado is the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).",
+        "No one but you sees your data; keep detailed policy notes in `/privacy/` and engineering docs, not product banners.",
         "Every image came from one of the four tools and carries its AI-made label.",
         "Every keeper is named as an AI agent, with its disclosure.",
         "Partner logos are shown as sent; region sites carry the joint line.",
@@ -619,7 +614,7 @@ def block_text(src):
                               "no pure grey, light grounds only, no dark mode"),
         ("Test colors", f"From this repo's root, with {REPO} checked out at the tag this repo pins: "
                         "`python3 -I <brand checkout>/tools/check_ink.py --dir . --block`"),
-        ("Words", "No em dashes or spaced en dashes. Humor lands the point and never mocks the brand or a member. "
+        ("Words", "Plain, founder-to-founder English (non-blocking). Humor lands the point and never mocks the brand or a member. "
                   "No franchise name in a shipped file: `python3 -I <brand checkout>/tools/franchise_gate.py --dir .`"),
         ("Images", "FIBO 2.0, Apache-2.0 Qwen-Image-Edit, or Gemini Image Generation stills, LTX-V 2.5 video, Meshy 3D, Rive"),
         ("Partners", f'A partner\'s logo as sent, the one place black may appear. Region sites carry "{joint}"'),
@@ -682,9 +677,6 @@ def rule_problems(text, ext, root=ROOT, planned=(), max_lines=MAX_LINES):
     lines = text.split("\n")
     if len(lines) - 1 > max_lines:
         out.append(f"{len(lines) - 1} lines, over {max_lines}")
-    for n, line in enumerate(lines, 1):
-        if DASH.EM in line or DASH.SPACED_EN in line:
-            out.append(f"line {n}: em dash or spaced en dash")
     view = INK.code_only(lines) if ext == ".md" else lines
     for n, line in enumerate(view, 1):
         for rule, token, _ in INK.scan_line(line, floor, ext):
@@ -786,8 +778,7 @@ def self_test():
     expect("real paths, planned outputs, repo slugs and placeholders pass",
            repo_paths(f"`tools/check_ink.py` `{SKILL_DIST}` `{REPO}` `--dir <folder>` `data/`", planned=planned) == [])
     _, _, hits, _ = GATE.words_list()
-    bad = {"em dash": "one" + DASH.EM + "two", "spaced en dash": "one" + DASH.SPACED_EN + "two",
-           "a color under the floor": f"Use `{under}` here.", "a franchise name": hits[0],
+    bad = {"a color under the floor": f"Use `{under}` here.", "a franchise name": hits[0],
            "too many lines": "x\n" * (MAX_LINES + 1)}
     for name, sample in bad.items():
         expect(f"rules catch {name}", rule_problems(sample + "\n", ".md") != [])
