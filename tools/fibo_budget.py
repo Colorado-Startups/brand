@@ -91,19 +91,18 @@ def _atomic_write(path, content):
         raise
 
 
-def _shared_state_path(lock_path, kind):
-    return os.path.join(os.path.dirname(os.path.abspath(lock_path)), f"fibo-budget-state-{kind}.json")
+def _shared_state_path(lock_path):
+    return f"{os.path.abspath(lock_path)}.state.json"
 
 
 def _load_shared_state(state_path):
     if not os.path.isfile(state_path):
         return {}
-    try:
-        with open(state_path) as f:
-            data = json.load(f)
-        return data if isinstance(data, dict) else {}
-    except (OSError, ValueError):
-        return {}
+    with open(state_path) as f:
+        data = json.load(f)
+    if not isinstance(data, dict):
+        raise ValueError(f"corrupt fibo_budget state file (expected JSON object): {state_path}")
+    return data
 
 
 def _save_shared_state(state_path, data):
@@ -125,7 +124,7 @@ def save(path, text, months):
 
 def reserve(path, n, month):
     lock_path = _resolve_lock_path(path)
-    state_path = _shared_state_path(lock_path, "calls")
+    state_path = _shared_state_path(lock_path)
     with _file_lock(lock_path):
         text, limit, months = load(path)
         shared = _load_shared_state(state_path)
@@ -144,7 +143,7 @@ def reserve(path, n, month):
 
 def reserve_bria(path, n):
     lock_path = _resolve_lock_path(path)
-    state_path = _shared_state_path(lock_path, "bria")
+    state_path = _shared_state_path(lock_path)
     with _file_lock(lock_path):
         with open(path) as f:
             text = f.read()
@@ -170,67 +169,66 @@ def check(path):
 
 
 def self_test():
-    with tempfile.TemporaryDirectory() as td:
-        ledger = os.path.join(td, "fibo-calls.yaml")
-        with open(ledger, "w") as f:
-            f.write("limit: 10\nmonths: {}\n")
-        assert reserve(ledger, 6, "2026-11") == 0
-        assert reserve(ledger, 5, "2026-11") == 1, "passed the limit"
-        assert reserve(ledger, 4, "2026-11") == 0 and check(ledger) == 0
+    saved_override = os.environ.pop("FIBO_BUDGET_LOCK_DIR", None)
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            ledger = os.path.join(td, "fibo-calls.yaml")
+            with open(ledger, "w") as f:
+                f.write("limit: 10\nmonths: {}\n")
+            assert reserve(ledger, 6, "2026-11") == 0
+            assert reserve(ledger, 5, "2026-11") == 1, "passed the limit"
+            assert reserve(ledger, 4, "2026-11") == 0 and check(ledger) == 0
 
-        credit = os.path.join(td, "bria-credit.yaml")
-        with open(credit, "w") as f:
-            f.write("cap_mills: 100\nprice_mills: 32\nspent_mills: 0\n")
-        assert reserve_bria(credit, 3) == 0, "3 calls fit in $0.10"
-        assert reserve_bria(credit, 1) == 1, "the fourth call passes the cap"
+            credit = os.path.join(td, "bria-credit.yaml")
+            with open(credit, "w") as f:
+                f.write("cap_mills: 100\nprice_mills: 32\nspent_mills: 0\n")
+            assert reserve_bria(credit, 3) == 0, "3 calls fit in $0.10"
+            assert reserve_bria(credit, 1) == 1, "the fourth call passes the cap"
 
-        race_ledger = os.path.join(td, "race.yaml")
-        with open(race_ledger, "w") as f:
-            f.write("limit: 5\nmonths: {}\n")
-        script = os.path.abspath(__file__)
-        procs = [
-            subprocess.Popen(
-                [sys.executable, "-I", "-c",
-                 f"import sys; sys.path.insert(0, {os.path.dirname(script)!r}); "
-                 f"import fibo_budget; sys.exit(fibo_budget.reserve({race_ledger!r}, 1, '2026-12'))"],
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-            )
-            for _ in range(6)
-        ]
-        codes = [p.wait(timeout=15) for p in procs]
-        assert codes.count(0) == 5 and codes.count(1) == 1, f"unexpected race exit codes: {codes}"
-        _, _, race_months = load(race_ledger)
-        assert race_months.get("2026-12") == 5 and check(race_ledger) == 0, f"unexpected count: {race_months}"
+            race_ledger = os.path.join(td, "race.yaml")
+            with open(race_ledger, "w") as f:
+                f.write("limit: 5\nmonths: {}\n")
+            script = os.path.abspath(__file__)
+            procs = [
+                subprocess.Popen(
+                    [sys.executable, "-I", "-c",
+                     f"import sys; sys.path.insert(0, {os.path.dirname(script)!r}); "
+                     f"import fibo_budget; sys.exit(fibo_budget.reserve({race_ledger!r}, 1, '2026-12'))"],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                )
+                for _ in range(6)
+            ]
+            codes = [p.wait(timeout=15) for p in procs]
+            assert codes.count(0) == 5 and codes.count(1) == 1, f"unexpected race exit codes: {codes}"
+            _, _, race_months = load(race_ledger)
+            assert race_months.get("2026-12") == 5 and check(race_ledger) == 0, f"unexpected count: {race_months}"
 
-        # Cross-worktree lock resolution test.
-        main_repo = os.path.join(td, "repo")
-        wt_repo = os.path.join(td, "repo-wt")
-        os.makedirs(os.path.join(main_repo, "art"), exist_ok=True)
-        subprocess.run(["git", "init", "-q", main_repo], check=True)
-        subprocess.run(["git", "-C", main_repo, "config", "user.email", "test@example.invalid"], check=True)
-        subprocess.run(["git", "-C", main_repo, "config", "user.name", "test"], check=True)
-        main_ledger = os.path.join(main_repo, "art", "fibo-calls.yaml")
-        with open(main_ledger, "w") as f:
-            f.write("limit: 10\nmonths: {}\n")
-        subprocess.run(["git", "-C", main_repo, "add", "art/fibo-calls.yaml"], check=True)
-        subprocess.run(["git", "-C", main_repo, "commit", "-qm", "init"], check=True)
-        subprocess.run(["git", "-C", main_repo, "worktree", "add", "-q", wt_repo, "-b", "wt-branch"], check=True)
-        wt_ledger = os.path.join(wt_repo, "art", "fibo-calls.yaml")
-        saved_override = os.environ.pop("FIBO_BUDGET_LOCK_DIR", None)
-        try:
+            # Cross-worktree lock resolution and shared high-water count test.
+            main_repo = os.path.join(td, "repo")
+            wt_repo = os.path.join(td, "repo-wt")
+            os.makedirs(os.path.join(main_repo, "art"), exist_ok=True)
+            subprocess.run(["git", "init", "-q", main_repo], check=True)
+            subprocess.run(["git", "-C", main_repo, "config", "user.email", "test@example.invalid"], check=True)
+            subprocess.run(["git", "-C", main_repo, "config", "user.name", "test"], check=True)
+            main_ledger = os.path.join(main_repo, "art", "fibo-calls.yaml")
+            with open(main_ledger, "w") as f:
+                f.write("limit: 10\nmonths: {}\n")
+            subprocess.run(["git", "-C", main_repo, "add", "art/fibo-calls.yaml"], check=True)
+            subprocess.run(["git", "-C", main_repo, "commit", "-qm", "init"], check=True)
+            subprocess.run(["git", "-C", main_repo, "worktree", "add", "-q", wt_repo, "-b", "wt-branch"], check=True)
+            wt_ledger = os.path.join(wt_repo, "art", "fibo-calls.yaml")
             lock_main = os.path.realpath(_resolve_lock_path(main_ledger))
             lock_wt = os.path.realpath(_resolve_lock_path(wt_ledger))
             assert lock_main == lock_wt, f"worktree locks differ: {lock_main} vs {lock_wt}"
             common_git = os.path.realpath(os.path.join(main_repo, ".git"))
             assert os.path.commonpath([common_git, lock_main]) == common_git, f"lock outside common git dir: {lock_main}"
-            # Verify sibling worktrees share the high-water count and cannot double-book.
             assert reserve(main_ledger, 7, "2026-12") == 0
             assert reserve(wt_ledger, 5, "2026-12") == 1, "sibling worktree double-booked calls"
             assert reserve(wt_ledger, 3, "2026-12") == 0
-        finally:
-            if saved_override is not None:
-                os.environ["FIBO_BUDGET_LOCK_DIR"] = saved_override
+    finally:
+        if saved_override is not None:
+            os.environ["FIBO_BUDGET_LOCK_DIR"] = saved_override
     print("fibo_budget self-test: pass")
     return 0
 
