@@ -25,7 +25,7 @@ art:
   fusion-canyon: {file: regions/fusion-canyon.jpg, focus: 0.5}
   space-peak: {file: regions/space-peak.jpg, focus: 0.5}
   therma-caldera: {file: regions/therma-caldera.jpg, focus: 0.1}
-  helios-mesa: {file: regions/helios-mesa.jpg, focus: 0.1}
+  helios-mesa: {file: regions/helios-mesa.jpg, focus: 0.35}
   aero-plateau: {file: regions/aero-plateau.jpg, focus: 0.25}
   genome-basin: {file: regions/genome-basin.jpg, focus: 0.2}
 

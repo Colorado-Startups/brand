@@ -465,8 +465,9 @@ regions:
       craft: solar energy, thermal networks, clean tech and Western Slope startups
       area_source: decisions.md, decision 140 (Paul's 7th region, 2026-12-19)
       note: >-
-        Custom Helios Mesa solar falcon crest and flat navy seal shipped via FIBO 2.0
-        (#295, decision 144).
+        Custom Helios Mesa solar falcon crest, flat navy seal, Rive scene, and Cinemagraph
+        loop shipped in decision 144 (#295); custom Grand Mesa / Grand Valley solar & thermal
+        hero painting and 3D solar falcon statue shipped in decision 145 (#295, #326).
       industries:
         - name: thermal energy networks and higher education
           fact: >-
@@ -1220,9 +1221,8 @@ region_art:
     credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#295, decision 144)
   - file: regions/helios-mesa.jpg
     region: Helios Mesa
-    caption: Colorado National Monument and the Grand Valley below Grand Mesa
-    credit: Public-domain photo by Victoria Stauffenberg (NPS), edited
-    source_url: https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg
+    caption: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#326, decision 145)
   - file: regions/aero-plateau.jpg
     region: Aero Plateau
     caption: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns

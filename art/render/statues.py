@@ -98,10 +98,17 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "soft rose and violet; no wings",
         "Hanging Lake teal (#067272)", "pearl white, dawn rose and peach, Aspen Gold (#FFD100) and Hanging Lake teal "
         "(#067272), navy (#001970) as the darkest value"),
+    "helios-mesa": (
+        "a sculpted solar falcon, modeled on a Colorado prairie falcon, banking upward in flight with both wings raised "
+        "high and tail feathers fanned cleanly; painted in the hand-painted game style; warm Aspen Gold (#FFD100) and "
+        "pearl-white plumage with amber-gold wingtips, a sharp gold beak, and bold sculpted feathers, shaded in soft "
+        "sky blue and navy (#001970); no sun disc, no rays, no separate floating pieces",
+        "Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), pearl white, amber gold, Bluebird (#71BFFF) and "
+        "Bluebird ink (#0568A4), navy (#001970) as the darkest value"),
 }
 NAMES = {"colorado-startups": "the master crest", "photon-mountain": "a white dragon of light",
          "fusion-canyon": "a phoenix", "space-peak": "a griffin", "therma-caldera": "a sky brachiosaur",
-         "aero-plateau": "a pegasus", "genome-basin": "a dawn unicorn"}
+         "aero-plateau": "a pegasus", "genome-basin": "a dawn unicorn", "helios-mesa": "a solar falcon"}
 
 
 def prompt(symbol: str) -> str:

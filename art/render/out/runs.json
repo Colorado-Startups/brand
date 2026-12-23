@@ -223,5 +223,7 @@
 {"card": "crest-helios-mesa-light", "seed": 9, "mode": "region-crest-light", "photo": "dist/logo/emblem-1024.png", "attribution_status": 200, "attribution": "d2c63d4460ee4310951733654e4d78be", "seconds": {"vgl": 5.5, "space": 22.0}},
 {"card": "region-therma-caldera", "seed": 7, "mode": "region-art-t2i", "photo": null, "attribution_status": 200, "attribution": "3543a43f007c4ac1a5a3292e2e9669b4", "seconds": {"vgl": 0.0, "space": 73.8}},
 {"card": "region-aero-plateau", "seed": 7, "mode": "region-art-t2i", "photo": null, "attribution_status": 200, "attribution": "cd674a42d280412eb16be8dd7b88b61f", "seconds": {"vgl": 0.0, "space": 39.3}},
-{"card": "seal-helios-mesa", "seed": 9, "mode": "seal", "photo": "dist/crests/helios-mesa-1024.png", "attribution_status": 200, "attribution": "763c09280057471fbce1f15bc6b81d3e", "seconds": {"vgl": 4.3, "space": 11.9}}
+{"card": "seal-helios-mesa", "seed": 9, "mode": "seal", "photo": "dist/crests/helios-mesa-1024.png", "attribution_status": 200, "attribution": "763c09280057471fbce1f15bc6b81d3e", "seconds": {"vgl": 4.3, "space": 11.9}},
+{"card": "region-helios-mesa", "seed": 7, "mode": "region-art-t2i", "photo": null, "attribution_status": 200, "attribution": "8197c375b1c5420a927f975cc869c2e2", "seconds": {"vgl": 0.0, "space": 44.3}},
+{"card": "statue-helios-mesa", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 46.0}, "attribution_status": 200, "attribution": "9a5d4f4ea56b4919883f8fc5132786da"}
 ]

@@ -1,4 +1,4 @@
-region-helios-mesa.txt: the solar falcon crest, flat navy seal, and region art record for Helios Mesa (decisions 140 and 144, #295).
+region-helios-mesa.txt: the solar falcon crest, flat navy seal, region painting, and 3D statue record for Helios Mesa (decisions 140, 144, and 145, #295 and #326).
 
 This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. art/render/fibo_cards.py REGION_CREST_LIGHT["helios-mesa"] and SEAL_CHARGE["helios-mesa"] win on what the crest and seal renders were told.
 
@@ -23,9 +23,15 @@ edit_instruction:
 SEAL (FIBO 2.0 edit of dist/crests/helios-mesa-1024.png; entry art/render/fibo_cards.py seal --regions helios-mesa --seed 9)
 charge cutout: the solar falcon banking upward with both wings spread wide
 
-REGION ART (carried from Colorado National Monument NPS public-domain edit; authentic Grand Junction / Fruita geography)
-source photo: art/render/src/colorado-national-monument-nps-pd.jpg, crop (0.0, 0.03, 1.0, 0.78) (2:1). Credit: Colorado National Monument: Victoria Stauffenberg, NPS, public domain; repainted
-shipped: dist/regions/helios-mesa.jpg
+REGION ART (FIBO 2.0 text-to-image, decision 145, #326; entry art/render/region_art.py render_t2i --regions helios-mesa --seeds 7)
+source: art/render/region_art.py T2I_SCENES["helios-mesa"] (zero external photo downloads)
+prompt summary:
+  Wide 2:1 hand-painted bright morning landscape of the sunlit Grand Valley along the Colorado River below the snow-dusted flat-topped Grand Mesa and the red sandstone canyons of Colorado National Monument, with modern glass-and-sandstone geo-exchange thermal energy pavilions and clean sunlit solar arrays, two golden solar falcons banking high above the mesa rim in a luminous Bluebird (#71BFFF) sky, and three small sunward builders aligning gilded solar mirrors and tending thermal garden terraces; soft colored shadows with navy (#001970) as the darkest value, never black; no dinosaurs, no brachiosaurs, no text, letters, numbers, signs or logos.
+shipped: dist/regions/helios-mesa.jpg and dist/social/helios-mesa.jpg (seed 7, #326, decision 145)
+
+STATUE 3D (FIBO 2.0 text-to-image + Meshy 7.5 image-to-3D, decision 145, #295; entry art/render/statues.py)
+source: art/render/statues.py STATUES["helios-mesa"] (seed 9) -> Meshy Pro image-to-3D (meshy-7.5, meshy-7 2K texture, 30K triangle remesh, Private license)
+shipped: dist/3d/helios-mesa.glb and dist/3d/helios-mesa-poster.jpg
 
 NEVER
 black or near-black anywhere; a navy or dark ground; night or a dark sky; sun disc in the crest; letters; a real person; a sacred place as decoration; the franchise names in any shipped file; franchise art as an input image (decision 44).
