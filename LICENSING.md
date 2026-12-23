@@ -17,7 +17,7 @@ Not ours to give away; each keeps its own licence.
 
 | Thing | Where | Licence | What it asks of you |
 |---|---|---|---|
-| Files copied from [Bastion](https://github.com/SoulCraft-Org/bastion) | Each file whose header names Bastion as its source, in `.github/`, `quality/` and `SUPPORT.md`; the `ai_tells` and `hedges` lists in `data/words.yaml` | Apache-2.0 ([`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)) | Keep the licence and [`NOTICE`](NOTICE) with them, and mark the files you change |
+| Files copied from [Bastion](https://github.com/SoulCraft-Org/bastion) | Each file whose header names Bastion as its source, in `.github/`, `quality/` and `SUPPORT.md` | Apache-2.0 ([`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)) | Keep the licence and [`NOTICE`](NOTICE) with them, and mark the files you change |
 | AI-made images and clips | The logo, crests, places, cards, keepers and clips in `dist/`, and the renders in `art/render/` | No copyright claimed (decision 5); CC0 for any part that is ours | The model makers' terms still apply: keep the AI-made label and the provenance metadata, and never train a model on them ([`art/LICENSES.md`](art/LICENSES.md)) |
 | Rive web runtime | `guide/public/rive/` (`@rive-app/canvas-lite` 2.57.1) | MIT ([`guide/public/rive/LICENSE.txt`](guide/public/rive/LICENSE.txt)) | Keep `LICENSE.txt` with the vendored runtime |
 | Meshy 3D crests | `dist/3d/` | No copyright claimed (AI-made); private commercial rights under Meshy Pro (decisions 74 and 92) | Keep Meshy AI identifiers and `asset.extras.coloradoStartups`; never train on outputs ([`art/LICENSES.md`](art/LICENSES.md)) |

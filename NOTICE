@@ -6,7 +6,7 @@ Everything Colorado Startups made here is dedicated to the public domain under C
 reserved and nothing is enforced, the name, marks and keepers included (TRADEMARKS.md).
 LICENSING.md lists third-party exceptions under their owners' licences.
 
-The ai_tells and hedges patterns in data/words.yaml, and the workflow, quality and
+The workflow, quality and
 process templates in .github/ and quality/, come from Bastion
 (https://github.com/SoulCraft-Org/bastion), licensed under the Apache License,
 Version 2.0. Each copied file names its source commit in its header.

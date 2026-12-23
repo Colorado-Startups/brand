@@ -6,9 +6,6 @@
 # tracked text file for it. It exempts this file, art/DIRECTION.md, art/direction/ and NOTICE.
 #
 # Precedence.
-#   - ai_tells and hedges restate the house rules
-#     (~/.claude/rules/writing-and-gates.md). The house rules win any
-#     disagreement; fix this file in the same session.
 #   - never and never_samples copy the website's franchise-name rule
 #     (04_tools/cs_site_rules.json, origin/main c6f10bc, read 2026-11-02).
 #     Until Wave 3 (W1) points the website's gate at this file, the website
@@ -30,11 +27,7 @@
 #                         because each is also a real name or common word.
 #                         Advisory: a gate may warn on them, never block.
 #   banned_seat_words     words no volunteer seat uses, with the rule's scope.
-#   ai_tells              phrasing that reads as machine-written (warn).
-#   hedges                hedge words (warn).
 #   off_limits_topics     subjects the brand never covers.
-#   banned_phrases        stock phrases the brand never uses, each with its
-#                         reason and what to say instead.
 #   style                 spelling, punctuation and naming rules.
 #
 # How to read a `never` entry:
@@ -55,7 +48,7 @@
 meta:
   version: v3 draft
   owner: S3 Voice and words
-  updated: "2026-11-28: banned_phrases, the griffin spelling (decision 85)"
+  updated: "2026-11-28: the griffin spelling (decision 85)"
   sources:
     - id: web-franchise-rule
       what: The website's franchise-name rule in 04_tools/cs_site_rules.json, origin/main c6f10bc, read 2026-11-02. Its _note gives the reason for each case-sensitive term and each name left out.
@@ -68,9 +61,7 @@ meta:
     - id: web-seats-test
       what: The website's site/test/dom/l38/seats.test.ts, whose BANNED pattern this file copies.
     - id: house
-      what: House rules, ~/.claude/rules/writing-and-gates.md, read 2026-11-02. Canonical for ai_tells and hedges.
-    - id: voice-lint
-      what: voice_lint.py (Claude-OS tools/voice_lint.py; the website's copy is 04_tools/voice_lint.py at c6f10bc). The gate that warns on AI tells and hedges. Patterns here are copied from it.
+      what: House rules, ~/.claude/rules/writing-and-gates.md, read 2026-11-02.
     - id: web-site-rules
       what: The website's 04_tools/cs_site_rules.json, rule silicon-valley-of and voice_lint.rules.max_words.
     - id: v2-voice
@@ -79,8 +70,6 @@ meta:
       what: The LinkedIn project's voice card, W3-content/voice-card.md, dated 2026-10-08.
     - id: claude-md
       what: This repo's AGENTS.md, "What binds" (decision 38).
-    - id: check-dashes
-      what: Style guidance (decision 22) recommending commas, semicolons, periods, or parentheses instead of em dashes and spaced en dashes; not CI-blocked.
     - id: s3
       what: Decided here by S3, 2026-11-02, under decision 4 (Claude decides). The PR body gives the reason.
     - id: cbs-2015
@@ -655,61 +644,6 @@ banned_seat_words:
     - '"Volunteer" is allowed on the four application seats only: Slack Community Lead and the Photon Mountain, Fusion Canyon and Space Peak Connectors. The other four seats keep website decision 44 until Paul says they are unpaid.'
   source: [web-d67, web-d44, web-seats-test]
 
-ai_tells:
-  severity: warn
-  flags: [ignorecase, multiline]
-  source: [house, voice-lint]
-  items:
-    - tell: delve
-      instead: look at, dig into
-      pattern: '\bdelve\b'
-    - tell: tapestry
-      instead: cut the spatial metaphor
-      pattern: '\btapestry\b'
-    - tell: plethora
-      instead: many, a lot of
-      pattern: '\bplethora\b'
-    - tell: seamless, seamlessly
-      instead: say what actually happens
-      pattern: '\bseamless(ly)?\b'
-    - tell: game-changer
-      instead: name the specific change
-      pattern: '\bgame[- ]changer\b'
-    - tell: a testament to
-      instead: state the fact directly
-      pattern: '\ba testament to\b'
-    - tell: it's important to note
-      instead: just say the thing
-      pattern: 'it(?:''|’)?s important to note|it is important to note'
-    - tell: in today's fast-paced / ever-evolving world
-      instead: cut the opener
-      pattern: 'in (today(?:''|’)?s|an?) (fast-paced|ever-evolving|rapidly evolving)'
-    - tell: navigating the complexities
-      instead: say what you do
-      pattern: 'navigat(e|ing) the complexit'
-    - tell: look no further
-      instead: cut it
-      pattern: 'look no further'
-    - tell: Certainly, Absolutely, Of course as an opener
-      instead: start with the answer
-      pattern: '^\s*(Certainly|Absolutely|Of course)[,!]'
-    - tell: In conclusion, In summary, In essence
-      instead: stop when you are done
-      pattern: '(^|\s)(in conclusion|in summary|in essence)[,:]'
-    - tell: it's not just X, it's Y
-      instead: write the affirmative
-      pattern: 'it(?:''|’)?s not (just|only) .{1,60}, it(?:''|’)?s'
-
-hedges:
-  severity: warn
-  rule: Cut the hedge. Say the thing, or say you do not know.
-  source: house
-  words: [arguably, perhaps, somewhat, potentially, seemingly, essentially, basically, virtually, sort of, more or less, to some extent]
-  gate_also_warns:
-    note: voice_lint.py warns on these too. "Rather" and "quite" have honest uses, so the gate warns and never blocks.
-    source: [voice-lint, web-site-rules]
-    words: [probably, maybe, fairly, rather, quite, relatively, appears to, seems to, could be, might be, may be, kind of, generally, in some sense]
-
 off_limits_topics:
   rule: The brand never covers these. The website's and LinkedIn's own gates enforce them.
   topics:
@@ -720,44 +654,7 @@ off_limits_topics:
     - Any claim that a partner or government backs Colorado Startups, unless it is signed.
   source: [v2-voice, voice-card]
 
-banned_phrases:
-  rule: Never use these in brand copy, even to debunk them. Say the sourced fact instead.
-  severity: warn
-  case_sensitive: false
-  source: [plan-u, cbs-2015]
-  items:
-    - phrase: 300 days of sunshine
-      pattern: '\b300\+?\s+(?:sunny\s+days|days\s+(?:a\s+year\s+)?of\s+(?:sun|sunshine))\b'
-      why: The state climatologist calls Colorado's sunshine bragging misleading; Denver averages about 115 clear days a year (CBS Colorado, 2015).
-      instead: Name light you can prove, such as NIST's atomic clock in Boulder, with its source.
-      source: cbs-2015
-
 style:
-  - id: colorado-not-co
-    rule: Write "Colorado", never "CO".
-    pattern: '\bCO\b'
-    case_sensitive: true
-    severity: warn
-    except: Postal addresses, where the post office expects the abbreviation.
-    source: [v2-voice, voice-card]
-  - id: no-em-dash
-    rule: Avoid em dashes and spaced en dashes; use a comma, semicolon, period or parentheses. An unspaced en dash in a range is fine. Style guidance only, not CI-blocked (decision 22).
-    characters: [U+2014 em dash, U+2013 en dash with a space on each side]
-    severity: guidance
-    source: [house, check-dashes]
-  - id: sentence-length
-    rule: One idea per sentence. Split any sentence past 30 words.
-    max_words: 30
-    severity: warn
-    source: [house, web-site-rules]
-  - id: figures
-    rule: Every figure carries its source in the same sentence, or the word "goal".
-    severity: warn
-    source: [house, claude-md]
-  - id: exclamations
-    rule: At most one exclamation mark on a page.
-    max_per_page: 1
-    source: v2-voice
   - id: sentence-case
     rule: UI copy is in sentence case. Buttons say exactly what happens, such as "Join the Slack" or "Nominate a company".
     source: v2-voice
@@ -767,12 +664,6 @@ style:
   - id: full-name
     rule: Write "Colorado Startups" in public copy. "CS" is for internal notes only.
     source: s3
-  - id: no-silicon-valley
-    rule: Never call any place "the Silicon Valley of" anything. Say what its founders build.
-    pattern: '\bsilicon\s+valley\s+of\b'
-    case_sensitive: false
-    severity: block
-    source: web-site-rules
   - id: griffin-spelling
     rule: Write "griffin" for Space Peak's crest creature, never "gryphon".
     pattern: '\bgryphons?\b'

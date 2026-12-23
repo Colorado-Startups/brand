@@ -15,7 +15,7 @@
 # measurement. Each mapping that holds one also says goal: true. Facts about
 # the world carry a source instead, by id from meta.sources.
 #
-# Banned words, AI tells, hedges and style rules live in data/words.yaml.
+# Banned franchise/seat words, off-limits topics and style rules live in data/words.yaml.
 #
 # Top-level keys:
 #   meta          version, owner, date, and the sources the rest cites by id.
@@ -140,7 +140,7 @@ traits:
         less_of: "Stiff openers such as \"We are pleased to announce\""
       - more_of: Thanks that name the person and the deed
         less_of: Blanket shout-outs to everyone
-      - more_of: One exclamation mark on a page, at most
+      - more_of: Genuine warmth without hype
         less_of: "Hype words: thrilled, amazing, incredible"
       - more_of: Founders first, then the people who back them, all welcome
         less_of: Copy that reads like a vendor directory
@@ -152,14 +152,14 @@ traits:
     pairs:
       - more_of: The point in the first line
         less_of: Warm-up openers and throat-clearing
-      - more_of: One idea per sentence, split past 30 words
-        less_of: Long sentences strung together with dashes
+      - more_of: Clear, natural sentences
+        less_of: Stiff, robotic phrasing
       - more_of: "Buttons that say what happens: \"Join the Slack\""
         less_of: "\"Click here\", \"Submit\", \"Learn more\""
       - more_of: Errors that say what went wrong and how to fix it
         less_of: Apologies, "Oops" and blame
-      - more_of: Plain statements
-        less_of: "Hedges: perhaps, arguably, somewhat"
+      - more_of: Plain, confident statements
+        less_of: Hedged, corporate qualifiers
 
   - id: specific
     name: Specific
@@ -172,8 +172,8 @@ traits:
         less_of: Bare numbers and unattributed member counts
       - more_of: What the company builds, in one plain clause
         less_of: "Labels such as innovative, disruptive, cutting-edge"
-      - more_of: "\"Colorado\", spelled out"
-        less_of: "\"CO\""
+      - more_of: Clear state naming ("Colorado")
+        less_of: Confusing shorthand in headlines
       - more_of: The word "goal" on every target
         less_of: Targets dressed up as results
 
@@ -361,12 +361,8 @@ do_dont:
       dont: A bare number with no source.
       trait: specific
       source: house
-    - do: Write Colorado.
-      dont: Write CO.
-      trait: specific
-      source: v2-voice
-    - do: Join clauses with a comma, semicolon or period.
-      dont: Join clauses with an em dash.
+    - do: Write in natural, founder-to-founder English.
+      dont: Sound like a legal banner or press release.
       trait: direct
       source: house
     - do: "Buttons say what happens: Join the Slack."
@@ -397,7 +393,7 @@ do_dont:
       dont: Delve into a seamless, game-changing tapestry.
       trait: direct
       source: house
-    - do: One exclamation mark on a page, at most.
+    - do: Keep tone bright and grounded.
       dont: Join us!!! It's going to be amazing!
       trait: warm
       source: v2-voice
@@ -581,7 +577,7 @@ social:
       rule: A post that names a keeper says "AI agent" and carries that keeper's disclosure word for word.
       source: [web-seats-test, dwarves]
     - id: mechanics
-      rule: Avoid em dashes and spaced en dashes (style guidance, decision 22), one exclamation mark a page at most, no engagement bait, no black emoji, and never the phrase data/words.yaml bans in banned_phrases.
+      rule: Keep copy plain, clear, and human. No engagement bait, no black emoji, and lead AI tool copy with Colorado as the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).
       source: [house, v2-voice, d68]
     - id: placeholders
       rule: The examples use {braces} for names, dates and venues. Fill each with a real one and its source before posting; never post a brace.

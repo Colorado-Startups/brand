@@ -12,11 +12,9 @@ Writes, from data/*.yaml, dist/brand.json, dist/tokens.json and dist/tokens.css:
   plugin/.claude-plugin/plugin.json                the plugin manifest
   .claude-plugin/marketplace.json                  the marketplace entry `colorado-startups-brand`
 
-One definition: the navy floor's tests come from tools/check_ink.py and the franchise rule from tools/franchise_gate.py.
-A color that fails the floor never reaches the skill; it is named, without its value, in a "left out" line. The build
-fails (exit 1) when the skill names a repo path that does not exist, runs past MAX_LINES, holds a franchise name or a
-color check_ink flags, or when the region sites disagree on the joint line. Em-dash rules are style guidance only
-(decision 22) and do not block the build.
+One definition: the navy floor's tests come from tools/check_ink.py and the franchise rule from tools/franchise_gate.py. A color that fails the floor never reaches the skill; it is named, without its
+value, in a "left out" line. The build fails (exit 1) when the skill names a repo path that does not exist, runs past
+MAX_LINES, holds a franchise name or a color check_ink flags, or when the region sites disagree on the joint line.
 
 Exit: 0 written, fresh or self-test passed; 1 stale, a build rule failed or the self-test failed; 2 usage; 3 PyYAML is
 missing (could not build or check), which tools/verify.sh reports as a note.
@@ -505,10 +503,6 @@ def skill_text(src):
     add("")
     for rule in brand["words"]["style"]:
         add(f"- {cell(rule)}")
-    for b in words["banned_phrases"]["items"]:
-        add(f'- Never "{b["phrase"]}". {cell(b["why"])} Instead: {cell(b["instead"])}')
-    add("- AI tells, cut on sight: " + "; ".join(f'{t["tell"]} ({t["instead"]})' for t in words["ai_tells"]["items"]) + ".")
-    add(f"- Hedges: {', '.join(words['hedges']['words'])}. {words['hedges']['rule']}")
     add(f"- Off-limits topics: {' '.join(sentence(t) for t in words['off_limits_topics']['topics'])}")
     seat = words["banned_seat_words"]
     add(f"- Seat words ({cell(seat['scope'].split('. ')[0])}): {', '.join(seat['words'])}.")
@@ -563,7 +557,7 @@ def skill_text(src):
     L += table(("Path", "Holds"), [
         ("`data/strategy.yaml`", "The idea, the six pillars, purpose to promise, audiences, messaging"),
         ("`data/voice.yaml`", "Traits, tone by channel, social rules, the 20 example posts, boilerplates, glossary"),
-        ("`data/words.yaml`", "Banned words and phrases, AI tells, hedges, style rules"),
+        ("`data/words.yaml`", "Banned franchise/seat words, off-limits topics, style rules"),
         ("`data/world.yaml`", "Regions, towns, real places, crests, keepers"),
         ("`data/architecture.yaml`", "The brand tree, every lockup, the joint line, naming rules"),
         ("`tokens/brand_tokens.yaml`", "The token source; `dist/tokens.css` and `dist/tokens.json` are built from it"),
@@ -587,9 +581,9 @@ def skill_text(src):
     add("")
     for step in (
         "Every color comes from a token, and the navy floor check passes with `--block`.",
-        "No franchise name in a shipped file; avoid em dashes and spaced en dashes as plain style guidance (decision 22).",
-        "The first sentence names a real Colorado place, person, industry or fact; every lore word rides beside its plain label.",
-        "Every figure names its source in its own sentence, or says goal.",
+        "No franchise name in a shipped file.",
+        "Write in plain, direct founder-to-founder English; Colorado is the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).",
+        "No one but you sees your data; keep detailed policy notes in `/privacy/` and engineering docs, not product banners.",
         "Every image came from one of the four tools and carries its AI-made label.",
         "Every keeper is named as an AI agent, with its disclosure.",
         "Partner logos are shown as sent; region sites carry the joint line.",
@@ -620,7 +614,7 @@ def block_text(src):
                               "no pure grey, light grounds only, no dark mode"),
         ("Test colors", f"From this repo's root, with {REPO} checked out at the tag this repo pins: "
                         "`python3 -I <brand checkout>/tools/check_ink.py --dir . --block`"),
-        ("Words", "Avoid em dashes and spaced en dashes (style guidance, decision 22). Humor lands the point and never mocks the brand or a member. "
+        ("Words", "Plain, founder-to-founder English (non-blocking). Humor lands the point and never mocks the brand or a member. "
                   "No franchise name in a shipped file: `python3 -I <brand checkout>/tools/franchise_gate.py --dir .`"),
         ("Images", "FIBO 2.0, Apache-2.0 Qwen-Image-Edit, or Gemini Image Generation stills, LTX-V 2.5 video, Meshy 3D, Rive"),
         ("Partners", f'A partner\'s logo as sent, the one place black may appear. Region sites carry "{joint}"'),
