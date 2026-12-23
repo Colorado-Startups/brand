@@ -400,13 +400,13 @@ def render_t2i(regions: str = "therma-caldera,aero-plateau", seeds: str = "7"):
     for r, s in jobs:
         prompt = json.dumps(T2I_SCENES[r], ensure_ascii=False)
         res = next(iter(fc.fibo_map("render", [(prompt, s)])))
-        (out / f"region-{r}-{s}.png").write_bytes(res["png"])
         fc.log_runs(out, [{"card": f"region-{r}", "seed": s, "mode": "region-art-t2i", "photo": None,
                            "attribution_status": res["attribution_status"], "attribution": res["attribution"],
                            "seconds": res["seconds"]}])
         print(r, s, "t2i attribution", res["attribution_status"], res["seconds"], flush=True)
         if res["attribution_status"] != 200:
-            raise SystemExit(f"render_t2i: attribution {res['attribution_status']} for {r} seed {s}; stopping")
+            raise SystemExit(f"render_t2i: attribution {res['attribution_status']} for {r} seed {s}; stopping without writing candidate")
+        (out / f"region-{r}-t2i-{s}.png").write_bytes(res["png"])
 
 
 # Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
@@ -414,18 +414,24 @@ def render_t2i(regions: str = "therma-caldera,aero-plateau", seeds: str = "7"):
 # Therma Caldera and Aero Plateau updated to T2I seed 7 (#295, decision 144).
 PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-caldera": 7, "aero-plateau": 7,
          "genome-basin": 7}
+T2I_REGIONS = {"therma-caldera", "aero-plateau"}
 
 # The approved U23 raw renders on disk carry the pre-rename slugs (decision 125); a re-render under the new
-# slug wins when both exist.
+# slug wins when both exist. Used only for photo-edit picks, never for T2I picks.
 RAW_SLUG = {"therma-caldera": "outdoor-mesa", "aero-plateau": "aerospace-ridge", "genome-basin": "bioscience-basin"}
 
 
-def _is_t2i(region: str, seed: int) -> bool:
+def _has_verified_t2i(region: str, seed: int) -> bool:
     runs = HERE / "out" / "runs.json"
     if not runs.exists():
         return False
-    rows = [row for row in json.loads(runs.read_text()) if row.get("card") == f"region-{region}" and row.get("seed") == seed]
-    return bool(rows) and rows[-1].get("mode") == "region-art-t2i"
+    return any(
+        row.get("card") == f"region-{region}"
+        and row.get("seed") == seed
+        and row.get("mode") == "region-art-t2i"
+        and row.get("attribution_status") == 200
+        for row in json.loads(runs.read_text())
+    )
 
 
 def ship(regions: str = "", dest: str = "dist/regions"):
@@ -439,18 +445,23 @@ def ship(regions: str = "", dest: str = "dist/regions"):
     targets = [r.strip() for r in regions.split(",") if r.strip()] if regions else list(PICKS)
     for r in targets:
         s = PICKS[r]
-        src = HERE / "out" / f"region-{r}-{s}.png"
-        if not src.exists():
-            src = HERE / "out" / f"region-{RAW_SLUG.get(r, r)}-{s}.png"
-        img = Image.open(src).convert("RGB").resize((1440, 720), Image.LANCZOS)
-        buf = io.BytesIO(); point.image(img).save(buf, "JPEG", quality=86, optimize=True, progressive=True)
-        if _is_t2i(r, s):
+        if r in T2I_REGIONS:
+            src = HERE / "out" / f"region-{r}-t2i-{s}.png"
+            if not src.exists():
+                raise SystemExit(f"ship: missing custom T2I render {src}; refusing legacy photo-edit fallback")
+            if not _has_verified_t2i(r, s):
+                raise SystemExit(f"ship: no attribution 200 region-art-t2i row for {r} seed {s} in runs.json")
             prov = {"type": "trainedAlgorithmicMedia", "seed": s,
                     "source": "FIBO 2.0 text-to-image painting (Colorado Startups brand, #295)"}
         else:
+            src = HERE / "out" / f"region-{r}-{s}.png"
+            if not src.exists():
+                src = HERE / "out" / f"region-{RAW_SLUG.get(r, r)}-{s}.png"
             spec = REGIONS[r]
             prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": s,
                     "source": f"FIBO 2.0 edit of a photo: {spec['credit']} (art/render/src/{spec['photo']})"}
+        img = Image.open(src).convert("RGB").resize((1440, 720), Image.LANCZOS)
+        buf = io.BytesIO(); point.image(img).save(buf, "JPEG", quality=86, optimize=True, progressive=True)
         data = navy_point.grade_bytes(fc.with_provenance(buf.getvalue(), prov), point)[0]
         (out / f"{r}.jpg").write_bytes(data)
         print(f"{r}.jpg", "seed", s, prov["type"], len(data) // 1024, "KB")
