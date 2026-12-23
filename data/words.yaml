@@ -1,4 +1,4 @@
-# data/words.yaml: the brand's word lists. Owner: S3 Voice and words.
+# data/words.yaml: the brand's word lists.
 #
 # This is the one data file allowed to name the franchises, because it is the
 # banned list. Decision 30 also names them in art/DIRECTION.md, art/direction/ and NOTICE, which
@@ -78,9 +78,9 @@ meta:
     - id: voice-card
       what: The LinkedIn project's voice card, W3-content/voice-card.md, dated 2026-10-08.
     - id: claude-md
-      what: This repo's CLAUDE.md, "What binds" (decision 38).
+      what: This repo's AGENTS.md, "What binds" (decision 38).
     - id: check-dashes
-      what: tools/check_dashes.py, which blocks em dashes and spaced en dashes in this repo.
+      what: Style guidance (decision 22) recommending commas, semicolons, periods, or parentheses instead of em dashes and spaced en dashes; not CI-blocked.
     - id: s3
       what: Decided here by S3, 2026-11-02, under decision 4 (Claude decides). The PR body gives the reason.
     - id: cbs-2015

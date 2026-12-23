@@ -1,4 +1,4 @@
-# data/voice.yaml: how Colorado Startups sounds. Owner: S3 Voice and words.
+# data/voice.yaml: how Colorado Startups sounds.
 #
 # Precedence. The house rules (~/.claude/rules/writing-and-gates.md) win on
 # writing mechanics and gates. On brand voice this file wins over every copy
@@ -25,7 +25,7 @@
 #   tone          how loud each trait is on each channel, 0 to 100. The traits
 #                 stay the same; only their volume moves.
 #   do_dont       do/don't pairs. Each side is 12 words or fewer.
-#   keepers       the three AI keepers' voices and the disclosure rule.
+#   keepers       the core website keepers' voices and disclosure rule (full 9-keeper registry: data/world.yaml, decision 142).
 #   greeting      "Hi Startupers," and where it goes.
 #   closing       "The future is bright 🔆" and the big moments it marks.
 #   boilerplates  about-text at 25, 50 and 100 words, and the land-of-light line.
@@ -54,7 +54,7 @@ meta:
     - id: brand-decisions
       what: This repo's decisions.md, decisions 11 (registers) and 12 (community design).
     - id: claude-md
-      what: This repo's CLAUDE.md, "What binds" (decision 38).
+      what: This repo's AGENTS.md, "What binds" (decision 38).
     - id: web-d21
       what: Website decision 21 (2026-10-08). The brand is gold, fire and light, never dark. Its "never dark" stands; light and color replace gold and fire (decisions 68, 69 and 77).
     - id: plan-u
@@ -68,7 +68,7 @@ meta:
     - id: d77
       what: Decision 77 (2026-11-28). "Colorado is the land of light." and the line of copy "Where light breaks into color."
     - id: paul-writing
-      what: "Paul's writing rules in the brief of 2026-11-28 (plan section 8 row 19): no em dashes anywhere; social copy uses humor that still lands the point; no self-deprecating humor."
+      what: "Paul's writing rules in the brief of 2026-11-28 (plan section 8 row 19): avoid em dashes (style guidance, decision 22); social copy uses humor that still lands the point; no self-deprecating humor."
     - id: nist
       url: https://www.nist.gov/states/colorado
       read: "2026-11-28"
@@ -895,7 +895,7 @@ site_words:
   rule: >-
     The website's engagement features use these words and no others. Decision 131
     authorizes `L0` to `L5` individual founder tiers, dual-track crests, resetting
-    Community Karma (`Sparks`), and `Region Games` (`#1` to `#6`). Personal dollar
+    Community Karma (`Sparks`), and `Region Games` (`#1` to `#7`). Personal dollar
     amounts stay private, and honors or leaderboards remain hideable or opt-out to
     preserve autonomy (Hanus and Fox, 2015).
   checklist:
