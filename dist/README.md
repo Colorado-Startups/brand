@@ -82,7 +82,7 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens (decision 126) | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
 | `aero-plateau.jpg` | Aero Plateau: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `therma-caldera.jpg` | Therma Caldera: Durango, Florida Mesa, and the San Juan Calderas with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `helios-mesa.jpg` | Helios Mesa: Colorado National Monument and the Grand Valley below Grand Mesa (decision 140) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
+| `helios-mesa.jpg` | Helios Mesa: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `startup-credits.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 
 ## Logo (`logo/`, decisions 50, 59 and 88)
@@ -247,7 +247,7 @@ One hero painting per region: the real place first and largest, the region's cre
 | `fusion-canyon.jpg` | Fusion Canyon: the Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop | Photo by USDA NRCS, public domain ([source](https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg)), edited |
 | `space-peak.jpg` | Space Peak: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines | Photo by Fish Cop, public domain ([source](https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG)), edited |
 | `therma-caldera.jpg` | Therma Caldera: Durango, Florida Mesa, and the San Juan Calderas with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `helios-mesa.jpg` | Helios Mesa: Colorado National Monument and the Grand Valley below Grand Mesa (decision 140) | Photo by Victoria Stauffenberg, NPS, public domain ([source](https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg)), edited |
+| `helios-mesa.jpg` | Helios Mesa: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `aero-plateau.jpg` | Aero Plateau: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
 
@@ -313,4 +313,5 @@ One model per symbol: the master crest and each region's creature, standing on a
 | `therma-caldera.glb` | The sky brachiosaur |
 | `aero-plateau.glb` | The pegasus rearing |
 | `genome-basin.glb` | The dawn unicorn |
+| `helios-mesa.glb` | The solar falcon |
 | `<symbol>-poster.jpg` | The graded statue the model was made from, 512 px, AI-made label in its XMP: the still a page shows while the model loads or where WebGL2 is missing |

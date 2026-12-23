@@ -468,7 +468,7 @@ T2I_SCENES = {
 }
 
 
-def render_t2i(regions: str = "therma-caldera,aero-plateau", seeds: str = "7"):
+def render_t2i(regions: str = "therma-caldera,aero-plateau,helios-mesa", seeds: str = "7"):
     """Text-to-image custom region hero paintings on Fibo-2.0-dev via our ZeroGPU Space (decision 144, #295)."""
     out = HERE / "out"; out.mkdir(exist_ok=True)
     jobs = [(r.strip(), int(s)) for r in regions.split(",") if r.strip() for s in seeds.split(",") if s.strip()]

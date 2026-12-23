@@ -7,7 +7,7 @@ relief (docs/brand-update/plan-r4.md, section 1); a statue in three-quarter view
 These prompts name their references, as decision 70 asks of every FIBO prompt. Meshy never sees these words: it gets
 the graded still alone (decision 86, art/LICENSES.md "Send only our own FIBO stills").
 
-Reserve first: python3 tools/fibo_budget.py reserve 7. R is uv run --no-project --with modal==1.6.3 --with
+Reserve first: python3 tools/fibo_budget.py reserve 8 (one call per statue). R is uv run --no-project --with modal==1.6.3 --with
 gradio_client==2.7.2 --with pillow python3:
   R art/render/statues.py render --symbols all --seed 9     one call a symbol -> art/render/out/statue-<symbol>-<seed>.png
   R art/render/statues.py grade                             navy point on each still -> art/render/out/statue-<symbol>-meshy.png
