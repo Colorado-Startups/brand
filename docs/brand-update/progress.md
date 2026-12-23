@@ -10,7 +10,7 @@ pie showData title 49 units on 2026-12-23
 
 ## Resume here: the handoff
 
-State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** `U40` per-feature Quality, Speed and Consumption tabs shipped in [`#314`](https://github.com/Colorado-Startups/brand/pull/314) (`73cc1e7`, [`units/U40.md`](units/U40.md)), closing [`#92`](https://github.com/Colorado-Startups/brand/issues/92) and bringing all 10 brand feature tabs and 10 own process maps live on the Quality and Process pages. The six `L0`-`L5` ascent SVG crest badges (Decisions 131 and 143) shipped in [`#317`](https://github.com/Colorado-Startups/brand/pull/317) (`243d7aa`, Board `#5` Done, live on GitHub Pages at `dist/crests/ascent/`). **`v5.6.1` (`dd744bc`, SSH-signed tag `9cd8eb42`) released and verified** (bundles `#304` U42 scan + `process.html` favicon, `#305` unified `AGENTS.md` + Decision 22, `#306` Guildalf `keeper-communitas.riv` closing `#300`, and `#307` `transformers==5.25.0` clearing Dependabot alert `#2`; `U42` `#149` Done in [`units/U42.md`](units/U42.md)). `C4` (`website`, re-pinned to `v5.6.1` via [`website#417`](https://github.com/Colorado-Startups/website/pull/417)) and `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) are Done. Remaining post-plan items outside the `49`-unit count: `#295` (optional `$0` custom region art) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts).
+State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** `U40` per-feature Quality, Speed and Consumption tabs shipped in [`#314`](https://github.com/Colorado-Startups/brand/pull/314) (`73cc1e7`, [`units/U40.md`](units/U40.md)), closing [`#92`](https://github.com/Colorado-Startups/brand/issues/92) and bringing all 10 brand feature tabs and 10 own process maps live on the Quality and Process pages. The six `L0`-`L5` ascent SVG crest badges (Decisions 131 and 143) shipped in [`#317`](https://github.com/Colorado-Startups/brand/pull/317) (`243d7aa`, Board `#5` Done, live on GitHub Pages at `dist/crests/ascent/`, wired on `coloradostartups.org` in [`website#450`](https://github.com/Colorado-Startups/website/pull/450)). The 10/10 3D character manifest and `+2` FIBO call reconciliation shipped in [`#320`](https://github.com/Colorado-Startups/brand/pull/320) (`29928e2`), and the `$0` ZeroGPU custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (Decision 144) shipped in [`#321`](https://github.com/Colorado-Startups/brand/pull/321) (`2bc37a7`). **`v5.6.1` (`dd744bc`, SSH-signed tag `9cd8eb42`) released and verified** (bundles `#304` U42 scan + `process.html` favicon, `#305` unified `AGENTS.md` + Decision 22, `#306` Guildalf `keeper-communitas.riv` closing `#300`, and `#307` `transformers==5.25.0` clearing Dependabot alert `#2`; `U42` `#149` Done in [`units/U42.md`](units/U42.md)). `C4` (`website`, re-pinned to `v5.6.1` via [`website#417`](https://github.com/Colorado-Startups/website/pull/417)) and `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) are Done. Remaining post-plan items outside the `49`-unit count: `#295` (now only waiting on optional 35-credit Meshy Pro `helios-mesa.glb`) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts).
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
@@ -90,7 +90,8 @@ Open issues outside the `49`-unit count: `#295` (optional 35-credit Meshy Pro `h
 | 90, 91, 92, 93, 97 · 112 to 117 | U22, U23, U24, U25, U27 · U26b, fix sweep, CI gates, U30, U31, U25 Rive |
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
-| 121 · 122 · 123 · 124 · 125 · 126 · 127 · 128 · 129 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards) · #257 `8a6ec81` (under-100 sq mi regions) · #259 `1c5b354` (major-road loops) · #260 `54ed853` (soft `<= 8` road target); 130 next free |
+| 121 · 122 · 123 · 124 · 125 · 126 · 127 · 128 · 129 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards) · #257 `8a6ec81` (under-100 sq mi regions) · #259 `1c5b354` (major-road loops) · #260 `54ed853` (soft `<= 8` road target) |
+| 130 to 144 | 130 Webseidon · 131 founder ascent tiers · 132 to 139 characters & keepers (Guildalf, Assistwen, Perkules, Calendriel, Leaderbeard, Resourzeus) · 140 7 regions (`Therma Caldera`, `Helios Mesa`) · 141 character art sync · 142 retire Claudius, register Mentorus/Eventus/Perkus · 143 `L0`-`L5` ascent SVG badges (`#317`) · 144 `$0` ZeroGPU region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (`#321`, `#295`); `145` next free |
 
 ## Spend
 
@@ -98,9 +99,9 @@ $0 billed on every lane. Each batch's before and after: its PR and `units/` file
 
 | Lane | Now | Cap | Source |
 |---|---|---|---|
-| FIBO calls (Bria Free plan count) | `2026-11` 148; `2026-12` 71 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
-| LTX calls | Crest loops 8 of 12; place clips 9 of 10 | Standing yeses (decisions 93, 119) | #204, #218 |
-| Hugging Face ZeroGPU | 34.2 of 40 min on 2026-12-07; credit $2.00 | 35-minute stop, recharge off (`art/LICENSES.md`) | huggingface.co billing, read in Chrome |
+| FIBO calls (Bria Free plan count) | `2026-11` 148; `2026-12` 77 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
+| LTX calls | Crest loops 9 of 12; place clips 9 of 10 | Standing yeses (decisions 93, 119, 144) | #204, #218, #321 |
+| Hugging Face ZeroGPU | 9.0 of 40 min on 2026-12-23; credit $2.00 | 35-minute stop, recharge off (`art/LICENSES.md`) | huggingface.co billing, read in Chrome |
 | Comfy Cloud | 4,175 credits | Stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
-| Meshy Pro | 1,340 credits | 1,000 a month; stays on (decisions 92, 118) | Meshy account |
+| Meshy Pro | 780 credits (checked 2026-12-23) | 1,000 a month; stays on (decisions 92, 118) | Meshy account |
 | Rive Cadet | 0 agent credits | Flat seat; stays on (decisions 117, 118) | Rive account |
