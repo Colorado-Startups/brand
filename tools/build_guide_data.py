@@ -92,6 +92,15 @@ def check_ascent_badges(v, w):
     got = [(item["id"], item["name"]) for item in items]
     if got != tiers:
         raise SystemExit(f"build_guide_data: ascent_badges tiers {got} do not match data/voice.yaml {tiers}")
+    expected_src = {os.path.basename(item["source_file"]) for item in items}
+    expected_dst = {os.path.basename(item["file"]) for item in items}
+    actual_src = {f for f in os.listdir(os.path.join(ROOT, "logo", "ascent")) if f.endswith(".svg")}
+    actual_dst = {f for f in os.listdir(os.path.join(DIST, "crests", "ascent")) if f.endswith(".svg")}
+    if actual_src != expected_src or actual_dst != expected_dst:
+        raise SystemExit(
+            f"build_guide_data: ascent badge files drift from data/world.yaml "
+            f"(src={sorted(actual_src ^ expected_src)}, dst={sorted(actual_dst ^ expected_dst)})"
+        )
     for item in items:
         src_path = os.path.join(ROOT, item["source_file"])
         dst_path = os.path.join(DIST, item["file"])

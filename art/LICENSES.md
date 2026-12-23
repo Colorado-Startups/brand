@@ -107,7 +107,7 @@ Each render batch runs after one yes in chat with its estimate, or under the fin
 
 ## Not used
 
-No SVG or hand-drawn artwork ships (decision 37), and no image comes from any tool outside this register (decisions 73 and 100). Data charts, diagrams, maps drawn from data, the 3D viewer and real photographs are not artwork.
+No SVG or hand-drawn artwork ships (decision 37), except the six `L0`-`L5` vector SVG founder ascent crest badges (`logo/ascent/` and `dist/crests/ascent/`, decisions 131 and 143), and no image comes from any tool outside this register (decisions 73 and 100). Data charts, diagrams, maps drawn from data, the 3D viewer and real photographs are not artwork.
 
 | Model | Why |
 |---|---|
