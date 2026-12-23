@@ -4,6 +4,49 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.7.0] - 2026-12-23
+
+Bundles Decisions 143 and 144 at `$0` billed across all lanes: ships six `L0`-`L5` founder ascent vector SVG crest badges (`#317`), U40 per-feature quality tabs (`#314`), a cross-worktree atomic lock in `tools/fibo_budget.py` (`#318`), the 10/10 3D character manifest (`#320`), and the `$0` ZeroGPU custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (`#321`, `#295`), plus doc and prose cleanup (`#310`, `#312`, `#313`, `#315`, `#319`, `#322`).
+
+| Measure | `v5.6.1` | `v5.7.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `413` (`408`) | `426` (`421`) |
+| Rive scenes (`dist/rive/*.riv`) | `11` | `12` (`+ crest-helios-mesa`) |
+| Cinemagraph crest loops (`dist/clips/crest-*.mp4`) | `7` | `8` (`+ crest-helios-mesa`, `11` clips total) |
+| Founder ascent SVG badges (`dist/crests/ascent/*.svg`) | `0` | `6` (`L0`-`L5`) |
+| Billed in dollars across all lanes | `$0` | `$0` |
+
+### Consumer migration notes
+
+- Consumers (including `Colorado-Startups/website`) should pin `brand.lock.json` to signed tag `v5.7.0`, add `dist/rive/crest-helios-mesa.{riv,json,-poster.jpg}` and `dist/clips/crest-helios-mesa.{webm,mp4,json,-poster.jpg}`, and refresh `dist/crests/helios-mesa-512.png`, `dist/regions/{therma-caldera,aero-plateau}.jpg` (`aero-plateau.jpg` is absent from `website`'s prior `brand.lock.json` and should be added there), `dist/rive/crest-therma-caldera.json`, `dist/favicons/helios-mesa/favicon.ico`, and `dist/brand.json` (plus `dist/crests/ascent/*.svg` when upgrading from `v5.6.1`).
+- `dist/3d/helios-mesa.glb` remains deferred (optional 35 included Meshy Pro credits on `#295`); consumers keep the 2D solar falcon crest fallback.
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| `#314` | `quality/`, `docs/brand-update/units/U40.md` | Add U40 per-feature quality, speed, and consumption tabs |
+| `#317` (decisions 131, 143) | `logo/ascent/`, `dist/crests/ascent/`, `data/world.yaml`, `dist/brand.json`, `guide/public/guide.js`, `tools/build_guide_data.py` | Add six `L0`-`L5` founder ascent vector SVG crest badges with byte-parity and tier-name checks |
+| `#320` | `art/characters/manifest.yaml`, `art/fibo-calls.yaml` | Add 10/10 3D character manifest and reconcile 2 FIBO 2.0 calls (`2026-12: 71 -> 73`) |
+| `#321` (decision 144, `#295`) | `dist/crests/helios-mesa*`, `dist/rive/crest-helios-mesa*`, `dist/clips/crest-helios-mesa*`, `dist/regions/{therma-caldera,aero-plateau}.jpg`, `dist/social/{therma-caldera,aero-plateau}.jpg`, `dist/favicons/helios-mesa/`, `dist/emoji/`, `dist/channels/`, `dist/templates/`, `art/fibo-calls.yaml`, `data/world.yaml`, `dist/brand.json`, `plugin/` | Ship `$0` ZeroGPU custom region art pass for Helios Mesa (solar falcon crest, seal, Rive scene, Cinemagraph loop, derived kits), Therma Caldera, and Aero Plateau hero paintings (`+4` FIBO calls, `2026-12: 73 -> 77 / 1950`; HF ZeroGPU `5.2 -> 9.0 / 40 min`; `$0` billed) |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| `#310` | `docs/brand-update-plan.md`, `docs/brand-update/progress.md` | Sync plan and progress to signed `v5.6.1` |
+| `#312` | `data/voice.yaml`, `data/words.yaml`, `baseline/v2/voice.md`, `LICENSING.md`, `NOTICE`, `tools/build_skill.py`, `dist/brand.json`, `dist/skill/`, `plugin/` | Remove robotic marketing copy and prose-policing rules |
+| `#313` | `docs/brand-update/` | Remove stale `v5.0.0` handoff steps after `v5.6.1` |
+| `#315` | `docs/brand-update/progress.md` | Mark `49/49` units complete after U40 (`#314`) |
+| `#319` | `docs/brand-update/progress.md` | Record `L0`-`L5` ascent badges (`#317`) complete |
+| `#322` | `docs/brand-update-plan.md`, `docs/brand-update/progress.md` | Sync plan and progress to `#320` and `#321` (Decision 144) |
+
+### Fixed
+
+| PR | Where | What |
+|---|---|---|
+| `#318` (closes `#316`) | `tools/fibo_budget.py` | Add cross-worktree atomic lock for concurrent `fibo_budget.py` reservations |
+
 ## [5.6.1] - 2026-12-22
 
 Patch release on `v5.6.0` at `$0` extra spend: publishes the compiled Guildalf `keeper-communitas.riv` scene (`#306`), records the Unit U42 final scan and fixes the `quality/process.html` favicon (`#304`), unifies `AGENTS.md` with Decision 22 style guidance and modernized governance docs (`#305`), and bumps `transformers` to `5.25.0` in `art/render/space/requirements.txt` (`#307`).
