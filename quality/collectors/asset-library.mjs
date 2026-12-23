@@ -50,8 +50,8 @@ function checkManifest(cfg, root, now) {
     return { ...unread(MISMATCH, msg, mismatchSource), ...unread(BYTES, msg, bytesSource) };
   }
   const rows = doc?.downloads;
-  if (!Array.isArray(rows)) {
-    const msg = `${cfg.brand_json} has no downloads array`;
+  if (!Array.isArray(rows) || !rows.length) {
+    const msg = `${cfg.brand_json} has no downloads entries`;
     return { ...unread(MISMATCH, msg, mismatchSource), ...unread(BYTES, msg, bytesSource) };
   }
 
@@ -61,16 +61,15 @@ function checkManifest(cfg, root, now) {
   for (const row of rows) {
     const rel = String(row?.file ?? "");
     const abs = join(root, cfg.dist_dir, rel);
-    const bytes = Number(row?.bytes ?? 0);
-    totalBytes += Number.isFinite(bytes) ? bytes : 0;
     const folder = rel.includes("/") ? rel.split("/")[0] : "(root)";
-    byFolder.set(folder, (byFolder.get(folder) ?? 0) + (Number.isFinite(bytes) ? bytes : 0));
 
     if (!rel || !existsSync(abs)) {
       findings.push(`missing ${rel || "(empty)"}`);
       continue;
     }
     const buf = readFileSync(abs);
+    totalBytes += buf.length;
+    byFolder.set(folder, (byFolder.get(folder) ?? 0) + buf.length);
     if (buf.length !== row.bytes) {
       findings.push(`size mismatch ${rel}`);
       continue;

@@ -28,7 +28,11 @@ function makeFixture({ bad = false } = {}) {
   writeFileSync(join(dir, "plugin/skills/colorado-startups-brand/SKILL.md"), bad ? "drift\n" : text);
   if (!bad) writeFileSync(join(dir, "dist/skill/CLAUDE-block.md"), "# block\n");
   writeFileSync(join(dir, "plugin/.claude-plugin/plugin.json"), bad ? "{bad" : JSON.stringify({ name: "colorado-startups-brand" }));
-  writeFileSync(join(dir, ".claude-plugin/marketplace.json"), JSON.stringify({ name: bad ? "other" : "colorado-startups-brand" }));
+  writeFileSync(join(dir, ".claude-plugin/marketplace.json"), JSON.stringify(
+    bad
+      ? { name: "colorado-startups-brand", plugins: [] }
+      : { name: "colorado-startups-brand", plugins: [{ name: "colorado-startups-brand", source: "./plugin" }] },
+  ));
   return dir;
 }
 
@@ -48,7 +52,7 @@ test("clean fixture reports zero issues, speed, and skill line count", async () 
   }
 });
 
-test("bad fixture detects drift, missing block, bad JSON, and missing marketplace name", async () => {
+test("bad fixture detects drift, missing block, bad JSON, and missing marketplace plugin entry", async () => {
   const dir = makeFixture({ bad: true });
   try {
     const got = await collect({

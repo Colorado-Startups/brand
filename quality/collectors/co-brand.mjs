@@ -67,6 +67,8 @@ function checkLockups(cfg, root, now) {
       const lb = s?.logo_box;
       const pl = s?.plate;
       const ok = Array.isArray(lb) && lb.length === 4 && Array.isArray(pl) && pl.length === 4
+        && lb.every((n) => typeof n === "number" && Number.isFinite(n))
+        && pl.every((n) => typeof n === "number" && Number.isFinite(n))
         && lb[0] >= pl[0] && lb[1] >= pl[1] && lb[2] <= pl[2] && lb[3] <= pl[3]
         && lb[2] > lb[0] && lb[3] > lb[1];
       if (!ok) findings.push(`${name}: slot ${idx} box outside plate`);

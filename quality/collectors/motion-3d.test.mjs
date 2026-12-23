@@ -39,7 +39,10 @@ function makeFixture({ bad = false } = {}) {
     writeFileSync(join(dir, "dist/clips/crest-a-poster.jpg"), Buffer.alloc(10));
   }
   writeFileSync(join(dir, "dist/rive/hero.riv"), bad ? Buffer.from("BAD!") : Buffer.from("RIVE1234"));
-  if (!bad) writeFileSync(join(dir, "dist/rive/hero-poster.jpg"), Buffer.alloc(10));
+  if (!bad) {
+    writeFileSync(join(dir, "dist/rive/hero-poster.jpg"), Buffer.alloc(10));
+    writeFileSync(join(dir, "dist/rive/hero.json"), JSON.stringify({ artboard: { name: "Hero" }, state_machine: { name: "Idle" } }));
+  }
   return dir;
 }
 
@@ -59,6 +62,30 @@ test("clean fixture reports zero issues, speed, and largest GLB bytes", async ()
     assert.equal(got[ISSUES].value, 0);
     assert.equal(got[SPEED].value, 0.55);
     assert.equal(got[BYTES].value, makeGlb().length);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("missing or incomplete Rive sidecar json counts as an asset issue", async () => {
+  const dir = makeFixture();
+  try {
+    rmSync(join(dir, "dist/rive/hero.json"));
+    const missing = await collect({
+      root: dir,
+      run: () => ({ status: 0, stdout: "ok\n", stderr: "", error: null, seconds: 0.2 }),
+      now: NOW,
+    });
+    assert.equal(missing[ISSUES].value, 1);
+    assert.match(missing[ISSUES].detail[0].label, /missing sidecar json/);
+    writeFileSync(join(dir, "dist/rive/hero.json"), JSON.stringify({ artboard: { name: "Hero" } }));
+    const incomplete = await collect({
+      root: dir,
+      run: () => ({ status: 0, stdout: "ok\n", stderr: "", error: null, seconds: 0.2 }),
+      now: NOW,
+    });
+    assert.equal(incomplete[ISSUES].value, 1);
+    assert.match(incomplete[ISSUES].detail[0].label, /missing artboard or state_machine/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

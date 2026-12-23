@@ -25,6 +25,7 @@ export function settingsOf(params = {}) {
     emoji_dir: params.emoji_dir || "dist/emoji",
     channels_dir: params.channels_dir || "dist/channels",
     favicons_dir: params.favicons_dir || "dist/favicons",
+    dist_dir: params.dist_dir || "dist",
     max_emoji_bytes: whole(params.max_emoji_bytes, 131072),
     runs: whole(params.runs, 1),
     rows: whole(params.rows, 10),
@@ -58,18 +59,21 @@ function checkManifests(cfg, root, now) {
   }
 
   const findings = [];
-  const never = new Set((emojiDoc.never ?? []).map((n) => n.emoji));
+  const norm = (g) => String(g ?? "").replace(/\uFE0F/g, "");
+  const never = new Set((emojiDoc.never ?? []).map((n) => norm(n.emoji)));
   const seen = new Set();
-  for (const listName of ["use", "pillars"]) {
-    for (const item of emojiDoc[listName] ?? []) {
-      const g = item.emoji;
-      if (never.has(g)) findings.push(`${listName} uses banned emoji ${item.id ?? g}`);
-      if (seen.has(g)) findings.push(`${listName} duplicates emoji ${item.id ?? g}`);
-      seen.add(g);
-    }
+  const entries = [
+    ...(emojiDoc.crests ?? []).filter((c) => c?.stand_in).map((c) => ({ where: "crests", id: c.id, glyph: norm(c.stand_in) })),
+    ...(emojiDoc.use ?? []).map((u) => ({ where: "use", id: u.id, glyph: norm(u.emoji) })),
+    ...(emojiDoc.pillars ?? []).map((p) => ({ where: "pillars", id: p.id, glyph: norm(p.emoji) })),
+  ];
+  for (const item of entries) {
+    if (never.has(item.glyph)) findings.push(`${item.where} uses banned emoji ${item.id ?? item.glyph}`);
+    if (seen.has(item.glyph)) findings.push(`${item.where} duplicates emoji ${item.id ?? item.glyph}`);
+    seen.add(item.glyph);
   }
   for (const crest of emojiDoc.crests ?? []) {
-    const rel = join("dist", crest.file || "");
+    const rel = join(cfg.dist_dir, crest.file || "");
     const abs = join(root, rel);
     if (!crest.file || !existsSync(abs)) findings.push(`missing ${rel}`);
     else if (statSync(abs).size > cfg.max_emoji_bytes) findings.push(`oversize ${rel}`);

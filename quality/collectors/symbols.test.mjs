@@ -53,6 +53,26 @@ test("clean fixture returns zero issues, speed from runner, and largest emoji si
   }
 });
 
+test("detects banned/duplicate crest stand-ins and U+FE0F variants", async () => {
+  const dir = makeFixture();
+  try {
+    writeFileSync(join(dir, "dist/emoji/emoji.json"), JSON.stringify({
+      crests: [{ id: "alpha", file: "emoji/alpha.png", stand_in: "\u{1F3D4}\uFE0F" }],
+      use: [{ emoji: "\u{1F3D4}" }],
+      pillars: [{ id: "p", emoji: "\u26AB\uFE0F" }],
+      never: [{ emoji: "\u26AB" }],
+    }));
+    const got = await collect({
+      root: dir,
+      run: () => ({ status: 0, stdout: "ok\n", stderr: "", error: null, seconds: 0.2 }),
+      now: NOW,
+    });
+    assert.equal(got[ISSUES].value, 2);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("detects banned, duplicate, missing emoji and missing favicon, and turns exit 3 into could_not_check", async () => {
   const dir = makeFixture({ bad: true });
   try {

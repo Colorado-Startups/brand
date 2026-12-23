@@ -90,9 +90,14 @@ function checkParityAndLines(cfg, root, now) {
       continue;
     }
     try {
-      const text = readFileSync(p, "utf8");
-      JSON.parse(text);
-      if (!text.includes("colorado-startups-brand")) findings.push(`${label} missing colorado-startups-brand`);
+      const parsed = JSON.parse(readFileSync(p, "utf8"));
+      if (label === "plugin.json") {
+        if (parsed?.name !== "colorado-startups-brand") findings.push("plugin.json name must be colorado-startups-brand");
+      } else {
+        const hasPlugin = Array.isArray(parsed?.plugins)
+          && parsed.plugins.some((entry) => entry?.name === "colorado-startups-brand" && typeof entry?.source === "string" && entry.source.trim().length > 0);
+        if (!hasPlugin) findings.push("marketplace.json missing colorado-startups-brand plugin entry");
+      }
     } catch {
       findings.push(`invalid JSON in ${label}`);
     }

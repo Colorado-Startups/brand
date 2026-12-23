@@ -111,6 +111,17 @@ function checkAssets(cfg, root, now) {
     if (buf.length < 4 || buf.subarray(0, 4).toString("ascii") !== "RIVE") findings.push(`${f}: bad RIVE magic`);
     const stem = f.slice(0, -4);
     if (!existsSync(join(root, cfg.dir_rive, `${stem}-poster.jpg`))) findings.push(`${f}: missing poster`);
+    const sidePath = join(root, cfg.dir_rive, `${stem}.json`);
+    if (!existsSync(sidePath)) {
+      findings.push(`${f}: missing sidecar json`);
+    } else {
+      try {
+        const sc = JSON.parse(readFileSync(sidePath, "utf8"));
+        if (!sc?.artboard?.name || !sc?.state_machine?.name) findings.push(`${f}: sidecar missing artboard or state_machine`);
+      } catch {
+        findings.push(`${f}: invalid sidecar json`);
+      }
+    }
   }
 
   const detail = findings.slice(0, cfg.rows).map((label) => ({ label, value: 1, unit: "issue" }));
