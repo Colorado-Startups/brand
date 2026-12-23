@@ -15,7 +15,7 @@ State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** `U
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V561(["✅ v5.6.1 Release<br/>Signed Tag & 4 Kits"]) --> W4C["✅ C4 (#417) · C5 · U42 (#149)<br/>#304..#307 · #309"] --> W4["✅ U40 (#314 · 49/49)<br/>Post-plan: #295 · #308 (L0-L5 #317 Done)"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V561(["✅ v5.6.1 Release<br/>Signed Tag & 4 Kits"]) --> W4C["✅ C4 (#417) · C5 · U42 (#149)<br/>#304..#307 · #309"] --> W4["✅ U40 (#314 · 49/49) · #317 · #320 · #321<br/>Post-plan: #295 (3D GLB) · #308 (Pillow)"]
 ```
 
 | Step | Do | Check |
@@ -53,7 +53,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 
 | Unit | State | Next |
 |---|---|---|
-| None | `49/49` complete (`73cc1e7`) | Post-plan: `#295`, `#308` (L0-L5 `#317` Done) |
+| None | `49/49` complete (`73cc1e7`) | Post-plan: `#295` (optional 35-credit `helios-mesa.glb`), `#308` (`#317`, `#320`, `#321` Done) |
 
 ## ⬜ To do: 0
 

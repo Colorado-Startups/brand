@@ -42,7 +42,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 | A1 to A2 | `alpha.2` to `alpha.7` | Verify, contrast, rasters, rendered audit; builder and franchise gate | ✅ `984718f` to `0d7a0af` |
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
 | RC | `rc.1`, `rc.2`, `rc.3` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: `ae89516`, 4 assets ([run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730)). rc.2: `f30d325`, signed tag `7ba9319` (`true valid`), 4 verified assets ([run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716)); audit sweep + 6-region lock (#249, decision 125). rc.3: `e3a4d60`, signed tag `2276154` (`true valid`), 4 verified assets ([run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)); Decision 126 ranking + 3 region social cards (#250, #252) |
-| R | `v5.0.0` | Gate R cleared (Decisions 127 to 129 merged `#257`..`#260`; all 6 place repos + `C6` + `C7` live); `CHANGELOG.md` lists `Consumers must` | ✅ Releasing on signed `v5.0.0` tag |
+| R | `v5.0.0` | Gate R cleared (Decisions 127 to 129 merged `#257`..`#260`; all 6 place repos + `C6` + `C7` live); `CHANGELOG.md` lists `Consumers must` | ✅ Released on signed `v5.0.0` tag |
 | Done | | Plan section 15 | ✅ `v5.6.1` (`dd744bc`, signed tag `9cd8eb42`; `U42` [`U42.md`](brand-update/units/U42.md), `#300` closed via `#306`) |
 
 ## Paul's calls
@@ -66,24 +66,24 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 
 ## Regions
 
-Six regions, each "Industry" + "Type of Geography" (decision 105). One Prism hue per region map (decision 106).
+Seven regions, each "Industry" + "Type of Geography" (decisions 105, 140, and 144). One Prism hue per region map (decision 106; Space Peak moved to Columbine and Helios Mesa took Bluebird in decision 140).
 
-| | 🐉 Photon Mountain | 🐦‍🔥 Fusion Canyon | 🦅 Space Peak | 🦕 Therma Mesa | 🪽 Aero Plateau | 🦄 Genome Basin |
-|---|---|---|---|---|---|---|
-| Towns | Boulder, Golden, Arvada, Denver | Fort Collins, Loveland, Windsor | Colorado Springs, Manitou Springs | Durango, Pagosa Springs | Centennial, Watkins, Littleton, Lone Tree | Aurora |
-| Geography | Flatirons | Poudre Canyon | Pikes Peak | Florida Mesa and the San Juan Basin | Colorado High Plains plateau | Denver Basin |
-| Crest | White dragon | Phoenix | Griffin | Sky brachiosaur | Pegasus | Dawn unicorn |
-| People | Angels | Gnomes and halflings | Dwarves | Gentle giants | Valkyries | Elf healers |
-| Craft | Light | Fire and energy | Flight and stars | Geothermal energy, solar, space and AI | Wings and launch | Genomics, healing and growth |
-| Hue | Aspen Gold | Alpenglow | Bluebird, Columbine | Meadow | Red Rocks | Hanging Lake |
-| Fill · ink | `#FFD100` · `#786101` | `#FF9B5A` · `#9A4901` | `#71BFFF` · `#6D47B8` | `#75E07C` · `#03791F` | `#FD7276` · State Red `@Red` | `#14DFE0` · `#067272` |
-| Site | photonmountain.co | fusioncanyon.co | spacepeak.co | thermamesa.co | aeroplateau.co | genomebasin.co |
+| | 🐉 Photon Mountain | 🐦‍🔥 Fusion Canyon | 🦅 Space Peak | 🦕 Therma Caldera | 🪽 Aero Plateau | 🦄 Genome Basin | 🏜️ Helios Mesa |
+|---|---|---|---|---|---|---|---|
+| Towns | Boulder, Golden, Arvada, Denver | Fort Collins, Loveland, Windsor | Colorado Springs, Manitou Springs | Durango, Bayfield, Ignacio | Centennial, Watkins, Littleton, Lone Tree | Aurora | Grand Junction, Fruita, Palisade |
+| Geography | Flatirons | Poudre Canyon | Pikes Peak | San Juan Calderas, Florida Mesa, and the San Juan Basin | Colorado High Plains plateau | Denver Basin | Grand Mesa and the Grand Valley |
+| Crest | White dragon | Phoenix | Griffin | Sky brachiosaur | Pegasus | Dawn unicorn | Solar falcon (`#321`, decision 144) |
+| People | Angels | Gnomes and halflings | Dwarves | Gentle giants | Valkyries | Elf healers | Sunward builders |
+| Craft | Light | Fire and energy | Flight and stars | Geothermal energy, solar, space and AI | Wings and launch | Genomics, healing and growth | Solar energy, thermal networks, clean tech and Western Slope startups |
+| Hue | Aspen Gold | Alpenglow | Columbine | Meadow | Red Rocks | Hanging Lake | Bluebird |
+| Fill · ink | `#FFD100` · `#786101` | `#FF9B5A` · `#9A4901` | `#B296FF` · `#6D47B8` | `#75E07C` · `#03791F` | `#FD7276` · State Red `@Red` | `#14DFE0` · `#067272` | `#71BFFF` · `#0568A4` |
+| Site | photonmountain.co | fusioncanyon.co | spacepeak.co | thermacaldera.co | aeroplateau.co | genomebasin.co | heliosmesa.co |
 
 Fusion Canyon's ink moves from Red Rocks to Alpenglow in U33, so Aero Plateau alone is red (decisions 106, 125).
 
 ## Done means: the asset matrix
 
-✅ Complete for the master and all six regions: crest, hue, painting, templates, crest loop and 3D crest. ✅ Complete for all five cities: Solarpunk painting, photo and town band (decision 105). Each cell's unit: plan section 12 and `progress.md`.
+✅ Complete for the master and all seven regions: crest, hue, painting, templates, Rive scene and crest loop (`#321`, decision 144). 3D crests complete for the master and six regions; optional 35-credit Meshy Pro `helios-mesa.glb` remains open on `#295`. ✅ Complete for all five cities: Solarpunk painting, photo and town band (decision 105). Each cell's unit: plan section 12 and `progress.md`.
 
 ## Open for Paul
 
