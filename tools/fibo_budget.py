@@ -91,6 +91,25 @@ def _atomic_write(path, content):
         raise
 
 
+def _shared_state_path(lock_path, kind):
+    return os.path.join(os.path.dirname(os.path.abspath(lock_path)), f"fibo-budget-state-{kind}.json")
+
+
+def _load_shared_state(state_path):
+    if not os.path.isfile(state_path):
+        return {}
+    try:
+        with open(state_path) as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_shared_state(state_path, data):
+    _atomic_write(state_path, json.dumps(data, sort_keys=True) + "\n")
+
+
 def load(path):
     with open(path) as f:
         text = f.read()
@@ -105,28 +124,41 @@ def save(path, text, months):
 
 
 def reserve(path, n, month):
-    with _file_lock(_resolve_lock_path(path)):
+    lock_path = _resolve_lock_path(path)
+    state_path = _shared_state_path(lock_path, "calls")
+    with _file_lock(lock_path):
         text, limit, months = load(path)
-        used = months.get(month, 0)
+        shared = _load_shared_state(state_path)
+        used = max(months.get(month, 0), int(shared.get(month, 0)))
         if used + n > limit:
             print(f"fibo_budget: refused: {month} has {used}, +{n} passes {limit}")
             return 1
-        months[month] = used + n
+        new_used = used + n
+        months[month] = new_used
+        shared[month] = new_used
+        _save_shared_state(state_path, shared)
         save(path, text, months)
-        print(f"fibo_budget: {month} {used} -> {used + n} of {limit}")
+        print(f"fibo_budget: {month} {used} -> {new_used} of {limit}")
         return 0
 
 
 def reserve_bria(path, n):
-    with _file_lock(_resolve_lock_path(path)):
+    lock_path = _resolve_lock_path(path)
+    state_path = _shared_state_path(lock_path, "bria")
+    with _file_lock(lock_path):
         with open(path) as f:
             text = f.read()
         cap, price, spent = (int(re.search(rf"^{k}:\s*(\d+)", text, re.M).group(1)) for k in ("cap_mills", "price_mills", "spent_mills"))
-        if spent + n * price > cap:
-            print(f"fibo_budget: refused: Bria credit spent ${spent / 1000:.3f}, +{n} calls passes ${cap / 1000:.2f}")
+        shared = _load_shared_state(state_path)
+        effective_spent = max(spent, int(shared.get("spent_mills", 0)))
+        if effective_spent + n * price > cap:
+            print(f"fibo_budget: refused: Bria credit spent ${effective_spent / 1000:.3f}, +{n} calls passes ${cap / 1000:.2f}")
             return 1
-        _atomic_write(path, re.sub(r"^spent_mills:.*$", f"spent_mills: {spent + n * price}", text, flags=re.M))
-        print(f"fibo_budget: Bria credit ${spent / 1000:.3f} -> ${(spent + n * price) / 1000:.3f} of ${cap / 1000:.2f}")
+        new_spent = effective_spent + n * price
+        shared["spent_mills"] = new_spent
+        _save_shared_state(state_path, shared)
+        _atomic_write(path, re.sub(r"^spent_mills:.*$", f"spent_mills: {new_spent}", text, flags=re.M))
+        print(f"fibo_budget: Bria credit ${effective_spent / 1000:.3f} -> ${new_spent / 1000:.3f} of ${cap / 1000:.2f}")
         return 0
 
 
@@ -189,12 +221,16 @@ def self_test():
         try:
             lock_main = os.path.realpath(_resolve_lock_path(main_ledger))
             lock_wt = os.path.realpath(_resolve_lock_path(wt_ledger))
+            assert lock_main == lock_wt, f"worktree locks differ: {lock_main} vs {lock_wt}"
+            common_git = os.path.realpath(os.path.join(main_repo, ".git"))
+            assert os.path.commonpath([common_git, lock_main]) == common_git, f"lock outside common git dir: {lock_main}"
+            # Verify sibling worktrees share the high-water count and cannot double-book.
+            assert reserve(main_ledger, 7, "2026-12") == 0
+            assert reserve(wt_ledger, 5, "2026-12") == 1, "sibling worktree double-booked calls"
+            assert reserve(wt_ledger, 3, "2026-12") == 0
         finally:
             if saved_override is not None:
                 os.environ["FIBO_BUDGET_LOCK_DIR"] = saved_override
-        assert lock_main == lock_wt, f"worktree locks differ: {lock_main} vs {lock_wt}"
-        common_git = os.path.realpath(os.path.join(main_repo, ".git"))
-        assert os.path.commonpath([common_git, lock_main]) == common_git, f"lock outside common git dir: {lock_main}"
     print("fibo_budget self-test: pass")
     return 0
 
