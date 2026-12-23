@@ -390,10 +390,85 @@ T2I_SCENES = {
         ),
         "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
     },
+    "helios-mesa": {
+        "short_description": (
+            "Wide 2:1 hand-painted bright morning landscape of the sunlit Grand Valley along the Colorado River below "
+            "the snow-dusted flat-topped Grand Mesa and the red sandstone canyons of Colorado National Monument, with "
+            "modern glass-and-sandstone geo-exchange thermal energy pavilions and clean sunlit solar panel arrays in "
+            "the valley, two golden solar falcons banking high above the mesa rim in a luminous Bluebird sky, and "
+            "three small sunward builders aligning gilded solar mirrors and tending thermal garden terraces in the "
+            "foreground."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "two golden solar falcons, Colorado prairie falcons with warm Aspen Gold (#FFD100) and pearl-white "
+                    "plumage and amber-gold wingtips, banking high in graceful flight with both wings spread wide "
+                    "above the mesa rim"
+                ),
+                "location": "upper left and center-left sky soaring above the red sandstone canyon rim",
+                "relationship": "clearly readable against the bright Bluebird sky above Grand Mesa and the canyons",
+                "relative_size": "medium within frame",
+            },
+            {
+                "description": (
+                    "sleek modern glass-and-sandstone geo-exchange thermal energy pavilions and clean sunlit solar "
+                    "panel arrays set along the bright Colorado River corridor beside orchards and vineyards of the "
+                    "Grand Valley"
+                ),
+                "location": "middle ground across the sunlit Grand Valley floor",
+                "relationship": "anchored naturally along the river below the red canyon cliffs and Grand Mesa",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "three small sunward builders in bright pearl-white and Aspen Gold work coats with sky-blue trim, "
+                    "aligning gilded solar mirrors and tending stone thermal garden terraces on a sunny overlook"
+                ),
+                "location": "foreground right and center-right sandstone overlook",
+                "relationship": "small figures giving grand scale to the canyon, valley, and mesa",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "Western Colorado's Grand Valley along the Colorado River looking east toward the massive flat-topped "
+            "Grand Mesa dusted with morning snow, framed by the red sandstone cliffs and spires of Colorado National "
+            "Monument on the left, luminous Bluebird mist (#EBF5FE) low on the horizon rising to a clear Bluebird "
+            "(#71BFFF) morning sky"
+        ),
+        "lighting": {
+            "conditions": "bright crisp Western Slope morning sunlight across red rock canyons, solar arrays, and snow-dusted mesa",
+            "direction": "warm clear morning sun from the upper right",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 epic environment concept painting, sweeping valley vista, calm open Bluebird sky across the top third",
+            "color_scheme": (
+                "Bluebird sky blue (#71BFFF), Bluebird mark (#0689D7), Bluebird ink (#0568A4), Bluebird mist (#EBF5FE) "
+                "horizon, warm Aspen Gold (#FFD100) sunward accents, Colorado red sandstone, crisp Colorado River blue, "
+                "navy (#001970) as the darkest shadow value, never black"
+            ),
+            "mood_atmosphere": "bright, luminous, solar-warmed, hopeful, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated panoramic canyon overlook",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art of Grand Mesa, Colorado National Monument, and "
+            "the Grand Valley as Helios Mesa, solar energy and thermal geo-exchange innovation; bright daytime; "
+            "no dinosaurs, no brachiosaurs, no text, letters, numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
 }
 
 
-def render_t2i(regions: str = "therma-caldera,aero-plateau", seeds: str = "7"):
+def render_t2i(regions: str = "therma-caldera,aero-plateau,helios-mesa", seeds: str = "7"):
     """Text-to-image custom region hero paintings on Fibo-2.0-dev via our ZeroGPU Space (decision 144, #295)."""
     out = HERE / "out"; out.mkdir(exist_ok=True)
     jobs = [(r.strip(), int(s)) for r in regions.split(",") if r.strip() for s in seeds.split(",") if s.strip()]
@@ -411,10 +486,10 @@ def render_t2i(regions: str = "therma-caldera,aero-plateau", seeds: str = "7"):
 
 # Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
 # stay in the gitignored out/, and the sheet is their record.
-# Therma Caldera and Aero Plateau updated to T2I seed 7 (#295, decision 144).
+# Therma Caldera, Aero Plateau, and Helios Mesa use custom T2I seed 7 (#295, decisions 144 and 145).
 PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-caldera": 7, "aero-plateau": 7,
-         "genome-basin": 7}
-T2I_REGIONS = {"therma-caldera", "aero-plateau"}
+         "genome-basin": 7, "helios-mesa": 7}
+T2I_REGIONS = {"therma-caldera", "aero-plateau", "helios-mesa"}
 
 # The approved U23 raw renders on disk carry the pre-rename slugs (decision 125); a re-render under the new
 # slug wins when both exist. Used only for photo-edit picks, never for T2I picks.

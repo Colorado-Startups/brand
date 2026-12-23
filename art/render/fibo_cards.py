@@ -1419,25 +1419,30 @@ def photo_source(place: str) -> str:
 
 
 @app.function(image=image, volumes={"/cache": weights}, secrets=[modal.Secret.from_name("fibo-hf")], timeout=600)
-def compose(png: bytes, title: str, prov: dict) -> bytes:
+def compose(png: bytes, title: str, prov: dict, align: str = "left") -> bytes:
     from PIL import Image, ImageDraw, ImageFont
     font = aileron()
     img = Image.open(io.BytesIO(png)).convert("RGB").resize((1280, 640), Image.LANCZOS)
     big = ImageFont.truetype(font, 76)
-    img = Image.alpha_composite(img.convert("RGBA"), plate(img.size, ImageDraw.Draw(img).textbbox((76, 72), title, font=big)[2]))
+    tw = ImageDraw.Draw(img).textbbox((0, 0), title, font=big)[2]
+    pad = 26
+    rect_w = max(120, tw) + pad * 2
+    x0 = img.size[0] - 50 - rect_w if align == "right" else 50
+    tx = x0 + pad
+    img = Image.alpha_composite(img.convert("RGBA"), plate(img.size, x0 + rect_w - pad, x0=x0))
     d = ImageDraw.Draw(img)
-    d.rectangle((76, 56, 196, 62), fill=(195, 0, 47, 255))
-    d.text((76, 72), title, font=big, fill=(0, 25, 112, 255))
+    d.rectangle((tx, 56, tx + 120, 62), fill=(195, 0, 47, 255))
+    d.text((tx, 72), title, font=big, fill=(0, 25, 112, 255))
     buf = io.BytesIO(); img.convert("RGB").save(buf, "JPEG", quality=92, optimize=True, progressive=True)
     return with_provenance(buf.getvalue(), prov)  # then tools/navy_point.py, the last step (decision 82)
 
 
-def plate(size, text_right):
+def plate(size, text_right, x0: int = 50):
     """A light plate behind the name: white at 85% under navy type (plan section 6; decision 82). Replaces the navy
     scrim and the white name. One height for every card, deep enough for a descender."""
     from PIL import Image, ImageDraw
     layer = Image.new("RGBA", size, (255, 255, 255, 0))
-    ImageDraw.Draw(layer).rounded_rectangle((50, 30, max(196, text_right) + 26, 178), radius=14, fill=(255, 255, 255, 217))
+    ImageDraw.Draw(layer).rounded_rectangle((x0, 30, max(x0 + 146, text_right) + 26, 178), radius=14, fill=(255, 255, 255, 217))
     return layer
 
 
@@ -1634,6 +1639,11 @@ REPO_CARDS = {
 }
 
 
+REPO_CARD_ALIGN = {
+    "helios-mesa": "right",  # open sky above Grand Mesa; keeps both golden solar falcons clear of the plate (decision 57)
+}
+
+
 def repo_cards(cards_only: str = ""):
     """The repo cards from the shipped place and region paintings, keeping each painting's own XMP provenance exactly."""
     import re
@@ -1666,7 +1676,7 @@ def repo_cards(cards_only: str = ""):
     for repo in names:
         folder, key, title = REPO_CARDS[repo]
         source = (dist / folder / f"{key}.jpg").read_bytes()
-        jpg = compose.local(source, title, source_provenance(source, folder, key))
+        jpg = compose.local(source, title, source_provenance(source, folder, key), align=REPO_CARD_ALIGN.get(repo, "left"))
         out = dist / "social" / f"{repo}.jpg"
         out.write_bytes(jpg)
         written.append(str(out))

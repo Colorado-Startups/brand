@@ -23,8 +23,8 @@ prompt summary:
 order: the real place first and largest; the creature second; the people small and at work on the craft
 shipped: dist/regions/therma-caldera.jpg (seed 7, #295, decision 144)
 
-PRIOR PLACEHOLDER (superseded by decision 144)
-Colorado National Monument NPS public-domain edit (dist/regions/outdoor-mesa.jpg, seed 11, decision 91) remains in use for Helios Mesa (Grand Junction / Fruita).
+PRIOR PLACEHOLDER (superseded by decisions 144 and 145)
+Colorado National Monument NPS public-domain edit (dist/regions/outdoor-mesa.jpg, seed 11, decision 91) was retired for both Therma Caldera (decision 144) and Helios Mesa (decision 145).
 
 NEVER
 black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; the franchise names in any shipped file; franchise art as an input image (decision 44).

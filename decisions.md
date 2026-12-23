@@ -1446,3 +1446,18 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
       - Rive CLI local publish: `0` agent credits
       - Meshy Pro: `780 -> 780` credits (untouched)
     - Reverse: revert this PR.
+
+145. **2026-12-23, Paul (`Execute!` on Helios Mesa 7/7 parity plan). Replace Helios Mesa's leftover brachiosaur hero painting with a custom Grand Mesa / Colorado National Monument / Grand Valley solar & thermal painting (`#326`), ship Helios Mesa's 3D solar falcon crest statue (`dist/3d/helios-mesa.glb`, `#295`), rebuild social cards and templates, and fix `data/architecture.yaml` placeholder drift.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Render and ship custom **Helios Mesa** hero painting (Grand Mesa, Colorado National Monument, Grand Valley along the Colorado River, thermal geo-exchange pavilions, solar arrays, two golden solar falcons, small sunward builders; `Fibo-2.0-dev` text-to-image, `seed 7`, Bria attribution `200`, `trainedAlgorithmicMedia` XMP) and rebuild social card and regional templates (`focus: 0.35`) | `art/render/region_art.py`, `art/prompts/region-{helios-mesa,therma-caldera}.txt`, `dist/regions/helios-mesa.jpg` (`303 KB`), `dist/social/helios-mesa.jpg` (`272 KB`), `templates/kit.yaml`, `dist/templates/` | Retires legacy `outdoor-mesa.jpg` (which showed Therma Caldera's brachiosaurs and gentle giants) so every one of the 7 regions has authentic geography, creature, and builders (`#326`) | Restore prior painting from git history |
+    | Render solar falcon statue still (`Fibo-2.0-dev`, `seed 9`, Bria attribution `200`, graded with `navy_point.py`) and generate **Helios Mesa** 3D crest statue (`meshy-7.5`, `meshy-7` 2K texture, `30,000` triangles, Private license, task `01a2a53d-6a71-7180-a373-f7a766e6430f`), shipped via `art/render/statues.py ship` (`2,980,852` bytes, `check_glb` clean) | `art/render/statues.py`, `dist/3d/helios-mesa.glb`, `dist/3d/helios-mesa-poster.jpg` (`37 KB`) | Completes 7/7 3D region crest statue parity and closes `#295` | Remove `dist/3d/helios-mesa.{glb,-poster.jpg}` and revert `statues.py` |
+    | Update `data/architecture.yaml:282` (stale placeholder note), `data/world.yaml`, `art/render-queue.yaml`, and rebuild `dist/brand.json`, `dist/skill/`, and `plugin/` | `data/architecture.yaml`, `data/world.yaml`, `art/render-queue.yaml`, `dist/brand.json`, `plugin/` | Keeps canonical brand metadata, templates, and generated kits aligned (`#326`, `#295`) | Revert PR |
+
+    - Balances (before -> after):
+      - `art/fibo-calls.yaml`: `2026-12: 77 -> 79 of 1950` (`+2` calls; `$0`)
+      - `art/bria-credit.yaml`: `0 -> 0 mills` (`$0.000 / $6.00`)
+      - HF PRO ZeroGPU (`paul-co-startups`): `+90.3 s` (`~1.5 min` total: `44.3 s` hero painting + `46.0 s` statue still; `$0`)
+      - Meshy Pro (`paul@coloradostartups.org`): `780 -> 750` credits (`-30` monthly credits `630 -> 600`; `150` permanent credits untouched; `$0` billed)
+    - Reverse: revert this PR.
