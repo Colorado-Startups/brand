@@ -1,0 +1,18 @@
+{
+  "ideal": "Every template matches its slot manifest with valid boxes, its QR encoder passes within a second, and the kit stays compact.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decisions 102 and 112, templates and regional editions",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "Every template file listed in slots.json exists with valid source art links and in-bounds text boxes.",
+  "speed": "The standard-library QR encoder self-test finishes within one second.",
+  "consumption": "The full template kit under dist/templates/ stays under 50 MiB before zipping."
+}

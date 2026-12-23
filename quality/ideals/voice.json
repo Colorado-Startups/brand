@@ -1,0 +1,18 @@
+{
+  "ideal": "Zero franchise names ship in brand files, the voice gate finishes within a second, and canonical voice data stays lean.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decisions 30 and 49, franchise gate and naming rules",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "The franchise gate reports zero banned names in shipped brand folders.",
+  "speed": "The franchise gate scan finishes within one second.",
+  "consumption": "The voice and words YAML sources stay under 100 KiB combined."
+}

@@ -1,0 +1,22 @@
+{
+  "co-brand.lockup_issues": {
+    "value": 0,
+    "detail": [],
+    "source": "check of dist/lockups/slots.json and dist/lockups/ as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  },
+  "co-brand.check_seconds": {
+    "could_not_check": "python3 -I templates/lockups.py --check exited 3: templates/build.py: PIL is missing; could not build or check",
+    "source": "median seconds of 1 run(s) of python3 -I templates/lockups.py --check"
+  },
+  "co-brand.lockups_bytes": {
+    "value": 929497,
+    "detail": [
+      { "label": "partner-lockup-rule-1920x1080.png", "value": 172276, "unit": "bytes" },
+      { "label": "sponsor-community.png", "value": 155693, "unit": "bytes" },
+      { "label": "sponsor-presenting-stacked.png", "value": 151013, "unit": "bytes" }
+    ],
+    "source": "sum of PNG bytes in dist/lockups/ as checked out",
+    "read_at": "2026-12-23T10:00:00.000Z"
+  }
+}

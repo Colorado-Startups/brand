@@ -1,5 +1,5 @@
 {
- "comment": "The brand repo's Quality, Speed and Consumption config, copied from Colorado-Startups/website quality/config.json at b8d3a92 (Bastion v7.0.0 templates): all 13 tabs, the brand's own color tab (unit U03: quality/targets/color.json, quality/ideals/color.json, quality/collectors/color.mjs), the tokens-export tab (quality/targets/tokens-export.json, quality/ideals/tokens-export.json, quality/collectors/tokens-export.mjs: its three metrics are not measured yet, each with its reason) the six Tekton tabs and Pylon's Credits tab, as [id, Name] pairs. Engine Bastion v7.2.0 (pages.yml); the packs are Tekton and Pylon v0.2.0, each pinned by full SHA. Keys: Bastion quality/CONFIG.md. tokens_css names dist/quality-tokens.css, the Quality page's colors (unit U11, decision 95).",
+ "comment": "The brand repo's Quality, Speed and Consumption config: all 13 GitHub tabs, all 10 brand feature tabs (unit U03 color, U11 tokens-export, unit U40 symbols, motion-3d, templates, guide, voice, co-brand, asset-library and brand-skill), the six Tekton tabs and Pylon's Credits tab, as [id, Name] pairs. Engine Bastion v7.2.0 (pages.yml); the packs are Tekton and Pylon v0.2.0, each pinned by full SHA. Keys: Bastion quality/CONFIG.md. tokens_css names dist/quality-tokens.css, the Quality page's colors (unit U11, decision 95).",
  "tabs": [
   "code",
   "documentation",
@@ -19,8 +19,40 @@
    "Color"
   ],
   [
+   "symbols",
+   "Symbols"
+  ],
+  [
+   "motion-3d",
+   "Motion and 3D"
+  ],
+  [
+   "templates",
+   "Templates"
+  ],
+  [
    "tokens-export",
    "Tokens export"
+  ],
+  [
+   "guide",
+   "Guide"
+  ],
+  [
+   "voice",
+   "Voice"
+  ],
+  [
+   "co-brand",
+   "Co-brand"
+  ],
+  [
+   "asset-library",
+   "Asset library"
+  ],
+  [
+   "brand-skill",
+   "Brand skill"
   ],
   [
    "claude",

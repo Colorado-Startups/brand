@@ -1,0 +1,60 @@
+[
+  {
+    "id": "voice.franchise_findings",
+    "tab": "voice",
+    "kind": "quality",
+    "group": "Voice and words",
+    "label": "Franchise gate findings",
+    "means": "Shipped franchise or banned words found by tools/franchise_gate.py across data/, dist/, guide/, templates/, and logo/.",
+    "unit": "findings",
+    "goal": 0,
+    "near": 3,
+    "direction": "lower",
+    "goal_source": "Decisions 30 and 49 (decisions.md, 2026-11-28): zero franchise names ship anywhere in the brand repo. Near, 3, is a brand goal one PR can clear",
+    "source": "python3 -I tools/franchise_gate.py default scan; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23",
+    "params": {
+      "python": "python3",
+      "script": "tools/franchise_gate.py",
+      "voice_yaml": "data/voice.yaml",
+      "words_yaml": "data/words.yaml",
+      "runs": 3
+    }
+  },
+  {
+    "id": "voice.gate_seconds",
+    "tab": "voice",
+    "kind": "speed",
+    "group": "Voice and words",
+    "label": "Franchise gate time",
+    "means": "Seconds tools/franchise_gate.py takes to scan shipped brand files for banned franchise terms.",
+    "unit": "s",
+    "goal": 1,
+    "near": 5,
+    "direction": "lower",
+    "goal_source": "Nielsen Norman Group, Response Times: The 3 Important Limits (1993-01-01, read 2026-11-28): 1 s keeps flow of thought. Near, 5 s, is a brand goal",
+    "source": "median seconds of params.runs run(s) of python3 -I tools/franchise_gate.py; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  },
+  {
+    "id": "voice.data_bytes",
+    "tab": "voice",
+    "kind": "consumption",
+    "group": "Voice and words",
+    "label": "Voice and words YAML size",
+    "means": "Total raw bytes of data/voice.yaml and data/words.yaml, the canonical voice and terminology sources.",
+    "unit": "bytes",
+    "goal": 102400,
+    "near": 153600,
+    "direction": "lower",
+    "goal_source": "Brand repo data budget (2026-12-23): keep voice.yaml and words.yaml under 100 KiB (102,400 bytes) combined so agents read them cheaply; near 150 KiB",
+    "source": "sum of raw bytes of data/voice.yaml and data/words.yaml as checked out, with gzip sizes in detail",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  }
+]

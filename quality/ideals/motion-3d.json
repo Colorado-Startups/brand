@@ -1,0 +1,23 @@
+{
+  "ideal": "Every 3D crest, video loop, and Rive animation loads cleanly, checks quickly, and stays within mobile size budgets.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decisions 92, 93, and 117, 3D crests, clips, and Rive states",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Khronos Group: glTF 2.0 Specification",
+      "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+      "date": "2021-10-08"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "Every GLB, clip, and Rive file parses cleanly, stays under its cap, and pairs with its metadata or poster.",
+  "speed": "The 3D crest validator finishes within two seconds when Pillow is installed.",
+  "consumption": "Every shipped GLB crest stays under 8,388,608 bytes for mobile downloads."
+}

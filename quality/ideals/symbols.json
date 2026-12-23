@@ -1,0 +1,23 @@
+{
+  "ideal": "Every crest emoji, avatar, and favicon matches its manifest, checks quickly, and fits within Slack's 128 KB limit.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decision 90, seals, icons, favicons, channel kit, and emoji",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Slack Help Center: Add custom emoji and aliases to your workspace",
+      "url": "https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace",
+      "date": "2026-11-28"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "No banned or duplicate emoji ship, and every region keeps complete avatars and favicon files.",
+  "speed": "The symbol kit rebuild check finishes within five seconds when Python image packages are installed.",
+  "consumption": "Every crest emoji PNG stays under Slack's 131,072 byte upload limit."
+}

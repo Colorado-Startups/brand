@@ -1,5 +1,5 @@
 {
-  "comment": "The brand repo's Process page config and maps file, from website at b8d3a92 (Bastion v7.0.0 templates/process). Ten library maps, Guard from the Tekton pack, and the brand's own Color map (unit U03), whose steps read the color tab (quality/targets/color.json). Decide is left out: every step is local-only. Keys: Bastion actions/pages/action.yml; maps: pages/maps/README.md.",
+  "comment": "The brand repo's Process page config and maps file: ten library maps, Guard from the Tekton pack, and all ten brand feature maps (U03 color, U40 symbols, motion-3d, templates, tokens-export, guide, voice, co-brand, asset-library and brand-skill), each step reading its tab's Quality metrics. Keys: Bastion actions/pages/action.yml; maps: pages/maps/README.md.",
   "repos": [
     "brand"
   ],
@@ -102,6 +102,546 @@
           "rule_ref": "dist/tokens.css",
           "metric": "color.tokens_css_bytes",
           "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "symbols",
+      "name": "Symbols",
+      "why": "Crest emoji, region avatars, and favicons from the crest sources through manifest and rebuild checks to Slack and browsers",
+      "ideal": "Every crest emoji, avatar, and favicon matches its manifest, checks quickly, and fits within Slack's 128 KB limit.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decision 90, seals, icons, favicons, channel kit, and emoji",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-11-28"
+        },
+        {
+          "title": "Slack Help Center: Add custom emoji and aliases to your workspace",
+          "url": "https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace",
+          "date": "2026-11-28"
+        }
+      ],
+      "critical_path": [
+        "build",
+        "check",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "build",
+          "name": "Build",
+          "actor": "worker",
+          "tools": [
+            "templates/symbols.py",
+            "data/emoji.yaml"
+          ],
+          "rule": "One script builds favicons, avatars, and emoji from shipped crests and checks them in memory.",
+          "rule_ref": "templates/symbols.py",
+          "metric": "symbols.check_seconds",
+          "icon": "build"
+        },
+        {
+          "id": "check",
+          "name": "Check",
+          "actor": "ci",
+          "tools": [
+            "quality/collectors/symbols.mjs",
+            "dist/emoji/emoji.json"
+          ],
+          "rule": "Zero banned or duplicate emoji ship, and every region has avatars and favicons.",
+          "rule_ref": "dist/emoji/emoji.json",
+          "metric": "symbols.manifest_issues",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "dist/emoji/",
+            "dist/favicons/"
+          ],
+          "rule": "Every crest emoji PNG stays under Slack's 131,072 byte upload limit.",
+          "rule_ref": "dist/emoji/emoji.json",
+          "metric": "symbols.max_emoji_bytes",
+          "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "motion-3d",
+      "name": "Motion and 3D",
+      "why": "3D crests, video loops, and Rive animations from validation through structural checks to mobile downloads",
+      "ideal": "Every 3D crest, video loop, and Rive animation loads cleanly, checks quickly, and stays within mobile size budgets.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decisions 92, 93, and 117, 3D crests, clips, and Rive states",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-12-07"
+        },
+        {
+          "title": "Khronos Group: glTF 2.0 Specification",
+          "url": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+          "date": "2021-10-08"
+        }
+      ],
+      "critical_path": [
+        "validate",
+        "check",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "validate",
+          "name": "Validate",
+          "actor": "ci",
+          "tools": [
+            "tools/check_glb.py",
+            "tools/verify.sh"
+          ],
+          "rule": "Every 3D crest passes glTF structure, size, and navy-floor texel checks quickly.",
+          "rule_ref": "tools/check_glb.py",
+          "metric": "motion-3d.check_seconds",
+          "icon": "ci"
+        },
+        {
+          "id": "check",
+          "name": "Check",
+          "actor": "ci",
+          "tools": [
+            "quality/collectors/motion-3d.mjs",
+            "dist/3d/"
+          ],
+          "rule": "Every GLB, clip, and Rive asset parses cleanly with matching metadata or poster.",
+          "rule_ref": "tools/check_glb.py",
+          "metric": "motion-3d.asset_issues",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "dist/3d/",
+            "dist/clips/"
+          ],
+          "rule": "Every shipped GLB crest stays under 8,388,608 bytes for mobile downloads.",
+          "rule_ref": "tools/check_glb.py",
+          "metric": "motion-3d.max_glb_bytes",
+          "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "name": "Templates",
+      "why": "Regional slides, social cards, and QR codes verified against their slot manifest before organizers download them",
+      "ideal": "Every template matches its slot manifest with valid boxes, its QR encoder passes within a second, and the kit stays compact.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decisions 102 and 112, templates and regional editions",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-12-07"
+        }
+      ],
+      "critical_path": [
+        "verify-qr",
+        "check",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "verify-qr",
+          "name": "Test QR",
+          "actor": "ci",
+          "tools": [
+            "templates/qr.py",
+            "tools/verify.sh"
+          ],
+          "rule": "The standard-library QR encoder self-test runs in under one second.",
+          "rule_ref": "templates/qr.py",
+          "metric": "templates.qr_selftest_seconds",
+          "icon": "ci"
+        },
+        {
+          "id": "check",
+          "name": "Check",
+          "actor": "ci",
+          "tools": [
+            "quality/collectors/templates.mjs",
+            "dist/templates/slots.json"
+          ],
+          "rule": "Every listed template exists with valid source links and in-bounds text boxes.",
+          "rule_ref": "dist/templates/slots.json",
+          "metric": "templates.slot_manifest_issues",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "dist/templates/"
+          ],
+          "rule": "All statewide and regional template images stay under 50 MiB total.",
+          "rule_ref": "templates/README.md",
+          "metric": "templates.total_bytes",
+          "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "tokens-export",
+      "name": "Tokens export",
+      "why": "Tailwind, Figma, and Quality page token exports built from brand tokens and served inline on the Quality page",
+      "ideal": "Every export color compiles, the exports build inside the token build's second, and the Quality page's colors stay small.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decision 95, the Tailwind, Figma and Quality page exports",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-11-28"
+        },
+        {
+          "title": "web.dev: Extract critical CSS",
+          "url": "https://web.dev/articles/extract-critical-css",
+          "date": "2026-11-28"
+        }
+      ],
+      "critical_path": [
+        "build",
+        "compile",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "build",
+          "name": "Build",
+          "actor": "worker",
+          "tools": [
+            "tools/build_exports.py",
+            "tools/build_guide_data.py"
+          ],
+          "rule": "Exports build inside the token build so both stay within one second.",
+          "rule_ref": "tools/build_exports.py",
+          "metric": "tokens-export.build_seconds",
+          "icon": "build"
+        },
+        {
+          "id": "compile",
+          "name": "Compile",
+          "actor": "ci",
+          "tools": [
+            "tools/tailwind-check/check.mjs"
+          ],
+          "rule": "Every Tailwind 3 and 4 export color compiles in cloud-test tailwind-exports.",
+          "rule_ref": "tools/tailwind-check/check.mjs",
+          "metric": "tokens-export.tailwind_colors_failed",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "dist/quality-tokens.css"
+          ],
+          "rule": "The Quality page color file stays under 14,000 bytes before compression.",
+          "rule_ref": "dist/quality-tokens.css",
+          "metric": "tokens-export.quality_tokens_css_bytes",
+          "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "name": "Guide",
+      "why": "The static public Brand Guide checked for light-only markup, valid manifests, audit speed, and compact shell size",
+      "ideal": "The Brand Guide stays light only with complete shell files, its audit judge passes quickly, and its core payload stays small.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decisions 69 and 115, light only guide and sections",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-12-07"
+        }
+      ],
+      "critical_path": [
+        "audit",
+        "check",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "audit",
+          "name": "Judge",
+          "actor": "ci",
+          "tools": [
+            "tools/render-audit/judge.py",
+            "tools/verify.sh"
+          ],
+          "rule": "The rendered audit judge self-test finishes within one second.",
+          "rule_ref": "tools/render-audit/judge.py",
+          "metric": "guide.judge_selftest_seconds",
+          "icon": "ci"
+        },
+        {
+          "id": "check",
+          "name": "Check",
+          "actor": "ci",
+          "tools": [
+            "quality/collectors/guide.mjs",
+            "guide/public/"
+          ],
+          "rule": "Required guide files and brand.json parse cleanly with zero dark-scheme selectors.",
+          "rule_ref": "guide/public/index.html",
+          "metric": "guide.core_issues",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "guide/public/",
+            ".github/workflows/pages.yml"
+          ],
+          "rule": "The five core guide shell files stay under 150 KiB raw.",
+          "rule_ref": ".github/workflows/pages.yml",
+          "metric": "guide.shell_bytes",
+          "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "name": "Voice",
+      "why": "Canonical voice and terminology YAML checked by the franchise gate before shipping anywhere",
+      "ideal": "Zero franchise names ship in brand files, the voice gate finishes within a second, and canonical voice data stays lean.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decisions 30 and 49, franchise gate and naming rules",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-11-28"
+        }
+      ],
+      "critical_path": [
+        "author",
+        "scan",
+        "speed"
+      ],
+      "steps": [
+        {
+          "id": "author",
+          "name": "Author",
+          "actor": "worker",
+          "tools": [
+            "data/voice.yaml",
+            "data/words.yaml"
+          ],
+          "rule": "Canonical voice and terminology sources stay under 100 KiB combined.",
+          "rule_ref": "data/voice.yaml",
+          "metric": "voice.data_bytes",
+          "icon": "plan"
+        },
+        {
+          "id": "scan",
+          "name": "Scan",
+          "actor": "ci",
+          "tools": [
+            "tools/franchise_gate.py",
+            "tools/verify.sh"
+          ],
+          "rule": "Zero banned franchise names appear in any shipped brand folder.",
+          "rule_ref": "tools/franchise_gate.py",
+          "metric": "voice.franchise_findings",
+          "icon": "shield"
+        },
+        {
+          "id": "speed",
+          "name": "Time",
+          "actor": "ci",
+          "tools": [
+            "tools/franchise_gate.py"
+          ],
+          "rule": "The franchise gate scan finishes within one second.",
+          "rule_ref": "tools/franchise_gate.py",
+          "metric": "voice.gate_seconds",
+          "icon": "speed"
+        }
+      ]
+    },
+    {
+      "id": "co-brand",
+      "name": "Co-brand",
+      "why": "Partner and sponsor lockups preserving clear space, equal optical weight, and compact PNG sizes",
+      "ideal": "Every partner lockup preserves clear space and valid logo plates, checks within five seconds, and ships under 1.5 MiB total.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decisions 75 and 97, co-branding and partner lockups",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-11-28"
+        }
+      ],
+      "critical_path": [
+        "build",
+        "check",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "build",
+          "name": "Build",
+          "actor": "worker",
+          "tools": [
+            "templates/lockups.py",
+            "data/architecture.yaml"
+          ],
+          "rule": "The lockup rebuild check runs in under five seconds with image packages.",
+          "rule_ref": "templates/lockups.py",
+          "metric": "co-brand.check_seconds",
+          "icon": "build"
+        },
+        {
+          "id": "check",
+          "name": "Check",
+          "actor": "ci",
+          "tools": [
+            "quality/collectors/co-brand.mjs",
+            "dist/lockups/slots.json"
+          ],
+          "rule": "Every lockup keeps clear space and partner logo boxes inside white plates.",
+          "rule_ref": "dist/lockups/slots.json",
+          "metric": "co-brand.lockup_issues",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "dist/lockups/"
+          ],
+          "rule": "All co-brand lockup PNGs stay under 1.5 MiB combined.",
+          "rule_ref": "dist/lockups/slots.json",
+          "metric": "co-brand.lockups_bytes",
+          "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "asset-library",
+      "name": "Asset library",
+      "why": "Every shipped file hashed in brand.json and packaged deterministically into the three release kits",
+      "ideal": "Every shipped asset matches its SHA-256 hash in brand.json, the release kit check finishes quickly, and the library stays under 150 MiB.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decisions 10 and 116, pinned hashes and release kits",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-12-07"
+        }
+      ],
+      "critical_path": [
+        "hash",
+        "pack",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "hash",
+          "name": "Verify",
+          "actor": "ci",
+          "tools": [
+            "quality/collectors/asset-library.mjs",
+            "dist/brand.json"
+          ],
+          "rule": "Every downloads row matches its exact byte size and SHA-256 digest on disk.",
+          "rule_ref": "dist/brand.json",
+          "metric": "asset-library.manifest_mismatches",
+          "icon": "shield"
+        },
+        {
+          "id": "pack",
+          "name": "Pack",
+          "actor": "ci",
+          "tools": [
+            "tools/build_kits.py",
+            "tools/verify.sh"
+          ],
+          "rule": "The release kit builder self-test verifies all three zips within five seconds.",
+          "rule_ref": "tools/build_kits.py",
+          "metric": "asset-library.kits_selftest_seconds",
+          "icon": "ci"
+        },
+        {
+          "id": "ship",
+          "name": "Ship",
+          "actor": "github",
+          "tools": [
+            "dist/",
+            ".github/workflows/release.yml"
+          ],
+          "rule": "Total downloads in dist/brand.json stay under 150 MiB.",
+          "rule_ref": ".github/workflows/release.yml",
+          "metric": "asset-library.dist_bytes",
+          "icon": "push"
+        }
+      ]
+    },
+    {
+      "id": "brand-skill",
+      "name": "Brand skill",
+      "why": "The generated agent skill and plugin kept byte-identical with dist and compact in context",
+      "ideal": "The generated brand skill stays identical in dist and plugin, validates within a second, and stays within 400 lines.",
+      "sources": [
+        {
+          "title": "Colorado Startups brand: decision 87, brand skill and plugin",
+          "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+          "date": "2026-11-28"
+        }
+      ],
+      "critical_path": [
+        "build",
+        "check",
+        "ship"
+      ],
+      "steps": [
+        {
+          "id": "build",
+          "name": "Check",
+          "actor": "ci",
+          "tools": [
+            "tools/build_skill.py",
+            "tools/verify.sh"
+          ],
+          "rule": "The skill freshness check finishes within one second when PyYAML is installed.",
+          "rule_ref": "tools/build_skill.py",
+          "metric": "brand-skill.check_seconds",
+          "icon": "ci"
+        },
+        {
+          "id": "check",
+          "name": "Parity",
+          "actor": "ci",
+          "tools": [
+            "quality/collectors/brand-skill.mjs",
+            "plugin/.claude-plugin/plugin.json"
+          ],
+          "rule": "Dist and plugin skill copies match byte for byte with valid manifests.",
+          "rule_ref": "tools/build_skill.py",
+          "metric": "brand-skill.parity_issues",
+          "icon": "review"
+        },
+        {
+          "id": "ship",
+          "name": "Budget",
+          "actor": "github",
+          "tools": [
+            "plugin/skills/colorado-startups-brand/SKILL.md"
+          ],
+          "rule": "The skill stays at or under 400 lines for lean agent context.",
+          "rule_ref": "tools/build_skill.py",
+          "metric": "brand-skill.skill_lines",
+          "icon": "tokens"
         }
       ]
     }

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "templates.slot_manifest_issues",
+    "tab": "templates",
+    "kind": "quality",
+    "group": "Template kit",
+    "label": "Template slot manifest issues",
+    "means": "Missing template PNGs, broken source art or crest links, or invalid slot bounding boxes in slots.json.",
+    "unit": "issues",
+    "goal": 0,
+    "near": 5,
+    "direction": "lower",
+    "goal_source": "Decision 102 (decisions.md, 2026-11-28): every template image and slot box matches dist/templates/slots.json with zero broken references. Near, 5, is a brand goal",
+    "source": "pure Node check of dist/templates/slots.json and dist/templates/ as checked out; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23",
+    "params": {
+      "python": "python3",
+      "script": "templates/qr.py",
+      "templates_dir": "dist/templates",
+      "slots_json": "dist/templates/slots.json",
+      "runs": 3,
+      "rows": 10
+    }
+  },
+  {
+    "id": "templates.qr_selftest_seconds",
+    "tab": "templates",
+    "kind": "speed",
+    "group": "QR encoder",
+    "label": "QR encoder self-test time",
+    "means": "Seconds templates/qr.py --self-test takes to verify the standard-library QR encoder used by templates.",
+    "unit": "s",
+    "goal": 1,
+    "near": 5,
+    "direction": "lower",
+    "goal_source": "Nielsen Norman Group, Response Times: The 3 Important Limits (1993-01-01, read 2026-11-28): 1 s keeps flow of thought. Near, 5 s, is a brand goal",
+    "source": "median seconds of params.runs run(s) of python3 -I templates/qr.py --self-test; a state read now",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  },
+  {
+    "id": "templates.total_bytes",
+    "tab": "templates",
+    "kind": "consumption",
+    "group": "Template kit",
+    "label": "Total template kit size",
+    "means": "Sum of raw bytes across all files in dist/templates/, covering statewide and regional templates.",
+    "unit": "bytes",
+    "goal": 52428800,
+    "near": 78643200,
+    "direction": "lower",
+    "goal_source": "Decision 112 (decisions.md, 2026-12-07): seven regions share one compact template kit. Goal 50 MiB (52,428,800 bytes) keeps organizer downloads brisk; near 75 MiB",
+    "source": "sum of file bytes in dist/templates/ as checked out, read now; detail lists the ten largest files",
+    "needs": "none",
+    "chart": "bar",
+    "defined": "2026-12-23"
+  }
+]

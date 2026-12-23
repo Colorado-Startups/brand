@@ -1,0 +1,18 @@
+{
+  "ideal": "The Brand Guide stays light only with complete shell files, its audit judge passes quickly, and its core payload stays small.",
+  "sources": [
+    {
+      "title": "Colorado Startups brand: decisions 69 and 115, light only guide and sections",
+      "url": "https://github.com/Colorado-Startups/brand/blob/main/decisions.md",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "Nielsen Norman Group: Response Times, The 3 Important Limits",
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "date": "1993-01-01"
+    }
+  ],
+  "quality": "Every required guide file and manifest parses cleanly with zero dark-scheme selectors.",
+  "speed": "The rendered audit judge self-test finishes within one second.",
+  "consumption": "The five core guide shell files stay under 150 KiB before compression."
+}
