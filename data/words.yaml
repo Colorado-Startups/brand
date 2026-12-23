@@ -6,8 +6,6 @@
 # tracked text file for it. It exempts this file, art/DIRECTION.md, art/direction/ and NOTICE.
 #
 # Precedence.
-#     (~/.claude/rules/writing-and-gates.md). The house rules win any
-#     disagreement; fix this file in the same session.
 #   - never and never_samples copy the website's franchise-name rule
 #     (04_tools/cs_site_rules.json, origin/main c6f10bc, read 2026-11-02).
 #     Until Wave 3 (W1) points the website's gate at this file, the website
