@@ -1440,7 +1440,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     | Defer `helios-mesa.glb` (35 included Meshy Pro credits; `780 / 1000` available) awaiting explicit owner yes for Meshy credit spend | `#295` | User scoped this pass strictly to the free ZeroGPU lane (`rules/compute.md`) | Run Meshy Pro generation after owner yes |
 
     - Balances (before -> after):
-      - `art/fibo-calls.yaml`: `2026-12: 71 -> 75 of 1950` (`+4` calls; `148` in `2026-11`)
+      - `art/fibo-calls.yaml`: `2026-12: 73 -> 77 of 1950` (`+4` calls; reconciled with `#320`'s `71 -> 73`; `148` in `2026-11`)
       - `art/bria-credit.yaml`: `0 -> 0 mills` (`$0.000 / $6.00`)
       - HF PRO ZeroGPU (`paul-co-startups`): `5.2/40 -> 9.0/40 minutes` (`+3.8` min total: `+3.1` min FIBO, `+0.7` min `brand-ltx`), Credits `$2.00 -> $2.00`, Automatic Recharge off, Current period usage `$0.00 -> $0.00`
       - Rive CLI local publish: `0` agent credits
