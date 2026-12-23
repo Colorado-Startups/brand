@@ -10,44 +10,117 @@
 
 Run `reserve` before every FIBO batch; commit the ledger with the batch's PR.
 """
-import datetime, json, os, re, sys, tempfile
+import contextlib, datetime, fcntl, json, os, re, subprocess, sys, tempfile
 
 LEDGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", "fibo-calls.yaml")
 CREDIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art", "bria-credit.yaml")
 
 
+def _resolve_lock_path(target_path):
+    """Return a lock file shared across sibling git worktrees when inside a repo."""
+    real_target = os.path.realpath(target_path)
+    base = os.path.basename(real_target)
+    override = os.environ.get("FIBO_BUDGET_LOCK_DIR")
+    if override:
+        return os.path.join(override, f"fibo-budget-{base}.lock")
+    target_dir = os.path.dirname(real_target)
+    try:
+        common = subprocess.run(
+            ["git", "-C", target_dir, "rev-parse", "--git-common-dir"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        if common.returncode == 0 and common.stdout.strip():
+            common_dir = common.stdout.strip()
+            if not os.path.isabs(common_dir):
+                common_dir = os.path.join(target_dir, common_dir)
+            common_dir = os.path.realpath(common_dir)
+            top = subprocess.run(
+                ["git", "-C", target_dir, "rev-parse", "--show-toplevel"],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=False,
+            )
+            if top.returncode == 0 and top.stdout.strip():
+                top_dir = os.path.realpath(top.stdout.strip())
+                if os.path.commonpath([top_dir, real_target]) == top_dir:
+                    return os.path.join(common_dir, f"fibo-budget-{base}.lock")
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return os.path.join(target_dir, f".{base}.lock")
+
+
+@contextlib.contextmanager
+def _file_lock(lock_path):
+    os.makedirs(os.path.dirname(os.path.abspath(lock_path)), exist_ok=True)
+    fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o600)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+
+
+def _atomic_write(path, content):
+    directory = os.path.dirname(os.path.abspath(path))
+    fd, tmp_path = tempfile.mkstemp(prefix=".fibo_budget_", dir=directory)
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, path)
+    except BaseException:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
+
+
 def load(path):
-    text = open(path).read()
+    with open(path) as f:
+        text = f.read()
     limit = int(re.search(r"^limit:\s*(\d+)", text, re.M).group(1))
     months = json.loads(re.search(r"^months:\s*(\{.*\})\s*$", text, re.M).group(1))
     return text, limit, months
 
 
 def save(path, text, months):
-    open(path, "w").write(re.sub(r"^months:.*$", "months: " + json.dumps(months, sort_keys=True), text, flags=re.M))
+    updated = re.sub(r"^months:.*$", "months: " + json.dumps(months, sort_keys=True), text, flags=re.M)
+    _atomic_write(path, updated)
 
 
 def reserve(path, n, month):
-    text, limit, months = load(path)
-    used = months.get(month, 0)
-    if used + n > limit:
-        print(f"fibo_budget: refused: {month} has {used}, +{n} passes {limit}")
-        return 1
-    months[month] = used + n
-    save(path, text, months)
-    print(f"fibo_budget: {month} {used} -> {used + n} of {limit}")
-    return 0
+    with _file_lock(_resolve_lock_path(path)):
+        text, limit, months = load(path)
+        used = months.get(month, 0)
+        if used + n > limit:
+            print(f"fibo_budget: refused: {month} has {used}, +{n} passes {limit}")
+            return 1
+        months[month] = used + n
+        save(path, text, months)
+        print(f"fibo_budget: {month} {used} -> {used + n} of {limit}")
+        return 0
 
 
 def reserve_bria(path, n):
-    text = open(path).read()
-    cap, price, spent = (int(re.search(rf"^{k}:\s*(\d+)", text, re.M).group(1)) for k in ("cap_mills", "price_mills", "spent_mills"))
-    if spent + n * price > cap:
-        print(f"fibo_budget: refused: Bria credit spent ${spent / 1000:.3f}, +{n} calls passes ${cap / 1000:.2f}")
-        return 1
-    open(path, "w").write(re.sub(r"^spent_mills:.*$", f"spent_mills: {spent + n * price}", text, flags=re.M))
-    print(f"fibo_budget: Bria credit ${spent / 1000:.3f} -> ${(spent + n * price) / 1000:.3f} of ${cap / 1000:.2f}")
-    return 0
+    with _file_lock(_resolve_lock_path(path)):
+        with open(path) as f:
+            text = f.read()
+        cap, price, spent = (int(re.search(rf"^{k}:\s*(\d+)", text, re.M).group(1)) for k in ("cap_mills", "price_mills", "spent_mills"))
+        if spent + n * price > cap:
+            print(f"fibo_budget: refused: Bria credit spent ${spent / 1000:.3f}, +{n} calls passes ${cap / 1000:.2f}")
+            return 1
+        _atomic_write(path, re.sub(r"^spent_mills:.*$", f"spent_mills: {spent + n * price}", text, flags=re.M))
+        print(f"fibo_budget: Bria credit ${spent / 1000:.3f} -> ${(spent + n * price) / 1000:.3f} of ${cap / 1000:.2f}")
+        return 0
 
 
 def check(path):
@@ -58,17 +131,58 @@ def check(path):
 
 
 def self_test():
-    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
-        f.write("limit: 10\nmonths: {}\n")
-    assert reserve(f.name, 6, "2026-11") == 0
-    assert reserve(f.name, 5, "2026-11") == 1, "passed the limit"
-    assert reserve(f.name, 4, "2026-11") == 0 and check(f.name) == 0
-    os.unlink(f.name)
-    with tempfile.NamedTemporaryFile("w", suffix=".yaml", delete=False) as f:
-        f.write("cap_mills: 100\nprice_mills: 32\nspent_mills: 0\n")
-    assert reserve_bria(f.name, 3) == 0, "3 calls fit in $0.10"
-    assert reserve_bria(f.name, 1) == 1, "the fourth call passes the cap"
-    os.unlink(f.name)
+    with tempfile.TemporaryDirectory() as td:
+        ledger = os.path.join(td, "fibo-calls.yaml")
+        with open(ledger, "w") as f:
+            f.write("limit: 10\nmonths: {}\n")
+        assert reserve(ledger, 6, "2026-11") == 0
+        assert reserve(ledger, 5, "2026-11") == 1, "passed the limit"
+        assert reserve(ledger, 4, "2026-11") == 0 and check(ledger) == 0
+
+        credit = os.path.join(td, "bria-credit.yaml")
+        with open(credit, "w") as f:
+            f.write("cap_mills: 100\nprice_mills: 32\nspent_mills: 0\n")
+        assert reserve_bria(credit, 3) == 0, "3 calls fit in $0.10"
+        assert reserve_bria(credit, 1) == 1, "the fourth call passes the cap"
+
+        race_ledger = os.path.join(td, "race.yaml")
+        with open(race_ledger, "w") as f:
+            f.write("limit: 5\nmonths: {}\n")
+        script = os.path.abspath(__file__)
+        procs = [
+            subprocess.Popen(
+                [sys.executable, "-I", "-c",
+                 f"import sys; sys.path.insert(0, {os.path.dirname(script)!r}); "
+                 f"import fibo_budget; sys.exit(fibo_budget.reserve({race_ledger!r}, 1, '2026-12'))"],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            for _ in range(6)
+        ]
+        codes = [p.wait(timeout=15) for p in procs]
+        assert codes.count(0) == 5 and codes.count(1) == 1, f"unexpected race exit codes: {codes}"
+        _, _, race_months = load(race_ledger)
+        assert race_months.get("2026-12") == 5 and check(race_ledger) == 0, f"unexpected count: {race_months}"
+
+        # Cross-worktree lock resolution test.
+        main_repo = os.path.join(td, "repo")
+        wt_repo = os.path.join(td, "repo-wt")
+        os.makedirs(os.path.join(main_repo, "art"), exist_ok=True)
+        subprocess.run(["git", "init", "-q", main_repo], check=True)
+        subprocess.run(["git", "-C", main_repo, "config", "user.email", "test@example.invalid"], check=True)
+        subprocess.run(["git", "-C", main_repo, "config", "user.name", "test"], check=True)
+        main_ledger = os.path.join(main_repo, "art", "fibo-calls.yaml")
+        with open(main_ledger, "w") as f:
+            f.write("limit: 10\nmonths: {}\n")
+        subprocess.run(["git", "-C", main_repo, "add", "art/fibo-calls.yaml"], check=True)
+        subprocess.run(["git", "-C", main_repo, "commit", "-qm", "init"], check=True)
+        subprocess.run(["git", "-C", main_repo, "worktree", "add", "-q", wt_repo, "-b", "wt-branch"], check=True)
+        wt_ledger = os.path.join(wt_repo, "art", "fibo-calls.yaml")
+        lock_main = os.path.realpath(_resolve_lock_path(main_ledger))
+        lock_wt = os.path.realpath(_resolve_lock_path(wt_ledger))
+        assert lock_main == lock_wt, f"worktree locks differ: {lock_main} vs {lock_wt}"
+        common_git = os.path.realpath(os.path.join(main_repo, ".git"))
+        assert os.path.commonpath([common_git, lock_main]) == common_git, f"lock outside common git dir: {lock_main}"
     print("fibo_budget self-test: pass")
     return 0
 
