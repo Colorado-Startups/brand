@@ -68,7 +68,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 
 Seven regions, each "Industry" + "Type of Geography" (decisions 105, 140, and 144). One Prism hue per region map (decision 106; Space Peak moved to Columbine and Helios Mesa took Bluebird in decision 140).
 
-| | 🐉 Photon Mountain | 🐦‍🔥 Fusion Canyon | 🦅 Space Peak | 🦕 Therma Caldera | 🪽 Aero Plateau | 🦄 Genome Basin | ☀️ Helios Mesa |
+| | 🐉 Photon Mountain | 🐦‍🔥 Fusion Canyon | 🦅 Space Peak | 🦕 Therma Caldera | 🪽 Aero Plateau | 🦄 Genome Basin | 🏜️ Helios Mesa |
 |---|---|---|---|---|---|---|---|
 | Towns | Boulder, Golden, Arvada, Denver | Fort Collins, Loveland, Windsor | Colorado Springs, Manitou Springs | Durango, Bayfield, Ignacio | Centennial, Watkins, Littleton, Lone Tree | Aurora | Grand Junction, Fruita, Palisade |
 | Geography | Flatirons | Poudre Canyon | Pikes Peak | San Juan Calderas, Florida Mesa, and the San Juan Basin | Colorado High Plains plateau | Denver Basin | Grand Mesa and the Grand Valley |
