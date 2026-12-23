@@ -128,16 +128,32 @@ def reserve(path, n, month):
     with _file_lock(lock_path):
         text, limit, months = load(path)
         shared = _load_shared_state(state_path)
-        used = max(months.get(month, 0), int(shared.get(month, 0)))
+        used = int(shared[month]) if month in shared else months.get(month, 0)
         if used + n > limit:
             print(f"fibo_budget: refused: {month} has {used}, +{n} passes {limit}")
             return 1
         new_used = used + n
         months[month] = new_used
         shared[month] = new_used
-        _save_shared_state(state_path, shared)
         save(path, text, months)
+        _save_shared_state(state_path, shared)
         print(f"fibo_budget: {month} {used} -> {new_used} of {limit}")
+        return 0
+
+
+def release(path, n, month):
+    lock_path = _resolve_lock_path(path)
+    state_path = _shared_state_path(lock_path)
+    with _file_lock(lock_path):
+        text, limit, months = load(path)
+        shared = _load_shared_state(state_path)
+        used = int(shared[month]) if month in shared else months.get(month, 0)
+        new_used = max(0, used - n)
+        months[month] = new_used
+        shared[month] = new_used
+        save(path, text, months)
+        _save_shared_state(state_path, shared)
+        print(f"fibo_budget: {month} {used} -> {new_used} of {limit} (released {used - new_used})")
         return 0
 
 
@@ -149,14 +165,14 @@ def reserve_bria(path, n):
             text = f.read()
         cap, price, spent = (int(re.search(rf"^{k}:\s*(\d+)", text, re.M).group(1)) for k in ("cap_mills", "price_mills", "spent_mills"))
         shared = _load_shared_state(state_path)
-        effective_spent = max(spent, int(shared.get("spent_mills", 0)))
+        effective_spent = int(shared["spent_mills"]) if "spent_mills" in shared else spent
         if effective_spent + n * price > cap:
             print(f"fibo_budget: refused: Bria credit spent ${effective_spent / 1000:.3f}, +{n} calls passes ${cap / 1000:.2f}")
             return 1
         new_spent = effective_spent + n * price
         shared["spent_mills"] = new_spent
-        _save_shared_state(state_path, shared)
         _atomic_write(path, re.sub(r"^spent_mills:.*$", f"spent_mills: {new_spent}", text, flags=re.M))
+        _save_shared_state(state_path, shared)
         print(f"fibo_budget: Bria credit ${effective_spent / 1000:.3f} -> ${new_spent / 1000:.3f} of ${cap / 1000:.2f}")
         return 0
 
@@ -225,7 +241,9 @@ def self_test():
             assert os.path.commonpath([common_git, lock_main]) == common_git, f"lock outside common git dir: {lock_main}"
             assert reserve(main_ledger, 7, "2026-12") == 0
             assert reserve(wt_ledger, 5, "2026-12") == 1, "sibling worktree double-booked calls"
-            assert reserve(wt_ledger, 3, "2026-12") == 0
+            assert release(wt_ledger, 2, "2026-12") == 0
+            assert reserve(main_ledger, 5, "2026-12") == 0
+            assert reserve(wt_ledger, 1, "2026-12") == 1
     finally:
         if saved_override is not None:
             os.environ["FIBO_BUDGET_LOCK_DIR"] = saved_override
@@ -240,6 +258,8 @@ def main(a):
         return check(LEDGER)
     if len(a) == 2 and a[0] == "reserve" and a[1].isdigit():
         return reserve(LEDGER, int(a[1]), datetime.date.today().strftime("%Y-%m"))
+    if len(a) == 2 and a[0] == "release" and a[1].isdigit():
+        return release(LEDGER, int(a[1]), datetime.date.today().strftime("%Y-%m"))
     if len(a) == 2 and a[0] == "reserve-bria" and a[1].isdigit():
         return reserve_bria(CREDIT, int(a[1]))
     print(__doc__)
