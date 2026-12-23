@@ -53,7 +53,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 
 | Unit | State | Next |
 |---|---|---|
-| None | `49/49` complete (`73cc1e7`) | Post-plan: `#295`, `#308`, L0-L5 ascent badges |
+| None | `49/49` complete (`73cc1e7`) | Post-plan: `#295`, `#308` (L0-L5 `#317` Done) |
 
 ## ⬜ To do: 0
 
