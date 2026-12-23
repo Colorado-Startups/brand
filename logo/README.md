@@ -15,5 +15,6 @@
 | 2 Icon | `icon-512.png`, `icon-192.png`, `icon-512-tile.png`, `icon-192-tile.png`, `favicon.ico`, `favicon-tile.ico`, `apple-touch-icon.png`: flat navy winged shield mark on transparent (white RGB behind zero alpha) or white tile | Banners, light slides, favicons, app icons and tiny avatars |
 | 3 Emblem | `emblem-512.png`, `emblem-1024.png`: the winged crest on transparent ground with white RGB behind zero alpha (for light pages and white square tiles) | Website cards, light-page overlays, and `dist/templates/square-512.png` source; social avatars (LinkedIn Page/Group, GitHub org, Slack) must use opaque light-ground `dist/templates/square-512.png` |
 | 4 Banner (legacy) | `banner-960x1200.png`, `banner-480x600.png`: legacy ceremonial vertical banner on transparent ground | Kept for compatibility; use Solarpunk Frontier templates for covers and banners |
+| 5 Ascent badges (vector SVG) | `logo/ascent/l0-trailhead.svg` through `l5-14er.svg`, copied byte-for-byte to `dist/crests/ascent/` | Six founder ascent tier crest badges (Decision 131 and Decision 143): zero text, zero private dollar amounts, navy `#001970` floor, light grounds only |
 
 One file cannot serve every size, so each tier fits one range. The icon drops the text. Source: `dist/README.md`.

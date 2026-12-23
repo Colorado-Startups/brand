@@ -924,6 +924,74 @@ crests:
     reversed: Not made. Crests sit on light grounds only, and there is no dark mode (decision 69).
   source: decisions.md, decisions 11, 12, 59, 60, 69, 72, 73, 84 and 105
 
+ascent_badges:
+  status: >-
+    Six standalone vector SVG founder ascent crest badges (L0 Trailhead through L5 14er)
+    matching the Colorado Startups gold-rimmed shield silhouette and progressive 0-to-5
+    feather wings (decisions 131 and 143). Source SVGs live in logo/ascent/ and copy
+    byte-for-byte to dist/crests/ascent/.
+  rule: >-
+    Public badges and hideable Honor Cards display tier crest only, never raw private
+    dollar figures (decision 131). Light grounds only, navy #001970 floor, zero text,
+    zero letters, and no sun disc (L5 uses radiating prism rays behind the peak).
+    All six SVG badges are CC0 1.0 (decisions 65 and 124).
+  source: [decisions.md decision 131, decisions.md decision 143, data/voice.yaml site_words.founder_levels]
+  items:
+    - id: L0
+      slug: l0-trailhead
+      name: Trailhead
+      elevation: "5,280 ft"
+      hue: Meadow
+      wings: 0
+      motif: Winding trail leading to a stacked stone trailhead cairn and green foothill slope.
+      source_file: logo/ascent/l0-trailhead.svg
+      file: crests/ascent/l0-trailhead.svg
+    - id: L1
+      slug: l1-foothills
+      name: Foothills
+      elevation: "7,500 ft"
+      hue: Red Rocks
+      wings: 1
+      motif: Tilted Colorado sandstone foothill slabs layered in Red Rocks tones.
+      source_file: logo/ascent/l1-foothills.svg
+      file: crests/ascent/l1-foothills.svg
+    - id: L2
+      slug: l2-basecamp
+      name: Basecamp
+      elevation: "9,800 ft"
+      hue: Alpenglow
+      wings: 2
+      motif: Alpine basecamp peaked tent with an Aspen Gold beacon below an Alpenglow ridge.
+      source_file: logo/ascent/l2-basecamp.svg
+      file: crests/ascent/l2-basecamp.svg
+    - id: L3
+      slug: l3-timberline
+      name: Timberline
+      elevation: "11,500 ft"
+      hue: Hanging Lake
+      wings: 3
+      motif: High-country treeline spruces framing a glacier-teal alpine basin and ridge.
+      source_file: logo/ascent/l3-timberline.svg
+      file: crests/ascent/l3-timberline.svg
+    - id: L4
+      slug: l4-alpine
+      name: Alpine
+      elevation: "12,800 ft"
+      hue: Bluebird
+      wings: 4
+      motif: Snow-mantled alpine ridge above treeline beneath a crisp Bluebird compass star.
+      source_file: logo/ascent/l4-alpine.svg
+      file: crests/ascent/l4-alpine.svg
+    - id: L5
+      slug: l5-14er
+      name: 14er
+      elevation: "14,440 ft"
+      hue: Aspen Gold and Columbine
+      wings: 5
+      motif: Snow-capped 14er summit peak with radiating prism light rays and a Columbine crown star.
+      source_file: logo/ascent/l5-14er.svg
+      file: crests/ascent/l5-14er.svg
+
 keepers:
   source: >-
     baseline/v2/dwarves.yaml (the website's data/team/dwarves.yaml at origin/main 18b65a6),

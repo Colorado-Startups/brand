@@ -119,6 +119,19 @@ One creature crest per region, on a light ground (plus a geometric Bluebird mesa
 | Below 32 px | The seal or the logo's icon |
 | Frame | The master crest's gold rim, wings and shield outline; no letters or project mark |
 
+## Ascent crest badges (`crests/ascent/`, decisions 131 and 143)
+
+Six standalone vector SVG crest badges representing the canonical `L0` to `L5` founder ascent tiers (`data/voice.yaml` `site_words.founder_levels`, `data/world.yaml` `ascent_badges`). Each is authored in `logo/ascent/` and copied byte-for-byte into `dist/crests/ascent/`, sharing the gold-rimmed beveled shield silhouette with progressive 0-to-5 feather wings. Public badges and hideable Honor Cards display tier crest only, never raw private dollar figures. Light grounds only, navy `#001970` floor, zero text, zero sun disc, CC0 1.0 (decisions 65 and 124).
+
+| Tier | Name | File | Elevation | Prism hue | Wings | Motif |
+|---|---|---|---|---|---|---|
+| `L0` | Trailhead | `crests/ascent/l0-trailhead.svg` | `5,280 ft` | Meadow | `0` | Winding trail to stacked stone cairn and green foothill slope |
+| `L1` | Foothills | `crests/ascent/l1-foothills.svg` | `7,500 ft` | Red Rocks | `1` | Tilted sandstone foothill slabs |
+| `L2` | Basecamp | `crests/ascent/l2-basecamp.svg` | `9,800 ft` | Alpenglow | `2` | Alpine peaked tent with Aspen Gold beacon below ridge |
+| `L3` | Timberline | `crests/ascent/l3-timberline.svg` | `11,500 ft` | Hanging Lake | `3` | High-country treeline spruces and glacier-teal basin |
+| `L4` | Alpine | `crests/ascent/l4-alpine.svg` | `12,800 ft` | Bluebird | `4` | Snow-mantled alpine ridge under Bluebird compass star |
+| `L5` | 14er | `crests/ascent/l5-14er.svg` | `14,440 ft` | Aspen Gold and Columbine | `5` | Snow-capped summit peak, prism light rays (no disc), Columbine crown star |
+
 ## Website art (`website/`, decisions 53, 57 and 58)
 
 The website's art in the game look, text to image with FIBO 2.0 (`art/render/fibo_cards.py`, `hall` then `hall_export`), each labelled AI-made in its XMP. Sizes follow the website's finals (coloradostartups.org `art/concepts/finals.md`).

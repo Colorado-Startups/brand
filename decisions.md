@@ -1415,3 +1415,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra cost (`0` render calls).
     - Reverse: revert this decision's PR.
+
+143. **2026-12-23, Autonomous design call (Decision 38), implementing Decision 131. Ship six vector SVG founder ascent crest badges (`L0` Trailhead through `L5` 14er) in `logo/ascent/` and `dist/crests/ascent/`.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Author six standalone `256 x 256` vector SVGs (`l0-trailhead.svg` to `l5-14er.svg`) with shared gold-rimmed beveled shield geometry, progressive 0-to-5 feather wings, explicit fills/strokes above the navy `#001970` floor, zero text, zero dollar amounts, and no sun disc | `logo/ascent/`, `dist/crests/ascent/`, `data/world.yaml` | Fulfills Board `#5` Decision 131 crest badge card with crisp scalable badges matching `dist/logo/emblem-512.png` at `$0` spend | Revert this PR |
+    | Assign Prism hue progression: `L0` Meadow (`#75E07C`), `L1` Red Rocks (`#FD7276`), `L2` Alpenglow (`#FF9B5A`), `L3` Hanging Lake (`#14DFE0`), `L4` Bluebird (`#71BFFF`), `L5` Aspen Gold (`#FFD100`) and Columbine (`#B296FF`) | `logo/ascent/*.svg`, `dist/crests/ascent/*.svg`, `dist/README.md` | Uses canonical Prism tokens from `tokens/brand_tokens.yaml` for instant visual differentiation across all six tiers | Edit SVGs and re-copy |
+    | Add `.svg` to `DOWNLOAD_TYPES` and enforce tier-name parity with `data/voice.yaml` and byte parity between `logo/ascent/` and `dist/crests/ascent/` in `tools/build_guide_data.py`; surface the set in `guide/public/guide.js` `SLOTS` | `tools/build_guide_data.py`, `dist/brand.json`, `guide/public/guide.js`, `logo/README.md`, `dist/README.md` | Automatically hashes the six SVGs into `dist/brand.json`, bundles them into release kits via `tools/build_kits.py`, and guards against drift | Revert this PR |
+
+    - Spend: `$0` (`0` FIBO calls, `0` Bria mills, `0` GPU renders).
+    - Reverse: revert this decision's PR.
