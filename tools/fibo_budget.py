@@ -3,6 +3,8 @@
 
   reserve N   add N calls to this month in art/fibo-calls.yaml, or exit 1 if the
               month would pass the limit (1,950 of the 2,000 free calls)
+  release N [YYYY-MM]  return N unused calls to the given (or current) month in
+              art/fibo-calls.yaml and shared worktree state under the common lock
   check       exit 1 if any month in the ledger is over the limit
   reserve-bria N  add N hosted calls to art/bria-credit.yaml, or exit 1 past its cap
               ($6.00 of Bria's $7.00 free credit; Bria bills the card at $0, decision 42)
@@ -32,24 +34,30 @@ def _resolve_lock_path(target_path):
             timeout=5,
             check=False,
         )
-        if common.returncode == 0 and common.stdout.strip():
-            common_dir = common.stdout.strip()
-            if not os.path.isabs(common_dir):
-                common_dir = os.path.join(target_dir, common_dir)
-            common_dir = os.path.realpath(common_dir)
-            top = subprocess.run(
-                ["git", "-C", target_dir, "rev-parse", "--show-toplevel"],
-                capture_output=True,
-                text=True,
-                timeout=5,
-                check=False,
-            )
-            if top.returncode == 0 and top.stdout.strip():
-                top_dir = os.path.realpath(top.stdout.strip())
-                if os.path.commonpath([top_dir, real_target]) == top_dir:
-                    return os.path.join(common_dir, f"fibo-budget-{base}.lock")
-    except (OSError, subprocess.SubprocessError):
-        pass
+    except FileNotFoundError:
+        return os.path.join(target_dir, f".{base}.lock")
+    if common.returncode == 128:
+        return os.path.join(target_dir, f".{base}.lock")
+    if common.returncode != 0 or not common.stdout.strip():
+        raise RuntimeError(f"git rev-parse --git-common-dir failed ({common.returncode}): {common.stderr.strip()}")
+    common_dir = common.stdout.strip()
+    if not os.path.isabs(common_dir):
+        common_dir = os.path.join(target_dir, common_dir)
+    common_dir = os.path.realpath(common_dir)
+    top = subprocess.run(
+        ["git", "-C", target_dir, "rev-parse", "--show-toplevel"],
+        capture_output=True,
+        text=True,
+        timeout=5,
+        check=False,
+    )
+    if top.returncode == 128:
+        return os.path.join(target_dir, f".{base}.lock")
+    if top.returncode != 0 or not top.stdout.strip():
+        raise RuntimeError(f"git rev-parse --show-toplevel failed ({top.returncode}): {top.stderr.strip()}")
+    top_dir = os.path.realpath(top.stdout.strip())
+    if os.path.commonpath([top_dir, real_target]) == top_dir:
+        return os.path.join(common_dir, f"fibo-budget-{base}.lock")
     return os.path.join(target_dir, f".{base}.lock")
 
 
@@ -75,15 +83,22 @@ def _atomic_write(path, content):
     except OSError:
         existing_mode = None
     fd, tmp_path = tempfile.mkstemp(prefix=".fibo_budget_", dir=directory)
+    f = None
     try:
         if existing_mode is not None:
             os.fchmod(fd, existing_mode)
-        with os.fdopen(fd, "w") as f:
+        f = os.fdopen(fd, "w")
+        with f:
             f.write(content)
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp_path, target)
     except BaseException:
+        if f is None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
         try:
             os.unlink(tmp_path)
         except OSError:
@@ -119,7 +134,13 @@ def _read_state_entry(shared, key, ledger_val):
     rec = shared.get(key)
     if rec is None:
         return ledger_val, ledger_val
-    if not isinstance(rec, dict) or not isinstance(rec.get("used"), int) or not isinstance(rec.get("ledger_high"), int):
+    if (
+        not isinstance(rec, dict)
+        or type(rec.get("used")) is not int
+        or type(rec.get("ledger_high")) is not int
+        or rec["used"] < 0
+        or rec["ledger_high"] < 0
+    ):
         raise ValueError(f"corrupt fibo_budget state entry for {key!r}: {rec!r}")
     if ledger_val > rec["ledger_high"]:
         return max(rec["used"], ledger_val), ledger_val
@@ -322,6 +343,8 @@ def main(a):
         return reserve(LEDGER, int(a[1]), datetime.date.today().strftime("%Y-%m"))
     if len(a) == 2 and a[0] == "release" and a[1].isdigit():
         return release(LEDGER, int(a[1]), datetime.date.today().strftime("%Y-%m"))
+    if len(a) == 3 and a[0] == "release" and a[1].isdigit() and re.match(r"^\d{4}-\d{2}$", a[2]):
+        return release(LEDGER, int(a[1]), a[2])
     if len(a) == 2 and a[0] == "reserve-bria" and a[1].isdigit():
         return reserve_bria(CREDIT, int(a[1]))
     print(__doc__)
