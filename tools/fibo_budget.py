@@ -343,7 +343,12 @@ def main(a):
         return reserve(LEDGER, int(a[1]), datetime.date.today().strftime("%Y-%m"))
     if len(a) == 2 and a[0] == "release" and a[1].isdigit():
         return release(LEDGER, int(a[1]), datetime.date.today().strftime("%Y-%m"))
-    if len(a) == 3 and a[0] == "release" and a[1].isdigit() and re.match(r"^\d{4}-\d{2}$", a[2]):
+    if (
+        len(a) == 3
+        and a[0] == "release"
+        and a[1].isdigit()
+        and re.fullmatch(r"(?!0000)[0-9]{4}-(?:0[1-9]|1[0-2])", a[2])
+    ):
         return release(LEDGER, int(a[1]), a[2])
     if len(a) == 2 and a[0] == "reserve-bria" and a[1].isdigit():
         return reserve_bria(CREDIT, int(a[1]))
