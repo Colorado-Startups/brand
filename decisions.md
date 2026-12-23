@@ -1427,3 +1427,22 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` (`0` FIBO calls, `0` Bria mills, `0` GPU renders).
     - Reverse: revert this decision's PR.
+
+144. **2026-12-23, Paul (requested `$0` custom region art pass on `#295` using free ZeroGPU lane). Ship custom Helios Mesa solar falcon crest, flat navy seal, Rive crest scene, and Cinemagraph crest loop, plus custom Therma Caldera and Aero Plateau FIBO 2.0 text-to-image hero paintings and rebuilt social cards, symbols, and templates.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Render and ship custom **Helios Mesa** solar falcon crest (modeled on a Colorado prairie falcon, Bluebird `#71BFFF` enamel with pale gold rays, no sun disc) and matching flat navy seal (`seed 9`, Bria attribution `200`) | `dist/crests/helios-mesa-{1024,512}.png`, `dist/crests/helios-mesa-seal-{1024,512}.png`, `art/render/fibo_cards.py`, `art/prompts/region-helios-mesa.txt` | Replaces the geometric Bluebird shield placeholder (decision 140, `#295`) with a creature crest matching the other six regions | Restore previous placeholder PNGs from git history |
+    | Build, verify, frame-check (`idle` 360f + `hover` 120f, `0.0` edge drift), and publish local `crest-helios-mesa` Rive scene, sidecar, and poster (`0` agent credits); refresh `crest-therma-caldera` `project_sha256` from its PR `#294` rename | `art/rive/crest-helios-mesa/`, `dist/rive/crest-helios-mesa.{riv,json}`, `dist/rive/crest-helios-mesa-poster.jpg`, `art/rive/frame-check.json`, `dist/rive/crest-therma-caldera.json` | Brings Helios Mesa to parity with the other seven crests in Rive | Revert files |
+    | Render and export `crest-helios-mesa` square Cinemagraph loop on `paul-co-startups/brand-ltx` (`seed 12`, `strength 1.4`, `camera 0.0 px`, `luma step 0.3`, `97` loop frames) and grade BT.709 via `cloud-test.yml` | `art/render/ltx_clips.py`, `dist/clips/crest-helios-mesa.{webm,mp4,json}`, `dist/clips/crest-helios-mesa-poster.jpg` | Completes Helios Mesa crest motion on the free ZeroGPU lane | Revert files |
+    | Render and ship custom **Therma Caldera** (Durango, Florida Mesa, San Juan Calderas geothermal & solar) and **Aero Plateau** (Colorado High Plains aviation plateau, horizontal-launch hangars, Red Rocks outcrops) hero paintings via `Fibo-2.0-dev` text-to-image (`seed 7`, zero external photo downloads, Bria attribution `200`, `trainedAlgorithmicMedia` XMP) | `art/render/region_art.py`, `art/prompts/region-{therma-caldera,aero-plateau}.txt`, `dist/regions/{therma-caldera,aero-plateau}.jpg`, `dist/social/{therma-caldera,aero-plateau}.jpg` | Replaces the Colorado National Monument and Roxborough placeholders (`#295`, `#248`) while keeping Colorado National Monument authentically on Helios Mesa | Restore prior region paintings from git history |
+    | Rebuild derived symbol kit (`templates/symbols.py`), regional templates (`templates/build.py`), `data/world.yaml`, `dist/brand.json`, `dist/skill/`, and `plugin/` | `dist/favicons/helios-mesa/`, `dist/emoji/helios-mesa.png`, `dist/channels/helios-mesa-avatar-512.png`, `dist/templates/`, `data/world.yaml`, `dist/brand.json`, `plugin/` | Keeps every derived asset aligned with the new crest and paintings | Revert PR |
+    | Defer `helios-mesa.glb` (35 included Meshy Pro credits; `780 / 1000` available) awaiting explicit owner yes for Meshy credit spend | `#295` | User scoped this pass strictly to the free ZeroGPU lane (`rules/compute.md`) | Run Meshy Pro generation after owner yes |
+
+    - Balances (before -> after):
+      - `art/fibo-calls.yaml`: `2026-12: 73 -> 77 of 1950` (`+4` calls; reconciled with `#320`'s `71 -> 73`; `148` in `2026-11`)
+      - `art/bria-credit.yaml`: `0 -> 0 mills` (`$0.000 / $6.00`)
+      - HF PRO ZeroGPU (`paul-co-startups`): `5.2/40 -> 9.0/40 minutes` (`+3.8` min total: `+3.1` min FIBO, `+0.7` min `brand-ltx`), Credits `$2.00 -> $2.00`, Automatic Recharge off, Current period usage `$0.00 -> $0.00`
+      - Rive CLI local publish: `0` agent credits
+      - Meshy Pro: `780 -> 780` credits (untouched)
+    - Reverse: revert this PR.

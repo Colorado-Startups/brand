@@ -238,39 +238,236 @@ def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
     print("pick.jpg", im.size, len(data) // 1024, "KB,", len(rows), "regions")
 
 
+# Text-to-image custom region hero paintings (#295, decision 144): FIBO-2.0-dev on our ZeroGPU Space, zero external
+# photo downloads. Geography first and largest, creatures second, people small and at work on the region's craft.
+T2I_SCENES = {
+    "therma-caldera": {
+        "short_description": (
+            "Wide 2:1 hand-painted bright morning landscape of Durango, the Animas River valley, broad flat-topped "
+            "Florida Mesa, and the jagged San Juan Mountains and San Juan Calderas in Southwest Colorado, with warm "
+            "geothermal steam rising from terraced mineral hot-spring pools and modern glass-and-stone geothermal vents "
+            "in Meadow green and warm amber sandstone, two gentle sage-and-Meadow-green sky brachiosaurs walking along "
+            "the high Florida Mesa rim, and three small gentle giants tending terraced geothermal pools and sunlit solar "
+            "panels in the valley below."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "two great gentle sky brachiosaurs, like the Brachiosaurus of Jurassic Park, painted in sage and "
+                    "Meadow green (#75E07C) hides with pale cream bellies, walking calmly along the high rim of broad "
+                    "flat-topped Florida Mesa so their small heads rise near soft white clouds"
+                ),
+                "location": "far left and center-left high rim of Florida Mesa",
+                "relationship": "small relative to the vast San Juan Calderas and mesa, clearly readable in silhouette",
+                "relative_size": "medium within frame",
+            },
+            {
+                "description": (
+                    "terraced mineral hot-spring pools and sleek modern glass-and-sandstone geothermal energy pavilions "
+                    "with rising plumes of sunlit white steam, flanked by clean sunlit solar panel arrays along the green "
+                    "Animas River valley"
+                ),
+                "location": "lower middle ground along the winding Animas River",
+                "relationship": "integrated naturally into Durango's valley floor",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "three small gentle giants, like Roald Dahl's Big Friendly Giant and the kindly giants of World of "
+                    "Warcraft's Storm Peaks, tending the terraced geothermal stone pools and aligning sunlit solar panels "
+                    "beside the river"
+                ),
+                "location": "foreground right and center-right terraces",
+                "relationship": "small figures giving grand scale to the valley and mesas",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "Southwest Colorado's San Juan Calderas and jagged sunlit San Juan Mountains rising behind broad flat-topped "
+            "Florida Mesa and the pine-and-cottonwood Animas River valley near Durango, bright morning light, clear "
+            "Meadow mist (#E8F9E7) low on the horizon rising to a luminous Bluebird (#71BFFF) sky"
+        ),
+        "lighting": {
+            "conditions": "bright clear Colorado morning light, sunlit geothermal steam glowing softly",
+            "direction": "low warm morning sun from the upper right",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 epic environment concept painting, sweeping valley vista, calm open sky across the top third",
+            "color_scheme": (
+                "Meadow green (#75E07C), Meadow mark (#269836), Meadow ink (#03791F) in pines and terraces, "
+                "Meadow mist (#E8F9E7) horizon, warm amber sandstone, crisp Animas River blue, luminous Bluebird (#71BFFF) "
+                "sky, navy (#001970) as the darkest shadow value, never black"
+            ),
+            "mood_atmosphere": "bright, luminous, serene, hopeful, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated panoramic overlook",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art of Durango, Florida Mesa, and the San Juan Calderas "
+            "as Therma Caldera, geothermal and solar innovation; bright daytime; no text, letters, numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
+    "aero-plateau": {
+        "short_description": (
+            "Wide 2:1 hand-painted bright morning landscape of the wide sunlit Colorado High Plains aviation plateau "
+            "stretching east of Denver toward the distant snow-dusted Front Range on the horizon, with sleek white-and-"
+            "coral horizontal-launch hangars, a sunlit plateau runway, and warm Red Rocks sandstone outcrops; three great "
+            "pearl-white pegasi with white-gold wings launching upward into a luminous Red Rocks mist and Bluebird sky "
+            "leaving thin white-gold contrails, and five small Valkyries in bright silver-and-gold armor with feathered "
+            "white wings preparing a flight harness and signaling launch with a gold horn."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "three great pearl-white pegasi with wide white-and-Aspen-Gold wings, like the winged horses of "
+                    "Disney's Hercules and Thor: Ragnarok, launching upward from the sunlit plateau and Red Rocks "
+                    "outcrops into the sky, trailing long thin white-gold contrails"
+                ),
+                "location": "center-left and upper center sky rising from the plateau runway",
+                "relationship": "dramatic upward motion anchored above the High Plains plateau",
+                "relative_size": "medium-large within frame",
+            },
+            {
+                "description": (
+                    "sleek white-and-coral horizontal-launch aviation hangars, a sunlit concrete plateau runway, and "
+                    "sculpted warm Red Rocks sandstone outcrops (#FD7276, #DE565D, #C3002F) set across golden High Plains "
+                    "grassland"
+                ),
+                "location": "middle ground across the broad plateau",
+                "relationship": "modern Colorado aerospace plateau leading toward the distant Front Range",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "five small Valkyries, like the golden valkyrs of World of Warcraft: Legion's Halls of Valor, in "
+                    "bright silver and gold armor with feathered white wings: two riding the launching pegasi, two on a "
+                    "warm sandstone outcrop adjusting a feathered flight harness, and one raising a gleaming gold horn to "
+                    "signal the launch"
+                ),
+                "location": "foreground right outcrop and airborne beside the pegasi",
+                "relationship": "small figures giving grand scale to the plateau and mountains",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "The wide sunlit Colorado High Plains aviation plateau east of Denver looking west toward the distant "
+            "snow-dusted Front Range mountains on the horizon, luminous Red Rocks mist (#FEEFEF) near the horizon fading "
+            "up into a bright Bluebird (#71BFFF) morning sky, no night, no dark sky"
+        ),
+        "lighting": {
+            "conditions": "bright crisp Colorado morning sunlight across the open plains and white hangars",
+            "direction": "warm low morning sun from the left",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 epic environment concept painting, sweeping High Plains horizon, calm bright sky across the upper third",
+            "color_scheme": (
+                "Red Rocks coral (#FD7276), Red Rocks mark (#DE565D), State Red ink (#C3002F) in accents and outcrops, "
+                "Red Rocks mist (#FEEFEF) horizon, pearl white and Aspen Gold (#FFD100) wings, golden prairie grass, "
+                "luminous Bluebird (#71BFFF) sky, navy (#001970) as the darkest shadow value, never black"
+            ),
+            "mood_atmosphere": "bright, luminous, uplifting, heroic, optimistic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated wide view along the plateau runway toward the Front Range",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art of the Colorado High Plains aviation plateau east of "
+            "Denver as Aero Plateau, where wings and spacecraft launch; bright daytime; no text, letters, numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
+}
+
+
+def render_t2i(regions: str = "therma-caldera,aero-plateau", seeds: str = "7"):
+    """Text-to-image custom region hero paintings on Fibo-2.0-dev via our ZeroGPU Space (decision 144, #295)."""
+    out = HERE / "out"; out.mkdir(exist_ok=True)
+    jobs = [(r.strip(), int(s)) for r in regions.split(",") if r.strip() for s in seeds.split(",") if s.strip()]
+    for r, s in jobs:
+        prompt = json.dumps(T2I_SCENES[r], ensure_ascii=False)
+        res = next(iter(fc.fibo_map("render", [(prompt, s)])))
+        fc.log_runs(out, [{"card": f"region-{r}", "seed": s, "mode": "region-art-t2i", "photo": None,
+                           "attribution_status": res["attribution_status"], "attribution": res["attribution"],
+                           "seconds": res["seconds"]}])
+        print(r, s, "t2i attribution", res["attribution_status"], res["seconds"], flush=True)
+        if res["attribution_status"] != 200:
+            raise SystemExit(f"render_t2i: attribution {res['attribution_status']} for {r} seed {s}; stopping without writing candidate")
+        (out / f"region-{r}-t2i-{s}.png").write_bytes(res["png"])
+
+
 # Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
 # stay in the gitignored out/, and the sheet is their record.
-PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-caldera": 11, "aero-plateau": 7,
+# Therma Caldera and Aero Plateau updated to T2I seed 7 (#295, decision 144).
+PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-caldera": 7, "aero-plateau": 7,
          "genome-basin": 7}
+T2I_REGIONS = {"therma-caldera", "aero-plateau"}
 
 # The approved U23 raw renders on disk carry the pre-rename slugs (decision 125); a re-render under the new
-# slug wins when both exist.
+# slug wins when both exist. Used only for photo-edit picks, never for T2I picks.
 RAW_SLUG = {"therma-caldera": "outdoor-mesa", "aero-plateau": "aerospace-ridge", "genome-basin": "bioscience-basin"}
 
 
-def ship(dest: str = "dist/regions"):
+def _has_verified_t2i(region: str, seed: int) -> bool:
+    runs = HERE / "out" / "runs.json"
+    if not runs.exists():
+        return False
+    return any(
+        row.get("card") == f"region-{region}"
+        and row.get("seed") == seed
+        and row.get("mode") == "region-art-t2i"
+        and row.get("attribution_status") == 200
+        for row in json.loads(runs.read_text())
+    )
+
+
+def ship(regions: str = "", dest: str = "dist/regions"):
     """dist/regions/<region>.jpg: each region's picked painting, 1440 x 720 JPEG with no text on it, graded with the
-    navy point before and after encoding; the AI-made label, seed and photo credit ride in its XMP. Pillow only."""
+    navy point before and after encoding; the AI-made label, seed and source ride in its XMP. Pillow only."""
     from PIL import Image
     sys.path.insert(0, str(ROOT / "tools"))
     import check_ink, navy_point
     point = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)), flat=False)
     out = ROOT / dest; out.mkdir(parents=True, exist_ok=True)
-    for r, s in PICKS.items():
-        spec = REGIONS[r]
-        src = HERE / "out" / f"region-{r}-{s}.png"
-        if not src.exists():
-            src = HERE / "out" / f"region-{RAW_SLUG.get(r, r)}-{s}.png"
+    targets = [r.strip() for r in regions.split(",") if r.strip()] if regions else list(PICKS)
+    for r in targets:
+        s = PICKS[r]
+        if r in T2I_REGIONS:
+            src = HERE / "out" / f"region-{r}-t2i-{s}.png"
+            if not src.exists():
+                raise SystemExit(f"ship: missing custom T2I render {src}; refusing legacy photo-edit fallback")
+            if not _has_verified_t2i(r, s):
+                raise SystemExit(f"ship: no attribution 200 region-art-t2i row for {r} seed {s} in runs.json")
+            prov = {"type": "trainedAlgorithmicMedia", "seed": s,
+                    "source": "FIBO 2.0 text-to-image painting (Colorado Startups brand, #295)"}
+        else:
+            src = HERE / "out" / f"region-{r}-{s}.png"
+            if not src.exists():
+                src = HERE / "out" / f"region-{RAW_SLUG.get(r, r)}-{s}.png"
+            spec = REGIONS[r]
+            prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": s,
+                    "source": f"FIBO 2.0 edit of a photo: {spec['credit']} (art/render/src/{spec['photo']})"}
         img = Image.open(src).convert("RGB").resize((1440, 720), Image.LANCZOS)
         buf = io.BytesIO(); point.image(img).save(buf, "JPEG", quality=86, optimize=True, progressive=True)
-        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": s,
-                "source": f"FIBO 2.0 edit of a photo: {spec['credit']} (art/render/src/{spec['photo']})"}
         data = navy_point.grade_bytes(fc.with_provenance(buf.getvalue(), prov), point)[0]
         (out / f"{r}.jpg").write_bytes(data)
-        print(f"{r}.jpg", "seed", s, len(data) // 1024, "KB")
+        print(f"{r}.jpg", "seed", s, prov["type"], len(data) // 1024, "KB")
 
 
-ENTRIES = {"paint": paint, "sheet": sheet, "ship": ship}
+ENTRIES = {"paint": paint, "render_t2i": render_t2i, "sheet": sheet, "ship": ship}
 
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # the Space lane, as fibo_cards.py's own
     fc.LANE = "space"

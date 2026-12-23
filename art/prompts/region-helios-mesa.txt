@@ -1,0 +1,31 @@
+region-helios-mesa.txt: the solar falcon crest, flat navy seal, and region art record for Helios Mesa (decisions 140 and 144, #295).
+
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. art/render/fibo_cards.py REGION_CREST_LIGHT["helios-mesa"] and SEAL_CHARGE["helios-mesa"] win on what the crest and seal renders were told.
+
+REGION (data/world.yaml regions; tokens/brand_tokens.yaml wins on every hex)
+name: Helios Mesa
+where: Grand Junction, Fruita, Palisade, Mack, and Whitewater; Grand Mesa, Colorado National Monument, and the Grand Valley
+meaning: The mesa of solar energy, thermal innovation, and Western Slope founders
+symbol: solar falcon (modeled on a Colorado prairie falcon)
+theme: sunward builders
+craft: solar energy, thermal networks, clean tech and Western Slope startups
+slice: Bluebird. Fill Bluebird glow #71BFFF; ink Bluebird ink #0568A4; ground Bluebird mist #EBF5FE; map mark Bluebird mark #0689D7; navy #001970 is the darkest value
+
+REFERENCES (decisions 44 and 70)
+crest frame: World of Warcraft's race crests, like the Alliance's
+charge: World of Warcraft's golden sunhawks and Alliance race crests, modeled on a Colorado prairie falcon
+
+CREST (FIBO 2.0 edit of dist/logo/emblem-1024.png; entry art/render/fibo_cards.py region_crest --regions helios-mesa --seeds 9 --ground light)
+style: REGION_LIGHT_STYLE (World of Warcraft, hand-painted, light ground, plain pure white #FFFFFF)
+edit_instruction:
+  Turn this crest into a World of Warcraft race crest for Helios Mesa, on a plain white background. Inside the gold rim, add a thin Bluebird ink (#0568A4) keyline, and make the shield's enamel field one plain, smooth, glossy Bluebird sky blue (#71BFFF) with soft pale gold light rays fanning upward from behind the bird: no landscape, no mesa, no clouds, no sun disc. Place one bold solar falcon, a Colorado prairie falcon, banking upward in flight with both wings raised high, like the golden sunhawks and Alliance race crests of World of Warcraft. Give it warm Aspen Gold (#FFD100) and pearl-white plumage with amber-gold wingtips, a sharp gold beak and one bright keen eye, shaded in warm gold and sky blue, with a thick bold navy (#001970) outline. Draw the whole falcon wholly inside the gold rim with a small margin of Bluebird all around it so it reads clearly at 32 pixels. No sun, no disc, no mountains, no mesa, no text. + REGION_LIGHT_KEEP
+
+SEAL (FIBO 2.0 edit of dist/crests/helios-mesa-1024.png; entry art/render/fibo_cards.py seal --regions helios-mesa --seed 9)
+charge cutout: the solar falcon banking upward with both wings spread wide
+
+REGION ART (carried from Colorado National Monument NPS public-domain edit; authentic Grand Junction / Fruita geography)
+source photo: art/render/src/colorado-national-monument-nps-pd.jpg, crop (0.0, 0.03, 1.0, 0.78) (2:1). Credit: Colorado National Monument: Victoria Stauffenberg, NPS, public domain; repainted
+shipped: dist/regions/helios-mesa.jpg
+
+NEVER
+black or near-black anywhere; a navy or dark ground; night or a dark sky; sun disc in the crest; letters; a real person; a sacred place as decoration; the franchise names in any shipped file; franchise art as an input image (decision 44).

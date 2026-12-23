@@ -38,6 +38,7 @@ CRESTS = {
     "therma-caldera": ("dist/crests/therma-caldera-1024.png", "Therma Caldera"),
     "aero-plateau": ("dist/crests/aero-plateau-1024.png", "Aero Plateau"),
     "genome-basin": ("dist/crests/genome-basin-1024.png", "Genome Basin"),
+    "helios-mesa": ("dist/crests/helios-mesa-1024.png", "Helios Mesa"),
 }
 
 

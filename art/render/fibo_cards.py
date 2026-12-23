@@ -951,6 +951,18 @@ REGION_CREST_LIGHT.update({
         "peach and gold, shaded in soft rose and violet. No wings, no sun, no disc, no rainbow, no mountains.",
         "Hanging Lake teal (#14DFE0), pearl white, dawn rose and peach, Aspen Gold (#FFD100), navy (#001970) as the "
         "darkest value"),
+    "helios-mesa": (
+        "Turn this crest into a World of Warcraft race crest for Helios Mesa, on a plain white background. Inside the "
+        "gold rim, add a thin Bluebird ink (#0568A4) keyline, and make the shield's enamel field one plain, smooth, "
+        "glossy Bluebird sky blue (#71BFFF) with soft pale gold light rays fanning upward from behind the bird: no "
+        "landscape, no mesa, no clouds, no sun disc. Place one bold solar falcon, a Colorado prairie falcon, banking "
+        "upward in flight with both wings raised high, like the golden sunhawks and Alliance race crests of World of "
+        "Warcraft. Give it warm Aspen Gold (#FFD100) and pearl-white plumage with amber-gold wingtips, a sharp gold "
+        "beak and one bright keen eye, shaded in warm gold and sky blue, with a thick bold navy (#001970) outline. "
+        "Draw the whole falcon wholly inside the gold rim with a small margin of Bluebird all around it so it reads "
+        "clearly at 32 pixels. No sun, no disc, no mountains, no mesa, no text.",
+        "Bluebird sky blue (#71BFFF), Aspen Gold (#FFD100), pearl white, Bluebird ink (#0568A4), navy (#001970) as "
+        "the darkest value"),
 })
 # U21b's retry (decision 107): round 1's brachiosaurs all put their heads over the rim, and one grew a second head; the
 # pegasus fields came back cobbled or the contrail crossed the rim; the unicorns held, on a deep teal near the region's
@@ -1021,10 +1033,12 @@ REGION_REFS = {
                     "Un'Goro Crater; real Colorado: Brachiosaurus altithorax, found on Riggs Hill by Grand Junction in 1900",
     "aero-plateau": "Pegasus of Disney's Hercules (1997), painted like World of Warcraft's winged mounts",
     "genome-basin": "the Last Unicorn of the 1982 film, painted like World of Warcraft's creatures",
+    "helios-mesa": "World of Warcraft's golden sunhawks and Alliance race crests, modeled on a Colorado prairie falcon",
 }
 REGION_NAMES = {"photon-mountain": "Photon Mountain", "fusion-canyon": "Fusion Canyon", "space-peak": "Space Peak",
-                "therma-caldera": "Therma Caldera", "aero-plateau": "Aero Plateau", "genome-basin": "Genome Basin"}
-REGION_UNIT = {r: ("U21b", 107) if r in NEW_REGIONS else ("U21", 89) for r in REGION_NAMES}
+                "therma-caldera": "Therma Caldera", "aero-plateau": "Aero Plateau", "genome-basin": "Genome Basin",
+                "helios-mesa": "Helios Mesa"}
+REGION_UNIT = {r: ("U21c", 144) if r == "helios-mesa" else (("U21b", 107) if r in NEW_REGIONS else ("U21", 89)) for r in REGION_NAMES}
 REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul picked A, A, A (REGION_FINALS)
     "photon-mountain": ("crest-photon-mountain-light2-9", "crest-photon-mountain-light2-13"),
     "fusion-canyon": ("crest-fusion-canyon-light2-5", "crest-fusion-canyon-light-9"),
@@ -1038,6 +1052,8 @@ REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator c
     "therma-caldera": "crest-outdoor-mesa-light-9",
     "aero-plateau": "crest-aerospace-ridge-light3-5",
     "genome-basin": "crest-bioscience-basin-light-9",
+    # Custom solar falcon crest (#295, decision 144)
+    "helios-mesa": "crest-helios-mesa-light-9",
 }
 # The U21 renders on disk carry the pre-rename slugs (decision 125): a renamed region's sheets and exports
 # read its renders under the old stem, and ship them under the new one.
@@ -1057,10 +1073,10 @@ for _r, _name in REGION_NAMES.items():
     SHEETS[_r] = {
         "title": f"{_name} region crest on a light ground ({_unit}, decision {_dec})", "flat": False, "decision": _dec,
         "shipped": f"dist/crests/{_r}-1024.png",
-        "shipped_note": " (Claude's pick, the 32 px read deciding, keyed)" if _r in NEW_REGIONS else " (Paul's pick, finalist A, keyed)",
+        "shipped_note": " (Claude's pick, the 32 px read deciding, keyed)" if _r in (*NEW_REGIONS, "helios-mesa") else " (Paul's pick, finalist A, keyed)",
         "rows": {f"crest-{_r}-light": REGION_ROWS["light"],
                  **{f"crest-{_r}-{g}": REGION_ROWS[g][_r] for g in ("light2", "light3") if _r in REGION_ROWS[g]}},
-        "finalists": {REGION_FINALS[_r]: "shipped"} if _r in NEW_REGIONS else dict(zip(REGION_FINALISTS[_r], ("finalist A", "finalist B"))),
+        "finalists": {REGION_FINALS[_r]: "shipped"} if _r in (*NEW_REGIONS, "helios-mesa") else dict(zip(REGION_FINALISTS[_r], ("finalist A", "finalist B"))),
         "source": "edits of the light master crest, dist/logo/emblem-1024.png (crest A, decision 88)",
         "refs": f"References named in the prompt (decision 70): {REGION_REFS[_r]}; {_FRAME_REFS}"}
 SHEETS["finalists"] = {
@@ -1874,6 +1890,7 @@ SEAL_CHARGE = {  # each region's charge (REGION_CREST_LIGHT), cut out of the nav
     "therma-caldera": "the long-necked brachiosaur in side profile, its neck rising high toward the top of the shield",
     "aero-plateau": "the winged horse leaping upward with its wings raised",
     "genome-basin": "the unicorn rampant, rearing on its hind legs, with its long horn",
+    "helios-mesa": "the solar falcon banking upward with both wings spread wide",
 }
 SEAL = ("Simplify this crest into a flat one-color icon, like the flat Alliance faction icon in World of Warcraft's "
         "interface: one solid navy (#001970) silhouette of the shield with its two spread wings, on plain pure white "
@@ -2006,9 +2023,35 @@ def symbols_export(seal_seed: int = SYMBOL_PICKS["seal"], icon_seed: int = SYMBO
     subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--block", *map(str, written)], check=True)
 
 
+def seal_export(regions: str = "helios-mesa", seal_seed: int = SYMBOL_PICKS["seal"], decision: int = 144):
+    """Export only the named region flat navy seals to dist/crests/<region>-seal-{1024,512}.png, leaving existing
+    seals and icons untouched when their gitignored raw renders are absent."""
+    import subprocess
+    from PIL import Image
+    from PIL.PngImagePlugin import PngInfo
+    here = pathlib.Path(__file__).parent
+    root = here.parent.parent
+    written = []
+    for r in [x.strip() for x in regions.split(",") if x.strip()]:
+        mark = _square(key_icon(Image.open(here / "out" / f"seal-{r}-{seal_seed}.png")), ICON_MARGIN)
+        prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seal_seed),
+                "source": f"edit of dist/crests/{r}-1024.png (decision {int(decision)}), flattened to one color; recolored to "
+                          "navy #001970 and white"}
+        info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
+        for s in (1024, 512):
+            path = root / "dist" / "crests" / f"{r}-seal-{s}.png"
+            _two_tone(mark.resize((s, s), Image.LANCZOS)).save(path, "PNG", optimize=True, pnginfo=info)
+            written.append(path)
+    tools = root / "tools"
+    subprocess.run([sys.executable, "-I", str(tools / "navy_point.py"), "--flat", *map(str, written)], check=True)
+    for f in written:
+        print(f.relative_to(root), f.stat().st_size // 1024, "KB")
+    subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--block", *map(str, written)], check=True)
+
+
 ENTRIES = {"edit_all": edit_all, "character": character, "compose_all": compose_all, "reference": reference, "painted": painted, "solarpunk": solarpunk, "solarpunk_export": solarpunk_export, "solarpunk_fibo": solarpunk_fibo, "solarpunk_fibo_export": solarpunk_fibo_export,
            "places": places, "logo": logo, "crest": crest, "banner": banner, "icon": icon, "sheet": sheet, "logo_export_light": logo_export_light, "region_crest": region_crest, "finalists_board": finalists_board, "crest_export": crest_export, "claudius_icon": claudius_icon, "repo_cards": repo_cards, "logo_export": logo_export, "hall": hall, "hall_export": hall_export,
-           "seal": seal, "icon_sheet": icon_sheet, "symbols_export": symbols_export}
+           "seal": seal, "seal_export": seal_export, "icon_sheet": icon_sheet, "symbols_export": symbols_export}
 if __name__ == "__main__" and sys.argv[1:2] and sys.argv[1] in ENTRIES:  # python3 ... <entry> --flag value: the Space lane
     kw = {k.lstrip("-").replace("-", "_"): v for k, v in zip(sys.argv[2::2], sys.argv[3::2])}
     LANE = kw.pop("lane", "space")
