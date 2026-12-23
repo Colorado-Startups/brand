@@ -4,32 +4,31 @@ Plan: [`../brand-update-plan.md`](../brand-update-plan.md); full text in [`plan-
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"pie1":"#75E07C","pie2":"#FFD100","pie3":"#71BFFF","pieStrokeColor":"#001970","pieOuterStrokeColor":"#001970","pieTitleTextColor":"#001970","pieSectionTextColor":"#001970","pieLegendTextColor":"#001970"}}}%%
-pie showData title 49 units on 2026-12-22
-  "✅ Done" : 48
-  "⬜ To do" : 1
+pie showData title 49 units on 2026-12-23
+  "✅ Done" : 49
 ```
 
 ## Resume here: the handoff
 
-State on 2026-12-22: **`v5.6.1` (`dd744bc`, SSH-signed tag `9cd8eb42`) released and verified** (bundles `#304` U42 scan + `process.html` favicon, `#305` unified `AGENTS.md` + Decision 22, `#306` Guildalf `keeper-communitas.riv` closing `#300`, and `#307` `transformers==5.25.0` clearing Dependabot alert `#2`; `U42` `#149` Done in [`units/U42.md`](units/U42.md)). `C4` (`website`, re-pinned to `v5.6.1` via [`website#417`](https://github.com/Colorado-Startups/website/pull/417)) and `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) are Done. Remaining in the `49`-unit plan: `U40` per-feature quality tabs ([#92](https://github.com/Colorado-Startups/brand/issues/92)). Open issues outside the `49`-unit count: `#295` (Helios Mesa custom art) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts).
+State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** `U40` per-feature Quality, Speed and Consumption tabs shipped in [`#314`](https://github.com/Colorado-Startups/brand/pull/314) (`73cc1e7`, [`units/U40.md`](units/U40.md)), closing [`#92`](https://github.com/Colorado-Startups/brand/issues/92) and bringing all 10 brand feature tabs and 10 own process maps live on the Quality and Process pages. **`v5.6.1` (`dd744bc`, SSH-signed tag `9cd8eb42`) released and verified** (bundles `#304` U42 scan + `process.html` favicon, `#305` unified `AGENTS.md` + Decision 22, `#306` Guildalf `keeper-communitas.riv` closing `#300`, and `#307` `transformers==5.25.0` clearing Dependabot alert `#2`; `U42` `#149` Done in [`units/U42.md`](units/U42.md)). `C4` (`website`, re-pinned to `v5.6.1` via [`website#417`](https://github.com/Colorado-Startups/website/pull/417)) and `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) are Done. Remaining post-plan items outside the `49`-unit count: `#295` (optional `$0` custom region art), `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts), and Board `#5` card `Design L0-L5 ascent SVG crest badges` (Decision 131).
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V561(["✅ v5.6.1 Release<br/>Signed Tag & 4 Kits"]) --> W4C["✅ C4 (#417) · C5 · U42 (#149)<br/>#304..#307 · #309"] --> W4["⬜ Post-v5.6.1<br/>U40 (#92) · #295 ($0) · #308 (Pillow)"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V561(["✅ v5.6.1 Release<br/>Signed Tag & 4 Kits"]) --> W4C["✅ C4 (#417) · C5 · U42 (#149)<br/>#304..#307 · #309"] --> W4["✅ U40 (#314 · 49/49)<br/>Post-plan: #295 · #308 · L0-L5"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | Build `U40` per-feature quality tabs ([#92](https://github.com/Colorado-Startups/brand/issues/92)) | `gh issue list`; `gh pr list --state open` |
-| 3 | Run optional `$0` custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau ([#295](https://github.com/Colorado-Startups/brand/issues/295)) | balances before and after |
+| 2 | Run optional `$0` custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau ([#295](https://github.com/Colorado-Startups/brand/issues/295)) | balances before and after |
+| 3 | Design L0-L5 ascent SVG crest badges (Board `#5`, Decision 131) | `bash tools/verify.sh` |
 | 4 | Watch for an upstream Pillow release past `13.0.0` fixing `CVE-2026-137940` ([#308](https://github.com/Colorado-Startups/brand/issues/308), dismissed `not_used`) | `gh api repos/Colorado-Startups/brand/dependabot/alerts` |
 | 5 | Confirm signed release `v5.6.1` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.6.1 --json assets`: 4 assets |
 
 Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
-## ✅ Done: 48
+## ✅ Done: 49
 
 | Unit, PR, sha | | |
 |---|---|---|
@@ -49,18 +48,17 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | C1 space-peak [#302](https://github.com/Colorado-Startups/space-peak/pull/302), [#303](https://github.com/Colorado-Startups/space-peak/pull/303) `3e64e9c` (`rc.3` + D129) | C2 photon-mountain [#140](https://github.com/Colorado-Startups/photon-mountain/pull/140), [#143](https://github.com/Colorado-Startups/photon-mountain/pull/143) `00598b4` (`rc.3` + D129) | C3 fusion-canyon [#43](https://github.com/Colorado-Startups/fusion-canyon/pull/43), [#44](https://github.com/Colorado-Startups/fusion-canyon/pull/44) `eb088fd` (`rc.3` + D129) |
 | C8 genome-basin [#10](https://github.com/Colorado-Startups/genome-basin/pull/10), [#11](https://github.com/Colorado-Startups/genome-basin/pull/11) `8ed12de` (`rc.3` + D129) | C9 aero-plateau [#10](https://github.com/Colorado-Startups/aero-plateau/pull/10), [#11](https://github.com/Colorado-Startups/aero-plateau/pull/11) `ae27b44` (`rc.3` + D129) | C10 therma-mesa [#10](https://github.com/Colorado-Startups/therma-mesa/pull/10), [#11](https://github.com/Colorado-Startups/therma-mesa/pull/11) `b13321a` (`rc.3` + D129) |
 | U42 [#149](https://github.com/Colorado-Startups/brand/issues/149) `v5.6.0` final scan: `5/5` `cloud-test.yml` green, `413` `dist/` files, `4` kits verified, live DevTools audit clean + `process.html` favicon fix ([`units/U42.md`](units/U42.md)) | C4 `website` pinned to `v5.6.1` ([`website#417`](https://github.com/Colorado-Startups/website/pull/417), superseding `website#402`) | C5 `coloradostartups-site` (Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4` Done) |
+| U40 [#314](https://github.com/Colorado-Startups/brand/pull/314) `73cc1e7`: 10 brand feature tabs (30 metrics, 10 process maps, 54 collector tests), closes [`#92`](https://github.com/Colorado-Startups/brand/issues/92) ([`units/U40.md`](units/U40.md)) | | |
 
 ## 🔄 Doing: 0
 
 | Unit | State | Next |
 |---|---|---|
-| None | `v5.6.1` released (`dd744bc`) | `U40` (`#92`), `#295`, `#308` |
+| None | `49/49` complete (`73cc1e7`) | Post-plan: `#295`, `#308`, L0-L5 ascent badges |
 
-## ⬜ To do: 1
+## ⬜ To do: 0
 
-| Waits for | Units |
-|---|---|
-| Post-`v5.6.1` | U40 (`#92`, quality feature tabs) |
+None; all 49 brand update plan units are complete.
 
 Open issues outside the `49`-unit count: `#295` (Helios Mesa custom art) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; `#300` closed via `#306`).
 
