@@ -1,6 +1,6 @@
 # Brand update: the land of light, one screen
 
-Rev 4, approved by Paul on 2026-11-28; status on 2026-12-09. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
+Rev 4, approved by Paul on 2026-11-28; status on 2026-12-22. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
 
 **Core idea:** Colorado is the land of light; light makes color, so the brand has no black (decisions 68, 69, 77).
 
@@ -11,21 +11,21 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-09. Full text: [`plan-r
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
   B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["✅ rc.1"])
-  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> RC3(["✅ rc.3 + D127..129<br/>e3a4d60 · 54ed853"]) --> W3["✅ 6 Places + C6/C7 + U41<br/>⬜ C4 · C5"] --> R(["✅ v5.0.0"])
-  R --> W4["⬜ Post-v5.0.0 · U40, U42, #232, #248 ($0)"]
+  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> RC3(["✅ rc.3 + D127..129<br/>e3a4d60 · 54ed853"]) --> W3["✅ 6 Places + C6/C7 + U41<br/>C4 (#417) · C5"] --> R(["✅ v5.6.1"])
+  R --> W4["⬜ Post-v5.6.1 · U40 (#92), #295 ($0), #308 (Pillow)"]
 ```
 
 ## Metrics
 
 | Metric | Now | Of | Source |
 |---|---|---|---|
-| Units done · doing · to do | 48 · 0 · 1 | 49 | `progress.md`, 2026-12-22 (`C4` `website#402`, `C5`, and `U42` `#149` Done; `U40` `#92` To do) |
+| Units done · doing · to do | 48 · 0 · 1 | 49 | `progress.md`, 2026-12-22 (`C4` `website#417` `v5.6.1`, `C5`, and `U42` `#149` Done; `U40` `#92` To do) |
 | FIBO calls, December | 71 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | crest loops 8 of 12 (decision 93); place clips 9 of 10 (decision 119) | | `progress.md` Spend |
 | Comfy Cloud credits | 4,175 after one 13-credit test render | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 1,340 credits · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 11 (releasing `v5.0.0`): `alpha.2` to `alpha.7`, `beta.1`, `rc.1` (`ae89516`, 4 assets), `rc.2` (`f30d325`, 4 assets), `rc.3` (`e3a4d60`, 4 assets), `v5.0.0` | | `git tag -l 'v5.0.0*'` |
+| Tags published | 20 (`v5.0.0-alpha.2` through signed `v5.6.1` at `dd744bc`, tag `9cd8eb42`, 4 assets) | | `git tag -l 'v5.*'` |
 
 ## What is left
 

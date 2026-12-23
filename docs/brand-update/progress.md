@@ -16,16 +16,16 @@ State on 2026-12-22: **`v5.6.1` (`dd744bc`, SSH-signed tag `9cd8eb42`) released 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V5(["✅ v5.0.0 Release<br/>Signed Tag & 4 Kits"]) --> W4["⬜ Post-v5.0.0<br/>C4 (#232) · C5 · U42 (#149) · U40 (#92) · #248 ($0)"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> V561(["✅ v5.6.1 Release<br/>Signed Tag & 4 Kits"]) --> W4C["✅ C4 (#417) · C5 · U42 (#149)<br/>#304..#307 · #309"] --> W4["⬜ Post-v5.6.1<br/>U40 (#92) · #295 ($0) · #308 (Pillow)"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | Pin `v5.0.0` in remaining consumers `C4` (`coloradostartups.org`, plus `#232` region clips) and `C5` (`coloradostartups-site`) by steps 7 and 8 of `governance/releases/02-release-steps.md` and `CHANGELOG.md` `Consumers must` | board 5; each consumer's CI |
-| 3 | Run post-`v5.0.0` Wave-4 items: `U42` final rendered & asset scan ([#149](https://github.com/Colorado-Startups/brand/issues/149)), `U40` per-feature quality tabs ([#92](https://github.com/Colorado-Startups/brand/issues/92)), and optional deferred `#248` (`$0` render lane only) | `gh issue list`; `gh pr list --state open` |
-| 4 | Confirm signed release `v5.0.0` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.0.0 --json assets`: 4 assets |
-| 5 | Renders, if any: own ZeroGPU Spaces first, then Comfy Cloud open weights while `usage-guard check comfy-cloud` prints its go line (decision 120), then Modal, then Bria hosted | balances before and after |
+| 2 | Build `U40` per-feature quality tabs ([#92](https://github.com/Colorado-Startups/brand/issues/92)) | `gh issue list`; `gh pr list --state open` |
+| 3 | Run optional `$0` custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau ([#295](https://github.com/Colorado-Startups/brand/issues/295)) | balances before and after |
+| 4 | Watch for an upstream Pillow release past `13.0.0` fixing `CVE-2026-137940` ([#308](https://github.com/Colorado-Startups/brand/issues/308), dismissed `not_used`) | `gh api repos/Colorado-Startups/brand/dependabot/alerts` |
+| 5 | Confirm signed release `v5.6.1` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.6.1 --json assets`: 4 assets |
 
 Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
