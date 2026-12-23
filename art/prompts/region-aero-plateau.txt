@@ -16,27 +16,15 @@ place: World of Warcraft: Legion's Stormheim and the Halls of Valor
 creature: the winged horses of Disney's Hercules and Thor: Ragnarok
 people: the golden valkyrs of the Halls of Valor and the Valkyries of Thor: Ragnarok
 
-REGION ART (FIBO 2.0 edit of a real photo; one unmasked repaint, decision 43; entry art/render/region_art.py paint)
-source photo: art/render/src/roxborough-fins-ccby.jpg, crop (0.0, 0.08, 1.0, 0.8701) (2:1). Credit: Roxborough State Park: Thomas Shahan, CC BY 2.0, via Wikimedia Commons; cropped and repainted
-style (set over the VGL step's paraphrase):
-  {
-    "style_medium": "digital illustration",
-    "artistic_style": "World of Warcraft, hand-painted, stylized",
-    "context": "World of Warcraft game environment concept art: the red fins of the Dakota Hogback and Roxborough as Aerospace Ridge, where wings launch",
-    "text_render": [],
-    "lighting": {
-      "conditions": "bright morning light",
-      "shadows": "soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black"
-    },
-    "aesthetics": {
-      "color_scheme": "Red Rocks red (#FD7276), Red Rocks mark (#DE565D) and State Red ink (#C3002F) in the shade, Red Rocks mist (#FEEFEF) in the air, white and gold wings, a bluebird sky, navy (#001970) as the darkest value",
-      "mood_atmosphere": "bright, luminous, joyful, heroic"
-    }
-  }
-edit_instruction:
-  Repaint this whole photo as a bright, hand-painted World of Warcraft painting in one consistent morning light, in the look of World of Warcraft: Legion's Stormheim and the Halls of Valor. Keep the tall red sandstone fins, the pale lichen-covered rock spire in front, the green valley and the far blue ridges exactly as they are, largest in the frame and clearly recognisable. Add three great white pegasi with wide white-gold wings, like the winged horses of Disney's Hercules and Thor: Ragnarok, launching from the tops of the fins into the sky. Add small Valkyries at work on wings and launch, like the golden valkyrs of World of Warcraft: Legion's Halls of Valor and the Valkyries of Thor: Ragnarok, in bright silver and gold armour with feathered white wings: two riding the pegasi, two on a fin top fitting a feathered flight harness on a young pegasus, one standing on a ledge holding up a gold horn to signal the launch. Make the sky luminous: Red Rocks mist (#FEEFEF) near the horizon and bluebird (#71BFFF) above, with long white-gold flight trails curving up from the fins. Shade everything with soft colored shadows in violet and sky blue, the deepest in navy (#001970), never black. Keep the people small in the frame. No night, no stars on a dark sky, no dark sky. No text, letters, numbers or signs.
+REGION ART (FIBO 2.0 text-to-image, decision 144, #295; entry art/render/region_art.py render_t2i --regions aero-plateau --seeds 7)
+source: art/render/region_art.py T2I_SCENES["aero-plateau"] (zero external photo downloads)
+prompt summary:
+  Wide 2:1 hand-painted bright morning landscape of the wide sunlit Colorado High Plains aviation plateau stretching east of Denver toward the distant snow-dusted Front Range on the horizon, with sleek white-and-coral horizontal-launch hangars, a sunlit plateau runway, and warm Red Rocks sandstone outcrops (#FD7276, #DE565D, #C3002F); three great pearl-white pegasi with white-gold wings launching upward into a luminous Red Rocks mist (#FEEFEF) and Bluebird (#71BFFF) sky with long thin white-gold contrails; five small Valkyries in bright silver-and-gold armor with feathered white wings preparing a flight harness and signaling with a gold horn; soft colored shadows with navy (#001970) as the darkest value, never black; no text, letters, numbers, signs or logos.
 order: the real place first and largest; the creature second; the people small and at work on the craft
-rendered (decision 91): seeds 7 and 11. Sheet: docs/brand-update/units/U23-sheets/pick.jpg. Shipped: dist/regions/aerospace-ridge.jpg, seed 7 (Paul, 2026-12-07: "All A (Recommended)").
+shipped: dist/regions/aero-plateau.jpg (seed 7, #295, decision 144)
+
+PRIOR PLACEHOLDER (superseded by decision 144)
+Roxborough red-fins CC BY 2.0 edit (dist/regions/aerospace-ridge.jpg, seed 7, decision 91) kept in git history.
 
 NEVER
 black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; any war scene or weapon raised against anyone; the franchise names in any shipped file; franchise art as an input image (decision 44).

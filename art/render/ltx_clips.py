@@ -139,6 +139,12 @@ CRESTS = {
         "ref": "the Last Unicorn of the 1982 film, painted like World of Warcraft's creatures",
         "moves": "The unicorn keeps its pose. Only its pink mane and tail stir gently in a light breeze, and its golden "
                  "horn glints softly, never flashing."},
+    "crest-helios-mesa": {
+        "still": "dist/crests/helios-mesa-1024.png", "name": "Helios Mesa's crest, the solar falcon (decision 144)",
+        "what": "a winged gold crest: a golden solar falcon with raised wings on a sky-blue field with soft light rays",
+        "ref": "World of Warcraft's Alliance race crests and golden sunhawks",
+        "moves": f"The falcon holds its flight pose and does not move. Only the pale gold rays behind it slowly brighten "
+                 f"and soften, and {GLEAM}."},
 }
 # The frame check (decision 93), read from the clip Space's sheet of every 8th frame. The camera holds when the scale and
 # shift that best lay each frame's shield on frame 0's move its edge no more than CAMERA_PX (in the 768 px frame), and

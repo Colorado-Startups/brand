@@ -286,7 +286,7 @@ def self_test():
         sheet = unzip(blob, name[:-4]).get("fact-sheet.md", b"").decode()
         credited = name in ("brand-kit.zip", "organizer-kit.zip")
         for text in ("Arjun Gopalakrishna, CC BY 3.0", "https://creativecommons.org/licenses/by/3.0/",
-                     "<https://creativecommons.org/licenses/by/3.0/>", "Thomas Shahan, CC BY 2.0",
+                     "<https://creativecommons.org/licenses/by/3.0/>", "James St. John, CC BY 2.0",
                      "https://creativecommons.org/licenses/by/2.0/", "<https://creativecommons.org/licenses/by/2.0/>"):
             check((text in sheet) == credited, f"today's {name}: {text} credit wrong")
         if name == "brand-kit.zip":

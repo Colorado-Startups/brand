@@ -414,9 +414,8 @@ regions:
       craft: geothermal energy, solar, space and AI
       area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
       note: >-
-        The v5 region painting keeps the Colorado National Monument art as a
-        labelled placeholder; #248 tracks the optional Durango and Florida Mesa geothermal
-        art refresh.
+        Custom Durango, Florida Mesa, and San Juan Calderas geothermal hero painting shipped
+        via FIBO 2.0 text-to-image (#295, decision 144).
       industries:
         - name: geothermal and solar energy
           fact: >-
@@ -466,7 +465,8 @@ regions:
       craft: solar energy, thermal networks, clean tech and Western Slope startups
       area_source: decisions.md, decision 140 (Paul's 7th region, 2026-12-19)
       note: >-
-        Custom Helios Mesa crest art is tracked separately; the clean Bluebird crest ships at $0 spend.
+        Custom Helios Mesa solar falcon crest and flat navy seal shipped via FIBO 2.0
+        (#295, decision 144).
       industries:
         - name: thermal energy networks and higher education
           fact: >-
@@ -848,7 +848,7 @@ crests:
     Each region's creature crest is its logo, and its site's logo (decision 72): the
     white dragon for photonmountain.co, the phoenix for fusioncanyon.co, the griffin
     for spacepeak.co, the sky brachiosaur for thermacaldera.co, the pegasus for
-    aeroplateau.co, the dawn unicorn for genomebasin.co, and the Bluebird shield
+    aeroplateau.co, the dawn unicorn for genomebasin.co, and the solar falcon
     crest for heliosmesa.co. All seven crests ship in
     dist/crests/ as <region>-1024.png and -512.png, on light grounds, each a FIBO 2.0
     edit of the light master crest, crest A (dist/logo/emblem-1024.png; decision 89).
@@ -885,9 +885,10 @@ crests:
         golden eagle head, wings and talons on a mountain lion body, one star above, and no
         peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places).
         Therma Caldera: a sky brachiosaur. Aero Plateau: a pegasus. Genome Basin: a
-        dawn unicorn. Helios Mesa: a geometric Bluebird mesa shield placeholder pending custom art.
+        dawn unicorn. Helios Mesa: a solar falcon (modeled on a Colorado prairie falcon)
+        on a Bluebird enamel field with pale gold light rays.
         Therma Caldera, Aero Plateau and Genome Basin shipped in unit U21b (decision 107);
-        Helios Mesa ships under decision 140. Never a sun, never a project mark, never letters. Only the master crest carries the C.
+        Helios Mesa's solar falcon crest shipped in decision 144 (#295). Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
         Town crests only, and only at 64 px and up: a ledge under the field in the rim
@@ -1215,9 +1216,8 @@ region_art:
     source_url: https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG
   - file: regions/therma-caldera.jpg
     region: Therma Caldera
-    caption: Sky brachiosaurs and gentle giants building a trail; placeholder painting pending Durango geothermal art refresh
-    credit: Public-domain photo by Victoria Stauffenberg (NPS), edited
-    source_url: https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg
+    caption: Durango, Florida Mesa, and the San Juan Calderas with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#295, decision 144)
   - file: regions/helios-mesa.jpg
     region: Helios Mesa
     caption: Colorado National Monument and the Grand Valley below Grand Mesa
@@ -1225,10 +1225,8 @@ region_art:
     source_url: https://commons.wikimedia.org/wiki/File:Colorado_National_Monument_(2aca79f3-e118-4475-bb6a-2287365f3a16).jpg
   - file: regions/aero-plateau.jpg
     region: Aero Plateau
-    caption: The red fins of Roxborough State Park, pegasi launching, Valkyries signaling the launch with a horn
-    credit: Photo by Thomas Shahan, CC BY 2.0, cropped and edited
-    licence_url: https://creativecommons.org/licenses/by/2.0/
-    source_url: https://commons.wikimedia.org/wiki/File:Roxborough_State_Park,_CO.jpg
+    caption: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#295, decision 144)
   - file: regions/genome-basin.jpg
     region: Genome Basin
     caption: The plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens

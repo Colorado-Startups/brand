@@ -21,7 +21,7 @@ flowchart LR
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | Run optional `$0` custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau ([#295](https://github.com/Colorado-Startups/brand/issues/295)) | balances before and after |
+| 2 | Helios Mesa, Therma Caldera, and Aero Plateau `$0` ZeroGPU art pass shipped (decision 144); only optional 35-credit Meshy Pro `helios-mesa.glb` remains on [#295](https://github.com/Colorado-Startups/brand/issues/295) | balances logged in `decisions.md` |
 | 3 | Watch for an upstream Pillow release past `13.0.0` fixing `CVE-2026-137940` ([#308](https://github.com/Colorado-Startups/brand/issues/308), dismissed `not_used`) | `gh api repos/Colorado-Startups/brand/dependabot/alerts` |
 | 4 | Confirm signed release `v5.6.1` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.6.1 --json assets`: 4 assets |
 
@@ -59,7 +59,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 
 None; all 49 brand update plan units are complete.
 
-Open issues outside the `49`-unit count: `#295` (Helios Mesa custom art) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; `#300` closed via `#306`).
+Open issues outside the `49`-unit count: `#295` (optional 35-credit Meshy Pro `helios-mesa.glb`; `$0` ZeroGPU crest, seal, Rive, clip, and paintings shipped in decision 144) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; `#300` closed via `#306`).
 
 ## Tags
 
