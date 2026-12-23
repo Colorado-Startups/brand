@@ -205,7 +205,7 @@ The crest loops (decision 93) are square, on a white ground, with the shield and
 | `crest-therma-caldera.webm`, `.mp4` | Therma Caldera, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB | `crest-therma-caldera-poster.jpg` |
 | `crest-aero-plateau.webm`, `.mp4` | Aero Plateau, the pegasus: its mane and tail stir, a gleam slides along the rim | 70 KB, 80 KB | `crest-aero-plateau-poster.jpg` |
 | `crest-genome-basin.webm`, `.mp4` | Genome Basin, the unicorn: its mane and tail stir, the horn glints | 57 KB, 66 KB | `crest-genome-basin-poster.jpg` |
-| `crest-helios-mesa.webm`, `.mp4` | Helios Mesa, the solar falcon: the pale gold rays brighten and soften, a gleam slides along the rim (decision 144, #295) | pending grade | `crest-helios-mesa-poster.jpg` |
+| `crest-helios-mesa.webm`, `.mp4` | Helios Mesa, the solar falcon: the pale gold rays brighten and soften, a gleam slides along the rim (decision 144, #295) | 102 KB, 106 KB | `crest-helios-mesa-poster.jpg` |
 
 ## Photos (`photos/`, decisions 104 and 108)
 
