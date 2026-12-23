@@ -68,14 +68,21 @@ def _file_lock(lock_path):
 
 
 def _atomic_write(path, content):
-    directory = os.path.dirname(os.path.abspath(path))
+    target = os.path.realpath(path)
+    directory = os.path.dirname(target)
+    try:
+        existing_mode = os.stat(target).st_mode & 0o777
+    except OSError:
+        existing_mode = None
     fd, tmp_path = tempfile.mkstemp(prefix=".fibo_budget_", dir=directory)
     try:
+        if existing_mode is not None:
+            os.fchmod(fd, existing_mode)
         with os.fdopen(fd, "w") as f:
             f.write(content)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp_path, path)
+        os.replace(tmp_path, target)
     except BaseException:
         try:
             os.unlink(tmp_path)
@@ -178,8 +185,13 @@ def self_test():
         subprocess.run(["git", "-C", main_repo, "commit", "-qm", "init"], check=True)
         subprocess.run(["git", "-C", main_repo, "worktree", "add", "-q", wt_repo, "-b", "wt-branch"], check=True)
         wt_ledger = os.path.join(wt_repo, "art", "fibo-calls.yaml")
-        lock_main = os.path.realpath(_resolve_lock_path(main_ledger))
-        lock_wt = os.path.realpath(_resolve_lock_path(wt_ledger))
+        saved_override = os.environ.pop("FIBO_BUDGET_LOCK_DIR", None)
+        try:
+            lock_main = os.path.realpath(_resolve_lock_path(main_ledger))
+            lock_wt = os.path.realpath(_resolve_lock_path(wt_ledger))
+        finally:
+            if saved_override is not None:
+                os.environ["FIBO_BUDGET_LOCK_DIR"] = saved_override
         assert lock_main == lock_wt, f"worktree locks differ: {lock_main} vs {lock_wt}"
         common_git = os.path.realpath(os.path.join(main_repo, ".git"))
         assert os.path.commonpath([common_git, lock_main]) == common_git, f"lock outside common git dir: {lock_main}"
