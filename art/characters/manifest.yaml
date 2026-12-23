@@ -1,0 +1,180 @@
+# art/characters/manifest.yaml: canonical 3D character NPC manifest (all 10 characters).
+# Source of truth for character metadata: data/world.yaml.
+# Internal style-reference prompts live outside public repos (Colorado-Startups/website-private#864).
+version: 1
+website_repo: Colorado-Startups/website
+private_prompts_ref: Colorado-Startups/website-private#864
+glb_budget_bytes: 1572864 # 1.5 MiB cap per character/quest GLB
+skeleton: mixamo_biped_27
+
+lighting_rig:
+  name: Sunlit Olympus Light-Mode Rig
+  tone_mapping: ACESFilmicToneMapping
+  tone_mapping_exposure: 1.12
+  hemisphere:
+    sky: "#F0F7FF"
+    ground: "#F8EED4"
+    intensity: 1.45
+  key:
+    color: "#FFF9EA"
+    intensity: 1.9
+    position: [2.2, 3.6, 3.4]
+  rim:
+    color: "#FFD100"
+    intensity: 0.9
+    position: [-2.6, 2.4, -2.0]
+  fill:
+    color: "#D9E8FC"
+    intensity: 0.65
+    position: [-2.0, 1.4, 2.2]
+  contact_shadow:
+    color: "#001970"
+    opacity: 0.82
+
+fibo_reconciliation:
+  ledger: art/fibo-calls.yaml
+  month: "2026-12"
+  updated_count: "71 -> 73"
+  reconciled_calls:
+    - "03ad4b1961e248cfb51751d72dc49067"
+    - "1ddc7ec650b14d529e70fddd0676977f"
+  t_pose_attributions:
+    linken: "70902bf23c664eb98685fefb086268d0"
+    legallas: "bd619557190d41c8a9e3ff572cc555e6"
+    perkules: "2af710736a284c7fbee1dd1da78eebde"
+
+characters:
+  - slug: linken
+    name: Linken
+    what: A cobalt-tunic elf hero
+    repo: Colorado-Startups/linken
+    brand_card: social/link.jpg
+    wave: 0
+    status: live
+    prop: ocarina
+    meshy_rig_id: "01a29fc1-2533-7524-95a8-8449312508c7"
+    fibo_tpose_attribution: "70902bf23c664eb98685fefb086268d0"
+    website_glb: /art/characters/linken-ocarina.glb
+    website_preview: /art/characters/linken-preview.webp
+    max_glb_bytes: 1572864
+
+  - slug: assistwen
+    name: Assistwen
+    what: A starlight elf steward
+    repo: Colorado-Startups/assistwen
+    brand_card: social/assistwen.jpg
+    wave: 1A
+    status: live
+    prop: ledger
+    meshy_rig_id: "01a29e01-7869-7148-95a8-0ef91fb5774a"
+    website_glb: /art/quests/assistwen.glb
+    website_preview: /art/avatars/assistwen-256.webp
+    max_glb_bytes: 1572864
+
+  - slug: calendriel
+    name: Calendriel
+    what: A starlight calendar keeper
+    repo: Colorado-Startups/calendriel
+    brand_card: social/calendriel.jpg
+    wave: 1A
+    status: live
+    prop: astrolabe
+    meshy_rig_id: "01a29e01-75de-718d-9a35-b316cb6a5642"
+    website_glb: /art/quests/calendriel.glb
+    website_preview: /art/avatars/calendriel-256.webp
+    max_glb_bytes: 1572864
+
+  - slug: guildalf
+    name: Guildalf
+    what: A mountain wizard
+    repo: Colorado-Startups/guildalf
+    brand_card: social/guildalf.jpg
+    wave: 1A
+    status: live
+    prop: staff
+    meshy_rig_id: "01a29dfe-c884-77e6-99e9-b2e4d9a15ee9"
+    website_glb: /art/quests/guildalf.glb
+    website_preview: /art/avatars/guildalf-256.webp
+    max_glb_bytes: 1572864
+
+  - slug: leaderbeard
+    name: Leaderbeard
+    what: A mountain blacksmith and leaderboard keeper
+    repo: Colorado-Startups/leaderbeard
+    brand_card: social/leaderbeard.jpg
+    wave: 1B
+    status: live
+    prop: spyglass
+    meshy_rig_id: "01a29dff-aa36-720b-a3f1-a9643ca778b8"
+    website_glb: /art/quests/leaderbeard.glb
+    website_preview: /art/avatars/leaderbeard-256.webp
+    max_glb_bytes: 1572864
+
+  - slug: resourzeus
+    name: Resourzeus
+    what: An armored alpine atlas resource keeper with a lightning staff
+    repo: Colorado-Startups/resourzeus
+    brand_card: social/resourzeus.jpg
+    wave: 1B
+    status: live
+    prop: scroll
+    meshy_rig_id: "01a29def-8c52-7305-ba5c-5c66e300f0ff"
+    website_glb: /art/quests/resourzeus.glb
+    website_preview: /art/avatars/resourzeus-256.webp
+    max_glb_bytes: 1572864
+
+  - slug: webseidon
+    name: Webseidon
+    what: A harbor warden
+    repo: Colorado-Startups/webseidon
+    brand_card: social/webseidon.jpg
+    wave: 1B
+    status: live
+    prop: trident
+    meshy_rig_id: "01a29e00-8dca-73dd-aa11-161dfcd8e8a2"
+    website_glb: /art/quests/webseidon.glb
+    website_preview: /art/avatars/webseidon-256.webp
+    max_glb_bytes: 1572864
+
+  - slug: legallas
+    name: Legallas
+    what: An elf ranger
+    repo: Colorado-Startups/legallas
+    brand_card: social/legallas.jpg
+    wave: 2
+    status: live
+    prop: scales
+    meshy_image_to_3d_id: "01a2a3f3-bee9-706d-b1a7-9bb830d3ef12"
+    meshy_rig_id: "01a2a3f4-ee5c-71a3-8928-d8ab8f34cd68"
+    fibo_tpose_attribution: "bd619557190d41c8a9e3ff572cc555e6"
+    website_glb: /art/quests/legallas.glb
+    website_preview: /art/characters/legallas-preview.webp
+    max_glb_bytes: 1572864
+
+  - slug: perkules
+    name: Perkules
+    what: A mountain-forge vault champion
+    repo: Colorado-Startups/perkules
+    brand_card: social/perkules.jpg
+    wave: 2
+    status: live
+    prop: coin
+    meshy_image_to_3d_id: "01a2a3f3-c478-7041-877d-043c67ae2566"
+    meshy_rig_id: "01a2a3f5-1d5f-75ca-aca1-c9c219560686"
+    fibo_tpose_attribution: "2af710736a284c7fbee1dd1da78eebde"
+    website_glb: /art/quests/perkules.glb
+    website_preview: /art/characters/perkules-preview.webp
+    max_glb_bytes: 1572864
+
+  - slug: gameia
+    name: Gameia
+    what: A primordial game-forge creator (ga-MAY-uh)
+    repo: Colorado-Startups/gameia
+    brand_card: social/gameia.jpg
+    wave: 3
+    status: live
+    prop: prism
+    meshy_rig_id: "01a29dee-5305-7400-ad74-ef59b7c1b8fa"
+    website_glb: /art/quests/gameia.glb
+    website_preview: /art/avatars/gameia-256.webp
+    max_glb_bytes: 1572864
