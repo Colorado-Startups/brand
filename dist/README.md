@@ -98,9 +98,9 @@ Three tiers and the banner, built by `art/render/fibo_cards.py` (`crest`, `banne
 | `apple-touch-icon.png` (180), `icon-192-tile.png`, `icon-512-tile.png`, `favicon-tile.ico` (16, 32, 48) | Icon on a plain white tile, the mark 78% of the width | App icons and home screens. iOS fills a transparent touch icon with black, so it is always a tile |
 | `claudius-icon-1024.png` | Retired/archived (decision 142, transferred to `SoulCraft-Org/tekton`): Claudius's icon on navy (decision 50) | Retained for compatibility; transferred to Tekton |
 
-## Region crests (`crests/`, decisions 60, 89, 90 and 107)
+## Region crests (`crests/`, decisions 60, 89, 90, 107 and 144)
 
-One creature crest per region, on a light ground (plus a geometric Bluebird mesa shield placeholder for Helios Mesa pending #295). Each ships as `<region>-1024.png`, `<region>-512.png`, `<region>-seal-1024.png` and `<region>-seal-512.png`: 28 files. `crests/towns/` adds Boulder, Denver, Golden, Fort Collins and Colorado Springs at 1024 and 512 px: 10 files. All are CC0 1.0 (decisions 65, 124 and 140).
+One creature crest per region, on a light ground. Each ships as `<region>-1024.png`, `<region>-512.png`, `<region>-seal-1024.png` and `<region>-seal-512.png`: 28 files. `crests/towns/` adds Boulder, Denver, Golden, Fort Collins and Colorado Springs at 1024 and 512 px: 10 files. All are CC0 1.0 (decisions 65, 124, 140 and 144).
 
 | Region | Charge | Slice |
 |---|---|---|
@@ -110,7 +110,7 @@ One creature crest per region, on a light ground (plus a geometric Bluebird mesa
 | Therma Caldera | Sky brachiosaur | Meadow |
 | Aero Plateau | Pegasus | Red Rocks |
 | Genome Basin | Dawn unicorn | Hanging Lake |
-| Helios Mesa | Geometric mesa shield (placeholder, #295) | Bluebird |
+| Helios Mesa | Solar falcon (decision 144, #295) | Bluebird |
 
 | Use | Rule |
 |---|---|

@@ -439,7 +439,6 @@ def ship(regions: str = "", dest: str = "dist/regions"):
     targets = [r.strip() for r in regions.split(",") if r.strip()] if regions else list(PICKS)
     for r in targets:
         s = PICKS[r]
-        spec = REGIONS[r]
         src = HERE / "out" / f"region-{r}-{s}.png"
         if not src.exists():
             src = HERE / "out" / f"region-{RAW_SLUG.get(r, r)}-{s}.png"
@@ -449,6 +448,7 @@ def ship(regions: str = "", dest: str = "dist/regions"):
             prov = {"type": "trainedAlgorithmicMedia", "seed": s,
                     "source": "FIBO 2.0 text-to-image painting (Colorado Startups brand, #295)"}
         else:
+            spec = REGIONS[r]
             prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": s,
                     "source": f"FIBO 2.0 edit of a photo: {spec['credit']} (art/render/src/{spec['photo']})"}
         data = navy_point.grade_bytes(fc.with_provenance(buf.getvalue(), prov), point)[0]

@@ -2023,7 +2023,7 @@ def symbols_export(seal_seed: int = SYMBOL_PICKS["seal"], icon_seed: int = SYMBO
     subprocess.run([sys.executable, "-I", str(tools / "check_ink.py"), "--raster", "--block", *map(str, written)], check=True)
 
 
-def seal_export(regions: str = "helios-mesa", seal_seed: int = SYMBOL_PICKS["seal"]):
+def seal_export(regions: str = "helios-mesa", seal_seed: int = SYMBOL_PICKS["seal"], decision: int = 144):
     """Export only the named region flat navy seals to dist/crests/<region>-seal-{1024,512}.png, leaving existing
     seals and icons untouched when their gitignored raw renders are absent."""
     import subprocess
@@ -2035,7 +2035,7 @@ def seal_export(regions: str = "helios-mesa", seal_seed: int = SYMBOL_PICKS["sea
     for r in [x.strip() for x in regions.split(",") if x.strip()]:
         mark = _square(key_icon(Image.open(here / "out" / f"seal-{r}-{seal_seed}.png")), ICON_MARGIN)
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seal_seed),
-                "source": f"edit of dist/crests/{r}-1024.png (decision 144), flattened to one color; recolored to "
+                "source": f"edit of dist/crests/{r}-1024.png (decision {int(decision)}), flattened to one color; recolored to "
                           "navy #001970 and white"}
         info = PngInfo(); info.add_itxt("XML:com.adobe.xmp", xmp_packet(prov).decode())
         for s in (1024, 512):
