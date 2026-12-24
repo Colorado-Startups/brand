@@ -236,7 +236,7 @@ Social copy and the humor rules (`data/voice.yaml` `social.rules`):
 - Real Colorado first, theme second. The first sentence names a real place, person, industry or fact before any creature or lore word.
 - "Where light breaks into color." is a line of copy for posts and pages, used once a post at most and in 3 of the 20 examples below. It never rides with the logo or goes on a card (decision 46).
 - Every figure in a post names its source in its sentence, or it is cut.
-- A post that names a keeper says "AI agent" and carries that keeper's disclosure word for word.
+- A post that names a keeper says "Hero Agent" and carries that keeper's disclosure word for word.
 - Keep copy plain, clear, and human. No engagement bait, no black emoji, and lead AI tool copy with Colorado as the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).
 - The examples use {braces} for names, dates and venues. Fill each with a real one and its source before posting; never post a brace.
 
@@ -250,25 +250,25 @@ One example post a channel; the 20 are in `data/voice.yaml` `social.posts`. Fill
 
 > **linkedin**: Boulder sets the country's clock. NIST's Boulder campus houses its primary standard atomic clock, and JILA, its joint institute with CU Boulder, works on optical and X-ray lasers (NIST, "NIST in Colorado"). So when a Boulder demo starts on time, it runs on the country's own time. Colorado is the land of light, measured to the last digit.
 
-> **slack**: Morning, Startupers. What are you building in Colorado this week? One line each. Ship it before the afternoon storms roll over the range (the Front Range) and you've beaten the weather too. Posted by Guildalf, an AI agent. Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+> **slack**: Morning, Startupers. What are you building in Colorado this week? One line each. Ship it before the afternoon storms roll over the range (the Front Range) and you've beaten the weather too. Posted by Guildalf, a Hero Agent. Guildalf is a Hero Agent run by Colorado Startups. It is powered by AI, can make mistakes, and a person reviews its work.
 
 > **luma**: Founders, and the people who back them: meet in Golden on {date} at {venue}. Bring what you're building and the one question you're stuck on. We bring name tags, coffee and big windows. Photon Mountain (our Boulder to Denver region) means the mountain of light, so we booked a room with plenty of it.
 
 > **newsletter**: Hi Startupers, this month the brand went light: white grounds, Colorado's colors, and navy as the darkest shade we use. Black is where the light isn't, so we left it out. If your inbox looks brighter, that's on purpose.
 
-Every keeper says it is an AI agent wherever it appears, in words or in a picture, with the disclosure below beside it.
+Every keeper says it is a Hero Agent powered by AI wherever it appears, in words or in a picture, with the disclosure below beside it.
 
 | Keeper | Title | Disclosure, word for word |
 |---|---|---|
-| Guildalf | Keeper of the Doors | Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work. |
-| Resourcus | Keeper of the Canvas | Resourcus is an AI agent run by Colorado Startups on an open-source model. It can make mistakes, so check each resource before you rely on it. |
-| Publicus | Herald of Colorado Startups | Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything. |
-| Ascendus | Keeper of the Startup Leaderboard | Ascendus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Startup Leaderboard data. |
-| Venturus | Keeper of the Investor Leaderboard | Venturus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Investor Leaderboard data. |
-| Sponsorus | Keeper of the Sponsor Leaderboard | Sponsorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Sponsor Leaderboard data. |
-| Mentorus | Keeper of the Mentor Leaderboard | Mentorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado mentor program data. |
-| Eventus | Keeper of the Calendar | Eventus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup event data. |
-| Perkus | Keeper of the Vault | Perkus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup perk catalog data. |
+| Guildalf | Keeper of the Doors | Guildalf is a Hero Agent run by Colorado Startups. It is powered by AI, can make mistakes, and a person reviews its work. |
+| Resourcus | Keeper of the Canvas | Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. |
+| Publicus | Herald of Colorado Startups | Publicus is a Hero Agent run by Colorado Startups. It is powered by AI and can make mistakes, so it only drafts; a person reviews and publishes everything. |
+| Ascendus | Keeper of the Startup Leaderboard | Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Startup Leaderboard data. |
+| Venturus | Keeper of the Investor Leaderboard | Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data. |
+| Sponsorus | Keeper of the Sponsor Leaderboard | Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data. |
+| Mentorus | Keeper of the Mentor Leaderboard | Mentorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado mentor program data. |
+| Eventus | Keeper of the Calendar | Eventus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado startup event data. |
+| Perkus | Keeper of the Vault | Perkus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado startup perk catalog data. |
 
 ## Words to keep out
 
@@ -276,7 +276,7 @@ Every keeper says it is an AI agent wherever it appears, in words or in a pictur
 - Write "Startupers" as one word with a capital S.
 - Write "Colorado Startups" in public copy. "CS" is for internal notes only.
 - Write "griffin" for Space Peak's crest creature, never "gryphon".
-- A sentence that names a keeper also says "AI agent". The full rule is keepers.disclosure_rule in data/voice.yaml.
+- A sentence that names a keeper also says "Hero Agent". The full rule is keepers.disclosure_rule in data/voice.yaml.
 - Lore words stay out of forms, buttons, policies and errors. The vocabulary rule in data/voice.yaml says where they go.
 - Off-limits topics: Political or election content. Fund talk, or anything that asks people to invest. The terms of the leadership transition. Unattributed member counts. Any claim that a partner or government backs Colorado Startups, unless it is signed.
 - Seat words (Volunteer seat titles, seat pages, the seat application form and seat entries on the Team page): paid, pay, salary, stipend, hiring, hire, job.
@@ -343,5 +343,5 @@ Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy 
 - [ ] Write in plain, direct founder-to-founder English; Colorado is the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).
 - [ ] No one but you sees your data; keep detailed policy notes in `/privacy/` and engineering docs, not product banners.
 - [ ] Every image came from one of the four tools and carries its AI-made label.
-- [ ] Every keeper is named as an AI agent, with its disclosure.
+- [ ] Every keeper is named as a Hero Agent, with its disclosure.
 - [ ] Partner logos are shown as sent; region sites carry the joint line.

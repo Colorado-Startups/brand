@@ -40,4 +40,4 @@ Keep the name as the lockup writes it ("Colorado Startups · Golden") and start 
 ## Never
 
 - Ship anything that borrows a name, emblem, script or picture from a game or film franchise.
-- Show a keeper without saying it is an AI agent.
+- Show a keeper without saying it is a Hero Agent.

@@ -35,7 +35,7 @@ score_sets:
     clear-space: {score: null, na: no logo}
     contrast: {score: null, na: GitHub sets the colors}
     naming: {score: 2, note: "Colorado Startups in full, and each project's name as the release spells it."}
-    register: {score: 2, note: "Plain words and tables, the Core register. Where a keeper appears it is named an AI agent."}
+    register: {score: 2, note: "Plain words and tables, the Core register. Where a keeper appears it is named a Hero Agent."}
 
 surfaces:
   # The brand guide, live on GitHub Pages.
@@ -53,7 +53,7 @@ surfaces:
       clear-space: {score: 1, note: "Judged from CSS. The emblem tier shows at 10 rem inside a .specimen padded 2 rem top and bottom, just under a quarter of its height (2.5 rem). The wordmark tier (max 5 rem tall) clears it. The header logo does not exist, so it adds nothing."}
       contrast: {score: 1, note: "Text pairs pass. Recomputed: #001970 on white 15.29, #C3002F link on white 6.25 and on #f3f5fb 5.73, #4a5785 muted on #f3f5fb 6.44, night #f4f6ff on #000a33 17.85, #ffd100 link on #000a33 13.17, #b8c2e8 on #061450 9.74. The hero name is white with a shadow over the dark painting (judged by eye). Misses: the 1 px control borders (--line #d5dbee) are 1.38 on white, under the 3:1 a form control needs. dist/tokens.css already has --c-border #6675A9 for this."}
       naming: {score: 2, note: "Colorado Startups in full, the outposts, keepers and characters as the release spells them."}
-      register: {score: 1, note: "Judged, not mapped (see assumptions). The look is plain Core (State blue, Aileron, Trebuchet MS), and the hero is labelled AI-made in its alt text. Hall art and lore words appear as the guide's subject, with plain labels from data/world.yaml, so pieces of the other register are present. The keepers' AI-agent disclosures come from brand.json and the page names them."}
+      register: {score: 1, note: "Judged, not mapped (see assumptions). The look is plain Core (State blue, Aileron, Trebuchet MS), and the hero is labelled AI-made in its alt text. Hall art and lore words appear as the guide's subject, with plain labels from data/world.yaml, so pieces of the other register are present. The keepers' Hero Agent disclosures come from brand.json and the page names them."}
   - id: guide-icons
     channel: brand-guide
     name: Guide favicon, apple-touch icon and manifest icons

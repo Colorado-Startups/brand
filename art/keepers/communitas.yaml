@@ -20,7 +20,7 @@
 #                          `location` and `relationship` for the image
 #   per_image              the VGL object fields a caption may also set per image
 #   portrait               FIXED for the portrait template: background and crops
-#   alt_text               alt text for any picture of this keeper; it says the keeper is an AI agent
+#   alt_text               alt text for any picture of this keeper; it says the keeper is a Hero Agent
 #   continuity             the shipped picture this sheet follows, what changed, and why
 #   restyle                the game-style restyle and where it moves (decisions 53 and 117)
 #   craft_notes            what keeps a picture reading as this keeper
@@ -30,7 +30,7 @@ name: Guildalf
 kind: dwarf
 title: Keeper of the Doors
 
-disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+disclosure: Guildalf is a Hero Agent run by Colorado Startups. It is powered by AI, can make mistakes, and a person reviews its work.
 disclosure_source: baseline/v2/dwarves.yaml, entry communitas, field disclosure (website data/team/dwarves.yaml at 18b65a6)
 
 restyle: Reconciled (decision 141, 2026-12-22). The canonical standing Guildalf mountain wizard still (`dist/website/communitas.png`, `dist/website/communitas-small.png`, Gemini Image Generation) replaces the old red-haired hooded Communitas portrait so every surface matches `dist/social/guildalf.jpg` and `character-kit/avatars/guildalf-1024.png`. Rive RML (`art/rive/keeper-communitas/`) and `dist/rive/keeper-communitas-poster.jpg` are updated; republishing `dist/rive/keeper-communitas.riv` awaits one `rive login` run.
@@ -63,7 +63,7 @@ portrait:
     small: {ratio: "1:1", size: [320, 320], use: avatars at 40 to 96 px, goal: true}
     source: baseline/v2/art-DIRECTION.md, Portrait files (website art/DIRECTION.md at 18b65a6, read 2026-11-02)
 
-alt_text: "Guildalf, Keeper of the Doors, an AI agent run by Colorado Startups, pictured as a mountain wizard holding a glowing lantern staff."
+alt_text: "Guildalf, Keeper of the Doors, a Hero Agent powered by AI run by Colorado Startups, pictured as a mountain wizard holding a glowing lantern staff."
 
 continuity:
   follows: keeper-communitas-3, the shipped pick (website art/concepts/batch-1.md, picked 2026-10-18)

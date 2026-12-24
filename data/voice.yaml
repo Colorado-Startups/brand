@@ -33,13 +33,13 @@
 #                 and 20 example posts for LinkedIn, Slack, Luma and the newsletter.
 #   vocabulary    the brand's own lore words, each with its plain label.
 #   glossary      brand and community terms in plain words.
-#   site_words    the website's words for its newcomer checklist, honors, AI
-#                 agents page and region figures (decision 64).
+#   site_words    the website's words for its newcomer checklist, honors, Hero
+#                 Agents page and region figures (decisions 64 and 147).
 
 meta:
   version: v3 draft
   owner: S3 Voice and words
-  updated: "2026-12-10: founder tiers L0 to L5, Sparks Community Karma, and Region Games in site_words (decision 131)"
+  updated: "2026-12-24: rename AI characters, keepers, and teammates to Hero Agents (decision 147)"
   sources:
     - id: v2-voice
       what: The v2 voice, baseline/v2/voice.md (website 01_doctrine/voice.md at 18b65a6).
@@ -110,7 +110,7 @@ meta:
     - id: web-l10
       what: The website's lane file 00_project_system/lanes/L10-voice.md (the eight welcome-desk doors).
     - id: web-seats-test
-      what: The website's site/test/dom/l38/seats.test.ts. A sentence that names a keeper must say "AI agent".
+      what: The website's site/test/dom/l38/seats.test.ts. A sentence that names a keeper must say "Hero Agent" (decision 147).
     - id: dispatch-2026-10-06
       what: The website dispatch "A new chapter for Colorado Startups" (2026-10-06), which closes with the closing line.
     - id: atlassian
@@ -281,7 +281,7 @@ tone:
       direct: 75
       specific: 60
       bright: 45
-      greeting: People write as themselves. Guildalf, an AI agent, opens the Monday, Wednesday and Friday threads.
+      greeting: People write as themselves. Guildalf, a Hero Agent, opens the Monday, Wednesday and Friday threads.
       note: Short, friendly and useful. Founders first; service providers bring offers to the Wednesday thread.
     - id: newsletter
       label: Startupers newsletter
@@ -381,7 +381,7 @@ do_dont:
       dont: Leave a lore word for readers to decode.
       trait: bright
       source: brand-decisions
-    - do: Guildalf, an AI agent, welcomes you.
+    - do: Guildalf, a Hero Agent, welcomes you.
       dont: A keeper who passes for a person.
       trait: specific
       source: [dwarves, claude-md]
@@ -430,9 +430,9 @@ keepers:
   disclosure_rule:
     - text: Every surface that shows a keeper, in words or in a picture, shows that keeper's disclosure, word for word from dwarves.yaml.
       source: [claude-md, dwarves]
-    - text: "Any sentence that names a keeper also says \"AI agent\", as in \"Guildalf, an AI agent, welcomes newcomers.\""
+    - text: "Any sentence that names a keeper also says \"Hero Agent\", as in \"Guildalf, a Hero Agent, welcomes newcomers.\""
       source: [web-seats-test, web-llms]
-    - text: A keeper portrait carries the disclosure in its caption, and its alt text says "AI agent".
+    - text: A keeper portrait carries the disclosure in its caption, and its alt text says "Hero Agent".
       source: claude-md
     - text: Keepers never claim to be people, never moderate and never hold a seat. People do.
       source: [web-d43, dwarves, lore]
@@ -459,7 +459,7 @@ keepers:
       sample_line:
         source: s3
         text: Welcome, Startuper. Tell me what you're building, and I'll point you to the right place to start.
-      disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+      disclosure: Guildalf is a Hero Agent run by Colorado Startups. It is powered by AI, can make mistakes, and a person reviews its work.
     - id: resourcus
       name: Resourcus
       kind: gnome
@@ -477,7 +477,7 @@ keepers:
       sample_line:
         source: s3
         text: The map has no good match for that yet, so I won't guess.
-      disclosure: Resourcus is an AI agent run by Colorado Startups on an open-source model. It can make mistakes, so check each resource before you rely on it.
+      disclosure: Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it.
     - id: publicus
       name: Publicus
       kind: dwarf
@@ -494,7 +494,7 @@ keepers:
       sample_line:
         source: s3
         text: "Draft for review: a Golden company opened its first lab. Source and date attached."
-      disclosure: Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything.
+      disclosure: Publicus is a Hero Agent run by Colorado Startups. It is powered by AI and can make mistakes, so it only drafts; a person reviews and publishes everything.
 
 greeting:
   text: "Hi Startupers,"
@@ -537,7 +537,7 @@ boilerplates:
     - id: long
       target_words: 100
       goal: true
-      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Seven regions connect founders from Fort Collins to Colorado Springs, Durango and Grand Junction. AI agents help on the website, and each says it is an AI agent. Only people moderate the groups or hold its seats.
+      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Seven regions connect founders from Fort Collins to Colorado Springs, Durango and Grand Junction. Hero Agents help on the website, and each says it is a Hero Agent powered by AI. Only people moderate the groups or hold its seats.
     - id: light
       note: One line to add after any of the three, or to use alone where a page needs the idea in one sentence (decision 77).
       source: [d77, d68]
@@ -574,7 +574,7 @@ social:
       rule: Every figure in a post names its source in its sentence, or it is cut.
       source: [house, plan-u]
     - id: keepers
-      rule: A post that names a keeper says "AI agent" and carries that keeper's disclosure word for word.
+      rule: A post that names a keeper says "Hero Agent" and carries that keeper's disclosure word for word.
       source: [web-seats-test, dwarves]
     - id: mechanics
       rule: Keep copy plain, clear, and human. No engagement bait, no black emoji, and lead AI tool copy with Colorado as the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).
@@ -625,8 +625,8 @@ social:
       source: [dwarves, lore]
       text: >-
         Morning, Startupers. What are you building in Colorado this week? One line each. Ship it before the afternoon storms roll
-        over the range (the Front Range) and you've beaten the weather too. Posted by Guildalf, an AI agent. Guildalf is an AI
-        agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+        over the range (the Front Range) and you've beaten the weather too. Posted by Guildalf, a Hero Agent. Guildalf is a Hero
+        Agent run by Colorado Startups. It is powered by AI, can make mistakes, and a person reviews its work.
     - id: slack-wednesday
       channel: slack
       source: v2-voice
@@ -729,7 +729,7 @@ vocabulary:
   source: [v2-voice, lore, brand-decisions]
   words:
     - word: keeper
-      plain: AI helper (an AI agent run by Colorado Startups)
+      plain: Hero Agent (an AI-powered helper run by Colorado Startups)
       use: Team page, keeper cards, keeper lines; always with the disclosure
       from: lore
     - word: town
@@ -750,7 +750,7 @@ vocabulary:
       from: lore
     - word: the doors
       plain: the welcome desk on the website's front page, kept by Guildalf
-      use: Home page headings; lines by Guildalf, an AI agent
+      use: Home page headings; lines by Guildalf, a Hero Agent
       from: lore
     - word: outside the doors
       plain: in person, in real Colorado places
@@ -761,7 +761,7 @@ vocabulary:
       use: Event headings
       from: lore
     - word: herald
-      plain: the AI agent that drafts news for people to review (Publicus's title)
+      plain: the Hero Agent that drafts news for people to review (Publicus's title)
       use: Dispatches and the Team page
       from: dwarves
     - word: assayed
@@ -802,7 +802,7 @@ glossary:
     - term: Community register
       means: The look and voice with materials, keepers, art and lore, for the website, Slack, the newsletter and events.
       source: brand-decisions
-    - term: AI-agent disclosure
+    - term: Hero Agent disclosure
       means: The sentence each keeper carries wherever it appears, copied word for word from dwarves.yaml.
       source: [dwarves, claude-md]
     - term: region
@@ -824,7 +824,7 @@ glossary:
       means: The website's news log, newest first.
       source: web-llms
     - term: welcome desk
-      means: The website's first stop. A visitor picks a door, and Guildalf, an AI agent, points them to the right place to start.
+      means: The website's first stop. A visitor picks a door, and Guildalf, a Hero Agent, points them to the right place to start.
       source: dwarves
     - term: door
       means: "One of the eight choices on the welcome desk: idea, building, hiring, talent, investing, service provider, student and curious."
@@ -836,7 +836,7 @@ glossary:
       means: The line "a Colorado Startups project", set with Photon Mountain and Fusion Canyon, which keep their own looks.
       source: brand-decisions
     - term: plain label
-      means: The everyday word set beside a lore word, such as "keeper (AI helper)".
+      means: The everyday word set beside a lore word, such as "keeper (Hero Agent)".
       source: brand-decisions
     - term: boilerplate
       means: Approved about-text at a fixed length, ready to paste.
@@ -853,8 +853,8 @@ glossary:
     - term: honor card
       means: A card that names what someone did. The person can hide it, and it shows no counts.
       source: [b0, brand-decisions]
-    - term: AI agents page
-      means: "The website's page at /agents/, labelled \"AI agents\", for the community's open-source AI agent projects."
+    - term: Hero Agents page
+      means: "The website's page at /agents/, labelled \"Hero Agents\", for the community's open-source Hero Agents."
       source: b0
     - term: tally
       means: A figure for one region, such as members or gatherings. Region tallies rank the seven regions `#1` to `#7` by verifiable activity (`Score = Startups + Investors + Upcoming Events + Non-Investor Resources`) in fun, friendly competition.
@@ -934,8 +934,8 @@ site_words:
     opt_out: true
   agents_page:
     path: /agents/
-    label: AI agents
-    rule: Every entry says "AI agent" and carries its disclosure from data/world.yaml characters.
+    label: Hero Agents
+    rule: Every entry says "Hero Agent" and carries its disclosure from data/world.yaml characters.
     never: [the Guild, guild]
   region_figures:
     name: Region Games

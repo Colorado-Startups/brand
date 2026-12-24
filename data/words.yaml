@@ -671,7 +671,7 @@ style:
     severity: warn
     source: plan-u
   - id: keeper-disclosure
-    rule: A sentence that names a keeper also says "AI agent". The full rule is keepers.disclosure_rule in data/voice.yaml.
+    rule: A sentence that names a keeper also says "Hero Agent". The full rule is keepers.disclosure_rule in data/voice.yaml.
     source: claude-md
   - id: lore-literal
     rule: Lore words stay out of forms, buttons, policies and errors. The vocabulary rule in data/voice.yaml says where they go.

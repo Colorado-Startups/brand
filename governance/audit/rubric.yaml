@@ -178,7 +178,7 @@ rules:
     name: Register
     checks: >
       The surface uses the register its channel calls for (channel_registers),
-      without mixing in the other. Every keeper shown carries its AI-agent disclosure,
+      without mixing in the other. Every keeper shown carries its Hero Agent disclosure,
       and lore words carry a plain label. A register is its materials, keepers, lore
       and layout; neither register implies a light or a dark ground.
     method:
@@ -190,7 +190,7 @@ rules:
         The register's intent shows (plain for Core, world materials for Community), but the
         release does not define that register yet, or pieces of the other register
         leak in, or a lore word lacks its plain label.
-      0: The opposite register, or a keeper shown without its AI-agent disclosure.
+      0: The opposite register, or a keeper shown without its Hero Agent disclosure.
     na_when: >
       The surface is a sub-brand's own page, because the brand sets no fixed
       sub-brand rule (decision 21), or it shows nothing that carries a register.
