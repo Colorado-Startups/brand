@@ -11,8 +11,8 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-23. Full text: [`plan-r
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
   B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["✅ rc.1"])
-  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> RC3(["✅ rc.3 + D127..129<br/>e3a4d60 · 54ed853"]) --> W3["✅ 6 Places + C6/C7 + U41<br/>C5 · U40 (#314 · 49/49) · #317 · #320 · #321"] --> R(["✅ v5.8.1"])
-  R --> W4["✅ C4 (#474) · #327 · #329<br/>Post-plan: #308 (Pillow)"]
+  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> RC3(["✅ rc.3 + D127..129<br/>e3a4d60 · 54ed853"]) --> W3["✅ 6 Places + C6/C7 + U41<br/>C5 · U40 (#314 · 49/49) · #317 · #320 · #321"] --> R(["✅ v5.8.1<br/>D145 · #327..#329"])
+  R --> W4["✅ C4 (#467 · #474)<br/>Post-plan: #308 (Pillow)"]
 ```
 
 ## Metrics
