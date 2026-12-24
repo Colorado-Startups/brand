@@ -4,6 +4,20 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.8.1] - 2026-12-23
+
+Republishes `v5.8.0` (Decision 145, `#327`) via `.github/workflows/release.yml` so the signed immutable release carries all four release assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`). `dist/` and `plugin/` are identical to `v5.8.0` (`428` files, `423` downloads in `dist/brand.json`, `8` 3D GLBs, `$0` extra spend).
+
+### Consumer migration notes
+
+- Consumers (including `Colorado-Startups/website`) should pin `brand.lock.json` to signed tag `v5.8.1`, add `dist/3d/helios-mesa.glb` and `dist/3d/helios-mesa-poster.jpg`, and refresh `dist/regions/helios-mesa.jpg` and `dist/brand.json`.
+
+### Fixed
+
+| PR | Where | What |
+|---|---|---|
+| `#329` | `CHANGELOG.md` | Republish signed immutable release `v5.8.1` via `release.yml` only (after a manual `gh release create` raced with `release.yml` on `v5.8.0`) |
+
 ## [5.8.0] - 2026-12-23
 
 Completes Helios Mesa's 7/7 Brand parity (Decision 145, `#327`, closing `#326` and `#295`) at `$0` billed across all lanes: replaces the leftover brachiosaur hero painting with a custom Grand Mesa / Colorado National Monument / Grand Valley solar & thermal painting (`seed 7`), aligns the social card plate to top-right open sky, rebuilds regional templates (`focus: 0.25`), ships the 3D solar falcon crest statue (`dist/3d/helios-mesa.glb` + poster, `30` included Meshy Pro monthly credits), updates `dist/README.md`, `data/architecture.yaml`, and `data/world.yaml`.
