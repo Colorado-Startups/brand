@@ -4,6 +4,35 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.8.0] - 2026-12-23
+
+Completes Helios Mesa's 7/7 Brand parity (Decision 145, `#327`, closing `#326` and `#295`) at `$0` billed across all lanes: replaces the leftover brachiosaur hero painting with a custom Grand Mesa / Colorado National Monument / Grand Valley solar & thermal painting (`seed 7`), aligns the social card plate to top-right open sky, rebuilds regional templates (`focus: 0.25`), ships the 3D solar falcon crest statue (`dist/3d/helios-mesa.glb` + poster, `30` included Meshy Pro monthly credits), updates `dist/README.md`, `data/architecture.yaml`, and `data/world.yaml`.
+
+| Measure | `v5.7.0` | `v5.8.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `426` (`421`) | `428` (`423`) |
+| 3D crest statues (`dist/3d/*.glb`) | `7` | `8` (`+ helios-mesa.glb`, 7/7 regions + master) |
+| Monthly FIBO calls (`2026-12`) | `77 / 1950` | `79 / 1950` (`+2`, `$0`) |
+| Meshy Pro included credits | `780` (`630` monthly + `150` permanent) | `750` (`600` monthly + `150` permanent, `-30`) |
+| Billed in dollars across all lanes | `$0` | `$0` |
+
+### Consumer migration notes
+
+- Consumers (including `Colorado-Startups/website`) should pin `brand.lock.json` to signed tag `v5.8.0`, add `dist/3d/helios-mesa.glb` and `dist/3d/helios-mesa-poster.jpg`, and refresh `dist/regions/helios-mesa.jpg` and `dist/brand.json`.
+- Helios Mesa now has full 7/7 3D crest statue parity; consumers can remove the 2D crest fallback.
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| `#327` (decision 145, closes `#295`) | `dist/3d/helios-mesa.{glb,-poster.jpg}`, `art/render/statues.py`, `dist/README.md` | Add Helios Mesa 3D solar falcon crest statue (`2,980,852` bytes, `30,000` triangles, `check_glb` clean, `30` included Meshy Pro monthly credits) and poster (`37 KB`) |
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| `#327` (decision 145, fixes `#326`) | `art/render/region_art.py`, `art/render/fibo_cards.py`, `dist/regions/helios-mesa.jpg`, `dist/social/helios-mesa.jpg`, `templates/kit.yaml`, `dist/templates/`, `data/architecture.yaml`, `data/world.yaml`, `art/prompts/`, `art/render-queue.yaml`, `dist/brand.json`, `plugin/` | Replace legacy `outdoor-mesa.jpg` brachiosaur painting on Helios Mesa with custom Grand Mesa / Grand Valley solar & thermal painting (`seed 7`), add top-right social plate alignment (`REPO_CARD_ALIGN`), lower cover `focus` to `0.25`, and update stale placeholder notes |
+
 ## [5.7.0] - 2026-12-23
 
 Bundles Decisions 143 and 144 at `$0` billed across all lanes: ships six `L0`-`L5` founder ascent vector SVG crest badges (`#317`), U40 per-feature quality tabs (`#314`), a cross-worktree atomic lock in `tools/fibo_budget.py` (`#318`), the 10/10 3D character manifest (`#320`), and the `$0` ZeroGPU custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (`#321`, `#295`), plus doc and prose cleanup (`#310`, `#312`, `#313`, `#315`, `#319`, `#322`).
