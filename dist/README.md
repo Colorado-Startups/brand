@@ -146,7 +146,7 @@ The website's art in the game look, text to image with FIBO 2.0 (`art/render/fib
 | `guides.jpg` | Two founders plan a route on a picture map with no writing, in a study above Denver and the Front Range | 1344 × 756 |
 | `stone.png` | A warm sandstone texture tile | 1024 × 1024 |
 
-The keepers are AI agents (`9` total in `data/world.yaml`, decision 142): every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
+The keepers are Hero Agents powered by AI (`9` total in `data/world.yaml`, decisions 142 and 147): every surface that shows one also shows its disclosure line (`data/world.yaml` `keepers`).
 
 ## Templates (`templates/`, decisions 54, 96, 100, 101, 102 and 112)
 

@@ -118,7 +118,7 @@ nodes:
 
   - id: keepers
     name: the keepers
-    plain_label: Colorado Startups' AI helpers
+    plain_label: Colorado Startups' Hero Agents (AI-powered helpers)
     parent: colorado-startups
     aaker: sub-brand
     reason: >-
@@ -134,7 +134,7 @@ nodes:
 
   - id: communitas
     name: Guildalf
-    plain_label: AI helper for the welcome desk and Slack
+    plain_label: Hero Agent for the welcome desk and Slack
     parent: keepers
     aaker: sub-brand
     reason: A named service under the master; see the keepers node.
@@ -144,7 +144,7 @@ nodes:
 
   - id: resourcus
     name: Resourcus
-    plain_label: AI helper for Startup Resources
+    plain_label: Hero Agent for Startup Resources
     parent: keepers
     aaker: sub-brand
     reason: A named service under the master; see the keepers node.
@@ -154,7 +154,7 @@ nodes:
 
   - id: publicus
     name: Publicus
-    plain_label: AI helper that drafts news for people to review
+    plain_label: Hero Agent that drafts news for people to review
     parent: keepers
     aaker: sub-brand
     reason: A named service under the master; see the keepers node.
