@@ -4,6 +4,29 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.9.0] - 2026-12-23
+
+Completes sunlit BT.709 LTX-2.5 ambient hero video loop parity for all 7 Colorado regions (`dist/regions/*.jpg`, including `helios-mesa.jpg` from `v5.8.1`; Decision 146, `#331`, Board `#5`) at `$0` billed across all lanes: all 7 loops passed the frame check on seed `12` (`strength 1.4`, latent pins `8,-1`, `camera 0.0 px`, `correlation 0.976` to `0.997`, `largest_luma_step 0.16` to `0.34`), exported via `paul-co-startups/brand-clips` (free CPU), and passed BT.709/BT.601 navy-floor grading in `cloud-test` `grade-clips` [run `51496997374`](https://github.com/Colorado-Startups/brand/actions/runs/51496997374) (`0.00%` headroom lifting, `1` to `4` settle rounds, `140` to `466 KB`, patches <= `16 px`, worst frame `<= 0.0995%`) plus `clip-check` on PR `#331`.
+
+| Measure | `v5.8.1` | `v5.9.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `428` (`423`) | `449` (`444`) |
+| Total ambient MP4/WebM loops (`dist/clips/*.mp4`) | `11` (`3` place + `8` crest) | `18` (`3` place + `7` region + `8` crest) |
+| HF PRO ZeroGPU (`paul-co-startups`) | `2.4 / 40` min (`19:48 MT`) | `8.5 / 40` min (`19:59 MT`, `+6.1` min, `$0`) |
+| Comfy Cloud credits | Signed out (`0` used) | Signed out (`0` used, `$0`) |
+| Billed in dollars across all lanes | `$0` | `$0` |
+
+### Consumer migration notes
+
+- Consumers (including `Colorado-Startups/website`) may pin `brand.lock.json` to signed tag `v5.9.0`, add the 7 `dist/clips/region-*.{webm,mp4,json}` sets (`region-photon-mountain`, `region-fusion-canyon`, `region-space-peak`, `region-therma-caldera`, `region-helios-mesa`, `region-aero-plateau`, `region-genome-basin`), and refresh `dist/brand.json`.
+- Pair each region loop with its matching `dist/regions/<region>.jpg` poster (`1280x640`, `4.04 s`, `97` frames at `24 fps`, muted, `bt709` limited range).
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| `#331` (decision 146) | `dist/clips/region-*.{webm,mp4,json}`, `art/render/ltx_clips.py`, `dist/README.md`, `art/render-queue.yaml`, `dist/brand.json` | Add 7 sunlit BT.709 LTX-2.5 ambient hero video loops for all 7 Colorado regions (`140` to `466 KB` each, `$0` billed) |
+
 ## [5.8.1] - 2026-12-23
 
 Republishes `v5.8.0` (Decision 145, `#327`) via `.github/workflows/release.yml` so the signed immutable release carries all four release assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`). `dist/` and `plugin/` are identical to `v5.8.0` (`428` files, `423` downloads in `dist/brand.json`, `8` 3D GLBs, `$0` extra spend).
