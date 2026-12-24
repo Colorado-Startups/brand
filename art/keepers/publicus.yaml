@@ -21,7 +21,7 @@
 #                          `location` and `relationship` for the image
 #   per_image              the VGL object fields a caption may also set per image
 #   portrait               FIXED for the portrait template: background and crops
-#   alt_text               alt text for any picture of this keeper; it says the keeper is an AI agent
+#   alt_text               alt text for any picture of this keeper; it says the keeper is a Hero Agent
 #   continuity             the shipped picture this sheet follows, what changed, and why
 #   restyle                the game-style restyle and where it moves (decisions 53 and 117)
 #   craft_notes            what keeps a picture reading as this keeper
@@ -31,7 +31,7 @@ name: Publicus
 kind: dwarf
 title: Herald of Colorado Startups
 
-disclosure: Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything.
+disclosure: Publicus is a Hero Agent run by Colorado Startups. It is powered by AI and can make mistakes, so it only drafts; a person reviews and publishes everything.
 disclosure_source: baseline/v2/dwarves.yaml, entry publicus, field disclosure (website data/team/dwarves.yaml at 18b65a6)
 
 restyle: Done (decisions 53 and 117). The game-look render of decision 53 (FIBO 2.0, seed 3, dist/website/publicus.png) is the restyle. Decision 117 cuts it from its ground into one layer and rigs it in Rive (dist/rive/keeper-publicus.riv). The color words below still describe the website's first pick; the next render of this keeper sets them by the roles in tokens/brand_tokens.yaml.
@@ -64,7 +64,7 @@ portrait:
     small: {ratio: "1:1", size: [320, 320], use: avatars at 40 to 96 px, goal: true}
     source: baseline/v2/art-DIRECTION.md, Portrait files (website art/DIRECTION.md at 18b65a6, read 2026-11-02)
 
-alt_text: "Publicus, Herald of Colorado Startups, an AI agent run by Colorado Startups, pictured as a dwarf holding up a blank broadsheet."
+alt_text: "Publicus, Herald of Colorado Startups, a Hero Agent run by Colorado Startups, pictured as a dwarf holding up a blank broadsheet."
 
 continuity:
   follows: keeper-publicus-1, the shipped pick (website art/concepts/batch-1.md, picked 2026-10-18)

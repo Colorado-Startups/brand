@@ -1000,8 +1000,8 @@ keepers:
     updated by decision 134 (`Communitas` unified into `Guildalf` across keeper display fields
     while keeping `id: communitas`). decisions.md and the synced website file win.
   disclosure_rule: >-
-    Every keeper says it is an AI agent wherever it appears, in words or in a picture,
-    with the disclosure below beside it. This is a fact about AI agents, told to the people
+    Every keeper says it is a Hero Agent powered by AI wherever it appears, in words or in a picture,
+    with the disclosure below beside it. This is a fact about Hero Agents, told to the people
     who meet one, not a style rule, so decision 38's cuts leave it in place (CLAUDE.md,
     What binds; decision 38).
   list:
@@ -1010,55 +1010,55 @@ keepers:
       kind: dwarf
       title: Keeper of the Doors
       role: Welcomes founders on coloradostartups.org and Slack (unified under Decision 134 with the Colorado-Startups/guildalf project character).
-      disclosure: Guildalf is an AI agent run by Colorado Startups. It can make mistakes, and a person reviews its work.
+      disclosure: Guildalf is a Hero Agent run by Colorado Startups. It is powered by AI, can make mistakes, and a person reviews its work.
     - id: resourcus
       name: Resourcus
       kind: gnome
       title: Keeper of the Canvas
       role: Answers questions about Colorado startup resources, for founders and the people who back them.
-      disclosure: Resourcus is an AI agent run by Colorado Startups on an open-source model. It can make mistakes, so check each resource before you rely on it.
+      disclosure: Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it.
     - id: publicus
       name: Publicus
       kind: dwarf
       title: Herald of Colorado Startups
       role: Drafts news about Colorado founders and the community for people to review and publish.
-      disclosure: Publicus is an AI agent run by Colorado Startups. It can make mistakes, so it only drafts; a person reviews and publishes everything.
+      disclosure: Publicus is a Hero Agent run by Colorado Startups. It is powered by AI and can make mistakes, so it only drafts; a person reviews and publishes everything.
     - id: ascendus
       name: Ascendus
       kind: dwarf
       title: Keeper of the Startup Leaderboard
       role: Answers read-only questions from the Colorado Startup Leaderboard directory, 3-year verified growth honors, and Fan Favorites on coloradostartups.org/leaderboard/ and /mcp/ascendus.
-      disclosure: Ascendus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Startup Leaderboard data.
+      disclosure: Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Startup Leaderboard data.
     - id: venturus
       name: Venturus
       kind: dwarf
       title: Keeper of the Investor Leaderboard
       role: Answers read-only questions from the Colorado Investor Leaderboard directory, 3-year Colorado capital honors, and Fan Favorites on coloradostartups.org/investors/ and /mcp/venturus.
-      disclosure: Venturus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Investor Leaderboard data.
+      disclosure: Venturus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Investor Leaderboard data.
     - id: sponsorus
       name: Sponsorus
       kind: dwarf
       title: Keeper of the Sponsor Leaderboard
       role: Answers read-only questions from the Colorado Sponsor Leaderboard directory, community sponsor dollars, and Impact Karma via /mcp/sponsorus; Core-register UI keeps zero keeper art beside sponsor logos.
-      disclosure: Sponsorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.
+      disclosure: Sponsorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Sponsor Leaderboard data.
     - id: mentorus
       name: Mentorus
       kind: dwarf
       title: Keeper of the Mentor Leaderboard
       role: Answers read-only questions about Colorado mentor programs, Time Mentored standings, and World Impact Karma on coloradostartups.org/mentors/ and /mcp/mentorus.
-      disclosure: Mentorus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado mentor program data.
+      disclosure: Mentorus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado mentor program data.
     - id: eventus
       name: Eventus
       kind: dwarf
       title: Keeper of the Calendar
       role: Answers read-only questions about Colorado startup events, regional schedules, and calendar subscribe links on coloradostartups.org/events/ and /mcp/eventus.
-      disclosure: Eventus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup event data.
+      disclosure: Eventus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado startup event data.
     - id: perkus
       name: Perkus
       kind: dwarf
       title: Keeper of the Vault
       role: Answers read-only questions about free startup credit programs, perk comparisons, and eligibility traps on coloradostartups.org/perks/ and /mcp/perkus.
-      disclosure: Perkus is an AI agent run by Colorado Startups. It is read-only, can make mistakes, and answers only from Colorado startup perk catalog data.
+      disclosure: Perkus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado startup perk catalog data.
 
 rituals:
   forge_theme:
@@ -1234,7 +1234,7 @@ region_art:
     source_url: https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg
 
 # Each project repo's character, shown on its social card (decisions 39 and 40). AI-made, no copyright claimed;
-# nothing in the names and likenesses is reserved (TRADEMARKS.md, decision 65). Decision 64: each may appear on the website's AI agents
+# nothing in the names and likenesses is reserved (TRADEMARKS.md, decision 65). Decision 64 and 147: each may appear on the website's Hero Agents
 # page (/agents/, data/voice.yaml site_words) with its card, and with its disclosure beside it, word for word.
 # Like a keeper, a character is never shown beside sponsors and never speaks for the community.
 characters:
@@ -1243,59 +1243,59 @@ characters:
     what: A cobalt-tunic elf hero
     repo: Colorado-Startups/linken
     agents_page: true
-    disclosure: Linken is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so check its work before anything posts.
+    disclosure: Linken is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so check its work before anything posts.
   - name: Legallas
     card: social/legallas.jpg
     what: An elf ranger
     repo: Colorado-Startups/legallas
     agents_page: true
     agents_page_note: Colorado-Startups/legallas has been public since 2026-11-17, so the website lists Legallas on /agents/ and the disclosure's "open-source" applies.
-    disclosure: Legallas is an open-source AI agent project from Colorado Startups, not a lawyer or law firm. It runs in your own AI tool and can make mistakes, so check its work and have your own lawyer review anything before you rely on it.
+    disclosure: Legallas is an open-source Hero Agent from Colorado Startups, not a lawyer or law firm. It runs in your own AI tool and can make mistakes, so check its work and have your own lawyer review anything before you rely on it.
   - name: Webseidon
     card: social/webseidon.jpg
     what: A harbor warden
     repo: Colorado-Startups/webseidon
     agents_page: true
-    disclosure: Webseidon is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or DNS changes before shipping.
+    disclosure: Webseidon is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or DNS changes before shipping.
   - name: Guildalf
     card: social/guildalf.jpg
     what: A mountain wizard
     repo: Colorado-Startups/guildalf
     agents_page: true
-    disclosure: Guildalf is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or GitHub changes before shipping.
+    disclosure: Guildalf is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so inspect its previews and review Cloudflare or GitHub changes before shipping.
   - name: Assistwen
     card: social/assistwen.jpg
     what: A starlight elf steward
     repo: Colorado-Startups/assistwen
     agents_page: true
-    disclosure: Assistwen is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so always verify email, calendar, contact, and Drive approvals before sending.
+    disclosure: Assistwen is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so always verify email, calendar, contact, and Drive approvals before sending.
   - name: Perkules
     card: social/perkules.jpg
     what: A mountain-forge vault champion
     repo: Colorado-Startups/perkules
     agents_page: true
-    disclosure: Perkules is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify eligibility terms, trap warnings, and Cloudflare changes before publishing.
+    disclosure: Perkules is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify eligibility terms, trap warnings, and Cloudflare changes before publishing.
   - name: Calendriel
     card: social/calendriel.jpg
     what: A starlight calendar keeper
     repo: Colorado-Startups/calendriel
     agents_page: true
-    disclosure: Calendriel is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify event dates, times, locations, and organizer links before attending.
+    disclosure: Calendriel is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify event dates, times, locations, and organizer links before attending.
   - name: Resourzeus
     card: social/resourzeus.jpg
     what: An armored alpine atlas resource keeper with a lightning staff
     repo: Colorado-Startups/resourzeus
     agents_page: true
-    disclosure: Resourzeus is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify listing links, categories, and coverage before publishing.
+    disclosure: Resourzeus is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify listing links, categories, and coverage before publishing.
   - name: Leaderbeard
     card: social/leaderbeard.jpg
     what: A mountain blacksmith and leaderboard keeper
     repo: Colorado-Startups/leaderbeard
     agents_page: true
-    disclosure: Leaderbeard is an open-source AI agent project from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify leaderboard scores, nominations, and Cloudflare changes before publishing.
+    disclosure: Leaderbeard is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify leaderboard scores, nominations, and Cloudflare changes before publishing.
   - name: Gameia
     card: social/gameia.jpg
     what: A primordial game-forge creator (ga-MAY-uh)
     repo: Colorado-Startups/gameia
     agents_page: true
-    disclosure: Gameia is an open-source AI agent character app studio from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify generated repos, Cloudflare Workers, and game logic before shipping.
+    disclosure: Gameia is an open-source Hero Agent studio from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify generated repos, Cloudflare Workers, and game logic before shipping.

@@ -118,8 +118,8 @@ values:
       - { path: "baseline/v2/dwarves.yaml", read: "2026-11-02" }
   - id: people-lead
     name: "People lead"
-    means: "People run the community. The AI keepers help, say they are AI, and never moderate."
-    proof_behavior: "Every moderator and organizer seat is for a person, and the site's footer names each keeper as an AI agent."
+    means: "People run the community. The Hero Agents help, say they are powered by AI, and never moderate."
+    proof_behavior: "Every moderator and organizer seat is for a person, and the site's footer names each keeper as a Hero Agent."
     icon: "lantern"
     source:
       - { url: "https://coloradostartups.org/community/", read: "2026-11-02" }
@@ -417,7 +417,7 @@ messaging:
       proof_points:
         - text: "Startup Resources lists 529 Colorado resources, sorted by company stage."
           source: { url: "https://coloradostartups.org/ecosystem-canvas/", read: "2026-11-02" }
-        - text: "Resourcus, an AI agent, answers from that map and says plainly when nothing fits."
+        - text: "Resourcus, a Hero Agent, answers from that map and says plainly when nothing fits."
           source: { path: "baseline/v2/dwarves.yaml", read: "2026-11-02" }
         - text: "Startup events across Colorado sit on one calendar."
           source: { url: "https://coloradostartups.org/event-calendar/", read: "2026-11-02" }

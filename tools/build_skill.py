@@ -585,7 +585,7 @@ def skill_text(src):
         "Write in plain, direct founder-to-founder English; Colorado is the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).",
         "No one but you sees your data; keep detailed policy notes in `/privacy/` and engineering docs, not product banners.",
         "Every image came from one of the four tools and carries its AI-made label.",
-        "Every keeper is named as an AI agent, with its disclosure.",
+        "Every keeper is named as a Hero Agent, with its disclosure.",
         "Partner logos are shown as sent; region sites carry the joint line.",
     ):
         add(f"- [ ] {step}")

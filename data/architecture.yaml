@@ -122,12 +122,12 @@ nodes:
     parent: colorado-startups
     aaker: sub-brand
     reason: >-
-      Each keeper is a named service with one job, and each says it is an AI agent run
+      Each keeper is a named service with one job, and each says it is a Hero Agent run
       by Colorado Startups. The master drives them; no keeper gets its own logo.
     registers: [community]
     lockups: []
     rules:
-      - Every appearance carries the keeper's AI-agent disclosure (data/world.yaml, keepers).
+      - Every appearance carries the keeper's Hero Agent disclosure (data/world.yaml, keepers).
       - A keeper never appears in the Core register, on a sponsor piece or on a State piece.
       - A keeper never organizes a region, gives an honor or moderates (baseline/v2/lore.md).
     source: baseline/v2/dwarves.yaml; baseline/v2/lore.md
@@ -844,7 +844,7 @@ naming:
     example: "forge theme (the one monthly theme every region shares)"
     counterexample: A form button that says "Light the forge"
     labels:
-      keeper: AI helper (an AI agent run by Colorado Startups)
+      keeper: Hero Agent (an AI-powered helper run by Colorado Startups)
       forge theme: the one monthly theme every region shares
       honor: a thank-you that names what someone did; the person can hide it
       Set a stone: the newcomer's welcome

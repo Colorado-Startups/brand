@@ -1477,3 +1477,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
       - Meshy Pro: `750 -> 750` credits (untouched)
       - Billed in dollars across all lanes: `$0`
     - Reverse: revert this PR.
+
+147. **2026-12-24, Paul (session chat: "Everywhere in Colorado Startups. The AI Characters are now called \"Hero Agents\" NOT \"AI Agents\""). Rename all Colorado Startups AI characters (the 9 keepers and the 10 open-source project characters / Colympus teammates) to "Hero Agents" (singular "Hero Agent"), preserving explicit AI-powered transparency and human review across every disclosure.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Rename all 9 keepers (`Guildalf` / `communitas`, `Resourcus`, `Publicus`, `Ascendus`, `Venturus`, `Sponsorus`, `Mentorus`, `Eventus`, `Perkus`) and all 10 project characters (`Linken`, `Legallas`, `Webseidon`, `Guildalf`, `Assistwen`, `Perkules`, `Calendriel`, `Resourzeus`, `Leaderbeard`, `Gameia`) from `"AI agent"` / `"AI agents"` / `"AI teammates"` / `"AI keepers"` to **"Hero Agent"** / **"Hero Agents"** | `data/world.yaml`, `data/voice.yaml`, `data/strategy.yaml`, `data/architecture.yaml`, `data/words.yaml`, `art/keepers/*.yaml`, `art/direction/09-the-keepers.md`, `art/README.md`, `guide/public/index.html`, `tools/build_skill.py`, `CONTRIBUTING.md`, `.github/pull_request_template.md`, `governance/audit/{after,rubric}.yaml`, `dist/`, `plugin/` | Matches Paul's org-wide terminology and the already-shipped homepage Gameia nameplate (`Hero Agent`, `website#484`/`#488`) | Revert this PR and release |
+    | Preserve full AI transparency without using the retired phrase `"AI agent"`: every Hero Agent disclosure states it is a **Hero Agent** powered by AI (or running on an open-source AI model / in your own AI tool), can make mistakes, and notes human review or read-only scope | `data/world.yaml`, `data/voice.yaml`, `art/keepers/*.yaml`, `Colorado-Startups/website` | Keeps full honesty with users while standardizing the character category name | Revert PR |
+    | Keep `/agents/` canonical for link and SEO stability (adding `/hero-agents` -> `/agents/` 301 redirect in `Colorado-Startups/website`), keep internal schema keys/CSS classes/file paths unchanged, and leave autonomous coding/PR-reviewing AI agent governance text untouched | `data/voice.yaml`, `Colorado-Startups/website`, all org repos | Avoids breaking URLs, schemas, and coding-agent governance while unifying character terminology | Revert PR |
+
+    - Spend: `$0` extra cost (`0` render calls).
+    - Reverse: revert this decision's PR.

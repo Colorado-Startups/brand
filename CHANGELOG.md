@@ -4,6 +4,21 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.10.0] - 2026-12-24
+
+Renames all Colorado Startups AI characters (the 9 keepers and the 10 open-source project characters / Colympus teammates) from `"AI agent"` / `"AI agents"` / `"AI teammates"` to **"Hero Agents"** (singular **"Hero Agent"**; Decision 147) while keeping explicit AI-powered transparency and human-review disclosures on every character, keeping `/agents/` canonical, and leaving coding-agent governance docs untouched (`$0` extra spend).
+
+### Consumer migration notes
+
+- Consumers (including `Colorado-Startups/website` and all 7 region sites) should pin `brand.lock.json` to signed tag `v5.10.0` and refresh `dist/brand.json` (plus `plugin/` / skill exports).
+- Update keeper and character disclosures to the canonical **Hero Agent** wording from `data/world.yaml` (`keepers.list` and `characters`), keep `/agents/` as the canonical route (optionally adding `/hero-agents` -> `/agents/` 301 redirect), and keep coding-agent governance lines as-is.
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| (this PR, decision 147) | `data/world.yaml`, `data/voice.yaml`, `data/strategy.yaml`, `data/architecture.yaml`, `data/words.yaml`, `art/keepers/*.yaml`, `art/direction/09-the-keepers.md`, `art/README.md`, `guide/public/index.html`, `tools/build_skill.py`, `CONTRIBUTING.md`, `.github/pull_request_template.md`, `governance/audit/{after,rubric}.yaml`, `dist/`, `plugin/` | Rename all 9 keepers and 10 project characters to Hero Agents / Hero Agent with explicit AI-powered disclosure wording |
+
 ## [5.9.0] - 2026-12-23
 
 Completes sunlit BT.709 LTX-2.5 ambient hero video loop parity for all 7 Colorado regions (`dist/regions/*.jpg`, including `helios-mesa.jpg` from `v5.8.1`; Decision 146, `#331`, Board `#5`) at `$0` billed across all lanes: all 7 loops passed the frame check on seed `12` (`strength 1.4`, latent pins `8,-1`, `camera 0.0 px`, `correlation 0.976` to `0.997`, `largest_luma_step 0.16` to `0.34`), exported via `paul-co-startups/brand-clips` (free CPU), and passed BT.709/BT.601 navy-floor grading in `cloud-test` `grade-clips` [run `51496997374`](https://github.com/Colorado-Startups/brand/actions/runs/51496997374) (`0.00%` headroom lifting, `1` to `4` settle rounds, `140` to `466 KB`, patches <= `16 px`, worst frame `<= 0.0995%`) plus `clip-check` on PR `#331`.

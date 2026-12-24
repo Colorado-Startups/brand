@@ -26,7 +26,7 @@
 -->
 
 - [ ] No secret, key or personal data in any file
-- [ ] Every AI keeper this touches is named as an AI agent
+- [ ] Every Hero Agent (keeper or character) this touches is named as a Hero Agent
 - [ ] Each commit is signed off (`git commit -s`)
 
 Closes #

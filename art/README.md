@@ -9,7 +9,7 @@ Art and motion direction for illustration, video, 3D and animation (owner S7). E
 | [`rive/`](rive/) | The 11 Rive project sources and their build, frame-check, sidecar and poster scripts |
 | [`photos/starter-set.json`](photos/starter-set.json) | The approved starter set behind `dist/photos/` |
 | [`prompts/`](prompts/) | FIBO 2.0 VGL templates for the deferred hero, region, keeper and tile art, and each region's crest, region art and 3D statue prompts (`region-*.txt`) |
-| [`keepers/`](keepers/) | One fixed sheet per keeper: the verbatim `objects` entry, the color anchor by token role, the AI-agent disclosure and craft notes |
+| [`keepers/`](keepers/) | One fixed sheet per keeper: the verbatim `objects` entry, the color anchor by token role, the Hero Agent disclosure and craft notes |
 | [`motion.md`](motion.md) | LTX-2.5 rules: approved stills only, muted short loops, pause control, an AI-made label in metadata, provenance |
 | [`LICENSES.md`](LICENSES.md) | The license register: model, route, verdict and duties, Meshy's terms, and the $2M and $10M revenue lines |
 | [`render-queue.yaml`](render-queue.yaml) | Every render the brand needs, by status: done, in progress or deferred |
