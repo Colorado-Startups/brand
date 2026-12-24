@@ -10,20 +10,20 @@ pie showData title 49 units on 2026-12-23
 
 ## Resume here: the handoff
 
-State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** **`v5.7.0` (`47bb8c1`, SSH-signed tag `7878237b`, `verified: true`) released and verified** (`426` `dist/` files, `421` downloads, 4 immutable assets via `SHA256SUMS`; bundles `#314`, `#317`, `#318`, `#320`, `#321`, and prose/doc cleanup `#310`, `#312`, `#313`, `#315`, `#319`, `#322`; followed by doc cleanup `#324` `24fd2af`). `U40` per-feature Quality, Speed and Consumption tabs shipped in [`#314`](https://github.com/Colorado-Startups/brand/pull/314) (`73cc1e7`, [`units/U40.md`](units/U40.md)), closing [`#92`](https://github.com/Colorado-Startups/brand/issues/92) and bringing all 10 brand feature tabs and 10 own process maps live on the Quality and Process pages. The six `L0`-`L5` ascent SVG crest badges (Decisions 131 and 143) shipped in [`#317`](https://github.com/Colorado-Startups/brand/pull/317) (`243d7aa`, Board `#5` Done, live on GitHub Pages at `dist/crests/ascent/`, wired on `coloradostartups.org` in [`website#450`](https://github.com/Colorado-Startups/website/pull/450)). The 10/10 3D character manifest and `+2` FIBO call reconciliation shipped in [`#320`](https://github.com/Colorado-Startups/brand/pull/320) (`29928e2`), and the `$0` ZeroGPU custom region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (Decision 144) shipped in [`#321`](https://github.com/Colorado-Startups/brand/pull/321) (`2bc37a7`). Earlier `v5.6.1` (`dd744bc`, signed tag `9cd8eb42`) shipped `#304` to `#307` and `#309` (`U42` `#149` Done in [`units/U42.md`](units/U42.md)). `C4` (`website`, assets synced in [`website#455`](https://github.com/Colorado-Startups/website/pull/455) and pinned to signed `v5.7.0`, `148` files, in [`website#458`](https://github.com/Colorado-Startups/website/pull/458)) and `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) are Done. Remaining post-plan items outside the `49`-unit count: `#295` (now only waiting on optional 35-credit Meshy Pro `helios-mesa.glb`) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts).
+State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** **`v5.8.1` (`38dabe2`, SSH-signed tag `7f9d719d`, `verified: true`) released and verified** (`428` `dist/` files, `423` downloads, 4 immutable assets via `SHA256SUMS`). [`#327`](https://github.com/Colorado-Startups/brand/pull/327) (`37f4298`, Decision 145) closed [`#295`](https://github.com/Colorado-Startups/brand/issues/295) and [`#326`](https://github.com/Colorado-Startups/brand/issues/326): custom Grand Mesa / Colorado National Monument / Grand Valley hero painting (`dist/regions/helios-mesa.jpg`), top-right social card (`dist/social/helios-mesa.jpg`), `focus: 0.25` templates, and 3D solar falcon statue (`dist/3d/helios-mesa.glb` + poster, completing `8/8` 3D crest parity). [`#328`](https://github.com/Colorado-Startups/brand/pull/328) (`9850989`) prepared `v5.8.0` (tag burned by immutable release race) and [`#329`](https://github.com/Colorado-Startups/brand/pull/329) (`38dabe2`) republished signed immutable `v5.8.1`. Earlier `v5.7.0` (`47bb8c1`, signed tag `7878237b`) bundled `#314` (`U40`, closing `#92`), `#317` (six `L0`-`L5` ascent SVG badges, Decision 143, [`website#450`](https://github.com/Colorado-Startups/website/pull/450)), `#318`, `#320`, `#321` (Decision 144 `$0` ZeroGPU region art pass), and doc cleanup (`#310`, `#312`, `#313`, `#315`, `#319`, `#322`, `#324`). `C4` (`website`) added `?v=<sha8>` brand art cache-busting and pre-v5 crest alt fixes in [`website#467`](https://github.com/Colorado-Startups/website/pull/467) (`a09c2f1`, closing `#465` and `#466`, filing `#473`), then pinned `brand.lock.json` to signed `v5.8.1` (`150` files, `8/8` 3D crest viewers live) in [`website#474`](https://github.com/Colorado-Startups/website/pull/474) (`75ff3f0`, after `website#458` and `website#455`). `C5` (`coloradostartups-site`, Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4`) is Done. Only remaining post-plan issue outside the `49`-unit count: `#308` (Pillow `CVE-2026-137940` upgrade tracker; dismissed `not_used`, `0` open Dependabot alerts).
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> W4C["✅ U42 (#149) · C5 · U40 (#314 · 49/49)<br/>#304..#322"] --> V570(["✅ v5.7.0 Release<br/>Signed Tag & 4 Assets"]) --> W4["✅ C4 (#458) · #324<br/>Post-plan: #295 (3D GLB) · #308 (Pillow)"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> W4C["✅ U42 (#149) · C5 · U40 (#314 · 49/49)<br/>#304..#324"] --> V581(["✅ v5.8.1 Release<br/>D145 · #327..#329"]) --> W4["✅ C4 (#467 · #474)<br/>Post-plan: #308 (Pillow)"]
 ```
 
 | Step | Do | Check |
 |---|---|---|
 | 1 | Read `CLAUDE.md`, `decisions.md`, your row in `governance/folders.md`, then this page | |
-| 2 | Helios Mesa, Therma Caldera, and Aero Plateau `$0` ZeroGPU art pass shipped (decision 144); only optional 35-credit Meshy Pro `helios-mesa.glb` remains on [#295](https://github.com/Colorado-Startups/brand/issues/295) | balances logged in `decisions.md` |
+| 2 | Helios Mesa custom hero painting, social/template alignment, and 3D solar falcon statue shipped (`#327`, decision 145); `#295` and `#326` closed | balances logged in `decisions.md` |
 | 3 | Watch for an upstream Pillow release past `13.0.0` fixing `CVE-2026-137940` ([#308](https://github.com/Colorado-Startups/brand/issues/308), dismissed `not_used`) | `gh api repos/Colorado-Startups/brand/dependabot/alerts` |
-| 4 | Confirm signed release `v5.7.0` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.7.0 --json assets`: 4 assets |
+| 4 | Confirm signed release `v5.8.1` immutable assets (`brand-kit.zip`, `organizer-kit.zip`, `press-kit.zip`, `SHA256SUMS`) pass `shasum -a 256 -c` | `gh release view v5.8.1 --json assets`: 4 assets |
 
 Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` holds each `dist/` file's sha256.
 
@@ -46,20 +46,20 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 | U25 [#204](https://github.com/Colorado-Startups/brand/pull/204) `34fe4e8`, [#205](https://github.com/Colorado-Startups/brand/pull/205) `10d9cdd`, [#212](https://github.com/Colorado-Startups/brand/pull/212) `1585c30`, [#218](https://github.com/Colorado-Startups/brand/pull/218) `b1ccf9e`: crest loops, Rive states, three place clips (decisions 93, 117, 119) | U32 no PR: [`units/U32.md`](units/U32.md); crest and covers on GitHub, Slack and Luma, 2026-12-07 (`#226` Luma preview `#245` / `#251`) | U41 [#256](https://github.com/Colorado-Startups/brand/pull/256) `874c91b`: 5 editable templates live in `#templates` (`#151`, `#254`, `#91` closed; Figma `$0` Starter; [`units/U41.md`](units/U41.md)) |
 | C1 space-peak [#302](https://github.com/Colorado-Startups/space-peak/pull/302), [#303](https://github.com/Colorado-Startups/space-peak/pull/303) `3e64e9c` (`rc.3` + D129) | C2 photon-mountain [#140](https://github.com/Colorado-Startups/photon-mountain/pull/140), [#143](https://github.com/Colorado-Startups/photon-mountain/pull/143) `00598b4` (`rc.3` + D129) | C3 fusion-canyon [#43](https://github.com/Colorado-Startups/fusion-canyon/pull/43), [#44](https://github.com/Colorado-Startups/fusion-canyon/pull/44) `eb088fd` (`rc.3` + D129) |
 | C8 genome-basin [#10](https://github.com/Colorado-Startups/genome-basin/pull/10), [#11](https://github.com/Colorado-Startups/genome-basin/pull/11) `8ed12de` (`rc.3` + D129) | C9 aero-plateau [#10](https://github.com/Colorado-Startups/aero-plateau/pull/10), [#11](https://github.com/Colorado-Startups/aero-plateau/pull/11) `ae27b44` (`rc.3` + D129) | C10 therma-mesa [#10](https://github.com/Colorado-Startups/therma-mesa/pull/10), [#11](https://github.com/Colorado-Startups/therma-mesa/pull/11) `b13321a` (`rc.3` + D129) |
-| U42 [#149](https://github.com/Colorado-Startups/brand/issues/149) `v5.6.0` final scan: `5/5` `cloud-test.yml` green, `413` `dist/` files, `4` kits verified, live DevTools audit clean + `process.html` favicon fix ([`units/U42.md`](units/U42.md)) | C4 `website` pinned to `v5.7.0` ([`website#458`](https://github.com/Colorado-Startups/website/pull/458), after `website#455` and `website#417`) | C5 `coloradostartups-site` (Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4` Done) |
+| U42 [#149](https://github.com/Colorado-Startups/brand/issues/149) `v5.6.0` final scan: `5/5` `cloud-test.yml` green, `413` `dist/` files, `4` kits verified, live DevTools audit clean + `process.html` favicon fix ([`units/U42.md`](units/U42.md)) | C4 `website` pinned to `v5.8.1` ([`website#474`](https://github.com/Colorado-Startups/website/pull/474), `150` files, after `website#458`, `website#455`, and `website#417`) | C5 `coloradostartups-site` (Board `#5` `PVTI_lADOE8y6T84BrhKKzhPTMR4` Done) |
 | U40 [#314](https://github.com/Colorado-Startups/brand/pull/314) `73cc1e7`: 10 brand feature tabs (30 metrics, 10 process maps, 54 collector tests), closes [`#92`](https://github.com/Colorado-Startups/brand/issues/92) ([`units/U40.md`](units/U40.md)) | | |
 
 ## 🔄 Doing: 0
 
 | Unit | State | Next |
 |---|---|---|
-| None | `49/49` complete (`73cc1e7`); `v5.7.0` live (`47bb8c1`) | Post-plan: `#295` (optional 35-credit `helios-mesa.glb`), `#308` (`#317`, `#320`, `#321`, `#324` Done) |
+| None | `49/49` complete (`73cc1e7`); `v5.8.1` live (`38dabe2`) | Post-plan: `#308` (`#295`, `#326`, `#327`, `#328`, `#329` Done) |
 
 ## ⬜ To do: 0
 
 None; all 49 brand update plan units are complete.
 
-Open issues outside the `49`-unit count: `#295` (optional 35-credit Meshy Pro `helios-mesa.glb`; `$0` ZeroGPU crest, seal, Rive, clip, and paintings shipped in decision 144) and `#308` (Pillow `CVE-2026-137940` upgrade tracker; `#300` closed via `#306`).
+Open issues outside the `49`-unit count: `#308` (Pillow `CVE-2026-137940` upgrade tracker; `#295` and `#326` closed in `#327`, decision 145; `#300` closed via `#306`).
 
 ## Tags
 
@@ -91,7 +91,7 @@ Open issues outside the `49`-unit count: `#295` (optional 35-credit Meshy Pro `h
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
 | 121 · 122 · 123 · 124 · 125 · 126 · 127 · 128 · 129 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards) · #257 `8a6ec81` (under-100 sq mi regions) · #259 `1c5b354` (major-road loops) · #260 `54ed853` (soft `<= 8` road target) |
-| 130 to 144 | 130 Webseidon · 131 founder ascent tiers · 132 to 139 characters & keepers (Guildalf, Assistwen, Perkules, Calendriel, Leaderbeard, Resourzeus) · 140 7 regions (`Therma Caldera`, `Helios Mesa`) · 141 character art sync · 142 retire Claudius, register Mentorus/Eventus/Perkus · 143 `L0`-`L5` ascent SVG badges (`#317`) · 144 `$0` ZeroGPU region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (`#321`, `#295`); `145` next free |
+| 130 to 145 | 130 Webseidon · 131 founder ascent tiers · 132 to 139 characters & keepers (Guildalf, Assistwen, Perkules, Calendriel, Leaderbeard, Resourzeus) · 140 7 regions (`Therma Caldera`, `Helios Mesa`) · 141 character art sync · 142 retire Claudius, register Mentorus/Eventus/Perkus · 143 `L0`-`L5` ascent SVG badges (`#317`) · 144 `$0` ZeroGPU region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (`#321`) · 145 Helios Mesa Grand Mesa painting, social/template alignment, and 3D solar falcon statue (`#327`, closes `#295` and `#326`); `146` next free |
 
 ## Spend
 
@@ -99,9 +99,9 @@ $0 billed on every lane. Each batch's before and after: its PR and `units/` file
 
 | Lane | Now | Cap | Source |
 |---|---|---|---|
-| FIBO calls (Bria Free plan count) | `2026-11` 148; `2026-12` 77 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
+| FIBO calls (Bria Free plan count) | `2026-11` 148; `2026-12` 79 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | Crest loops 9 of 12; place clips 9 of 10 | Standing yeses (decisions 93, 119, 144) | #204, #218, #321 |
-| Hugging Face ZeroGPU | 9.0 of 40 min on 2026-12-23; credit $2.00 | 35-minute stop, recharge off (`art/LICENSES.md`) | huggingface.co billing, read in Chrome |
+| Hugging Face ZeroGPU | `~10.5` of 40 min on 2026-12-23 (`+90.3 s` in `#327`); credit $2.00 | 35-minute stop, recharge off (`art/LICENSES.md`) | huggingface.co billing, read in Chrome |
 | Comfy Cloud | 4,175 credits | Stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
-| Meshy Pro | 780 credits (checked 2026-12-23) | 1,000 a month; stays on (decisions 92, 118) | Meshy account |
+| Meshy Pro | 750 credits (600 monthly + 150 permanent, checked 2026-12-23) | 1,000 a month; stays on (decisions 92, 118) | Meshy account |
 | Rive Cadet | 0 agent credits | Flat seat; stays on (decisions 117, 118) | Rive account |
