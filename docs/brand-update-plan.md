@@ -11,8 +11,8 @@ Rev 4, approved by Paul on 2026-11-28; status on 2026-12-23. Full text: [`plan-r
 flowchart LR
   W["✅ W0 to W2<br/>36 units"] --> B1(["✅ beta.1"])
   B1 --> F["✅ rc.1 fixes<br/>#223 · #225"] --> RC(["✅ rc.1"])
-  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> RC3(["✅ rc.3 + D127..129<br/>e3a4d60 · 54ed853"]) --> W3["✅ 6 Places + C6/C7 + U41<br/>C5 · U40 (#314 · 49/49) · #317 · #320 · #321"] --> R(["✅ v5.8.1<br/>D145 · #327..#329"])
-  R --> W4["✅ C4 (#467 · #474)<br/>v5.9.0 prepared (D146 · #331)<br/>Post-plan: #308 (Pillow)"]
+  RC --> SW["✅ audit sweep<br/>#239 to #244, #226, #249"] --> RC2(["✅ rc.2<br/>f30d325"]) --> RC3(["✅ rc.3 + D127..129<br/>e3a4d60 · 54ed853"]) --> W3["✅ 6 Places + C6/C7 + U41<br/>C5 · U40 (#314 · 49/49) · #317 · #320 · #321"] --> R(["✅ v5.9.0<br/>D145..146 · #327..#332"])
+  R --> W4["✅ C4 (#467 · #474 · #487)<br/>Post-plan: #308 (Pillow)"]
 ```
 
 ## Metrics
@@ -25,7 +25,7 @@ flowchart LR
 | Comfy Cloud credits | Signed out (`usage-guard check comfy-cloud` exit `2`; `0` used in `#331`) | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 750 credits (600 monthly + 150 permanent) · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 23 (`v5.0.0-alpha.2` through signed `v5.8.1` at `38dabe2`); `v5.9.0` prepared (`24` after signed tag push) | | `git tag -l 'v5.*'` |
+| Tags published | 24 (`v5.0.0-alpha.2` through signed immutable `v5.9.0` at `57f9556`, tag `6662b12e`) | | `git tag -l 'v5.*'` |
 
 ## What is left
 
@@ -43,7 +43,7 @@ Every finished unit, PR and sha: `progress.md`. Needs and done-when per unit: pl
 | B1 | `beta.1` | Paul's picks; symbols pass rasters; templates rebuilt | ✅ `cd5a0cc`; shipped without kits (#216) |
 | RC | `rc.1`, `rc.2`, `rc.3` | Rasters pass; 3D loads; clips pass the frame check | ✅ rc.1: `ae89516`, 4 assets ([run 47983032730](https://github.com/Colorado-Startups/brand/actions/runs/47983032730)). rc.2: `f30d325`, signed tag `7ba9319` (`true valid`), 4 verified assets ([run 48444350716](https://github.com/Colorado-Startups/brand/actions/runs/48444350716)); audit sweep + 6-region lock (#249, decision 125). rc.3: `e3a4d60`, signed tag `2276154` (`true valid`), 4 verified assets ([run 48448924994](https://github.com/Colorado-Startups/brand/actions/runs/48448924994)); Decision 126 ranking + 3 region social cards (#250, #252) |
 | R | `v5.0.0` | Gate R cleared (Decisions 127 to 129 merged `#257`..`#260`; all 6 place repos + `C6` + `C7` live); `CHANGELOG.md` lists `Consumers must` | ✅ Released on signed `v5.0.0` tag |
-| Done | | Plan section 15 | `v5.9.0` prepared (`#331` `56dcfdb`, Decision 146; `449` `dist/` files, `444` downloads, `18` MP4/WebM loops including `7/7` region hero loops; 4 immutable assets published on signed tag push; `website` currently pinned to `v5.8.1` until it wires the new clips live) |
+| Done | | Plan section 15 | `v5.9.0` released (`#331` `56dcfdb`, `#332` `57f9556`, signed tag `6662b12e`, Decision 146; `449` `dist/` files, `444` downloads, `18` MP4/WebM loops including `7/7` region hero loops; 4 immutable assets verified via `SHA256SUMS`; `website#487` `4797b585` pinned to `v5.9.0` with `175` locked files and all `7/7` region hero loops live on `coloradostartups.org`) |
 
 ## Paul's calls
 
