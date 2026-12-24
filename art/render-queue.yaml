@@ -95,6 +95,7 @@ done:
   - {id: statues-3d, what: "Seven creature statue stills and Meshy 3D crest models", entry: "art/render/statues.py, then Meshy", output: "dist/3d/*.glb and *-poster.jpg", unit: U24, decision: 92}
   - {id: crest-loops, what: "Seven square crest loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/crest-*.webm and .mp4", unit: U25, decision: 93}
   - {id: place-clips-v5, what: "Photon Mountain, Fusion Canyon and Space Peak place-painting loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/photonics, fusion and space .webm and .mp4", unit: U25, decision: 119}
+  - {id: region-clips-v5, what: "All seven Colorado region hero painting loops (including Helios Mesa), pinned Cinemagraph seed 12, graded BT.709", entry: "art/render/ltx_clips.py cinemagraph", calls: 0, output: "dist/clips/region-*.webm, .mp4 and .json", decision: 146}
   - {id: rive-scenes, what: "Eleven Rive scenes: seven crests, three keepers and the Golden hero, with posters and sidecars", entry: "art/rive/build.py", calls: 0, output: "dist/rive/*.riv, *.json and *-poster.jpg", unit: U25, decision: 117}
   # Keepers (decision 117): decision 53's game-look renders are the restyle, so no new render; cut and rigged in Rive.
   - {id: keepers-restyle, what: "Communitas, Resourcus and Publicus in the game style, cut from their ground into one layer each for Rive (board 5, B1)", entry: "art/rive/build.py keeper-<id>", calls: 0, output: "dist/rive/keeper-communitas.riv, keeper-resourcus.riv and keeper-publicus.riv", decision: 117}
@@ -105,10 +106,6 @@ deferred:
   - id: place-heroes
     what: "Each place's giant hero creature, kept out of the place art for now"
     decision: 44
-  - id: clips
-    what: "LTX-2.5 ambient loops from approved stills (art/motion.md). Regraded photonics, fusion and space loops shipped (decisions 61, 62, 99); the seven crest loops shipped (decision 93); loops of the region paintings wait on approved region art (decision 73)"
-    status: "Shipped v5 painting clips and the seven crest loops, all BT.709; region painting loops queued behind region art"
-    decision: 73
 
 dropped:
   - {id: places-v2, why: "The cities get the Solarpunk Frontier pass instead, with no creatures or peoples (decisions 105 and 110)"}

@@ -1461,3 +1461,19 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
       - HF PRO ZeroGPU (`paul-co-startups`): `+90.3 s` (`~1.5 min` total: `44.3 s` hero painting + `46.0 s` statue still; `$0`)
       - Meshy Pro (`paul@coloradostartups.org`): `780 -> 750` credits (`-30` monthly credits `630 -> 600`; `150` permanent credits untouched; `$0` billed)
     - Reverse: revert this PR.
+
+146. **2026-12-23, Paul (Board #5 request). Render and ship sunlit BT.709 LTX-2.5 ambient hero video loops for all 7 Colorado region paintings (`dist/regions/*.jpg`, including the new `helios-mesa.jpg` from `v5.8.1`), strictly on `$0` lanes.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Add 7 `region-*` Cinemagraph entries (`seed 12`, `strength 1.4`, `pins 8,-1`, zero franchise names) to `CLIPS` and `CINE`, update `export()` to handle `dist/regions/` paintings with or without `source_photo`, and add a T2I region case to `self_test()` | `art/render/ltx_clips.py` | Animates all 7 region hero paintings cleanly without colliding with `dist/places/` (`photonics`, `fusion`, `space`) or square `crest-*` loops | Revert `art/render/ltx_clips.py` |
+    | Render all 7 sunlit ambient loops on `paul-co-startups/brand-ltx` (all 7 passed frame check on the first try: `camera 0.0 px`, `scales 1.0 to 1.0`, `correlation 0.976–0.997`, `largest_luma_step 0.16–0.34`, `change_median 0.15–0.42`, visually inspected), export via `paul-co-startups/brand-clips` (free CPU), and grade/settle all 14 files in BT.709 limited range via `cloud-test` `grade-clips` [run `51496997374`](https://github.com/Colorado-Startups/brand/actions/runs/51496997374) (`0.00%` headroom needed, `1–4` settle rounds, `140–466 KB`, all patches ≤ `16 px`, worst frame `<= 0.0995%` under both BT.709 and BT.601) | `dist/clips/region-*.{webm,mp4,json}` | Completes 7/7 sunlit region hero motion parity on Board #5 (`$0` billed) | Remove `dist/clips/region-*` and revert PR |
+    | Update `dist/README.md` and `art/render-queue.yaml`, and rebuild `dist/brand.json`, `dist/skill/`, and `plugin/` | `dist/README.md`, `art/render-queue.yaml`, `dist/brand.json`, `plugin/` | Keeps clip docs, render queue, and generated exports aligned | Revert PR |
+
+    - Balances (before -> after):
+      - HF PRO ZeroGPU (`paul-co-startups`, read in Chrome at `huggingface.co/settings/billing`): `19:48 MT 2.4/40` -> mid-batch `5.9/40` -> `19:59 MT 8.5/40` minutes (`+6.1` min across 7 calls on `brand-ltx`), Credits `$2.00 -> $2.00`, Automatic Recharge off, Current period usage `$0.00 -> $0.00`, December total `$0.00 -> $0.00`
+      - Comfy Cloud: signed out (`usage-guard check comfy-cloud` exit `2`), `0` credits used (`$0`)
+      - `art/fibo-calls.yaml`: `2026-12: 79 -> 79 of 1950` (untouched)
+      - Meshy Pro: `750 -> 750` credits (untouched)
+      - Billed in dollars across all lanes: `$0`
+    - Reverse: revert this PR.
