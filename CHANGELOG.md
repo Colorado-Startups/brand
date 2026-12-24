@@ -25,7 +25,7 @@ Completes sunlit BT.709 LTX-2.5 ambient hero video loop parity for all 7 Colorad
 
 | PR | Where | What |
 |---|---|---|
-| `#331` (decision 146) | `dist/clips/region-*.{webm,mp4,json}`, `art/render/ltx_clips.py`, `dist/README.md`, `art/render-queue.yaml`, `dist/brand.json` | Add 7 sunlit BT.709 LTX-2.5 ambient hero video loops for all 7 Colorado regions (`140` to `466 KB` each, `$0` billed) |
+| `#331` (decision 146) | `dist/clips/region-*.{webm,mp4,json}`, `art/render/ltx_clips.py`, `decisions.md`, `dist/README.md`, `art/render-queue.yaml`, `dist/brand.json` | Add 7 sunlit BT.709 LTX-2.5 ambient hero video loops for all 7 Colorado regions (`140` to `466 KB` each, `$0` billed) |
 
 ## [5.8.1] - 2026-12-23
 

@@ -15,7 +15,7 @@ State on 2026-12-23: **All `49/49` units of the brand update plan are Done.** **
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"primaryColor":"#EBF5FE","primaryTextColor":"#001970","primaryBorderColor":"#001970","lineColor":"#001970","textColor":"#001970"}}}%%
 flowchart LR
-  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> W4C["✅ U42 (#149) · C5 · U40 (#314 · 49/49)<br/>#304..#324"] --> V581(["✅ v5.8.1 Release<br/>D145 · #327..#329"]) --> V590(["✅ v5.9.0 Release<br/>D146 · #331"]) --> W4["Post-plan: #308 (Pillow)<br/>Website v5.9.0 pin"]
+  RC3(["✅ rc.3 + D127..129<br/>#252 · #257 · #259 · #260"]) --> W3P["✅ 6 Places + C6/C7 + U41<br/>#303 · #143 · #44 · #11"] --> W4C["✅ U42 (#149) · C5 · U40 (#314 · 49/49)<br/>#304..#324"] --> V581(["✅ v5.8.1 Release<br/>D145 · #327..#329"]) --> V590(["v5.9.0 Prepared<br/>D146 · #331"]) --> W4["Post-plan: #308 (Pillow)<br/>Website v5.9.0 pin"]
 ```
 
 | Step | Do | Check |
@@ -53,7 +53,7 @@ Backup: `main` at `96a1a82`, one commit past `v4.5.0`; `backup-dist-sha256.txt` 
 
 | Unit | State | Next |
 |---|---|---|
-| None | `49/49` complete (`73cc1e7`); `v5.9.0` prepared (`#331` `56dcfdb`, D146) | Post-plan: `#308` (`#295`, `#326`, `#327`–`#331` Done) |
+| None | `49/49` complete (`73cc1e7`); `v5.9.0` prepared (`#331` `56dcfdb`, D146) | Post-plan: `#308` (`#295`, `#326`, `#327` to `#331` Done) |
 
 ## ⬜ To do: 0
 
