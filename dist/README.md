@@ -182,9 +182,9 @@ Built by `templates/lockups.py` from `logo/emblem-1024.png` and `logo/wordmark-b
 
 Fill a slot with the owner's file: `python3 templates/lockups.py fill sponsor-presenting --logo partner.png --out event.png`. The logo goes in as sent, scaled to fit its box. A file that ships a partner's logo needs that owner's permission and a third-party-logo row in `tools/check_ink_exempt.json` (decisions 75 and 98).
 
-## Clips (`clips/`, decisions 61, 62, 93, 99, 119)
+## Clips (`clips/`, decisions 61, 62, 93, 99, 119, 146)
 
-Muted ambient loops, LTX-2.5 image-to-video (decision 37): three of region paintings in `places/`, and seven of the crests. Each loop's last second dissolves into its first, so it repeats with no cut. WebM (VP9) first, MP4 (H.264) second, no audio, the AI-made label in each file's `comment` tag. Give a loop a pause control (`art/motion.md`). Built by `art/render/ltx_clips.py`, then every frame graded with the navy point and tested as shipped by `tools/grade_clips.py` (decisions 99 and 93). Every file is tagged BT.709, limited range, and every frame passes the raster test decoded as BT.709 and as BT.601, so no frame goes under navy in any player. `<clip>.json` beside each clip is its provenance record: source still, model, lane, prompt, seed, seam check, billing and the grade.
+Muted ambient loops, LTX-2.5 image-to-video (decision 37): three of place paintings in `places/`, seven of region paintings in `regions/`, and eight of the crests. Each loop's last second dissolves into its first, so it repeats with no cut. WebM (VP9) first, MP4 (H.264) second, no audio, the AI-made label in each file's `comment` tag. Give a loop a pause control (`art/motion.md`). Built by `art/render/ltx_clips.py`, then every frame graded with the navy point and tested as shipped by `tools/grade_clips.py` (decisions 99 and 93). Every file is tagged BT.709, limited range, and every frame passes the raster test decoded as BT.709 and as BT.601, so no frame goes under navy in any player. `<clip>.json` beside each clip is its provenance record: source still, model, lane, prompt, seed, seam check, billing and the grade.
 
 | File | Region and theme | Size | Length |
 |---|---|---|---|
@@ -193,6 +193,18 @@ Muted ambient loops, LTX-2.5 image-to-video (decision 37): three of region paint
 | `space.webm`, `space.mp4` | Space Peak, sky light: thin arcs of gold and blue light shimmer over Colorado Springs' domes and dishes (camera still) | 1280 × 640; 359 KB and 478 KB | 4.04 s, 97 frames at 24 fps |
 
 All three use Lightricks' Cinemagraph LoRA (decision 62), with the still pinned again at latent frames 8 and -1. The camera holds at 0.0 px in each (decision 119).
+
+The seven region hero loops (decision 146) animate each painting in `dist/regions/` with the same pinned Cinemagraph settings (`seed 12`, `strength 1.4`, latent pins `8,-1`, camera `0.0 px`). Use `dist/regions/<region>.jpg` as each loop's poster. Each is 1280 × 640, 4.04 s, 97 frames at 24 fps.
+
+| File | Region and ambient motion | WebM, MP4 | Poster |
+|---|---|---|---|
+| `region-photon-mountain.webm`, `.mp4` | Photon Mountain: rainbow ribbon shimmers, mirror beams and lantern glow, meadow sways | 192 KB, 305 KB | `regions/photon-mountain.jpg` |
+| `region-fusion-canyon.webm`, `.mp4` | Fusion Canyon: river ripples past the copper wheel, phoenix star/aura shimmer, teal energy glows | 306 KB, 455 KB | `regions/fusion-canyon.jpg` |
+| `region-space-peak.webm`, `.mp4` | Space Peak: flying-machine rotors whir, white-gold contrails shimmer, foreground pines stir | 341 KB, 463 KB | `regions/space-peak.jpg` |
+| `region-therma-caldera.webm`, `.mp4` | Therma Caldera: sunlit steam rises from hot-spring pools, pool and river water ripples | 187 KB, 287 KB | `regions/therma-caldera.jpg` |
+| `region-helios-mesa.webm`, `.mp4` | Helios Mesa: sunlight glints across solar mirrors and arrays, river ripples, high wisps drift | 196 KB, 307 KB | `regions/helios-mesa.jpg` |
+| `region-aero-plateau.webm`, `.mp4` | Aero Plateau: contrails shimmer, gold horns and roofs glint, prairie grass ripples | 140 KB, 227 KB | `regions/aero-plateau.jpg` |
+| `region-genome-basin.webm`, `.mp4` | Genome Basin: teal horn spiral pulses, greenhouse glow breathes, prairie grass sways | 342 KB, 466 KB | `regions/genome-basin.jpg` |
 
 The crest loops (decision 93) are square, on a white ground, with the shield and the camera still. Use each clip's frame-0 poster `dist/clips/crest-<id>-poster.jpg` (decision 121). Each is 768 × 768, 4.04 s, 97 frames at 24 fps.
 

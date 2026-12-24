@@ -18,9 +18,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 3.8,
-  "ordinary_median": 0.23,
-  "ordinary_max": 1.0
+  "seam_change": 3.98,
+  "ordinary_median": 0.17,
+  "ordinary_max": 0.99
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -124,14 +124,84 @@
  "raw_sha256": "4e89e9ede2823906c4b1791de8b87bf7db68f0f93ba139d787f8527df022a19c",
  "approved": "Paul, in the 2026-12-23 session chat (Board #5, decision 146): render sunlit BT.709 LTX-2.5 ambient hero video loops for all 7 Colorado regions strictly on $0 lanes",
  "spend": "huggingface.co/settings/billing, read in Chrome before (19:48 MT) and after (19:59 MT): ZeroGPU 2.4 to 8.5 of 40 min (+6.1 min, 7 calls on brand-ltx); credit $2.00 to $2.00; recharge off; period usage $0.00; December total $0.00; Comfy Cloud signed out, 0 credits used",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/51496997374",
+  "from_sha256": {
+   "region-space-peak.mp4": "a1f321808db570662c6f90886ba445eec793c2cd448c6dbae3e448f86827bbf0",
+   "region-space-peak.webm": "f381dc2dfdc3c8577e34e3b3d9bc9dbbb1305fd4aba52734ee51365186ca2bc2"
+  },
+  "headroom": {
+   "region-space-peak.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "region-space-peak.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "region-space-peak.mp4": 2,
+   "region-space-peak.webm": 2
+  },
+  "worst_frame": {
+   "region-space-peak.mp4": {
+    "under": "0.0798%",
+    "patch_px": 6,
+    "under_bt601": "0.0662%",
+    "patch_px_bt601": 6
+   },
+   "region-space-peak.webm": {
+    "under": "0.0990%",
+    "patch_px": 7,
+    "under_bt601": "0.0852%",
+    "patch_px_bt601": 8
+   }
+  }
+ },
  "files": {
   "region-space-peak.webm": {
-   "bytes": 374832,
-   "sha256": "f381dc2dfdc3c8577e34e3b3d9bc9dbbb1305fd4aba52734ee51365186ca2bc2"
+   "bytes": 349687,
+   "sha256": "37d3c533abc84d09d0dcbb0a55139678de8bc6e6ac5ed3b98cf614849dafbea5",
+   "seconds": 4.04,
+   "size": "1280x640",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "region-space-peak.mp4": {
-   "bytes": 543986,
-   "sha256": "a1f321808db570662c6f90886ba445eec793c2cd448c6dbae3e448f86827bbf0"
+   "bytes": 474474,
+   "sha256": "139b0a8ea9373581a9ba1ee993e5b4a738ed72139570ae42250f50da7fee05ee",
+   "seconds": 4.04,
+   "size": "1280x640",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }
