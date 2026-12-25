@@ -1136,7 +1136,7 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
     - Export: each painting clip's record now carries its frame check, as the crest records did (`export` in `art/render/ltx_clips.py`).
     - Reverse: revert this decision's PR, and push the previous `art/render/ltx-space/app.py` to the Space.
 
-120. **2026-12-07, Paul and Claude (the Comfy lane session), under decision 4. Comfy Cloud is render lane 2: open-weight FIBO 2.0 and LTX-2.5 workflows on the Standard plan's credits, stopped at 210.** Paul, 2026-12-07, in chat: "Yes, lane 2" (asked "Make Comfy Cloud lane 2, capped at its monthly plan credits?"). The standing yes, stop and guard live in the account overlay (`Colorado-Startups/bastion-overlay` PR #36).
+120. **2026-12-07, Paul and Claude (the Comfy lane session), under decision 4. Comfy Cloud is render lane 2: open-weight FIBO 2.0 and LTX-2.5 workflows on the Standard plan's credits, stopped at 210.** Paul, 2026-12-07, in chat: "Yes, lane 2" (asked "Make Comfy Cloud lane 2, capped at its monthly plan credits?"). The standing yes, stop and guard live in the account overlay (`paul-co-startups/compute` `overlay/coloradostartups/code-os/account.json`, originally `bastion-overlay` PR #36).
 
     ```mermaid
     flowchart LR
