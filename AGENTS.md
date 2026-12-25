@@ -2,7 +2,7 @@
 
 Canonical guide for all AI coding agents (Antigravity, OpenCode, Claude Code) working in `Colorado-Startups/brand`. [`CLAUDE.md`](CLAUDE.md) imports this file.
 
-This public, open-source repo is the one source of the Colorado Startups brand: strategy, voice, tokens, logos, art direction, templates, and the visual guide. Every other repo pins a release of it and copies from it. The guide is a public GitHub Pages site at `colorado-startups.github.io/brand/`, never on a `coloradostartups.org` address (decisions 18 and 28). Its private development history is `Colorado-Startups/brand-private` (archived).
+This public, open-source repo is the one source of the Colorado Startups brand: strategy, voice, tokens, logos, art direction, templates, and the visual guide. Every other repo pins a release of it and copies from it. The guide is a public GitHub Pages site at `colorado-startups.github.io/brand/`, never on a `coloradostartups.org` address (decisions 18 and 28).
 
 ## Precedence
 
