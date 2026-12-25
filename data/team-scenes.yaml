@@ -1,0 +1,129 @@
+# data/team-scenes.yaml: 6 original sunlit startup-comedy tableaux starring the 10 Hero Agents.
+# Shipped files live in dist/scenes/scene-<slug>.jpg (1200 x 800 JPEG, navy_point settled,
+# IPTC XMP AI-made provenance embedded). Zero copyrighted TV show, franchise, or actor names.
+# Source of truth for tools/build_guide_data.py (dist/brand.json team_scenes).
+version: 1
+decision: 148
+disclosure: >-
+  All six behind-the-scenes tableaux are original AI-generated illustrations created with
+  FIBO 2.0 (Bria) for Colorado Startups, featuring the 10 Colympus Hero Agents. They are
+  not photographs or real people.
+model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+license: "Bria FIBO 2 Free plan"
+
+scenes:
+  - slug: incubator-standup
+    file: scenes/scene-incubator-standup.jpg
+    title: Morning Standup at the Foothills House
+    caption: >-
+      Guildalf promised a 15-minute standup. Gameia floated a playable 3D prism, Resourzeus
+      brought four binders of playbooks, and Webseidon is still negotiating with a knot of
+      Ethernet cables.
+    alt: >-
+      AI-generated illustration of four Colympus Hero Agents (Guildalf, Gameia, Webseidon,
+      and Resourzeus) gathered in a sunlit Colorado foothills house living room with the
+      Flatirons outside, sticky notes, a floating golden prism, tangled cables, and towering
+      playbook binders.
+    cast: [guildalf, gameia, webseidon, resourzeus]
+    seed: 7
+    attribution_id: "b362ec9244b34b8a8e6fdf81c5a59048"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: demo-day-pitch
+    file: scenes/scene-demo-day-pitch.jpg
+    title: Demo Day Slide Meltdown
+    caption: >-
+      Linken brought a cobalt ocarina as a slide clicker and discovered the rocket diagram
+      tilts sideways on stage. Backstage, Perkules guards the coin stack and watches the
+      runway hourglass.
+    alt: >-
+      AI-generated illustration of Linken looking startled on a sunlit Colorado auditorium
+      stage beside a tilted cartoon rocket sketch and loading ring while Perkules peeks
+      from behind the blue curtain holding a golden vault key, coins, and checking a sand
+      hourglass.
+    cast: [linken, perkules]
+    seed: 7
+    attribution_id: "fb6f4d99bcf14ddba3509e669a109a40"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: whiteboard-algorithm
+    file: scenes/scene-whiteboard-algorithm.jpg
+    title: The Three-Hour Whiteboard Debate
+    caption: >-
+      Three hours, four markers, and one spiral flowchart later, Resourzeus insists the extra
+      loop unlocks synergy, Leaderbeard points to a single arrow going up, and Legallas
+      circles the assumptions in red.
+    alt: >-
+      AI-generated illustration of Resourzeus, Leaderbeard, and Legallas debating an
+      elaborate spiral flowchart on a sunlit glass whiteboard in a Colorado co-working studio
+      overlooking golden autumn aspens and snowy mountain peaks.
+    cast: [resourzeus, leaderbeard, legallas]
+    seed: 7
+    attribution_id: "56a7ba96d4354624bd8774fee3f97376"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: pearl-street-vc-room
+    file: scenes/scene-pearl-street-vc-room.jpg
+    title: The Giant Term-Sheet Redline
+    caption: >-
+      The draft term sheet rolled cleanly past the conference room door. Assistwen
+      color-coded every tab, Legallas sharpened a red quill for page forty-two, and Perkules
+      anchored the curling end with gold coins.
+    alt: >-
+      AI-generated illustration of Assistwen, Legallas, and Perkules in a sunlit sandstone
+      Boulder boardroom overlooking the Flatirons, examining a comically long parchment
+      scroll covered in red markup lines and wax seals weighed down by Perkules's gold coins.
+    cast: [assistwen, legallas, perkules]
+    seed: 7
+    attribution_id: "5d9decaa51cd41c1a2625e6dea09ed00"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: garage-server-crunch
+    file: scenes/scene-garage-server-crunch.jpg
+    title: Sunrise Crunch in the Mountain Garage
+    caption: >-
+      The overnight launch sprint lasted until the Front Range glowed peach. Webseidon tuned
+      the edge racks with a trident, Gameia spun up a miniature mountain hologram, and
+      Calendriel held up her astrolabe to prove it is officially morning.
+    alt: >-
+      AI-generated illustration of Webseidon, Gameia, and Calendriel inside a sunlit Colorado
+      mountain timber garage at golden-pink sunrise with glowing sky-blue edge server racks,
+      empty coffee mugs, a laptop mountain hologram, and a golden astrolabe raised toward
+      the open morning doorway.
+    cast: [webseidon, gameia, calendriel]
+    seed: 7
+    attribution_id: "3851fbedd8a243eba2c8923c92ec3d06"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: incubator-couch-group
+    file: scenes/scene-incubator-couch-group.jpg
+    title: All Ten Hero Agents on One Incubator Couch
+    caption: >-
+      One undersized sofa, ten Hero Agents, too many coffee mugs, and zero regrets. Somehow
+      everyone fits long enough to ship the sprint and smile for the team photo.
+    alt: >-
+      AI-generated illustration of all ten Colympus Hero Agents (Assistwen, Calendriel,
+      Gameia, Guildalf, Leaderbeard, Legallas, Linken, Perkules, Resourzeus, and Webseidon)
+      joyfully crammed onto one cozy undersized sofa in a sunlit Colorado living room with
+      snow-capped peaks outside.
+    cast:
+      - assistwen
+      - calendriel
+      - gameia
+      - guildalf
+      - leaderbeard
+      - legallas
+      - linken
+      - perkules
+      - resourzeus
+      - webseidon
+    seed: 13
+    attribution_id: "5c0a1c39204d47db9951ada3daa537c9"
+    note: "Same-image sunlit mountain-window composite removed an extra 11th background figure."
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"

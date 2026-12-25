@@ -4,6 +4,28 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.11.0] - 2026-12-24
+
+Adds 6 original sunlit startup-comedy tableaux starring the 10 Colympus Hero Agents (`dist/scenes/scene-*.jpg`, `data/team-scenes.yaml`, and `dist/brand.json` `team_scenes`; Decision 148, Board `#5`) at `$0` billed across all lanes: all 6 passed `tools/navy_point.py` settling and `tools/check_ink.py --raster --block dist/scenes` (`0` findings) with IPTC XMP AI-made provenance embedded (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, `Bria FIBO 2 Free plan`).
+
+| Measure | `v5.10.0` | `v5.11.0` |
+|---|---:|---:|
+| Sunlit Hero Agents scene tableaux (`dist/scenes/*.jpg`) | `0` | `6` (`1200 x 800`, `254` to `349 KB`) |
+| `art/fibo-calls.yaml` (`2026-12`) | `79` of `1,950` | `88` of `1,950` (`+9` calls) |
+| HF PRO ZeroGPU (`paul-co-startups`) | `0 / 40` min (`$2.00` credit) | `11.0 / 40` min (`$2.00` credit, `$0.00` billed) |
+| Comfy Cloud credits | Signed out (`0` used) | Signed out (`0` used, `$0`) |
+| Billed in dollars across all lanes | `$0` | `$0` |
+
+### Consumer migration notes
+
+- Consumers (including `Colorado-Startups/website`) may pin `brand.lock.json` to signed tag `v5.11.0`, pull all 6 `dist/scenes/scene-*.jpg` assets (`scene-incubator-standup`, `scene-demo-day-pitch`, `scene-whiteboard-algorithm`, `scene-pearl-street-vc-room`, `scene-garage-server-crunch`, `scene-incubator-couch-group`), emit `800w` and `1200w` metadata-preserving WebPs, and refresh `dist/brand.json`.
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| (this PR, decision 148) | `dist/scenes/scene-*.jpg`, `data/team-scenes.yaml`, `art/render/team_scenes.py`, `art/prompts/team-scenes.txt`, `tools/build_guide_data.py`, `dist/brand.json`, `dist/README.md`, `art/render-queue.yaml`, `art/fibo-calls.yaml`, `decisions.md`, `docs/brand-update-plan.md`, `docs/brand-update/progress.md` | Add 6 sunlit Colympus Hero Agents startup-comedy tableaux (`1200 x 800` JPEG, `$0` billed) |
+
 ## [5.10.0] - 2026-12-24
 
 Renames all Colorado Startups AI characters (the 9 keepers and the 10 open-source project characters / Colympus teammates) from `"AI agent"` / `"AI agents"` / `"AI teammates"` to **"Hero Agents"** (singular **"Hero Agent"**; Decision 147) while keeping explicit AI-powered transparency and human-review disclosures on every character, keeping `/agents/` canonical, and leaving coding-agent governance docs untouched (`$0` extra spend).

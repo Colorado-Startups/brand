@@ -20,12 +20,12 @@ flowchart LR
 | Metric | Now | Of | Source |
 |---|---|---|---|
 | Units done · doing · to do | 49 · 0 · 0 | 49 | `progress.md`, 2026-12-24; all 49 units Done (`U40` `#314`, `#317`, `#320`, `#321`, `#327`, `#331`, `#334` merged) |
-| FIBO calls, December | 79 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
+| FIBO calls, December | 88 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | crest loops 9 of 12 (decisions 93, 144); place clips 9 of 10 (decision 119); region hero loops 7 of 7 (decision 146) | | `progress.md` Spend |
 | Comfy Cloud credits | Signed out (`usage-guard check comfy-cloud` exit `2`; `0` used in `#331`) | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 750 credits (600 monthly + 150 permanent) · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 25 (`v5.0.0-alpha.2` through signed immutable `v5.10.0` at `dfb2244`, tag `3c276c50`) | | `git tag -l 'v5.*'` |
+| Tags published | 26 (`v5.0.0-alpha.2` through signed immutable `v5.11.0` pending tag push, after `v5.10.0` at `dfb2244`) | | `git tag -l 'v5.*'` |
 
 ## What is left
 

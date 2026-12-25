@@ -225,5 +225,14 @@
 {"card": "region-aero-plateau", "seed": 7, "mode": "region-art-t2i", "photo": null, "attribution_status": 200, "attribution": "cd674a42d280412eb16be8dd7b88b61f", "seconds": {"vgl": 0.0, "space": 39.3}},
 {"card": "seal-helios-mesa", "seed": 9, "mode": "seal", "photo": "dist/crests/helios-mesa-1024.png", "attribution_status": 200, "attribution": "763c09280057471fbce1f15bc6b81d3e", "seconds": {"vgl": 4.3, "space": 11.9}},
 {"card": "region-helios-mesa", "seed": 7, "mode": "region-art-t2i", "photo": null, "attribution_status": 200, "attribution": "8197c375b1c5420a927f975cc869c2e2", "seconds": {"vgl": 0.0, "space": 44.3}},
-{"card": "statue-helios-mesa", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 46.0}, "attribution_status": 200, "attribution": "9a5d4f4ea56b4919883f8fc5132786da"}
+{"card": "statue-helios-mesa", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 46.0}, "attribution_status": 200, "attribution": "9a5d4f4ea56b4919883f8fc5132786da"},
+{"card": "scene-incubator-standup", "seed": 7, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "b362ec9244b34b8a8e6fdf81c5a59048", "seconds": {"vgl": 0.0, "space": 48.8}},
+{"card": "scene-demo-day-pitch", "seed": 7, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "fb6f4d99bcf14ddba3509e669a109a40", "seconds": {"vgl": 0.0, "space": 50.0}},
+{"card": "scene-whiteboard-algorithm", "seed": 7, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "56a7ba96d4354624bd8774fee3f97376", "seconds": {"vgl": 0.0, "space": 44.4}},
+{"card": "scene-pearl-street-vc-room", "seed": 7, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "5d9decaa51cd41c1a2625e6dea09ed00", "seconds": {"vgl": 0.0, "space": 44.6}},
+{"card": "scene-garage-server-crunch", "seed": 7, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "3851fbedd8a243eba2c8923c92ec3d06", "seconds": {"vgl": 0.0, "space": 44.7}},
+{"card": "scene-incubator-couch-group", "seed": 7, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "06fa4f5d925d45cf97918ba173ae521d", "seconds": {"vgl": 0.0, "space": 44.8}},
+{"card": "scene-incubator-couch-group", "seed": 13, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "5c0a1c39204d47db9951ada3daa537c9", "seconds": {"vgl": 0.0, "space": 51.3}},
+{"card": "scene-incubator-couch-group", "seed": 13, "mode": "team-scene-edit", "photo": "scene-incubator-couch-group-13.png", "attribution_status": 200, "attribution": "43dfb6daf8bf4ee297080be09de2dee8", "seconds": {"vgl": 8.1, "space": 13.4}},
+{"card": "scene-incubator-couch-group", "seed": 19, "mode": "team-scene-edit", "photo": "scene-incubator-couch-group-13.png", "attribution_status": 200, "attribution": "f3386b0381d8413c8bdae42236563470", "seconds": {"vgl": 7.9, "space": 12.9}}
 ]

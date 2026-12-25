@@ -134,3 +134,9 @@ dropped:
   - {id: clip-region-photon-mountain-loop, why: "Folded into the deferred clips item"}
   - {id: clip-region-space-peak-loop, why: "Folded into the deferred clips item"}
   - {id: clip-region-fusion-canyon-loop, why: "Folded into the deferred clips item"}
+  - id: team-scenes-colympus-parody
+    status: done
+    decision: 148
+    script: art/render/team_scenes.py
+    output: dist/scenes/scene-*.jpg
+    note: "6 sunlit 1200x800 startup-comedy tableaux starring all 10 Hero Agents (FIBO 2.0 on brand-fibo ZeroGPU, $0 billed; 9 calls logged in art/fibo-calls.yaml 2026-12: 79 -> 88 of 1950)"

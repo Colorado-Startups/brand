@@ -1488,3 +1488,19 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra cost (`0` render calls).
     - Reverse: revert this decision's PR.
+
+148. **2026-12-24, Paul (Board #5 `PVTI_lADOE8y6T84BrhKKzhUjVDA`). Produce and ship 6 original sunlit startup-comedy tableaux starring the 10 Colympus Hero Agents (`dist/scenes/scene-*.jpg`, `data/team-scenes.yaml`, `dist/brand.json` `team_scenes`) strictly on `$0` lanes.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Render 6 original sunlit Colorado startup-comedy tableaux (`incubator-standup`, `demo-day-pitch`, `whiteboard-algorithm`, `pearl-street-vc-room`, `garage-server-crunch`, `incubator-couch-group`) with `briaai/Fibo-2.0-dev` on Lane 1 (`paul-co-startups/brand-fibo` ZeroGPU Space), plain-language prompts (zero copyrighted TV show, franchise, or actor names per Decision 29), daytime/sunrise lighting only (navy `#001970` floor) | `art/render/team_scenes.py`, `art/prompts/team-scenes.txt` | Supplies original parody art for `/team/#team-scenes` on `coloradostartups.org` via `brand.lock.json` | Revert PR |
+    | Use deterministic same-image sunlit mountain-window compositing on `incubator-couch-group` (`seed 13`, attribution `5c0a1c39204d47db9951ada3daa537c9`) after 2 masked edit attempts (`edit_couch` seeds 13 and 19) still filled the symmetry gap with an extra figure, yielding exactly 10 Hero Agents (5 back, 5 front) | `art/render/team_scenes.py` (`clean_couch`) | Guarantees accurate 10-character cast with zero extra strangers or clipped props | Revert `clean_couch` |
+    | Export all 6 tableaux to `1200 x 800` progressive JPEGs settled through `tools/navy_point.py` with IPTC XMP AI-made provenance (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, seed, attribution ID, `Bria FIBO 2 Free plan`), add `data/team-scenes.yaml`, expose `team_scenes` in `dist/brand.json`, rebuild generated outputs, and verify `check_ink.py --raster --block dist/scenes` (`0` findings) | `dist/scenes/scene-*.jpg`, `data/team-scenes.yaml`, `tools/build_guide_data.py`, `dist/brand.json`, `plugin/` | Ships versioned, metadata-preserving scene assets ready for `website` `brand.lock.json` (`v5.11.0`) | Remove `dist/scenes/` and `data/team-scenes.yaml`, revert PR |
+
+    - Balances (before -> after):
+      - HF PRO ZeroGPU (`paul-co-startups`, read in Chrome at `huggingface.co/settings/billing`): `0/40 -> 11.0/40` minutes, Credits `$2.00 -> $2.00`, Automatic Recharge off, Current period usage `$0.00 -> $0.00`, December total `$0.00 -> $0.00`
+      - `art/fibo-calls.yaml`: `2026-12: 79 -> 88 of 1950` (`+9` calls: 6 initial seed `7` renders + 1 seed `13` couch re-render + 2 exploratory masked edits)
+      - Comfy Cloud: signed out (`usage-guard check comfy-cloud` exit `2`), `0` credits used (`$0`)
+      - Bria dashboard: signed out in Chrome (`platform.bria.ai/login`); ledger stays `1,862` calls below the `1,950` guard (`1,912` below `2,000` free cap)
+      - Billed in dollars across all lanes: `$0`
+    - Reverse: revert this PR.
