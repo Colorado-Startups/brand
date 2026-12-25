@@ -96,6 +96,7 @@ done:
   - {id: crest-loops, what: "Seven square crest loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/crest-*.webm and .mp4", unit: U25, decision: 93}
   - {id: place-clips-v5, what: "Photon Mountain, Fusion Canyon and Space Peak place-painting loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/photonics, fusion and space .webm and .mp4", unit: U25, decision: 119}
   - {id: region-clips-v5, what: "All seven Colorado region hero painting loops (including Helios Mesa), pinned Cinemagraph seed 12, graded BT.709", entry: "art/render/ltx_clips.py cinemagraph", calls: 0, output: "dist/clips/region-*.webm, .mp4 and .json", decision: 146}
+  - {id: team-scenes-colympus-parody, what: "6 sunlit 1200x800 startup-comedy tableaux starring all 10 Hero Agents (FIBO 2.0 on brand-fibo ZeroGPU, $0 billed; 9 calls logged in art/fibo-calls.yaml 2026-12: 79 -> 88 of 1950)", entry: "art/render/team_scenes.py", calls: 9, output: "dist/scenes/scene-*.jpg", decision: 148}
   - {id: rive-scenes, what: "Eleven Rive scenes: seven crests, three keepers and the Golden hero, with posters and sidecars", entry: "art/rive/build.py", calls: 0, output: "dist/rive/*.riv, *.json and *-poster.jpg", unit: U25, decision: 117}
   # Keepers (decision 117): decision 53's game-look renders are the restyle, so no new render; cut and rigged in Rive.
   - {id: keepers-restyle, what: "Communitas, Resourcus and Publicus in the game style, cut from their ground into one layer each for Rive (board 5, B1)", entry: "art/rive/build.py keeper-<id>", calls: 0, output: "dist/rive/keeper-communitas.riv, keeper-resourcus.riv and keeper-publicus.riv", decision: 117}
@@ -134,9 +135,3 @@ dropped:
   - {id: clip-region-photon-mountain-loop, why: "Folded into the deferred clips item"}
   - {id: clip-region-space-peak-loop, why: "Folded into the deferred clips item"}
   - {id: clip-region-fusion-canyon-loop, why: "Folded into the deferred clips item"}
-  - id: team-scenes-colympus-parody
-    status: done
-    decision: 148
-    script: art/render/team_scenes.py
-    output: dist/scenes/scene-*.jpg
-    note: "6 sunlit 1200x800 startup-comedy tableaux starring all 10 Hero Agents (FIBO 2.0 on brand-fibo ZeroGPU, $0 billed; 9 calls logged in art/fibo-calls.yaml 2026-12: 79 -> 88 of 1950)"

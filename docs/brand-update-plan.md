@@ -25,7 +25,7 @@ flowchart LR
 | Comfy Cloud credits | Signed out (`usage-guard check comfy-cloud` exit `2`; `0` used in `#331`) | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 750 credits (600 monthly + 150 permanent) · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 26 (`v5.0.0-alpha.2` through signed immutable `v5.11.0` pending tag push, after `v5.10.0` at `dfb2244`) | | `git tag -l 'v5.*'` |
+| Tags published | 25 (`v5.0.0-alpha.2` through signed immutable `v5.10.0` at `dfb2244`, tag `3c276c50`; `v5.11.0` pending tag push) | | `git tag -l 'v5.*'` |
 
 ## What is left
 
