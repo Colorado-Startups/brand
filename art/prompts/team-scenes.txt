@@ -1,0 +1,54 @@
+Colympus Hero Agents Startup-Comedy Tableaux (Decision 148)
+===============================================================
+
+Plain-language prompts used by art/render/team_scenes.py on FIBO 2.0
+(briaai/Fibo-2.0-dev, Lane 1 ZeroGPU Space paul-co-startups/brand-fibo).
+Zero copyrighted TV show, franchise, actor, or outside character names.
+Daytime and bright sunrise Colorado lighting only; deepest shadow tone navy
+#001970 (art/direction/12-light-and-color.md).
+
+Render resolution: 1440 x 960 (3:2), steps 50, guidance 5.0.
+Shipped resolution: 1200 x 800 (3:2), JPEG quality 92 settled through
+tools/navy_point.py with IPTC XMP AI-made provenance embedded.
+
+1. incubator-standup
+   Cast: Guildalf, Gameia, Webseidon, Resourzeus
+   Setting: Sunlit Colorado foothills craftsman house living room with the
+   Flatirons visible through tall morning windows, sticky-note wall, yarn
+   diagrams, floating golden prism, tangled cables, and towering playbook binders.
+
+2. demo-day-pitch
+   Cast: Linken, Perkules
+   Setting: Bright sunlit Colorado timber-and-sandstone conference auditorium.
+   Linken holds his cobalt ocarina like a slide clicker in comedic surprise
+   before a giant tilted cartoon rocket sketch and loading wheel (no text);
+   Perkules peeks from behind the blue curtain eyeing a golden sand hourglass.
+
+3. whiteboard-algorithm
+   Cast: Resourzeus, Leaderbeard, Legallas
+   Setting: Sunlit glass-walled Boulder co-working studio overlooking golden
+   aspens and blue mountain peaks. Three teammates debate an elaborate spiral
+   flowchart (no words or formulas) on a floor-to-ceiling glass whiteboard.
+
+4. pearl-street-vc-room
+   Cast: Assistwen, Legallas, Perkules
+   Setting: Bright sunlit sandstone-and-glass Boulder downtown boardroom with
+   the Flatirons outside. A comically endless parchment term-sheet scroll
+   covered in red markup lines and wax seals (no text) stretches down the oak
+   table, weighed down at the far end by Perkules's stack of gold coins.
+
+5. garage-server-crunch
+   Cast: Webseidon, Gameia, Calendriel
+   Setting: Bright sunlit Colorado mountain timber garage workshop right at
+   golden-pink sunrise with the wide door rolled open to pines and morning sky.
+   Sky-blue and teal open-frame edge server racks, coffee mugs, a laptop with
+   a floating miniature golden mountain hologram, and Calendriel pointing her
+   golden astrolabe toward the rising morning sun.
+
+6. incubator-couch-group
+   Cast: Assistwen, Calendriel, Gameia, Guildalf, Leaderbeard, Legallas,
+   Linken, Perkules, Resourzeus, Webseidon
+   Setting: Wide sunlit Colorado startup-house living room with high honey-pine
+   beams and panoramic Rocky Mountain windows. All ten Hero Agents crammed
+   happily onto one comically undersized blue-and-cream sofa with laptops,
+   coffee mugs, and their signature fantasy props.

@@ -163,6 +163,7 @@ def build(blobs):
         "regions_art": w["region_art"],
         "ascent_badges": w["ascent_badges"],
         "characters": w["characters"],
+        "team_scenes": load("data/team-scenes.yaml")["scenes"],
         "keepers": [{k: x[k] for k in ("id", "name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
         "architecture": {
             "nodes": [{"id": n["id"], "name": n["name"], "plain": n["plain_label"], "parent": n["parent"]} for n in a["nodes"]],

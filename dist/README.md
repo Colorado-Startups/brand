@@ -327,3 +327,16 @@ One model per symbol: the master crest and each region's creature, standing on a
 | `genome-basin.glb` | The dawn unicorn |
 | `helios-mesa.glb` | The solar falcon |
 | `<symbol>-poster.jpg` | The graded statue the model was made from, 512 px, AI-made label in its XMP: the still a page shows while the model loads or where WebGL2 is missing |
+
+## `scenes/`
+
+Six original sunlit startup-comedy tableaux starring the 10 Colympus Hero Agents (Decision 148, `data/team-scenes.yaml`), rendered with FIBO 2.0 (`briaai/Fibo-2.0-dev`) on Lane 1 (`paul-co-startups/brand-fibo` ZeroGPU Space, `$0` billed). Each file is `1200 x 800` (3:2) progressive JPEG (quality 92), settled through `tools/navy_point.py`, verified by `tools/check_ink.py --raster --block`, and carries IPTC XMP AI-made provenance (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, seed, attribution ID, `Bria FIBO 2 Free plan`).
+
+| File | Size | Cast |
+| --- | --- | --- |
+| `scenes/scene-incubator-standup.jpg` | `1200 x 800` (`331 KB`) | Guildalf, Gameia, Webseidon, Resourzeus |
+| `scenes/scene-demo-day-pitch.jpg` | `1200 x 800` (`254 KB`) | Linken, Perkules |
+| `scenes/scene-whiteboard-algorithm.jpg` | `1200 x 800` (`296 KB`) | Resourzeus, Leaderbeard, Legallas |
+| `scenes/scene-pearl-street-vc-room.jpg` | `1200 x 800` (`316 KB`) | Assistwen, Legallas, Perkules |
+| `scenes/scene-garage-server-crunch.jpg` | `1200 x 800` (`291 KB`) | Webseidon, Gameia, Calendriel |
+| `scenes/scene-incubator-couch-group.jpg` | `1200 x 800` (`349 KB`) | All 10 Hero Agents |

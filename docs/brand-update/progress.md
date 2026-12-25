@@ -91,7 +91,7 @@ Open issues outside the `49`-unit count: `#308` (Pillow `CVE-2026-137940` upgrad
 | 118 | Paul: memberships that are a good deal stay; Meshy opt-out sent; one board per repo |
 | 119 · 120 | U25 place clips (#207) · Comfy Cloud lane 2 |
 | 121 · 122 · 123 · 124 · 125 · 126 · 127 · 128 · 129 | #225 (rc.1 media) · #223 (release on a signed tag push) · #233 (Hall history) · #236 (2014 shield -> CC0 1.0) · #247 (6-region rename) · #250/#252 (region ranking + 3 social cards) · #257 `8a6ec81` (under-100 sq mi regions) · #259 `1c5b354` (major-road loops) · #260 `54ed853` (soft `<= 8` road target) |
-| 130 to 147 | 130 Webseidon · 131 founder ascent tiers · 132 to 139 characters & keepers (Guildalf, Assistwen, Perkules, Calendriel, Leaderbeard, Resourzeus) · 140 7 regions (`Therma Caldera`, `Helios Mesa`) · 141 character art sync · 142 retire Claudius, register Mentorus/Eventus/Perkus · 143 `L0`-`L5` ascent SVG badges (`#317`) · 144 `$0` ZeroGPU region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (`#321`) · 145 Helios Mesa Grand Mesa painting, social/template alignment, and 3D solar falcon statue (`#327`, closes `#295` and `#326`) · 146 7-region sunlit BT.709 LTX-2.5 ambient hero video loops (`#331`, `56dcfdb`, Board `#5`) · 147 Hero Agents rename for 9 keepers and 10 active Colympus characters (`#334`, `dfb2244`, `v5.10.0`); `148` next free |
+| 130 to 148 | 130 Webseidon · 131 founder ascent tiers · 132 to 139 characters & keepers (Guildalf, Assistwen, Perkules, Calendriel, Leaderbeard, Resourzeus) · 140 7 regions (`Therma Caldera`, `Helios Mesa`) · 141 character art sync · 142 retire Claudius, register Mentorus/Eventus/Perkus · 143 `L0`-`L5` ascent SVG badges (`#317`) · 144 `$0` ZeroGPU region art pass for Helios Mesa, Therma Caldera, and Aero Plateau (`#321`) · 145 Helios Mesa Grand Mesa painting, social/template alignment, and 3D solar falcon statue (`#327`, closes `#295` and `#326`) · 146 7-region sunlit BT.709 LTX-2.5 ambient hero video loops (`#331`, `56dcfdb`, Board `#5`) · 147 Hero Agents rename for 9 keepers and 10 active Colympus characters (`#334`, `dfb2244`, `v5.10.0`) · 148 6 sunlit Colympus Hero Agents startup-comedy tableaux (`dist/scenes/`, `data/team-scenes.yaml`, `v5.11.0`, Board `#5`); `149` next free |
 
 ## Spend
 
@@ -99,9 +99,9 @@ $0 billed on every lane. Each batch's before and after: its PR and `units/` file
 
 | Lane | Now | Cap | Source |
 |---|---|---|---|
-| FIBO calls (Bria Free plan count) | `2026-11` 148; `2026-12` 79 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
+| FIBO calls (Bria Free plan count) | `2026-11` 148; `2026-12` 88 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | Crest loops 9 of 12; place clips 9 of 10; region hero loops 7 of 7 | Standing yeses (decisions 93, 119, 144, 146) | #204, #218, #321, #331 |
-| Hugging Face ZeroGPU | `8.5` of 40 min on 2026-12-23 (`19:59 MT`, `+6.1` min in `#331` from `2.4`); credit $2.00 | 35-minute stop, recharge off (`art/LICENSES.md`) | huggingface.co billing (read in Chrome) |
+| Hugging Face ZeroGPU | `11.0` of 40 min on 2026-12-24 (Decision 148, `0 -> 11.0` min); credit $2.00 | 35-minute stop, recharge off (`art/LICENSES.md`) | huggingface.co billing (read in Chrome) |
 | Comfy Cloud | Signed out (`usage-guard check comfy-cloud` exit `2`; `0` credits used in `#331`) | Stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy Pro | 750 credits (600 monthly + 150 permanent, checked 2026-12-23) | 1,000 a month; stays on (decisions 92, 118) | Meshy account |
 | Rive Cadet | 0 agent credits | Flat seat; stays on (decisions 117, 118) | Rive account |
