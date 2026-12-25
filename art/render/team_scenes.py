@@ -11,8 +11,9 @@ is the darkest value (art/direction/12-light-and-color.md).
 
 Reserve calls first: python3 tools/fibo_budget.py reserve N
 R is: uv run --no-project --with modal==1.6.3 --with gradio_client==2.7.2 --with pillow python3
-  R art/render/team_scenes.py render --seed 7
-  R art/render/team_scenes.py render --scenes incubator-standup --seed 13
+  R art/render/team_scenes.py render --scenes incubator-standup,demo-day-pitch,whiteboard-algorithm,pearl-street-vc-room,garage-server-crunch --seed 7
+  R art/render/team_scenes.py render --scenes incubator-couch-group --seed 13
+  R art/render/team_scenes.py clean_couch
   R art/render/team_scenes.py ship
 """
 import io, json, pathlib, sys
@@ -599,6 +600,25 @@ def render(scenes: str = ",".join(SCENES), seed: int = 7):
         (out / f"scene-{slug}-{seed}.png").write_bytes(res["png"])
 
 
+def _scene_manifest() -> dict[str, dict]:
+    """Read canonical slug -> attribution_id pairs from data/team-scenes.yaml without extra deps."""
+    import re
+    text = (ROOT / "data" / "team-scenes.yaml").read_text()
+    entries: dict[str, dict] = {}
+    current: str | None = None
+    for line in text.splitlines():
+        m_slug = re.match(r"^\s*-\s+slug:\s*([a-z0-9-]+)\s*$", line)
+        if m_slug:
+            current = m_slug.group(1)
+            entries[current] = {}
+            continue
+        if current:
+            m_attr = re.match(r'^\s+attribution_id:\s*"?([a-f0-9]+)"?\s*$', line)
+            if m_attr:
+                entries[current]["attribution_id"] = m_attr.group(1)
+    return entries
+
+
 def _attribution_for(slug: str, seed: int, mode: str = "team-scene-t2i") -> str:
     runs = HERE / "out" / "runs.json"
     if not runs.exists():
@@ -620,11 +640,30 @@ def ship(dest: str = "dist/scenes"):
     sys.path.insert(0, str(ROOT / "tools"))
     import check_ink, navy_point
 
+    manifest = _scene_manifest()
+    # Preflight every selected source, cleanup freshness, and manifest attribution before writing any JPEG.
+    planned = []
+    for slug, (filename, mode, seed) in DEFAULT_PICKS.items():
+        attr_id = _attribution_for(slug, seed, mode)
+        expected_attr = manifest.get(slug, {}).get("attribution_id")
+        if expected_attr and attr_id != expected_attr:
+            raise SystemExit(
+                f"ship: attribution mismatch for {slug} (runs.json={attr_id}, data/team-scenes.yaml={expected_attr}); "
+                "update data/team-scenes.yaml explicitly before shipping"
+            )
+        src = HERE / "out" / filename
+        if not src.exists():
+            raise SystemExit(f"ship: missing {src}")
+        if filename.endswith("-clean.png"):
+            raw = HERE / "out" / filename.replace("-clean.png", ".png")
+            if raw.exists() and raw.stat().st_mtime > src.stat().st_mtime:
+                raise SystemExit(f"ship: {src.name} is older than {raw.name}; rerun clean_couch before shipping")
+        planned.append((slug, filename, mode, seed, attr_id, src))
+
     point = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)), flat=False)
     out = ROOT / dest
     out.mkdir(parents=True, exist_ok=True)
-    for slug, (filename, mode, seed) in DEFAULT_PICKS.items():
-        attr_id = _attribution_for(slug, seed, mode)
+    for slug, filename, mode, seed, attr_id, src in planned:
         if filename.endswith("-clean.png"):
             source_desc = (
                 f"FIBO 2.0 text-to-image startup-comedy tableau ({slug}, "
@@ -632,9 +671,6 @@ def ship(dest: str = "dist/scenes"):
             )
         else:
             source_desc = f"FIBO 2.0 text-to-image startup-comedy tableau ({slug}, attribution {attr_id})"
-        src = HERE / "out" / filename
-        if not src.exists():
-            raise SystemExit(f"ship: missing {src}")
         img = Image.open(src).convert("RGB").resize(SHIP_SIZE, Image.LANCZOS)
         buf = io.BytesIO()
         point.image(img).save(buf, "JPEG", quality=92, optimize=True, progressive=True)
