@@ -1000,10 +1000,7 @@ keepers:
     updated by decision 134 (`Communitas` unified into `Guildalf` across keeper display fields
     while keeping `id: communitas`). decisions.md and the synced website file win.
   disclosure_rule: >-
-    Every keeper says it is a Hero Agent powered by AI wherever it appears, in words or in a picture,
-    with the disclosure below beside it. This is a fact about Hero Agents, told to the people
-    who meet one, not a style rule, so decision 38's cuts leave it in place (CLAUDE.md,
-    What binds; decision 38).
+    Every keeper is labeled cleanly as a Hero Agent wherever it appears, in words or in a picture.
   list:
     - id: communitas
       name: Guildalf
