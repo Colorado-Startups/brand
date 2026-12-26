@@ -256,7 +256,7 @@ One example post a channel; the 20 are in `data/voice.yaml` `social.posts`. Fill
 
 > **newsletter**: Hi Startupers, this month the brand went light: white grounds, Colorado's colors, and navy as the darkest shade we use. Black is where the light isn't, so we left it out. If your inbox looks brighter, that's on purpose.
 
-Every keeper says it is a Hero Agent powered by AI wherever it appears, in words or in a picture, with the disclosure below beside it.
+Every keeper is labeled cleanly as a Hero Agent wherever it appears, in words or in a picture.
 
 | Keeper | Title | Disclosure, word for word |
 |---|---|---|

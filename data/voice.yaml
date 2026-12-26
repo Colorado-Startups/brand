@@ -93,8 +93,6 @@ meta:
       what: OpenStax, College Physics, section 26.3 (color and color vision). An object under light it cannot reflect looks black. Cited in plan section 4.
     - id: d65
       what: Decision 65 (2026-11-27). Everything ours is CC0 1.0; the crests are kept back until their maker is recorded.
-    - id: web-d43
-      what: Website decision 43 (2026-10-18). People fill every moderator and organizer seat.
     - id: web-d45
       what: Website decision 45 (2026-10-18). The first regions, Photon Mountain, Space Peak and Fusion Canyon, and their cities.
     - id: d105
@@ -246,7 +244,7 @@ archetypes:
       label: Ruler
       value: 10
       goal: true
-      why: Keepers are helpers, not authorities, and people moderate.
+      why: Keepers are helpers, not authorities.
     - id: lover
       label: Lover
       value: 10
@@ -434,8 +432,6 @@ keepers:
       source: [web-seats-test, web-llms]
     - text: A keeper portrait carries the disclosure in its caption, and its alt text says "Hero Agent".
       source: claude-md
-    - text: Keepers never claim to be people, never moderate and never hold a seat. People do.
-      source: [web-d43, dwarves, lore]
     - text: Keepers point to people and resources. They never speak for the community or for Paul.
       source: lore
     - text: Keepers speak plain, modern English, with no put-on accent, dialect spelling or archaic words.
@@ -454,7 +450,6 @@ keepers:
       never:
         source: s3
         items:
-          - Moderates. People do.
           - Messages anyone unprompted after the first welcome.
       sample_line:
         source: s3
@@ -537,7 +532,7 @@ boilerplates:
     - id: long
       target_words: 100
       goal: true
-      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Seven regions connect founders from Fort Collins to Colorado Springs, Durango and Grand Junction. Hero Agents help on the website, and each says it is a Hero Agent powered by AI. Only people moderate the groups or hold its seats.
+      text: Colorado Startups is a community of founders building companies in Colorado. Founders come first; the people who join, back and serve them are welcome too. Paul Foley founded it in 2014, and Colorado Startups, Ltd. runs it from Denver. The community calls itself Startupers and meets in its Slack and LinkedIn Group. Its website charts startup resources for every stage. Seven regions connect founders from Fort Collins to Colorado Springs, Durango and Grand Junction. Hero Agents help on the website, and each is labeled as a Hero Agent.
     - id: light
       note: One line to add after any of the three, or to use alone where a page needs the idea in one sentence (decision 77).
       source: [d77, d68]
@@ -809,8 +804,8 @@ glossary:
       means: "The website's word for each of the seven areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor, Greeley), Space Peak (Colorado Springs, Fountain), Therma Caldera (Durango, Bayfield, Ignacio), Aero Plateau (Centennial, Watkins, Littleton, Lone Tree), Genome Basin (Aurora) and Helios Mesa (Grand Junction, Fruita, Palisade)."
       source: [web-d45, d105]
     - term: seat
-      means: A role a person fills, such as moderator, organizer, Slack Community Lead or Connector. Keepers never hold one.
-      source: [web-d43, web-d67]
+      means: A volunteer role a person fills, such as Slack Basecamp Captain or Connector.
+      source: web-d67
     - term: Connector
       means: An unpaid volunteer seat that connects the founders in one region.
       source: web-d67

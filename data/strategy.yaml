@@ -118,8 +118,8 @@ values:
       - { path: "baseline/v2/dwarves.yaml", read: "2026-11-02" }
   - id: people-lead
     name: "People lead"
-    means: "People run the community. The Hero Agents help, say they are powered by AI, and never moderate."
-    proof_behavior: "Every moderator and organizer seat is for a person, and the site's footer names each keeper as a Hero Agent."
+    means: "People run the community. Hero Agents help around the site and in your own tools."
+    proof_behavior: "Volunteers lead each region, and the site's footer names each keeper as a Hero Agent."
     icon: "lantern"
     source:
       - { url: "https://coloradostartups.org/community/", read: "2026-11-02" }
