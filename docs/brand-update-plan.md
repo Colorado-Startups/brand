@@ -1,6 +1,6 @@
 # Brand update: the land of light, one screen
 
-Rev 4, approved by Paul on 2026-11-28; status on 2026-12-24. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
+Rev 4, approved by Paul on 2026-11-28; status on 2026-12-26. Full text: [`plan-r4.md`](brand-update/plan-r4.md), whose sections are the "plan section N" that `decisions.md` cites. Live status and the handoff: [`progress.md`](brand-update/progress.md). `decisions.md` wins where it differs from this plan.
 
 **Core idea:** Colorado is the land of light; light makes color, so the brand has no black (decisions 68, 69, 77).
 
@@ -20,12 +20,12 @@ flowchart LR
 | Metric | Now | Of | Source |
 |---|---|---|---|
 | Units done · doing · to do | 49 · 0 · 0 | 49 | `progress.md`, 2026-12-24; all 49 units Done (`U40` `#314`, `#317`, `#320`, `#321`, `#327`, `#331`, `#334` merged) |
-| FIBO calls, December | 88 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
+| FIBO calls, December | 94 | 1,950 a month (decision 35) | `art/fibo-calls.yaml` |
 | LTX calls | crest loops 9 of 12 (decisions 93, 144); place clips 9 of 10 (decision 119); region hero loops 7 of 7 (decision 146) | | `progress.md` Spend |
 | Comfy Cloud credits | Signed out (`usage-guard check comfy-cloud` exit `2`; `0` used in `#331`) | stop at 210 (decision 120) | `usage-guard check comfy-cloud`, #222 |
 | Meshy · Rive | 750 credits (600 monthly + 150 permanent) · 0 agent credits; both stay on (decision 118) | | `progress.md` Spend |
 | Billed in dollars | $0 | | same |
-| Tags published | 25 (`v5.0.0-alpha.2` through signed immutable `v5.10.0` at `dfb2244`, tag `3c276c50`; `v5.11.0` pending tag push) | | `git tag -l 'v5.*'` |
+| Tags published | 27 (`v5.0.0-alpha.2` through signed immutable `v5.12.0` at `7387d58`, tag `1212be99`; Decision 149) | | `git tag -l 'v5.*'` |
 
 ## What is left
 
