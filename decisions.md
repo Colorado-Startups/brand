@@ -1504,3 +1504,18 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
       - Bria dashboard: signed out in Chrome (`platform.bria.ai/login`); ledger stays `1,862` calls below the `1,950` guard (`1,912` below `2,000` free cap)
       - Billed in dollars across all lanes: `$0`
     - Reverse: revert this PR.
+
+149. **2026-12-26, Paul (session request). Generate and ship 5 sunlit, hand-painted Colympus Karma Tier mascot portraits (`Titan`, `Dwarf`, `Gnome`, `Gremlin`, `Goblin`) in `dist/karma-tiers/karma-tier-*.jpg` (`data/karma-tiers.yaml`, `dist/brand.json` `karma_tiers`) following Brand v6 Prism art direction (`Aspen Gold`, `Bluebird`, `Meadow`, `Alpenglow`, `Red Rocks`), strictly on `$0` lanes.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Render 5 square 1:1 medallion-framed sunlit portraits (`titan` seed `13`, `dwarf` seed `7`, `gnome` seed `7`, `gremlin` seed `7`, `goblin` seed `7`) with `briaai/Fibo-2.0-dev` on Lane 1 (`paul-co-startups/brand-fibo` ZeroGPU Space), plain-language prompts (zero copyrighted franchise names per Decision 29), daytime/sunrise lighting only (navy `#001970` floor) | `art/render/karma_tiers.py`, `art/prompts/karma-tiers.txt` | Supplies canonical visual ladder mascots for Leaderbeard's Karma Guide, Character-register rubrics on `coloradostartups.org` (Core-register hubs remain text-only), `Leaderbeard`, and `Leaderbeard App` | Revert PR |
+    | Re-roll `titan` (`seed 7` -> `seed 13`, attribution `00fefc5644a34382886a002d6080d160`) with full Aspen Gold chest armor and cream-and-gold sunburst tunic so all 5 portraits remain fully family-friendly and store-safe | `art/render/karma_tiers.py` (`DEFAULT_PICKS`) | Keeps the top tier polished across homepage, Mac App Store, and Microsoft Store surfaces | Switch `DEFAULT_PICKS["titan"]` back to seed `7` |
+    | Export all 5 portraits to `512 x 512` progressive JPEGs (quality 92) settled through `tools/navy_point.py` with IPTC XMP AI-made provenance (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, seed, attribution ID, `Bria FIBO 2 Free plan`), add `data/karma-tiers.yaml`, expose `karma_tiers` in `dist/brand.json`, rebuild generated outputs, and verify `check_ink.py --raster --block dist/karma-tiers` (`0` findings) | `dist/karma-tiers/karma-tier-*.jpg`, `data/karma-tiers.yaml`, `tools/build_guide_data.py`, `dist/brand.json` | Ships versioned, metadata-preserving mascot assets ready for `v5.12.0` consumer pins | Remove `dist/karma-tiers/` and `data/karma-tiers.yaml`, revert PR |
+
+    - Balances (before -> after):
+      - HF PRO ZeroGPU (`paul-co-startups`, read in Chrome at `huggingface.co/settings/billing`): `0/40 -> 6.4/40` minutes, Credits `$2.00 -> $2.00`, Automatic Recharge off, Current period usage `$0.00 -> $0.00`, December total `$0.00 -> $0.00`
+      - `art/fibo-calls.yaml`: `2026-12: 88 -> 94 of 1950` (`+6` calls: 5 initial seed `7` renders + 1 armored `titan` seed `13` re-roll)
+      - Comfy Cloud: signed out (`usage-guard check comfy-cloud`: unknown/paused), `0` credits used (`$0`)
+      - Billed in dollars across all lanes: `$0`
+    - Reverse: revert this PR.

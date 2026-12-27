@@ -4,6 +4,28 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.12.0] - 2026-12-26
+
+Adds 5 sunlit, hand-painted Colympus Karma Tier mascot portraits (`dist/karma-tiers/karma-tier-*.jpg`, `data/karma-tiers.yaml`, and `dist/brand.json` `karma_tiers`; Decision 149) following Brand v6 Prism art direction (`Aspen Gold`, `Bluebird`, `Meadow`, `Alpenglow`, `Red Rocks`) at `$0` billed across all lanes. All 5 passed `tools/navy_point.py` settling and `tools/check_ink.py --raster --block dist/karma-tiers` (`0` findings) with IPTC XMP AI-made provenance embedded (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, `Bria FIBO 2 Free plan`).
+
+| Measure | `v5.11.0` | `v5.12.0` |
+|---|---:|---:|
+| Karma Tier mascot portraits (`dist/karma-tiers/*.jpg`) | `0` | `5` (`512 x 512`, `59` to `81 KB`) |
+| `art/fibo-calls.yaml` (`2026-12`) | `88` of `1,950` | `94` of `1,950` (`+6` calls) |
+| HF PRO ZeroGPU (`paul-co-startups`) | `0 / 40` min (`$2.00` credit) | `6.4 / 40` min (`$2.00` credit, `$0.00` billed) |
+| Comfy Cloud credits | Signed out (`0` used) | Signed out (`0` used, `$0`) |
+| Billed in dollars across all lanes | `$0` | `$0` |
+
+### Consumer migration notes
+
+- Consumers (including `Colorado-Startups/website`, `Colorado-Startups/leaderbeard`, and `Colorado-Startups/leaderbeard-app`) may pin `brand.lock.json` to signed tag `v5.12.0`, pull all 5 `dist/karma-tiers/karma-tier-*.jpg` assets (`karma-tier-titan`, `karma-tier-dwarf`, `karma-tier-gnome`, `karma-tier-gremlin`, `karma-tier-goblin`), emit `128w`, `256w`, and `512w` metadata-preserving WebPs, and refresh `dist/brand.json`.
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| (this PR, decision 149) | `dist/karma-tiers/karma-tier-*.jpg`, `data/karma-tiers.yaml`, `art/render/karma_tiers.py`, `art/prompts/karma-tiers.txt`, `tools/build_guide_data.py`, `dist/brand.json`, `dist/README.md`, `art/render-queue.yaml`, `art/fibo-calls.yaml`, `decisions.md` | Add 5 sunlit Colympus Karma Tier mascot portraits (`512 x 512` JPEG, `$0` billed) |
+
 ## [5.11.0] - 2026-12-24
 
 Adds 6 original sunlit startup-comedy tableaux starring the 10 Colympus Hero Agents (`dist/scenes/scene-*.jpg`, `data/team-scenes.yaml`, and `dist/brand.json` `team_scenes`; Decision 148, Board `#5`) at `$0` billed across all lanes: all 6 passed `tools/navy_point.py` settling and `tools/check_ink.py --raster --block dist/scenes` (`0` findings) with IPTC XMP AI-made provenance embedded (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, `Bria FIBO 2 Free plan`).

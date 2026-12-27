@@ -340,3 +340,15 @@ Six original sunlit startup-comedy tableaux starring the 10 Colympus Hero Agents
 | `scenes/scene-pearl-street-vc-room.jpg` | `1200 x 800` (`316 KB`) | Assistwen, Legallas, Perkules |
 | `scenes/scene-garage-server-crunch.jpg` | `1200 x 800` (`291 KB`) | Webseidon, Gameia, Calendriel |
 | `scenes/scene-incubator-couch-group.jpg` | `1200 x 800` (`349 KB`) | All 10 Hero Agents |
+
+## `karma-tiers/`
+
+Five sunlit, hand-painted Colympus Karma Tier mascot portraits (Decision 149, `data/karma-tiers.yaml`), rendered with FIBO 2.0 (`briaai/Fibo-2.0-dev`) on Lane 1 (`paul-co-startups/brand-fibo` ZeroGPU Space, `$0` billed). Each file is `512 x 512` (1:1 medallion framing) progressive JPEG (quality 92), settled through `tools/navy_point.py`, verified by `tools/check_ink.py --raster --block`, and carries IPTC XMP AI-made provenance (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, seed, attribution ID, `Bria FIBO 2 Free plan`).
+
+| File | Size | Tier & Prism hue |
+| --- | --- | --- |
+| `karma-tiers/karma-tier-titan.jpg` | `512 x 512` (`76 KB`) | Titan, Aspen Gold (`#FFD100`) |
+| `karma-tiers/karma-tier-dwarf.jpg` | `512 x 512` (`81 KB`) | Dwarf, Bluebird (`#71BFFF`) |
+| `karma-tiers/karma-tier-gnome.jpg` | `512 x 512` (`80 KB`) | Gnome, Meadow (`#75E07C`) |
+| `karma-tiers/karma-tier-gremlin.jpg` | `512 x 512` (`59 KB`) | Gremlin, Alpenglow (`#FF9B5A`) |
+| `karma-tiers/karma-tier-goblin.jpg` | `512 x 512` (`66 KB`) | Goblin, Red Rocks (`#FD7276`) |

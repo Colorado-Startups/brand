@@ -1,0 +1,106 @@
+# data/karma-tiers.yaml: 5 sunlit, hand-painted Colympus Karma Tier mascot portraits.
+# Shipped files live in dist/karma-tiers/karma-tier-<slug>.jpg (512 x 512 JPEG, navy_point settled,
+# IPTC XMP AI-made provenance embedded). Zero copyrighted TV show, franchise, or actor names.
+# Source of truth for tools/build_guide_data.py (dist/brand.json karma_tiers).
+version: 1
+decision: 149
+disclosure: >-
+  All five Karma Tier mascot portraits are original AI-generated illustrations created with
+  FIBO 2.0 (Bria) for Colorado Startups following Brand v6 sunlit Prism art direction.
+  They are not photographs or real people.
+model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+license: "Bria FIBO 2 Free plan"
+
+tiers:
+  - slug: titan
+    file: karma-tiers/karma-tier-titan.jpg
+    label: Titan
+    prism_hue: Aspen Gold
+    prism_hex: "#FFD100"
+    prism_mist: "#FAF3DD"
+    prism_mark: "#9E8107"
+    caption: >-
+      Towering sunlit Colympus Titan in carved sandstone and Aspen Gold armor with white-gold
+      prism rays.
+    alt: >-
+      AI-generated sunlit hand-painted portrait of a noble Colympus Titan guardian in carved
+      Colorado sandstone, Aspen Gold shoulder armor, and a cream-and-gold sunburst tunic framed
+      by white-gold prism sunbeams and high alpine peaks.
+    seed: 13
+    attribution_id: "00fefc5644a34382886a002d6080d160"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: dwarf
+    file: karma-tiers/karma-tier-dwarf.jpg
+    label: Dwarf
+    prism_hue: Bluebird
+    prism_hex: "#71BFFF"
+    prism_mist: "#EBF5FE"
+    prism_mark: "#0689D7"
+    caption: >-
+      Heroic, warm-smiling Colorado Mountain Dwarf in Bluebird enamel and brass forge gear.
+    alt: >-
+      AI-generated sunlit hand-painted portrait of a warm-smiling Colorado Mountain Dwarf
+      craftsperson with a braided auburn-and-silver beard wearing Bluebird enamel armor with
+      brass trim and resting a forge hammer on one shoulder.
+    seed: 7
+    attribution_id: "ab6a3aabd86c44a88acaaf7f98468068"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: gnome
+    file: karma-tiers/karma-tier-gnome.jpg
+    label: Gnome
+    prism_hue: Meadow
+    prism_hex: "#75E07C"
+    prism_mist: "#E8F9E7"
+    prism_mark: "#269836"
+    caption: >-
+      Cheerful brass-goggled Gnome tinkerer with a surveyor's compass and blueprint.
+    alt: >-
+      AI-generated sunlit hand-painted portrait of a cheerful Gnome tinkerer with brass goggles
+      pushed onto their forehead, wearing a Meadow green field coat and holding a brass
+      surveyor's compass and rolled geometric blueprint against sunlit pines.
+    seed: 7
+    attribution_id: "129fcbf79aa64b4289b4cd5fe3646c13"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: gremlin
+    file: karma-tiers/karma-tier-gremlin.jpg
+    label: Gremlin
+    prism_hue: Alpenglow
+    prism_hex: "#FF9B5A"
+    prism_mist: "#FEF0E9"
+    prism_mark: "#D26600"
+    caption: >-
+      Goofy, frazzled aviation-style Gremlin in crooked goggles tangled in loose gears and
+      splashing coffee.
+    alt: >-
+      AI-generated sunlit hand-painted portrait of a goofy, wide-eyed aviation-style Gremlin
+      with crooked brass goggles and an Alpenglow orange flight vest, tangled in loose brass
+      gears and coiled springs while holding a tilting mug of splashing coffee.
+    seed: 7
+    attribution_id: "aac01ad436ad4263a747ae256436fed4"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"
+
+  - slug: goblin
+    file: karma-tiers/karma-tier-goblin.jpg
+    label: Goblin
+    prism_hue: Red Rocks
+    prism_hex: "#FD7276"
+    prism_mist: "#FEEFEF"
+    prism_mark: "#DE565D"
+    caption: >-
+      Comedic smug-then-tripping loser Goblin slipping on a pebble with fake gold, blank
+      flyers, and red ribbon tape.
+    alt: >-
+      AI-generated sunlit hand-painted portrait of a comedic Goblin with a crooked monocle and
+      rumpled Red Rocks crimson vest tripping over a tiny red sandstone pebble while spilling
+      fake gold coins, blank paper flyers, and curling red ribbon tape.
+    seed: 7
+    attribution_id: "b69cce0e62de4c4db6b1dc2eac2e0235"
+    model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
+    license: "Bria FIBO 2 Free plan"

@@ -234,5 +234,11 @@
 {"card": "scene-incubator-couch-group", "seed": 7, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "06fa4f5d925d45cf97918ba173ae521d", "seconds": {"vgl": 0.0, "space": 44.8}},
 {"card": "scene-incubator-couch-group", "seed": 13, "mode": "team-scene-t2i", "photo": null, "attribution_status": 200, "attribution": "5c0a1c39204d47db9951ada3daa537c9", "seconds": {"vgl": 0.0, "space": 51.3}},
 {"card": "scene-incubator-couch-group", "seed": 13, "mode": "team-scene-edit", "photo": "scene-incubator-couch-group-13.png", "attribution_status": 200, "attribution": "43dfb6daf8bf4ee297080be09de2dee8", "seconds": {"vgl": 8.1, "space": 13.4}},
-{"card": "scene-incubator-couch-group", "seed": 19, "mode": "team-scene-edit", "photo": "scene-incubator-couch-group-13.png", "attribution_status": 200, "attribution": "f3386b0381d8413c8bdae42236563470", "seconds": {"vgl": 7.9, "space": 12.9}}
+{"card": "scene-incubator-couch-group", "seed": 19, "mode": "team-scene-edit", "photo": "scene-incubator-couch-group-13.png", "attribution_status": 200, "attribution": "f3386b0381d8413c8bdae42236563470", "seconds": {"vgl": 7.9, "space": 12.9}},
+{"card": "karma-tier-titan", "seed": 7, "mode": "karma-tier-t2i", "photo": null, "attribution_status": 200, "attribution": "32dbbda008794245a61b2ff4e2d54d9a", "seconds": {"vgl": 0.0, "space": 39.1}},
+{"card": "karma-tier-dwarf", "seed": 7, "mode": "karma-tier-t2i", "photo": null, "attribution_status": 200, "attribution": "ab6a3aabd86c44a88acaaf7f98468068", "seconds": {"vgl": 0.0, "space": 33.0}},
+{"card": "karma-tier-gnome", "seed": 7, "mode": "karma-tier-t2i", "photo": null, "attribution_status": 200, "attribution": "129fcbf79aa64b4289b4cd5fe3646c13", "seconds": {"vgl": 0.0, "space": 33.0}},
+{"card": "karma-tier-gremlin", "seed": 7, "mode": "karma-tier-t2i", "photo": null, "attribution_status": 200, "attribution": "aac01ad436ad4263a747ae256436fed4", "seconds": {"vgl": 0.0, "space": 33.4}},
+{"card": "karma-tier-goblin", "seed": 7, "mode": "karma-tier-t2i", "photo": null, "attribution_status": 200, "attribution": "b69cce0e62de4c4db6b1dc2eac2e0235", "seconds": {"vgl": 0.0, "space": 33.5}},
+{"card": "karma-tier-titan", "seed": 13, "mode": "karma-tier-t2i", "photo": null, "attribution_status": 200, "attribution": "00fefc5644a34382886a002d6080d160", "seconds": {"vgl": 0.0, "space": 33.8}}
 ]
