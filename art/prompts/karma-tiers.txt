@@ -1,0 +1,39 @@
+Colympus Karma Tier Mascot Portraits (Decision 149)
+=====================================================
+
+Plain-language prompts used by art/render/karma_tiers.py on FIBO 2.0
+(briaai/Fibo-2.0-dev, Lane 1 ZeroGPU Space paul-co-startups/brand-fibo).
+Zero copyrighted TV show, franchise, actor, or outside character names.
+Daytime and bright sunrise Colorado lighting only; deepest shadow tone navy
+#001970 (art/direction/12-light-and-color.md).
+
+Render resolution: 1024 x 1024 (1:1), steps 50, guidance 5.0.
+Shipped resolution: 512 x 512 (1:1), JPEG quality 92 settled through
+tools/navy_point.py with IPTC XMP AI-made provenance embedded.
+
+1. titan (Aspen Gold: Mist #FAF3DD, Glow #FFD100, Mark #9E8107, Ink #786101)
+   Towering, noble sunlit Colympus Titan guardian carved from warm Colorado
+   sandstone with Aspen Gold shoulder armor and white-gold prism sunbeams
+   against Aspen Gold mist and high alpine clouds.
+
+2. dwarf (Bluebird: Mist #EBF5FE, Glow #71BFFF, Mark #0689D7, Ink #0568A4)
+   Heroic, warm-smiling Colorado Mountain Dwarf craftsperson with braided
+   auburn-and-silver beard and weathered laugh lines, wearing Bluebird enamel
+   and polished brass forge gear against sunlit Bluebird mist.
+
+3. gnome (Meadow: Mist #E8F9E7, Glow #75E07C, Mark #269836, Ink #03791F)
+   Cheerful brass-goggled Gnome tinkerer wearing a Meadow green stitched field
+   coat with brass pockets, holding a gleaming brass surveyor's compass and
+   rolled geometric blueprint (no text) against sunlit pine-meadow mist.
+
+4. gremlin (Alpenglow: Mist #FEF0E9, Glow #FF9B5A, Mark #D26600, Ink #9A4901)
+   Goofy, wide-eyed, frazzled aviation-style Gremlin with oversized pointed ears
+   and crooked brass aviator goggles askew, wearing an Alpenglow orange flight
+   vest, comically tangled in loose brass gears, springs, and a tilting mug of
+   splashing coffee against warm Alpenglow sunrise mist.
+
+5. goblin (Red Rocks: Mist #FEEFEF, Glow #FD7276, Mark #DE565D, Ink #C3002F)
+   Comedic smug-then-tripping cartoon-painterly loser Goblin mid-stumble over
+   a small red sandstone pebble, wearing a rumpled Red Rocks crimson vest and
+   fumbling oversized fake shiny gold coins, blank red ribbon tape, and blank
+   fluttering flyers (no text) against sunlit Red Rocks mist.

@@ -164,6 +164,7 @@ def build(blobs):
         "ascent_badges": w["ascent_badges"],
         "characters": w["characters"],
         "team_scenes": load("data/team-scenes.yaml")["scenes"],
+        "karma_tiers": load("data/karma-tiers.yaml")["tiers"],
         "keepers": [{k: x[k] for k in ("id", "name", "kind", "title", "role", "disclosure")} for x in w["keepers"]["list"]],
         "architecture": {
             "nodes": [{"id": n["id"], "name": n["name"], "plain": n["plain_label"], "parent": n["parent"]} for n in a["nodes"]],
