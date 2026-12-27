@@ -1519,3 +1519,14 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
       - Comfy Cloud: signed out (`usage-guard check comfy-cloud`: unknown/paused), `0` credits used (`$0`)
       - Billed in dollars across all lanes: `$0`
     - Reverse: revert this PR.
+
+150. **2026-12-27, Paul (Board #5 `PVTI_lADOE8y6T84BrhKKzhU6L2E`, BR-1; paired with Character Kit Board #43 CK-5 `PVTI_lADOE8y6T84BvpRVzhU6LKo`). Assume canonical custody of all 10/10 already-approved `512 x 512` and `1024 x 1024` gold-octagon Hero Agent avatar PNGs (`dist/avatars/*-{512,1024}.png`) and SHA-256 `dist/avatars/manifest.json` from `Colorado-Startups/character-kit`, preserving pixels byte-for-byte.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Copy all 20 approved `512 x 512` and `1024 x 1024` gold-octagon Hero Agent PNGs (`assistwen`, `calendriel`, `gameia`, `guildalf`, `leaderbeard`, `legallas`, `linken`, `perkules`, `resourzeus`, `webseidon`) byte-for-byte from `Colorado-Startups/character-kit/avatars/` into `dist/avatars/` with zero pixel edits, paired with `dist/avatars/manifest.json` (`canonicalRepo: "Colorado-Startups/brand"`, `brandTag: "v5.13.0"`) | `dist/avatars/*.png`, `dist/avatars/manifest.json`, `dist/brand.json`, `dist/README.md` | Centralizes canonical brand artwork in `Colorado-Startups/brand` (`v5.13.0` / `brand-kit.zip`) and lets `character-kit` (CK-5) drop ~19 MB of duplicated PNG binaries while keeping identical SHA-256 checksums | Revert this PR and restore binaries in `character-kit` |
+    | Add strict literal-path-only raster exemption kind `"frozen-character-avatar"` pinned to Decision `"150"` in `tools/check_ink.py` and list all 20 files individually in `tools/check_ink_exempt.json` | `tools/check_ink.py`, `tools/check_ink_exempt.json` | The approved gold-octagon PNGs predate the raster navy-floor check and carry dark borders outside the octagon (`12.5%` to `37.7%` under `#001970`), and BR-1 forbids modifying approved pixels; literal-path pinning prevents any wildcard or unrelated asset from bypassing the floor | Remove the 20 rows and `"frozen-character-avatar"` kind once avatars are re-rendered under the navy floor |
+    | Raise `asset-library.dist_bytes` goal from `150 MiB` (`157,286,400` bytes) to `175 MiB` (`183,500,800` bytes), keeping `near` at `200 MiB` | `quality/targets/asset-library.json`, `quality/ideals/asset-library.json`, `quality/process/config.json`, `quality/collectors/asset-library.test.mjs` | Adding `19.10 MiB` (`20,032,826` bytes) of approved avatar PNGs brings `dist/brand.json` downloads to `155.30 MiB` (`162,846,495` bytes), removing ~19 MB from `character-kit` | Lower back to `150 MiB` if assets are compressed or pruned |
+
+    - Spend: `$0` extra cost (`0` render calls; zero pixels generated or edited).
+    - Reverse: revert this decision's PR.

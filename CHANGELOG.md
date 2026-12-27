@@ -4,6 +4,27 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [5.13.0] - 2026-12-27
+
+Assumes canonical custody of all 10/10 approved `512 x 512` and `1024 x 1024` gold-octagon Hero Agent avatar PNGs and SHA-256 `dist/avatars/manifest.json` from `Colorado-Startups/character-kit` (BR-1, Decision 150; paired with `character-kit` CK-5), preserving all 20 PNGs byte-for-byte with zero pixel edits at `$0` spend.
+
+| Measure | `v5.12.0` | `v5.13.0` |
+|---|---:|---:|
+| Canonical Hero Agent avatar PNGs (`dist/avatars/*.png`) | `0` | `20` (`10` x `512px`, `10` x `1024px`) |
+| Avatar manifest (`dist/avatars/manifest.json`) | None | `schemaVersion: 1`, `canonicalRepo: Colorado-Startups/brand` |
+| Render spend (`art/fibo-calls.yaml`) | `94` of `1,950` | `94` of `1,950` (`+0` calls, `$0` billed) |
+
+### Consumer migration notes
+
+- `Colorado-Startups/character-kit` (CK-5) drops its 20 local PNG binaries (~19 MB) and repoints `avatars/manifest.json` to `https://raw.githubusercontent.com/Colorado-Startups/brand/main/dist/avatars/<id>-{512,1024}.png` with identical SHA-256 checksums.
+- Downstream consumers (including `Colorado-Startups/website`) may pin `brand.lock.json` to signed tag `v5.13.0` to consume `dist/avatars/*` and `dist/avatars/manifest.json` verified against `dist/brand.json`.
+
+### Added
+
+| PR | Where | What |
+|---|---|---|
+| (this PR, decision 150) | `dist/avatars/*.png`, `dist/avatars/manifest.json`, `tools/check_ink.py`, `tools/check_ink_exempt.json`, `dist/brand.json`, `dist/README.md`, `decisions.md`, `CHANGELOG.md` | Assume canonical custody of 10/10 Hero Agent `512px`/`1024px` avatar PNGs from `character-kit` byte-for-byte (BR-1, `$0` spend) |
+
 ## [5.12.0] - 2026-12-26
 
 Adds 5 sunlit, hand-painted Colympus Karma Tier mascot portraits (`dist/karma-tiers/karma-tier-*.jpg`, `data/karma-tiers.yaml`, and `dist/brand.json` `karma_tiers`; Decision 149) following Brand v6 Prism art direction (`Aspen Gold`, `Bluebird`, `Meadow`, `Alpenglow`, `Red Rocks`) at `$0` billed across all lanes. All 5 passed `tools/navy_point.py` settling and `tools/check_ink.py --raster --block dist/karma-tiers` (`0` findings) with IPTC XMP AI-made provenance embedded (`trainedAlgorithmicMedia`, `FIBO 2.0 (Bria), briaai/Fibo-2.0-dev`, `Bria FIBO 2 Free plan`).

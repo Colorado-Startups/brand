@@ -25,9 +25,11 @@ finding is exempt when its file matches `path` and its line contains `pattern`.
 or no longer contains its pattern.
 
 Two more kinds keep what decisions 75 and 98 keep as it is: "kind": "real-person-photo" and "kind":
-"third-party-logo". Each row names one raster file by its literal path (no wildcard) and carries a reason and the decision number
-(98 for a photo; 75 or 98 for a logo); it takes no pattern or scope. It exempts raster findings in that file and
-nothing else, and the contract test fails when the file is gone.
+"third-party-logo". A third raster kind, "kind": "frozen-character-avatar" (decision 150), preserves approved
+character avatar PNGs transferred byte-for-byte into dist/avatars/ without altering pixels. Each row names one
+raster file by its literal path (no wildcard) and carries a reason and the decision number (98 for a photo;
+75 or 98 for a logo; 150 for a frozen avatar); it takes no pattern or scope. It exempts raster findings in
+that file and nothing else, and the contract test fails when the file is gone.
 
 Modes:
   check_ink.py                  scan the shipped folders, warn (exit 0)
@@ -69,9 +71,9 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join("research", "color", "state.yaml")
 EXEMPT = os.path.join("tools", "check_ink_exempt.json")
-KINDS = ("text", "real-person-photo", "third-party-logo")
+KINDS = ("text", "real-person-photo", "third-party-logo", "frozen-character-avatar")
 IMAGE_KINDS = KINDS[1:]
-IMAGE_DECISIONS = {"real-person-photo": ("98",), "third-party-logo": ("75", "98")}
+IMAGE_DECISIONS = {"real-person-photo": ("98",), "third-party-logo": ("75", "98"), "frozen-character-avatar": ("150",)}
 RASTER_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".avif")
 SHIPPED = ("tokens/", "dist/", "guide/", "templates/", "data/", "logo/")
 
@@ -675,12 +677,15 @@ def _image_kind_cases(d):
     errors = []
     ok = {"path": "p/a.png", "kind": "real-person-photo", "decision": "98", "reason": "test"}
     logo = {**ok, "kind": "third-party-logo", "decision": "75"}
+    avatar = {**ok, "kind": "frozen-character-avatar", "decision": "150"}
     bad = {
         "no reason": {**ok, "reason": ""},
         "no decision": {k: v for k, v in ok.items() if k != "decision"},
         "decision x": {**ok, "decision": "x"},
         "photo under 75": {**ok, "decision": "75"},
         "logo under 12": {**logo, "decision": "12"},
+        "avatar under 98": {**avatar, "decision": "98"},
+        "avatar wildcard": {**avatar, "path": "dist/avatars/*.png"},
         "bare wildcard": {**ok, "path": "*"},
         "every png": {**ok, "path": "*.png"},
         "every png deep": {**ok, "path": "**/*.png"},
@@ -690,7 +695,7 @@ def _image_kind_cases(d):
         "a pattern": {**ok, "pattern": "x"},
         "unknown kind": {**ok, "kind": "poster"},
     }
-    for label, row in [("good photo", ok), ("good logo", logo), *bad.items()]:
+    for label, row in [("good photo", ok), ("good logo", logo), ("good avatar", avatar), *bad.items()]:
         with open(os.path.join(d, EXEMPT), "w", encoding="utf-8") as fh:
             json.dump({"exceptions": [row]}, fh)
         try:
@@ -702,7 +707,7 @@ def _image_kind_cases(d):
             errors.append(f"image kind row ({label}) loaded: {loaded}")
     raster = {"path": "p/a.png", "line": 0, "text": ""}
     text = {"path": "p/a.png", "line": 3, "text": "#000"}
-    for row in (ok, logo):
+    for row in (ok, logo, avatar):
         if not exempted(raster, [row], ""):
             errors.append(f"{row['kind']} should exempt a raster finding")
         if exempted(text, [row], ""):
