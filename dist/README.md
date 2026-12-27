@@ -352,3 +352,20 @@ Five sunlit, hand-painted Colympus Karma Tier mascot portraits (Decision 149, `d
 | `karma-tiers/karma-tier-gnome.jpg` | `512 x 512` (`80 KB`) | Gnome, Meadow (`#75E07C`) |
 | `karma-tiers/karma-tier-gremlin.jpg` | `512 x 512` (`59 KB`) | Gremlin, Alpenglow (`#FF9B5A`) |
 | `karma-tiers/karma-tier-goblin.jpg` | `512 x 512` (`66 KB`) | Goblin, Red Rocks (`#FD7276`) |
+
+## `avatars/`
+
+Canonical custody of all 10 approved gold-octagon Hero Agent avatar portraits transferred byte-for-byte from `Colorado-Startups/character-kit` (Decision 150, BR-1, `v5.13.0`, `$0` render spend, zero pixel edits). `avatars/manifest.json` records each character's `id`, `name`, `engineRepo`, `publicUrl`, `githubRaw512Url`, `githubRaw1024Url`, `files`, exact byte counts, and SHA-256 checksums, matched by `dist/brand.json`. All 20 PNGs carry literal-path `frozen-character-avatar` exemptions pinned to Decision 150 in `tools/check_ink_exempt.json`.
+
+| Hero Agent | `512 x 512` PNG | `1024 x 1024` Master PNG | Engine Repo |
+| --- | --- | --- | --- |
+| Assistwen | `avatars/assistwen-512.png` (`387,186` bytes) | `avatars/assistwen-1024.png` (`1,193,337` bytes) | `Colorado-Startups/assistwen` |
+| Calendriel | `avatars/calendriel-512.png` (`520,411` bytes) | `avatars/calendriel-1024.png` (`1,614,362` bytes) | `Colorado-Startups/calendriel` |
+| Gameia | `avatars/gameia-512.png` (`542,460` bytes) | `avatars/gameia-1024.png` (`1,830,044` bytes) | `Colorado-Startups/gameia` |
+| Guildalf | `avatars/guildalf-512.png` (`472,634` bytes) | `avatars/guildalf-1024.png` (`1,458,085` bytes) | `Colorado-Startups/guildalf` |
+| Leaderbeard | `avatars/leaderbeard-512.png` (`511,350` bytes) | `avatars/leaderbeard-1024.png` (`1,571,962` bytes) | `Colorado-Startups/leaderbeard` |
+| Legallas | `avatars/legallas-512.png` (`469,255` bytes) | `avatars/legallas-1024.png` (`1,438,469` bytes) | `Colorado-Startups/legallas` |
+| Linken | `avatars/linken-512.png` (`422,035` bytes) | `avatars/linken-1024.png` (`1,435,931` bytes) | `Colorado-Startups/linken` |
+| Perkules | `avatars/perkules-512.png` (`455,393` bytes) | `avatars/perkules-1024.png` (`1,394,761` bytes) | `Colorado-Startups/perkules` |
+| Resourzeus | `avatars/resourzeus-512.png` (`523,239` bytes) | `avatars/resourzeus-1024.png` (`1,612,159` bytes) | `Colorado-Startups/resourzeus` |
+| Webseidon | `avatars/webseidon-512.png` (`531,032` bytes) | `avatars/webseidon-1024.png` (`1,640,173` bytes) | `Colorado-Startups/webseidon` |

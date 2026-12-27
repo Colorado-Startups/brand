@@ -532,7 +532,7 @@
       "id": "asset-library",
       "name": "Asset library",
       "why": "Every shipped file hashed in brand.json and packaged deterministically into the three release kits",
-      "ideal": "Every shipped asset matches its SHA-256 hash in brand.json, the release kit check finishes quickly, and the library stays under 150 MiB.",
+      "ideal": "Every shipped asset matches its SHA-256 hash in brand.json, the release kit check finishes quickly, and the library stays under 175 MiB.",
       "sources": [
         {
           "title": "Colorado Startups brand: decisions 10 and 116, pinned hashes and release kits",
@@ -580,7 +580,7 @@
             "dist/",
             ".github/workflows/release.yml"
           ],
-          "rule": "Total downloads in dist/brand.json stay under 150 MiB.",
+          "rule": "Total downloads in dist/brand.json stay under 175 MiB.",
           "rule_ref": ".github/workflows/release.yml",
           "metric": "asset-library.dist_bytes",
           "icon": "push"

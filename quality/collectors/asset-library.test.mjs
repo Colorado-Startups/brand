@@ -89,5 +89,5 @@ test("targets, ideal, sample, and config agree on the tab", () => {
 test("reads the real dist/brand.json downloads cleanly", async () => {
   const got = await collect({ root: ROOT, params: { runs: 1 } });
   assert.equal(got[MISMATCH].value, 0, JSON.stringify(got[MISMATCH]));
-  assert.ok(Number.isInteger(got[BYTES].value) && got[BYTES].value > 0 && got[BYTES].value < 157286400);
+  assert.ok(Number.isInteger(got[BYTES].value) && got[BYTES].value > 0 && got[BYTES].value < 183500800);
 });

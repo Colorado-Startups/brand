@@ -1,5 +1,5 @@
 {
-  "ideal": "Every shipped asset matches its SHA-256 hash in brand.json, the release kit check finishes quickly, and the library stays under 150 MiB.",
+  "ideal": "Every shipped asset matches its SHA-256 hash in brand.json, the release kit check finishes quickly, and the library stays under 175 MiB.",
   "sources": [
     {
       "title": "Colorado Startups brand: decisions 10 and 116, pinned hashes and release kits",
@@ -14,5 +14,5 @@
   ],
   "quality": "Every row in brand.json downloads matches the exact file size and SHA-256 digest on disk.",
   "speed": "The release kit builder self-test finishes within five seconds.",
-  "consumption": "All shipped downloads in dist/brand.json stay under 150 MiB total."
+  "consumption": "All shipped downloads in dist/brand.json stay under 175 MiB total."
 }
