@@ -1530,3 +1530,13 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` extra cost (`0` render calls; zero pixels generated or edited).
     - Reverse: revert this decision's PR.
+
+151. **2026-12-28, Paul (Website Board #13 `PVTI_lADOE8y6T84BuKh2zhV17PY`). Redesign Assistwen's canonical gold-octagon portrait medallions (`dist/avatars/assistwen-{512,1024}.png`) to the approved feminine, long dark-haired starlight-elf Portrait B (Ledger & Quill), graded through `tools/navy_point.py` with zero ink exemptions.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Replace `dist/avatars/assistwen-1024.png` (`1,424,263` B, `sha256:666362a4...`) and `dist/avatars/assistwen-512.png` (`407,579` B, `sha256:fa46ca3c...`) with the approved original Colorado Light Portrait B artwork (midnight-indigo hair, pointed elf ears, sapphire star pendant, crescent-and-star silver diadem, golden-bound ledger & quill, winged mountain crest shield; zero franchise terms or actor likenesses), synced byte-for-byte with `Colorado-Startups/website#639` | `dist/avatars/assistwen-{512,1024}.png`, `dist/avatars/manifest.json` | Replaces the earlier short-haired portrait with an unmistakable feminine starlight-elf chief-of-staff silhouette distinct from Calendriel | Revert PR |
+    | Remove the 2 obsolete `frozen-character-avatar` rows for `dist/avatars/assistwen-{512,1024}.png` from `tools/check_ink_exempt.json` | `tools/check_ink_exempt.json` | Both redesigned PNGs pass `tools/navy_point.py` and `tools/check_ink.py --raster --block` with `0` findings and require no exemption | Restore the 2 exemption rows if reverting |
+
+    - Spend: `$0` Brand render spend (`0` FIBO/Comfy/Meshy calls for portraits; paired 3D model in `website#639` spent `38` included Meshy Pro credits `566 -> 528`, `$0` extra billed).
+    - Reverse: revert this decision's PR.

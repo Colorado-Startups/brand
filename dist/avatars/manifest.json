@@ -15,12 +15,12 @@
         "png1024": "dist/avatars/assistwen-1024.png"
       },
       "sha256": {
-        "png512": "8170de4443d506a77d4598a0403d4df07de3c161edd2b12c5bd6e8fb574b374e",
-        "png1024": "e4d9ebc9a9a5089fc779d59cb023071e546cfa86f0ac901b28d89c7583e350fd"
+        "png512": "fa46ca3c66d9f0a404ba0ec2a2d55503c24b5d564d5c03e83fb3aff3e277500c",
+        "png1024": "666362a46693a7e2ca9187b9486c7491f396279140f1b9ba8362583ee53f7c35"
       },
       "bytes": {
-        "png512": 387186,
-        "png1024": 1193337
+        "png512": 407579,
+        "png1024": 1424263
       }
     },
     {
