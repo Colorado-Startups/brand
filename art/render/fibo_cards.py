@@ -1082,6 +1082,17 @@ def _crest_stems(stem: str) -> list[str]:
     return [stem]
 
 
+def _exact_png(out_dir, stem):
+    stems = _crest_stems(stem)
+    if stems[0] != stem:
+        stems.reverse()
+    for s in stems:
+        p = out_dir / f"{s}.png"
+        if p.is_file():
+            return p
+    return out_dir / f"{stem}.png"
+
+
 def _raw_png(out_dir, r, stem):
     for s in _crest_stems(stem):
         p = out_dir / f"{s}.png"
@@ -1175,7 +1186,7 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets", regions: s
         picks = REGION_FINALISTS[r]
         d.text((M, y + big // 2 - 16), REGION_NAMES[r], font=h2, fill=ink)
         for i, (stem, ab) in enumerate(zip(picks, "AB")):
-            im = grade(Image.open(_raw_png(here / "out", r, stem)).convert("RGB"))
+            im = grade(Image.open(_exact_png(here / "out", stem)).convert("RGB"))
             x = M + 220 + i * (cell_w + 40)
             d.text((x, y), f"{ab}: {stem}", font=small, fill=ink)
             board.paste(im.resize((big, big), Image.LANCZOS), (x, y + 28))
@@ -1216,7 +1227,10 @@ def crest_export(picks: str = ""):
             chosen[r] = v if v.startswith("crest-") else f"crest-{r}-{v}"
     written = []
     for r, stem in chosen.items():
-        img = key_white(Image.open(_raw_png(here / "out", r, stem)))
+        path = here / "out" / f"{stem}.png"
+        if not path.is_file():
+            raise SystemExit(f"crest_export: missing exact render {path}; refusing stale rename fallback")
+        img = key_white(Image.open(path))
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
                 "source": f"edit of {MASTER_CREST} (crest A, decision 88), itself an edit of {SHIELD}, the 2014 shield; "
                           "white ground keyed out"}

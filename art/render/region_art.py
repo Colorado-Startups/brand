@@ -742,8 +742,6 @@ RAW_SLUG = {
 }
 RAW_T2I_SLUG = {
     "therma-mesa": "therma-caldera",
-    "graviton-upland": "aero-plateau",
-    "zeolite-plateau": "helios-mesa",
 }
 
 
