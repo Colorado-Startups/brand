@@ -30,7 +30,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-12-19: seven regions locked (decision 140): Therma Caldera (thermacaldera.co; thermamesa.co 301-redirects) and Helios Mesa (heliosmesa.co) join the lineup"
+  updated: "2026-12-28: seven USGS-verified regions and Photonic Computer locked (decision 152, matching website#625 and website#628; thermamesa.co restored with thermacaldera.co 302-redirecting)"
   decided_by: Claude, under decision 4 (Claude makes every design call and logs it)
   sources_note: >-
     "Read 2026-11-02" means the session opened the page or file that day. Local files
@@ -177,7 +177,7 @@ nodes:
     rules:
       - A person organizes each region; the keepers never do (baseline/v2/lore.md).
       - A town gets its own region lockup only where a person runs Colorado Startups gatherings there.
-      - Places outside the six regions show as "Elsewhere in Colorado", with the master mark and no crest (website decision 45).
+      - Places outside the seven regions show as "Elsewhere in Colorado", with the master mark and no crest (website decision 45).
       - Each region's creature crest is its site's logo (decision 72).
       - >-
         Every region site carries the joint line "Built jointly by Colorado Startups and
@@ -205,37 +205,34 @@ nodes:
       Area: website data/regions/photon-mountain.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09).
       Joint line, logo and label: decisions.md, decisions 72, 76 and 84; plan sections 5 and 7, read 2026-11-28
 
-  - id: region-space-peak
-    name: Space Peak
+  - id: region-fluxon-ridge
+    name: Fluxon Ridge
     plain_label: the Colorado Startups chapter for Southern Colorado
     parent: regions
     aaker: branded-house
     reason: >-
-      Space Peak is a region, and its only hat is the region's (decision 66). Its own site
-      wears the region's crest and art. See naming.one-name-two-hats.
+      Fluxon Ridge (formerly Space Peak) is a region, and its only hat is the region's
+      (decisions 66 and 152). Its own site wears the region's crest and art. See naming.one-name-two-hats.
     lockups: [region, colorado-compute]
     # The label reads Southern Colorado; this towns list and the mapped loop wait for Paul's word (decision 84).
-    towns: [colorado-springs, manitou-springs]
+    towns: [colorado-springs, fountain]
     site: https://spacepeak.co
     # In this order, as lockups.colorado-compute.fixed_order sets: Colorado Startups first.
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
     logo: the griffin crest; it replaces the eagle crest (decision 72)
     source: >-
-      Area: website data/regions/space-peak.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09). Region and supporters: Paul on 2026-11-16, "Space Peak is a region, and
-      it's supported by Colorado Startups and Colorado Compute", quoted in
-      Colorado-Startups/space-peak#156. Site and support line: Colorado-Startups/space-peak
-      site/src/components/Support.astro and brand.lock.json (main b58c17a), read 2026-11-27.
+      Area: website data/regions/fluxon-ridge.yaml (Colorado-Startups/website#625, 2026-12-27) and decisions.md, decisions 127 and 152.
       Joint line, logo and label: decisions.md, decisions 72, 76 and 84 (decision 76 replaces
       decision 66's "Supported by" wording), read 2026-11-28
 
-  - id: region-fusion-canyon
-    name: Fusion Canyon
+  - id: region-plasma-prairie
+    name: Plasma Prairie
     plain_label: the Colorado Startups chapter for Fort Collins
     parent: regions
     aaker: branded-house
-    reason: The community hat of the Fusion Canyon name. See naming.one-name-two-hats.
-    same_name_as: project-fusion-canyon
+    reason: The community hat of the Plasma Prairie name (formerly Fusion Canyon, decision 152). See naming.one-name-two-hats.
+    same_name_as: project-plasma-prairie
     lockups: [region, colorado-compute]
     # Fort Collins leads. Loveland, Windsor and Greeley stay on the map with no fantasy branding (on hold).
     towns: [fort-collins, loveland, windsor, greeley]
@@ -245,72 +242,71 @@ nodes:
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
     logo: the phoenix crest; it replaces the two-walls mark, now retired (decision 72)
     rules:
-      - Named for the canyon. Its place art is Poudre Canyon at Fort Collins, with the town built into the canyon floor (decisions 44 and 45).
       - Fort Collins leads every surface. Loveland, Windsor and Greeley get no art, crest or lore while on hold (decision 84).
     source: >-
-      Area: website data/regions/fusion-canyon.yaml (Colorado-Startups/website#217, 032238c185707b151e566e0430f29c73b5cc8f1b) and decisions.md, decision 127 (2026-12-09).
+      Area: website data/regions/plasma-prairie.yaml (Colorado-Startups/website#625, 2026-12-27) and decisions.md, decisions 127 and 152.
       Joint line, logo, label and towns: decisions.md, decisions 72, 76 and 84; plan sections 5, 7 and 13, read 2026-11-28
 
-  # The regions decisions 105 and 125 locked. Each is a region only, with no project hat; all sites carry the joint line (decision 76). Their towns are corridor towns, with no town band.
-  - id: region-therma-caldera
-    name: Therma Caldera
+  # The regions decisions 105, 125, 140 and 152 locked. Each is a region only, with no project hat; all sites carry the joint line (decision 76). Their towns are corridor towns, with no town band.
+  - id: region-therma-mesa
+    name: Therma Mesa
     plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decisions 105, 125 and 140). See naming.region-names.
+    reason: A region only, named for its industry and its landform (decisions 105, 125 and 152). See naming.region-names.
     lockups: [region, colorado-compute]
     towns: [durango, bayfield, ignacio]
-    site: https://thermacaldera.co
+    site: https://thermamesa.co
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
-    logo: the sky brachiosaur crest, shipped in unit U21b (decision 107), renamed under decision 140
+    logo: the sky brachiosaur crest, shipped in unit U21b (decision 107), locked as Therma Mesa under decision 152
     rules:
-      - thermamesa.co 301-redirects to thermacaldera.co (decision 140).
-    source: decisions.md, decisions 105, 109, 125, 127 and 140, read 2026-12-19
+      - thermacaldera.co 302-redirects to thermamesa.co (website#628, decision 152).
+    source: decisions.md, decisions 105, 109, 125, 127, 140 and 152, read 2026-12-28
 
-  - id: region-helios-mesa
-    name: Helios Mesa
+  - id: region-zeolite-plateau
+    name: Zeolite Plateau
     plain_label: the Colorado Startups chapter for Grand Junction, Fruita, Palisade and the Western Slope
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decision 140). See naming.region-names.
+    reason: A region only, named for its industry and its landform (decisions 140 and 152). See naming.region-names.
     lockups: [region, colorado-compute]
     towns: [grand-junction, fruita, palisade]
     site: https://heliosmesa.co
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
     logo: Solar falcon crest on glossy Bluebird enamel with pale gold rays (decisions 140 and 144)
-    source: decisions.md, decisions 140, 144, and 145, read 2026-12-23
+    source: decisions.md, decisions 140, 144, 145 and 152, read 2026-12-28
 
-  - id: region-aero-plateau
-    name: Aero Plateau
-    plain_label: the Colorado Startups chapter for DIA and Watkins through Aurora to Centennial
+  - id: region-graviton-upland
+    name: Graviton Upland
+    plain_label: the Colorado Startups chapter for Centennial, Lone Tree and Greenwood Village across the Cherry Creek Uplands
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decisions 105 and 125). See naming.region-names.
+    reason: A region only, named for its industry and its landform (decisions 105, 125 and 152). See naming.region-names.
     lockups: [region, colorado-compute]
-    towns: [centennial, watkins, littleton, lone-tree]
+    towns: [centennial, lone-tree, greenwood-village]
     site: https://aeroplateau.co
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
-    logo: the pegasus crest, shipped in unit U21b (decision 107), carrying the locked name of decision 125
-    source: decisions.md, decisions 105, 109, 125 and 127; Colorado-Startups/website#217 (032238c185707b151e566e0430f29c73b5cc8f1b), read 2026-12-09
+    logo: the pegasus crest, shipped in unit U21b (decision 107), carrying the locked name of decision 152
+    source: decisions.md, decisions 105, 109, 125, 127 and 152; Colorado-Startups/website#625, read 2026-12-28
 
-  - id: region-genome-basin
-    name: Genome Basin
+  - id: region-neuron-basin
+    name: Neuron Basin
     plain_label: the Colorado Startups chapter for the Fitzsimons and CU Anschutz life-sciences corridor
     parent: regions
     aaker: branded-house
-    reason: A region only, named for its industry and its landform (decisions 105 and 125). See naming.region-names.
+    reason: A region only, named for its industry and its landform (decisions 105, 125 and 152). See naming.region-names.
     lockups: [region, colorado-compute]
-    towns: [aurora]
+    towns: [aurora, glendale, cherry-hills-village]
     site: https://genomebasin.co
     built_by: [colorado-startups, colorado-compute]
     joint_line: Built jointly by Colorado Startups and Colorado Compute.
-    logo: the dawn unicorn crest, shipped in unit U21b (decision 107), carrying the locked name of decision 125
+    logo: the dawn unicorn crest, shipped in unit U21b (decision 107), carrying the locked name of decision 152
     rules:
       - biosciencebasin.co 301-redirects to genomebasin.co (decision 125).
-    source: decisions.md, decisions 105, 109, 125 and 127; Colorado-Startups/website#217 (032238c185707b151e566e0430f29c73b5cc8f1b), read 2026-12-09
+    source: decisions.md, decisions 105, 109, 125, 127 and 152; Colorado-Startups/website#625, read 2026-12-28
 
   - id: projects
     name: Colorado Startups projects
@@ -364,8 +360,8 @@ nodes:
         Mountain's own evolution rule). Then it moves to house of brands, by a new entry in
         decisions.md. Its endorsement line becomes "founded by Colorado Startups", or goes.
       siblings: >-
-        Photon Mountain and Fusion Canyon share a naming formula and the endorsement line, not a look.
-        Fusion Canyon's draft palette avoids Photon Mountain's colors on purpose, so each
+        Photon Mountain and Plasma Prairie share a naming formula and the endorsement line, not a look.
+        Plasma Prairie's draft palette avoids Photon Mountain's colors on purpose, so each
         corridor reads as its own place.
       sources:
         - Aaker and Joachimsthaler 2000 (spectrum.source)
@@ -392,27 +388,31 @@ nodes:
       Its identity was locked on 2026-07-05: the Summit Sun mark, Space Grotesk, Inter
       and Space Mono, and its own palette. It keeps its type (decision 11). The white
       dragon crest replaces the Summit Sun as its logo; the Summit Sun is retired and
-      stays as history in its repo (decision 72).
+      stays as history in its repo (decision 72). Its flagship open-source project is
+      Photonic Computer (Colorado-Startups/photonic-computer, renamed from Photon
+      Computer on 2026-12-27; Photon Mountain and Photon Core names stay unchanged,
+      decision 152).
     same_name_as: region-photon-mountain
     lockups: [endorsement]
-    status: type kept; logo is the dragon crest (decision 72)
+    status: type kept; logo is the dragon crest (decision 72); flagship project Photonic Computer (decision 152)
     retired_mark: Summit Sun
-    source: Colorado-Startups/photon-mountain, 01_doctrine/brand_identity.md (head 3f8a11a), read 2026-11-02
+    source: Colorado-Startups/photon-mountain, 01_doctrine/brand_identity.md (head 3f8a11a), read 2026-11-02; Colorado-Startups/photonic-computer#18, 2026-12-28
 
-  - id: project-fusion-canyon
-    name: Fusion Canyon
+  - id: project-plasma-prairie
+    name: Plasma Prairie
     plain_label: the Northern Colorado fusion energy concept
     parent: projects
     aaker: endorsed-brand
     reason: >-
-      It is a draft with no repo. The phoenix crest replaces its two-walls mark of
-      2026-11-16 as its logo; the two-walls mark is retired and stays as history
-      (decision 72). Its endorsement lockup lives in this repo until it has one (plan, session S17).
-    same_name_as: region-fusion-canyon
+      Formerly Fusion Canyon (decision 152). The phoenix crest replaces its two-walls
+      mark of 2026-11-16 as its logo; the two-walls mark is retired and stays as
+      history (decision 72). Its endorsement lockup lives in this repo until moved
+      (plan, session S17).
+    same_name_as: region-plasma-prairie
     lockups: [endorsement]
     status: draft; logo is the phoenix crest (decision 72)
     retired_mark: two walls
-    source: Fusion Canyon project_context.md (draft v0, 2026-09-22, local folder), read 2026-11-02
+    source: Fusion Reactor / Plasma Prairie project notes; decisions.md, decision 152
 
   - id: events
     name: Colorado Startups events
@@ -563,7 +563,7 @@ lockups:
 
   endorsement:
     line: a Colorado Startups project
-    applies_to: [project-photon-mountain, project-fusion-canyon]
+    applies_to: [project-photon-mountain, project-plasma-prairie]
     use: every external surface of a project, such as its site footer, its closing slide and its social bio
     placement: >-
       Under the project's horizontal lockup, left-aligned with its wordmark; or as the
@@ -584,9 +584,9 @@ lockups:
         Under the dragon crest and the name, in Inter and its text color (decision 72;
         the Summit Sun lockup is retired). Source: Colorado-Startups/photon-mountain,
         01_doctrine/brand_identity.md, read 2026-11-02; decisions.md, decision 72.
-      project-fusion-canyon: >-
-        Under the phoenix crest and the name (decision 72). The lockup file stays in this
-        repo until Fusion Canyon has a repo (plan, session S17).
+      project-plasma-prairie: >-
+        Under the phoenix crest and the name (decisions 72 and 152). The lockup file stays in this
+        repo until moved (plan, session S17).
     never:
       - Rephrase the line ("powered by", "a project of", "brought to you by").
       - Put a retired site mark (the Summit Sun, the two walls) on a new piece, or inside a crest (decision 72).
@@ -787,11 +787,11 @@ lockups:
 naming:
   - id: project-names
     rule: A project name is a field plus a type of place, in two plain capitalized words.
-    example: Photon Mountain (photons, a mountain); Space Peak; Fusion Canyon
+    example: Photon Mountain (photons, a mountain); Fluxon Ridge; Plasma Prairie; Neuron Basin; Graviton Upland; Therma Mesa; Zeolite Plateau
     counterexample: >-
       "Satellite Peak", rejected on 2026-10-08 because a satellite is a product, not a
       field.
-    source: Colorado-Startups/space-peak, 01_doctrine/voice.md (Terminology), read 2026-11-02
+    source: decisions.md, decision 152 (2026-12-28)
 
   - id: no-borrowed-region
     rule: >-
@@ -804,8 +804,9 @@ naming:
   - id: fresh-words
     rule: >-
       New names avoid peak, summit and altitude words, because Colorado brands overuse
-      them. Space Peak keeps its name; it was decided before this rule. The Flatirons
-      stay in the Boulder place art (decisions 44 and 45).
+      them. All seven locked regions use distinct USGS landforms (Mountain, Ridge,
+      Prairie, Basin, Upland, Mesa, Plateau; decision 152). The Flatirons stay in the
+      Boulder place art (decisions 44 and 45).
     example: forge theme, honor, Set a stone
     counterexample: A new "Summit" event series
     source: >-
@@ -819,19 +820,19 @@ naming:
       Outpost, HQ or Hall, because the places are equals (decision 58). One pattern for
       every chapter, as Techstars fixes "Techstars Startup Weekend {Vertical} {City}" for
       every licensed event.
-    example: Colorado Startups · Golden; Colorado Startups · Space Peak
+    example: Colorado Startups · Golden; Colorado Startups · Fluxon Ridge
     counterexample: Golden Outpost, Golden HQ, a lore name for Golden, or "Golden Startups"
     source: https://www.techstars.com/communities/startup-week/license-agreement (read 2026-11-02); baseline/v2/lore.md (the towns are real places)
 
   - id: one-name-two-hats
     rule: >-
-      Photon Mountain and Fusion Canyon each wear two hats. As a community chapter
+      Photon Mountain and Plasma Prairie each wear two hats. As a community chapter
       (meetups, a Slack channel, a region page on the Colorado Startups website) it is a
       region: its crest, master type, region lockup. As a corridor place brand (its own
       site, maps, vision decks) it is a project: its own type and the endorsement line.
       Both hats carry the same creature crest, because the crest is the site's logo
-      (decision 72). One piece wears one hat. Space Peak wears only the region's, on
-      spacepeak.co too (decision 66).
+      (decision 72). One piece wears one hat. Fluxon Ridge wears only the region's, on
+      spacepeak.co too (decisions 66 and 152).
     example: The Golden meetup card sets the dragon crest in master type; the Photon Mountain vision deck sets the same crest in Space Grotesk with the endorsement line.
     counterexample: The retired Summit Sun on a new vision deck, or master type and its own type mixed on one piece
     source: nodes.projects.relationship (this file); website decision 45; decisions.md, decisions 66 and 72

@@ -91,18 +91,18 @@
   --c-pine-wash: #E8F9E7;
   --c-region-photon-mountain: #FFD100;
   --c-on-region-photon-mountain: #001970;
-  --c-region-space-peak: #B296FF;
-  --c-on-region-space-peak: #001970;
-  --c-region-fusion-canyon: #FF9B5A;
-  --c-on-region-fusion-canyon: #001970;
-  --c-region-therma-caldera: #75E07C;
-  --c-on-region-therma-caldera: #001970;
-  --c-region-helios-mesa: #71BFFF;
-  --c-on-region-helios-mesa: #001970;
-  --c-region-aero-plateau: #FD7276;
-  --c-on-region-aero-plateau: #001970;
-  --c-region-genome-basin: #14DFE0;
-  --c-on-region-genome-basin: #001970;
+  --c-region-fluxon-ridge: #B296FF;
+  --c-on-region-fluxon-ridge: #001970;
+  --c-region-plasma-prairie: #FF9B5A;
+  --c-on-region-plasma-prairie: #001970;
+  --c-region-therma-mesa: #75E07C;
+  --c-on-region-therma-mesa: #001970;
+  --c-region-zeolite-plateau: #71BFFF;
+  --c-on-region-zeolite-plateau: #001970;
+  --c-region-graviton-upland: #FD7276;
+  --c-on-region-graviton-upland: #001970;
+  --c-region-neuron-basin: #14DFE0;
+  --c-on-region-neuron-basin: #001970;
   /* Deprecated: the night band's names, light now (decision 69); removed in v6.0.0. */
   --c-night: #EBF5FE;
   --c-on-night: #001970;
@@ -173,37 +173,37 @@
   --cs-region-ground: var(--cs-aspen-gold-mist);
   --cs-on-region-fill: var(--cs-navy);
 }
-[data-region="fusion-canyon"] {
+[data-region="plasma-prairie"] {
   --cs-region-fill: var(--cs-alpenglow-glow);
   --cs-region-ink: var(--cs-alpenglow-ink);
   --cs-region-ground: var(--cs-alpenglow-mist);
   --cs-on-region-fill: var(--cs-navy);
 }
-[data-region="space-peak"] {
+[data-region="fluxon-ridge"] {
   --cs-region-fill: var(--cs-columbine-glow);
   --cs-region-ink: var(--cs-columbine-ink);
   --cs-region-ground: var(--cs-columbine-mist);
   --cs-on-region-fill: var(--cs-navy);
 }
-[data-region="therma-caldera"] {
+[data-region="therma-mesa"] {
   --cs-region-fill: var(--cs-meadow-glow);
   --cs-region-ink: var(--cs-meadow-ink);
   --cs-region-ground: var(--cs-meadow-mist);
   --cs-on-region-fill: var(--cs-navy);
 }
-[data-region="helios-mesa"] {
+[data-region="zeolite-plateau"] {
   --cs-region-fill: var(--cs-bluebird-glow);
   --cs-region-ink: var(--cs-bluebird-ink);
   --cs-region-ground: var(--cs-bluebird-mist);
   --cs-on-region-fill: var(--cs-navy);
 }
-[data-region="aero-plateau"] {
+[data-region="graviton-upland"] {
   --cs-region-fill: var(--cs-red-rocks-glow);
   --cs-region-ink: var(--cs-red-rocks-ink);
   --cs-region-ground: var(--cs-red-rocks-mist);
   --cs-on-region-fill: var(--cs-navy);
 }
-[data-region="genome-basin"] {
+[data-region="neuron-basin"] {
   --cs-region-fill: var(--cs-hanging-lake-glow);
   --cs-region-ink: var(--cs-hanging-lake-ink);
   --cs-region-ground: var(--cs-hanging-lake-mist);

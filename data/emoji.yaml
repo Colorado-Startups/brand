@@ -18,12 +18,12 @@ meta:
 crests:
   - {id: colorado-startups, slack: ":colorado-startups:", file: emoji/colorado-startups.png, stand_in: "🏔️", meaning: "Colorado Startups, statewide"}
   - {id: photon-mountain, slack: ":photon-mountain:", file: emoji/photon-mountain.png, stand_in: "🐉", meaning: "Photon Mountain"}
-  - {id: fusion-canyon, slack: ":fusion-canyon:", file: emoji/fusion-canyon.png, stand_in: "🐦‍🔥", meaning: "Fusion Canyon"}
-  - {id: space-peak, slack: ":space-peak:", file: emoji/space-peak.png, stand_in: "🦅", meaning: "Space Peak"}
-  - {id: therma-caldera, slack: ":therma-caldera:", file: emoji/therma-caldera.png, stand_in: "🦕", meaning: "Therma Caldera"}
-  - {id: helios-mesa, slack: ":helios-mesa:", file: emoji/helios-mesa.png, stand_in: "🏜️", meaning: "Helios Mesa"}
-  - {id: aero-plateau, slack: ":aero-plateau:", file: emoji/aero-plateau.png, stand_in: "🪽", meaning: "Aero Plateau"}
-  - {id: genome-basin, slack: ":genome-basin:", file: emoji/genome-basin.png, stand_in: "🦄", meaning: "Genome Basin"}
+  - {id: plasma-prairie, slack: ":plasma-prairie:", file: emoji/plasma-prairie.png, stand_in: "🐦‍🔥", meaning: "Plasma Prairie"}
+  - {id: fluxon-ridge, slack: ":fluxon-ridge:", file: emoji/fluxon-ridge.png, stand_in: "🦅", meaning: "Fluxon Ridge"}
+  - {id: therma-mesa, slack: ":therma-mesa:", file: emoji/therma-mesa.png, stand_in: "🦕", meaning: "Therma Mesa"}
+  - {id: zeolite-plateau, slack: ":zeolite-plateau:", file: emoji/zeolite-plateau.png, stand_in: "🏜️", meaning: "Zeolite Plateau"}
+  - {id: graviton-upland, slack: ":graviton-upland:", file: emoji/graviton-upland.png, stand_in: "🪽", meaning: "Graviton Upland"}
+  - {id: neuron-basin, slack: ":neuron-basin:", file: emoji/neuron-basin.png, stand_in: "🦄", meaning: "Neuron Basin"}
 
 use:
   - {emoji: "🌈", meaning: "Light breaking into color: the brand's idea"}

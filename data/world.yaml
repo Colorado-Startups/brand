@@ -20,8 +20,8 @@
 #   colorado_cues  fresh and overused Colorado cues
 #   materials    what the world's magic is made of (from baseline/v2/lore.md)
 #   regions      the seven regions: meaning, symbol, theme, spectrum slice, real industries
-#                and real places, each sourced, and the stones of Photon Mountain, Fusion Canyon
-#                and Space Peak
+#                and real places, each sourced, and the stones of Photon Mountain, Plasma Prairie
+#                and Fluxon Ridge
 #   towns        every town in the seven regions, with sourced facts
 #   crests       how each region and town crest is built from the master crest (decisions 60, 72, 84)
 #   keepers      name, kind, title, role and disclosure, copied from baseline/v2/dwarves.yaml
@@ -40,7 +40,7 @@ meta:
   version: 3.0.0-wave1
   owner: S2 Architecture and world
   date: "2026-11-02"
-  updated: "2026-12-19: seven regions locked (decision 140): Therma Mesa renamed Therma Caldera (thermacaldera.co) and Helios Mesa added in Grand Junction, Fruita and Palisade (heliosmesa.co, Bluebird)"
+  updated: "2026-12-28: seven USGS-verified regions and Photonic Computer locked (decision 152, matching website#625 and website#628): Photon Mountain, Fluxon Ridge, Plasma Prairie, Neuron Basin, Graviton Upland, Therma Mesa (thermamesa.co restored), Zeolite Plateau"
   hierarchy_note: >-
     Brand visuals follow three layers: Colorado landmarks in daylight first, Colorado
     technology and innovation second, and real-time strategy and turn-based empire-builder
@@ -175,13 +175,13 @@ regions:
   colors_status: >-
     The slice names are Prism hue stems (light and the seven hues). tokens/brand_tokens.yaml
     wins on every hex; its region-<region> tokens and region mode carry each region's slice
-    (decisions 80 and 109). One hue marks one region's map, so Red Rocks is Aero
-    Plateau's alone.
+    (decisions 80 and 109). One hue marks one region's map, so Red Rocks is Graviton
+    Upland's alone.
   neighbors_rule: >-
     Neighbors are regions whose map zones sit side by side with no region between: north to
-    south along the Front Range, Fusion Canyon, Photon Mountain, Aero Plateau and Space
-    Peak, with Genome Basin east of Denver beside Photon Mountain and Aero Plateau.
-    Therma Caldera and Helios Mesa, across the Continental Divide, have none. Neighbors' map marks stay 0.110
+    south along the Front Range, Plasma Prairie, Photon Mountain, Graviton Upland and Fluxon
+    Ridge, with Neuron Basin east of Denver beside Photon Mountain and Graviton Upland.
+    Therma Mesa and Zeolite Plateau, across the Continental Divide, have none. Neighbors' map marks stay 0.110
     apart in every vision (tokens/brand_tokens.yaml separation_check); every region also
     has its own label, pattern and dash (data/map-style.yaml), so hue is never the only cue
     (decision 109).
@@ -199,7 +199,7 @@ regions:
       # Arvada stays a corridor town: on the map and in this list, never a headline city (plan section 7).
       towns: [boulder, golden, arvada, denver]
       geography: the Flatirons
-      neighbors: [fusion-canyon, aero-plateau, genome-basin]
+      neighbors: [plasma-prairie, graviton-upland, neuron-basin]
       meaning: The mountain of light
       symbol: white dragon
       theme: the dragon and angels
@@ -257,8 +257,8 @@ regions:
           "fluor-spar" in 1852. A light word for the region named for light.
         story_source: https://en.wikipedia.org/wiki/Fluorescence (read 2026-11-02)
 
-    - id: fusion-canyon
-      name: Fusion Canyon
+    - id: plasma-prairie
+      name: Plasma Prairie
       plain_label: the Colorado Startups chapter for Fort Collins
       site: fusioncanyon.co
       # Fort Collins leads every surface. Loveland, Windsor and Greeley stay on the map with no
@@ -269,17 +269,16 @@ regions:
       on_hold_rule: >-
         On hold means the town stays on the region's map and in its towns list, as a real
         place with its real facts, and gets no art, crest or lore of its own.
-      geography: Poudre Canyon
+      geography: the Front Range shortgrass prairie
       neighbors: [photon-mountain]
-      meaning: The place of fusion energy, the place of stars
+      meaning: The shortgrass prairie of plasma and fusion energy in Northern Colorado
       symbol: phoenix
       theme: gnomes that build things, and gnomes and halflings in nature
-      # Alpenglow alone, so Red Rocks marks only Aero Plateau's map.
+      # Alpenglow alone, so Red Rocks marks only Graviton Upland's map.
       slice: [alpenglow]
       slice_label: Alpenglow
       craft: fire and energy
-      area_source: website data/regions/fusion-canyon.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee), Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09), and decisions.md, decisions 127, 128 and 129 (2026-12-09)
-      note: Named for Poudre Canyon, which its place art paints (decision 44); Fort Collins sits where the river leaves the foothills.
+      area_source: website data/regions/plasma-prairie.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#625, 2026-12-27), and decisions.md, decisions 127, 128, 129 and 152
       industries:
         - name: laser fusion research
           fact: >-
@@ -327,27 +326,27 @@ regions:
           - https://history.fcgov.com/newsflashback/stout (read 2026-11-02)
           - https://en.wikipedia.org/wiki/Stout,_Colorado (abandoned in 1949 for Horsetooth Reservoir; read 2026-11-02)
         story: >-
-          Stone cut in the foothills and built into the towns of the plain, as the region
-          is named for the canyon and built on the plain.
+          Stone cut in the foothills west of Fort Collins and built into the towns of the
+          shortgrass prairie.
 
-    - id: space-peak
-      name: Space Peak
+    - id: fluxon-ridge
+      name: Fluxon Ridge
       plain_label: the Colorado Startups chapter for Southern Colorado
       site: spacepeak.co
-      # The label reads Southern Colorado. The mapped loop and this towns list wait for
-      # Paul's word (decision 84); Manitou Springs is a nearby town (decision 63).
-      towns: [colorado-springs, manitou-springs]
-      # The name's peak is Pikes Peak, which is Tava, sacred to the Ute (real_places): named, never drawn as decoration.
-      geography: Pikes Peak
-      neighbors: [aero-plateau]
-      meaning: The peak of flight, the gateway to space
-      meaning_source: decisions.md, decision 67
+      # The label reads Southern Colorado. The mapped loop covers Colorado Springs and Fountain
+      # (website#625); Manitou Springs is a nearby town (decision 63).
+      towns: [colorado-springs, fountain]
+      # Pikes Peak is Tava, sacred to the Ute (real_places): named, never drawn as decoration.
+      geography: Mesa Ridge and Austin Bluffs
+      neighbors: [graviton-upland]
+      meaning: The ridge of orbital launch, space systems and flight in Southern Colorado
+      meaning_source: decisions.md, decisions 67 and 152
       symbol: griffin, modeled on golden eagles
       theme: dwarves, dwarven flying machines and griffins
       slice: [bluebird, columbine]
       slice_label: Bluebird and Columbine
       craft: flight and stars
-      area_source: website data/regions/space-peak.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#222, 7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee), Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09), and decisions.md, decisions 127, 128 and 129 (2026-12-09)
+      area_source: website data/regions/fluxon-ridge.yaml and data/geo/boundaries.yaml (Colorado-Startups/website#625, 2026-12-27), and decisions.md, decisions 127, 128, 129 and 152
       industries:
         - name: military space operations
           fact: >-
@@ -396,26 +395,26 @@ regions:
         sources:
           - https://en.wikipedia.org/wiki/Pikes_Peak_granite (read 2026-11-02)
 
-    # The regions decisions 105 and 125 locked, named "Industry" + "Type of Geography" with no repeated word
-    # and no repeated landform: Mountain, Canyon, Peak, Basin, Plateau, Mesa. Each site is live (decision 125).
+    # The seven USGS-verified regions locked by decision 152, using distinct landforms with no repeated word:
+    # Mountain, Ridge, Prairie, Basin, Upland, Mesa, Plateau.
     # Their towns are corridor towns, like Arvada: on the map and in the towns list, with no town band.
-    - id: therma-caldera
-      name: Therma Caldera
+    - id: therma-mesa
+      name: Therma Mesa
       plain_label: the Colorado Startups chapter for Durango and Southwest Colorado
-      site: thermacaldera.co
+      site: thermamesa.co
       towns: [durango, bayfield, ignacio]
-      geography: San Juan Calderas, Florida Mesa, and the San Juan Basin
+      geography: Florida Mesa and the San Juan Basin
       neighbors: []
-      meaning: The caldera and basin of geothermal heat, solar and clean tech in Southwest Colorado
+      meaning: The mesa and basin of geothermal heat, solar and clean tech in Southwest Colorado
       symbol: sky brachiosaur
       theme: gentle giants
       slice: [meadow]
       slice_label: Meadow
       craft: geothermal energy, solar, space and AI
-      area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
+      area_source: decisions.md, decisions 125, 127, 128, 129 and 152; Colorado-Startups/website#625 and website#628 (thermamesa.co restored)
       note: >-
-        Custom Durango, Florida Mesa, and San Juan Calderas geothermal hero painting shipped
-        via FIBO 2.0 text-to-image (#295, decision 144).
+        Custom Durango and Florida Mesa geothermal hero painting shipped via FIBO 2.0
+        text-to-image (#295, decision 144).
       industries:
         - name: geothermal and solar energy
           fact: >-
@@ -450,24 +449,24 @@ regions:
             one of the few municipal geothermal heating systems in the United States.
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
 
-    - id: helios-mesa
-      name: Helios Mesa
+    - id: zeolite-plateau
+      name: Zeolite Plateau
       plain_label: the Colorado Startups chapter for Grand Junction, Fruita, Palisade and the Western Slope
       site: heliosmesa.co
       towns: [grand-junction, fruita, palisade]
-      geography: Grand Mesa and the Grand Valley
+      geography: the Colorado Plateau, Grand Mesa, and the Grand Valley
       neighbors: []
-      meaning: The mesa of solar energy, thermal innovation, and Western Slope founders
+      meaning: The plateau of solar energy, water harvesting, thermal networks, and Western Slope founders
       symbol: solar falcon
       theme: sunward builders
       slice: [bluebird]
       slice_label: Bluebird
-      craft: solar energy, thermal networks, clean tech and Western Slope startups
-      area_source: decisions.md, decision 140 (Paul's 7th region, 2026-12-19)
+      craft: solar energy, water harvesting, thermal networks, clean tech and Western Slope startups
+      area_source: decisions.md, decisions 140 and 152; Colorado-Startups/website#625 (2026-12-27)
       note: >-
-        Custom Helios Mesa solar falcon crest, flat navy seal, Rive scene, and Cinemagraph
-        loop shipped in decision 144 (#295); custom Grand Mesa / Grand Valley solar & thermal
-        hero painting and 3D solar falcon statue shipped in decision 145 (#295, #326).
+        Current solar falcon crest, flat navy seal, Rive scene, Cinemagraph loop, hero
+        painting and 3D statue shipped in decisions 144 and 145 (#295, #326); zeolite
+        water-harvesting art refresh tracked separately on Board #5.
       industries:
         - name: thermal energy networks and higher education
           fact: >-
@@ -505,20 +504,20 @@ regions:
             Palisade, home to the Grand Valley AVA and Palisade fruit growing.
           source: https://en.wikipedia.org/wiki/Grand_Valley_AVA (read 2026-12-07)
 
-    - id: aero-plateau
-      name: Aero Plateau
-      plain_label: the Colorado Startups chapter for DIA and Watkins through Aurora to Centennial
+    - id: graviton-upland
+      name: Graviton Upland
+      plain_label: the Colorado Startups chapter for Centennial, Lone Tree and Greenwood Village across the Cherry Creek Uplands
       site: aeroplateau.co
-      towns: [centennial, watkins, littleton, lone-tree]
-      geography: the Colorado High Plains plateau
-      neighbors: [photon-mountain, genome-basin, space-peak]
-      meaning: The high-plains plateau where Colorado builds and flies aircraft, rockets and spacecraft
+      towns: [centennial, lone-tree, greenwood-village]
+      geography: the USGS Cherry Creek Uplands
+      neighbors: [photon-mountain, neuron-basin, fluxon-ridge]
+      meaning: The Cherry Creek Uplands corridor where Colorado builds aerospace, propulsion, rockets and spacecraft
       symbol: pegasus
       theme: valkyries
       slice: [red-rocks]
       slice_label: Red Rocks
       craft: wings and launch
-      area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
+      area_source: decisions.md, decisions 105, 125, 127, 128, 129 and 152; Colorado-Startups/website#625 (2026-12-27)
       industries:
         - name: supersonic and electric aviation
           fact: >-
@@ -565,20 +564,20 @@ regions:
             Natural Landmark since 1980.
           source: https://en.wikipedia.org/wiki/Roxborough_State_Park (read 2026-12-07)
 
-    - id: genome-basin
-      name: Genome Basin
+    - id: neuron-basin
+      name: Neuron Basin
       plain_label: the Colorado Startups chapter for the Fitzsimons and CU Anschutz life-sciences corridor
       site: genomebasin.co
-      towns: [aurora]
+      towns: [aurora, glendale, cherry-hills-village]
       geography: the Denver Basin
-      neighbors: [photon-mountain, aero-plateau]
-      meaning: The basin where Colorado builds genomics, cell and gene therapy, and life sciences
+      neighbors: [photon-mountain, graviton-upland]
+      meaning: The basin where Colorado builds neural interfaces, biotech, genomics, cell and gene therapy, and life sciences
       symbol: dawn unicorn
       theme: elf healers
       slice: [hanging-lake]
       slice_label: Hanging Lake
-      craft: genomics, healing and growth
-      area_source: decisions.md, decisions 125, 127, 128 and 129; Colorado-Startups/website#222 (7416a6bf0e8fcad64ed1d850d9e781cd18cb63ee, 2026-12-09); Colorado-Startups/website#224 (15d8dd940f7da72966790561d1bdd13352a11552, 2026-12-09)
+      craft: neural interfaces, genomics, healing and growth
+      area_source: decisions.md, decisions 105, 125, 127, 128, 129 and 152; Colorado-Startups/website#625 (2026-12-27)
       industries:
         - name: academic medicine
           fact: >-
@@ -674,7 +673,7 @@ towns:
 
     - id: colorado-springs
       name: Colorado Springs
-      region: space-peak
+      region: fluxon-ridge
       facts:
         - fact: Laid out in 1871 as the Fountain Colony and renamed Colorado Springs that year, near the base of Pikes Peak.
           source: https://en.wikipedia.org/wiki/Colorado_Springs,_Colorado (read 2026-11-02)
@@ -683,7 +682,7 @@ towns:
 
     - id: manitou-springs
       name: Manitou Springs
-      region: space-peak
+      region: fluxon-ridge
       facts:
         - fact: The town sits at the foot of Pikes Peak, and the Manitou and Pike's Peak Railway runs from it to the summit.
           source: https://en.wikipedia.org/wiki/Manitou_Springs,_Colorado (read 2026-11-02)
@@ -692,7 +691,7 @@ towns:
 
     - id: fort-collins
       name: Fort Collins
-      region: fusion-canyon
+      region: plasma-prairie
       facts:
         - fact: The city began in 1864 as an army post; the original fort site sits beside today's historic Old Town.
           source: https://en.wikipedia.org/wiki/Fort_Collins,_Colorado (read 2026-11-02)
@@ -705,7 +704,7 @@ towns:
 
     - id: loveland
       name: Loveland
-      region: fusion-canyon
+      region: plasma-prairie
       branding: on hold, so no art, crest or lore; it stays on the region's map (decision 84)
       facts:
         - fact: A large population of artists has drawn three foundries to the city.
@@ -717,7 +716,7 @@ towns:
 
     - id: windsor
       name: Windsor
-      region: fusion-canyon
+      region: plasma-prairie
       branding: on hold, so no art, crest or lore; it stays on the region's map (decision 84)
       facts:
         - fact: Platted in 1882, between Greeley and Fort Collins.
@@ -727,7 +726,7 @@ towns:
 
     - id: greeley
       name: Greeley
-      region: fusion-canyon
+      region: plasma-prairie
       branding: on hold, so no art, crest or lore; it stays on the region's map (decision 84, website#254)
       facts:
         - fact: 108,795 residents at the 2020 U.S. Census, on the US-34 Bus and US-85 corridor east of Windsor.
@@ -735,7 +734,7 @@ towns:
 
     - id: durango
       name: Durango
-      region: therma-caldera
+      region: therma-mesa
       facts:
         - fact: Founded in 1880 by the Denver and Rio Grande Railroad in the Animas Valley, and home of Fort Lewis College.
           source: https://en.wikipedia.org/wiki/Durango,_Colorado (read 2026-12-09)
@@ -746,21 +745,21 @@ towns:
 
     - id: bayfield
       name: Bayfield
-      region: therma-caldera
+      region: therma-mesa
       facts:
         - fact: 2,838 residents at the 2020 U.S. Census, a corridor town on US-160 east of Durango.
           source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 (GEOID 0805265) and https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-15)
 
     - id: ignacio
       name: Ignacio
-      region: therma-caldera
+      region: therma-mesa
       facts:
-        - fact: 852 residents at the 2020 U.S. Census, on CO-151 and CO-172 in the southern Therma Caldera loop.
+        - fact: 852 residents at the 2020 U.S. Census, on CO-151 and CO-172 in the southern Therma Mesa loop.
           source: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/25 (GEOID 0838535) and https://github.com/Colorado-Startups/website/pull/260 (verified 2026-12-15)
 
     - id: pagosa-springs
       name: Pagosa Springs
-      region: therma-caldera
+      region: therma-mesa
       status: nearby town (website#260; geothermal anchor per decision 125)
       facts:
         - fact: The town sits on the San Juan River in the San Juan Basin, east of Durango, named for its hot springs.
@@ -770,7 +769,7 @@ towns:
 
     - id: grand-junction
       name: Grand Junction
-      region: helios-mesa
+      region: zeolite-plateau
       facts:
         - fact: Incorporated on 1882-07-22 where the Upper Colorado River meets the Gunnison River.
           source: https://en.wikipedia.org/wiki/Grand_Junction,_Colorado (read 2026-12-07)
@@ -779,7 +778,7 @@ towns:
 
     - id: fruita
       name: Fruita
-      region: helios-mesa
+      region: zeolite-plateau
       facts:
         - fact: Founded in 1884 by William Pabor and incorporated on 1894-04-18.
           source: https://en.wikipedia.org/wiki/Fruita,_Colorado (read 2026-12-07)
@@ -788,7 +787,7 @@ towns:
 
     - id: palisade
       name: Palisade
-      region: helios-mesa
+      region: zeolite-plateau
       facts:
         - fact: Incorporated on 1904-04-04 on the north side of the Colorado River, about 11 miles east of Grand Junction.
           source: https://en.wikipedia.org/wiki/Palisade,_Colorado (read 2026-12-07)
@@ -797,7 +796,7 @@ towns:
 
     - id: centennial
       name: Centennial
-      region: aero-plateau
+      region: graviton-upland
       facts:
         - fact: Incorporated on 2001-02-07 after a 2000-09-12 vote with about 77% in favor. With over 100,000 people, it was the largest incorporation in U.S. history at the time.
           source: https://en.wikipedia.org/wiki/Centennial,_Colorado (read 2026-12-07)
@@ -806,7 +805,7 @@ towns:
 
     - id: littleton
       name: Littleton
-      region: aero-plateau
+      region: graviton-upland
       facts:
         - fact: Named for Richard Sullivan Little, a New Hampshire engineer who came west to build irrigation systems and settled here in 1862. It incorporated on 1890-03-13 with 245 people.
           source: https://en.wikipedia.org/wiki/Littleton,_Colorado (read 2026-12-07)
@@ -817,7 +816,7 @@ towns:
 
     - id: lone-tree
       name: Lone Tree
-      region: aero-plateau
+      region: graviton-upland
       facts:
         - fact: Incorporated in November 1995 by a vote of 676 to 165, in northern Douglas County.
           source: https://en.wikipedia.org/wiki/Lone_Tree,_Colorado (read 2026-12-07)
@@ -826,14 +825,14 @@ towns:
 
     - id: watkins
       name: Watkins
-      region: aero-plateau
+      region: graviton-upland
       facts:
         - fact: A High Plains town east of Denver International Airport, home of Colorado Air and Space Port, a licensed horizontal-launch spaceport.
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
 
     - id: aurora
       name: Aurora
-      region: genome-basin
+      region: neuron-basin
       facts:
         - fact: Began in 1890 as the town of Fletcher, incorporated on 1903-05-05, and renamed Aurora by its voters in 1907.
           source: https://en.wikipedia.org/wiki/Aurora,_Colorado (read 2026-12-07)
@@ -847,25 +846,26 @@ towns:
 crests:
   status: >-
     Each region's creature crest is its logo, and its site's logo (decision 72): the
-    white dragon for photonmountain.co, the phoenix for fusioncanyon.co, the griffin
-    for spacepeak.co, the sky brachiosaur for thermacaldera.co, the pegasus for
-    aeroplateau.co, the dawn unicorn for genomebasin.co, and the solar falcon
-    crest for heliosmesa.co. All seven crests ship in
-    dist/crests/ as <region>-1024.png and -512.png, on light grounds, each a FIBO 2.0
-    edit of the light master crest, crest A (dist/logo/emblem-1024.png; decision 89).
-    Photon Mountain, Fusion Canyon and Space Peak are Paul's picks from #169 (decisions
-    89 and 105). Therma Caldera's sky brachiosaur, Aero Plateau's pegasus and Genome
-    Basin's dawn unicorn shipped in #184 (decision 107) and carry the locked names of
-    decision 125. Town crests wait; a town adds a row, not a new design.
+    white dragon for photonmountain.co, the phoenix for fusioncanyon.co (Plasma Prairie),
+    the griffin for spacepeak.co (Fluxon Ridge), the sky brachiosaur for thermamesa.co
+    (Therma Mesa), the pegasus for aeroplateau.co (Graviton Upland), the dawn unicorn for
+    genomebasin.co (Neuron Basin), and the solar falcon crest for heliosmesa.co (Zeolite
+    Plateau). All seven crests ship in dist/crests/ as <region>-1024.png and -512.png, on
+    light grounds, each a FIBO 2.0 edit of the light master crest, crest A
+    (dist/logo/emblem-1024.png; decision 89). Photon Mountain, Plasma Prairie and Fluxon
+    Ridge are Paul's picks from #169 (decisions 89 and 105). Therma Mesa's sky brachiosaur,
+    Graviton Upland's pegasus and Neuron Basin's dawn unicorn shipped in #184 (decision
+    107), and Zeolite Plateau's solar falcon shipped in decision 144 (#295); all carry the
+    locked names of decision 152. Town crests wait; a town adds a row, not a new design.
   retired_site_marks:
     - mark: the Summit Sun
       region: photon-mountain
       locked: "2026-07-05"
       status: Retired by the dragon crest (decision 72); kept as history in Colorado-Startups/photon-mountain.
     - mark: the two-walls mark
-      region: fusion-canyon
+      region: plasma-prairie
       set: "2026-11-16"
-      status: Retired by the phoenix crest (decision 72); kept as history in Fusion Canyon's own files.
+      status: Retired by the phoenix crest (decision 72); kept as history in Plasma Prairie's own files.
   parts:
     - id: rim
       rule: >-
@@ -881,22 +881,22 @@ crests:
       rule: >-
         The region's own creature, described in our own words (decision 60). Photon
         Mountain: a white and gold dragon head in profile, rays of light behind it and no
-        disc. Fusion Canyon: an orange and gold phoenix rising, a white-gold star in its
-        chest; it replaces the ring of fire. Space Peak: a gold and violet griffin rampant,
+        disc. Plasma Prairie: an orange and gold phoenix rising, a white-gold star in its
+        chest; it replaces the ring of fire. Fluxon Ridge: a gold and violet griffin rampant,
         golden eagle head, wings and talons on a mountain lion body, one star above, and no
         peak in the crest, because Pikes Peak is Tava, sacred to the Ute (real_places).
-        Therma Caldera: a sky brachiosaur. Aero Plateau: a pegasus. Genome Basin: a
-        dawn unicorn. Helios Mesa: a solar falcon (modeled on a Colorado prairie falcon)
+        Therma Mesa: a sky brachiosaur. Graviton Upland: a pegasus. Neuron Basin: a
+        dawn unicorn. Zeolite Plateau: a solar falcon (modeled on a Colorado prairie falcon)
         on a Bluebird enamel field with pale gold light rays.
-        Therma Caldera, Aero Plateau and Genome Basin shipped in unit U21b (decision 107);
-        Helios Mesa's solar falcon crest shipped in decision 144 (#295). Never a sun, never a project mark, never letters. Only the master crest carries the C.
+        Therma Mesa, Graviton Upland and Neuron Basin shipped in unit U21b (decision 107);
+        Zeolite Plateau's solar falcon crest shipped in decision 144 (#295). Never a sun, never a project mark, never letters. Only the master crest carries the C.
     - id: band
       rule: >-
         Town crests only, and only at 64 px and up: a ledge under the field in the rim
         ink, carrying the town's real name in Core type. Below that size the town crest
         is its region's crest. Only the five cities carry a band (decision 105).
-        Corridor towns get none: Arvada, Manitou Springs and every town of Therma Caldera,
-        Aero Plateau, Genome Basin and Helios Mesa. Loveland, Windsor and Greeley get none while on hold.
+        Corridor towns get none: Arvada, Manitou Springs and every town of Therma Mesa,
+        Graviton Upland, Neuron Basin and Zeolite Plateau. Loveland, Windsor and Greeley get none while on hold.
       towns: [boulder, denver, golden, fort-collins, colorado-springs]
   variation:
     allowed: [the field slice (one per region), the charge (one per region), the town name on the band]
@@ -1112,8 +1112,8 @@ rituals:
     form: "{honor phrase}: {the deed in plain words}, {region or town}, {month and year}"
     examples:
       - "Opened the doors: welcomed newcomers at a Golden gathering, March 2027"
-      - "Lit a lantern: helped a founder make a first hire, Space Peak, May 2027"
-      - "Carried the banner: hosted a gathering, Fusion Canyon, June 2027"
+      - "Lit a lantern: helped a founder make a first hire, Fluxon Ridge, May 2027"
+      - "Carried the banner: hosted a gathering, Plasma Prairie, June 2027"
       - "Charted the map: added a resource to Startup Resources, Photon Mountain, July 2027"
     examples_note: The dates are illustrations of the format, not records.
     sources:
@@ -1178,14 +1178,14 @@ place_art:
     mount: electric light rail
   - file: places/springs.jpg
     town: Colorado Springs
-    region: Space Peak
+    region: Fluxon Ridge
     caption: Cheyenne Mountain above a sunlit aerospace and space-science campus in sandstone and solar glass, with an observatory dome, satellite dishes, an electric glider and photonic energy arcs
     credit: CC0 photo by Thomson200, edited
     people: aerospace founders, engineers and builders
     mount: electric glider
   - file: places/fortcollins.jpg
     town: Fort Collins
-    region: Fusion Canyon
+    region: Plasma Prairie
     caption: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass, with a water-powered turbine house and photonic energy arcs
     credit: Photo by Charles Willgren, CC BY 2.0, edited
     licence_url: https://creativecommons.org/licenses/by/2.0/
@@ -1202,30 +1202,30 @@ region_art:
     credit: Photo by Arjun Gopalakrishna, CC BY 3.0, cropped and edited
     licence_url: https://creativecommons.org/licenses/by/3.0/
     source_url: https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png
-  - file: regions/fusion-canyon.jpg
-    region: Fusion Canyon
-    caption: The Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop
+  - file: regions/plasma-prairie.jpg
+    region: Plasma Prairie
+    caption: The Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop (current art; prairie refresh tracked on Board #5)
     credit: Public-domain photo by USDA NRCS, edited
     source_url: https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg
-  - file: regions/space-peak.jpg
-    region: Space Peak
+  - file: regions/fluxon-ridge.jpg
+    region: Fluxon Ridge
     caption: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines
     credit: Public-domain photo by Fish Cop, edited
     source_url: https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG
-  - file: regions/therma-caldera.jpg
-    region: Therma Caldera
-    caption: Durango, Florida Mesa, and the San Juan Calderas with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants
+  - file: regions/therma-mesa.jpg
+    region: Therma Mesa
+    caption: Durango and Florida Mesa with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants
     credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#295, decision 144)
-  - file: regions/helios-mesa.jpg
-    region: Helios Mesa
-    caption: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders
+  - file: regions/zeolite-plateau.jpg
+    region: Zeolite Plateau
+    caption: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (current art; zeolite refresh tracked on Board #5)
     credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#326, decision 145)
-  - file: regions/aero-plateau.jpg
-    region: Aero Plateau
+  - file: regions/graviton-upland.jpg
+    region: Graviton Upland
     caption: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns
     credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#295, decision 144)
-  - file: regions/genome-basin.jpg
-    region: Genome Basin
+  - file: regions/neuron-basin.jpg
+    region: Neuron Basin
     caption: The plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens
     credit: Public-domain photo by Stephanie Raine (USFWS Mountain-Prairie), edited
     source_url: https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg

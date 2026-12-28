@@ -61,7 +61,7 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "highlights, curled gold horns like a Rocky Mountain bighorn ram's, a short gold mane, one bright eye, shaded in "
         "soft gold and pale violet",
         "Aspen Gold (#FFD100)", "pearl white, Aspen Gold (#FFD100) and pale violet, navy (#001970) as the darkest value"),
-    "fusion-canyon": (
+    "plasma-prairie": (
         "a phoenix rising, perched upright with its great wings raised and half spread and its broad fanned tail "
         "sweeping down to the plinth; like Al'ar, the phoenix of World of Warcraft's Tempest Keep, with a red-tailed "
         "hawk's build; its feathers sculpted as solid flame shapes of living star plasma in Alpenglow orange (#FF9B5A) "
@@ -69,14 +69,14 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "shaded in warm rose; no loose fire, no smoke",
         "light Alpenglow peach (#FDD8B2)", "Alpenglow orange (#FF9B5A), Aspen Gold (#FFD100), Red Rocks (#C3002F) and "
         "warm rose, navy (#001970) as the darkest value"),
-    "space-peak": (
+    "fluxon-ridge": (
         "a griffin rampant, rearing on its hind legs with its wings raised and its forelegs and talons lifted; like the "
         "Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of the Great Eagles of The Lord of the "
         "Rings; a golden eagle's head, wings and talons in Aspen Gold (#FFD100) and warm brown-gold, and a mountain "
         "lion's tawny body and long tail, shaded in Columbine violet",
         "Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF) and Columbine violet "
         "(#6D47B8), navy (#001970) as the darkest value"),
-    "therma-caldera": (
+    "therma-mesa": (
         "a gentle sky brachiosaur standing on all four legs, its very long neck rising steeply so its small head is "
         "high above its body; like the Brachiosaurus of Jurassic Park's first reveal, painted like the dinosaurs of "
         "World of Warcraft's Un'Goro Crater; a warm sandstone gold and terracotta hide like the red rock of the Colorado "
@@ -84,21 +84,21 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "and violet; only one animal with one head",
         "Meadow green (#67A96B)", "sandstone gold and terracotta, cream, sky blue (#71BFFF) and Meadow green (#67A96B), "
         "navy (#001970) as the darkest value"),
-    "aero-plateau": (
+    "graviton-upland": (
         "a pegasus rearing to launch, on its hind legs with its forelegs raised and its great feathered wings spread "
         "and raised; like Pegasus of Disney's Hercules, painted like World of Warcraft's winged mounts; a pearl-white "
         "coat, white wings with Aspen Gold (#FFD100) tips, a flowing Aspen Gold mane and tail, shaded in rose and sky "
         "blue; no contrail, no smoke",
         "Red Rocks coral (#D45841)", "pearl white, Aspen Gold (#FFD100), Red Rocks coral (#D45841) and sky blue, navy "
         "(#001970) as the darkest value"),
-    "genome-basin": (
+    "neuron-basin": (
         "a dawn unicorn rampant, rearing on its hind legs with its forelegs raised; like the Last Unicorn of the 1982 "
         "film, painted like World of Warcraft's creatures; a pearl-white coat blushed with dawn rose, one long spiral "
         "horn of Aspen Gold (#FFD100), and a flowing mane and tail in dawn colors, rose pink, peach and gold, shaded in "
         "soft rose and violet; no wings",
         "Hanging Lake teal (#067272)", "pearl white, dawn rose and peach, Aspen Gold (#FFD100) and Hanging Lake teal "
         "(#067272), navy (#001970) as the darkest value"),
-    "helios-mesa": (
+    "zeolite-plateau": (
         "a sculpted solar falcon, modeled on a Colorado prairie falcon, banking upward in flight with both wings raised "
         "high and tail feathers fanned cleanly; painted in the hand-painted game style; warm Aspen Gold (#FFD100) and "
         "pearl-white plumage with amber-gold wingtips, a sharp gold beak, and bold sculpted feathers, shaded in soft "
@@ -107,8 +107,8 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "Bluebird ink (#0568A4), navy (#001970) as the darkest value"),
 }
 NAMES = {"colorado-startups": "the master crest", "photon-mountain": "a white dragon of light",
-         "fusion-canyon": "a phoenix", "space-peak": "a griffin", "therma-caldera": "a sky brachiosaur",
-         "aero-plateau": "a pegasus", "genome-basin": "a dawn unicorn", "helios-mesa": "a solar falcon"}
+         "plasma-prairie": "a phoenix", "fluxon-ridge": "a griffin", "therma-mesa": "a sky brachiosaur",
+         "graviton-upland": "a pegasus", "neuron-basin": "a dawn unicorn", "zeolite-plateau": "a solar falcon"}
 
 
 def prompt(symbol: str) -> str:

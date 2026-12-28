@@ -1,8 +1,8 @@
 {
- "crest-aero-plateau": {
+ "crest-graviton-upland": {
   "pass": true,
   "project_sha256": "cee1d8e9431c46702d1e613b0b1128b8c3eea5d5be790b867a0c312755c5c929",
-  "scene": "crest-aero-plateau",
+  "scene": "crest-graviton-upland",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
@@ -25,10 +25,10 @@
    }
   }
  },
- "crest-fusion-canyon": {
+ "crest-plasma-prairie": {
   "pass": true,
   "project_sha256": "76562e3595d2d80bdd03f90c66bf3fdaecff1c40ca17474c4676c8ade9e1a180",
-  "scene": "crest-fusion-canyon",
+  "scene": "crest-plasma-prairie",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
@@ -51,10 +51,10 @@
    }
   }
  },
- "crest-genome-basin": {
+ "crest-neuron-basin": {
   "pass": true,
   "project_sha256": "91a4f9ae11318973991cad0bf7f0fa0e44844302001a8e3856d82a620e89e66a",
-  "scene": "crest-genome-basin",
+  "scene": "crest-neuron-basin",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
@@ -77,10 +77,10 @@
    }
   }
  },
- "crest-helios-mesa": {
+ "crest-zeolite-plateau": {
   "pass": true,
   "project_sha256": "c8f9b190fc445b45cb0c17900e674ae8000e869664d054dc9e4f4918c5056440",
-  "scene": "crest-helios-mesa",
+  "scene": "crest-zeolite-plateau",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
@@ -155,10 +155,10 @@
    }
   }
  },
- "crest-space-peak": {
+ "crest-fluxon-ridge": {
   "pass": true,
   "project_sha256": "d522bb4d1b3568a450c087f9843de8c2b44fa6ad52bb8e338ee9022b1ee7265d",
-  "scene": "crest-space-peak",
+  "scene": "crest-fluxon-ridge",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
@@ -181,10 +181,10 @@
    }
   }
  },
- "crest-therma-caldera": {
+ "crest-therma-mesa": {
   "pass": true,
   "project_sha256": "553e56a5b3a20f439860ef723ba776979f59265d1f41813caf35f3a5f2b5092c",
-  "scene": "crest-therma-caldera",
+  "scene": "crest-therma-mesa",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,

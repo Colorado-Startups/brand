@@ -52,7 +52,7 @@ CLIPS = {
                   "shimmer softly along their paths across the sky, the water in the pools and channels ripples gently, "
                   "and the grass and pines stir in a light breeze."},
     "fusion": {
-        "still": "dist/places/fortcollins.jpg", "place": "Fort Collins (Fusion Canyon)",
+        "still": "dist/places/fortcollins.jpg", "place": "Fort Collins (Plasma Prairie)",
         "source_photo": "Photo by Charles Willgren, CC BY 2.0 (commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg), edited",
         "prompt": "A cinemagraph of a bright, hand-painted painting of Poudre Canyon above a riverside campus of sandstone, "
                   "timber and solar glass. The picture stays frozen like a painting: the camera, the canyon walls, the "
@@ -60,7 +60,7 @@ CLIPS = {
                   "flows and spills past the small water turbine, ribbons of blue and gold light shimmer softly across "
                   "the sky, and the yellow shrubs and pines stir in a light breeze."},
     "space": {
-        "still": "dist/places/springs.jpg", "place": "Colorado Springs (Space Peak)",
+        "still": "dist/places/springs.jpg", "place": "Colorado Springs (Fluxon Ridge)",
         "source_photo": "Photo by Thomson200, CC0 1.0 (commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg), edited",
         "prompt": "A cinemagraph of a bright, hand-painted painting of Cheyenne Mountain above a sandstone and solar-glass "
                   "aerospace campus with an observatory dome and satellite dishes. The picture stays frozen like a "
@@ -75,43 +75,43 @@ CLIPS = {
                   "a crystal prism and tall gold mirrors. The camera, the rocks, the figures and the dragon stay frozen. "
                   "Only the rainbow ribbon of light shimmers, the mirror beams glow gently, the lantern softly glows and "
                   "the meadow grass and wildflowers sway lightly in a breeze."},
-    "region-fusion-canyon": {
-        "still": "dist/regions/fusion-canyon.jpg", "place": "Fusion Canyon (Cache la Poudre River canyon)",
+    "region-plasma-prairie": {
+        "still": "dist/regions/plasma-prairie.jpg", "place": "Plasma Prairie (Cache la Poudre River canyon)",
         "source_photo": "Photo by USDA NRCS, public domain (commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg), edited",
         "prompt": "A cinemagraph of a bright, hand-painted painting of Poudre Canyon with a hovering phoenix, a brass "
                   "and brick workshop, a copper water wheel and round green doors. The camera, the canyon walls, the "
                   "buildings, the figures and the phoenix stay frozen. Only the river gently flows and ripples, the "
                   "star and aura behind the phoenix shimmer softly and the teal energy ribbons and hearth coals glow."},
-    "region-space-peak": {
-        "still": "dist/regions/space-peak.jpg", "place": "Space Peak (Cheyenne Mountain)",
+    "region-fluxon-ridge": {
+        "still": "dist/regions/fluxon-ridge.jpg", "place": "Fluxon Ridge (Cheyenne Mountain)",
         "source_photo": "Photo by Fish Cop, public domain (commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG), edited",
         "prompt": "A cinemagraph of a bright, hand-painted painting of Cheyenne Mountain with golden griffins, small brass "
                   "flying machines and a brass telescope on a stone overlook. The camera, the mountain, the griffins, "
                   "the machines and the figures stay frozen. Only the rotors whir smoothly in place, the curving "
                   "white-gold contrails softly shimmer and the foreground pine needles stir lightly."},
-    "region-therma-caldera": {
-        "still": "dist/regions/therma-caldera.jpg", "place": "Therma Caldera (Durango, Florida Mesa, and San Juan Calderas)",
+    "region-therma-mesa": {
+        "still": "dist/regions/therma-mesa.jpg", "place": "Therma Mesa (Durango, Florida Mesa, and San Juan Calderas)",
         "source_photo": "",
         "prompt": "A cinemagraph of a bright, hand-painted painting of Florida Mesa, the San Juan Mountains, terraced "
                   "mineral hot-spring pools, a glass geothermal pavilion, solar panels, two green sky brachiosaurs and "
                   "three small gentle giants. The camera, the mountains, the buildings, the brachiosaurs and the giants "
                   "stay frozen. Only soft white steam plumes rise and drift slowly from the pools and the water ripples."},
-    "region-helios-mesa": {
-        "still": "dist/regions/helios-mesa.jpg", "place": "Helios Mesa (Grand Mesa, Colorado National Monument, and Grand Valley)",
+    "region-zeolite-plateau": {
+        "still": "dist/regions/zeolite-plateau.jpg", "place": "Zeolite Plateau (Grand Mesa, Colorado National Monument, and Grand Valley)",
         "source_photo": "",
         "prompt": "A cinemagraph of a bright, hand-painted painting of red sandstone canyon cliffs, snow-dusted Grand "
                   "Mesa, the Colorado River valley, thermal pavilions, solar arrays, two golden solar falcons and three "
                   "sunward builders. The camera, the cliffs, the mesa, the falcons, the pavilions and the builders stay "
                   "frozen. Only sunlight glints across the solar mirrors and arrays, the river ripples and thin clouds drift."},
-    "region-aero-plateau": {
-        "still": "dist/regions/aero-plateau.jpg", "place": "Aero Plateau (Colorado High Plains aviation plateau)",
+    "region-graviton-upland": {
+        "still": "dist/regions/graviton-upland.jpg", "place": "Graviton Upland (Colorado High Plains aviation plateau)",
         "source_photo": "",
         "prompt": "A cinemagraph of a bright, hand-painted painting of the Colorado High Plains plateau with white and "
                   "coral launch hangars, four launching white pegasi, a sandstone outcrop and four winged figures. The "
                   "camera, the hangars, the mountains, the pegasi and the figures stay frozen. Only the white-gold "
                   "contrails softly shimmer, sunlight glints on the gold horns and roofs and the prairie grass ripples."},
-    "region-genome-basin": {
-        "still": "dist/regions/genome-basin.jpg", "place": "Genome Basin (Denver Basin prairie at dawn)",
+    "region-neuron-basin": {
+        "still": "dist/regions/neuron-basin.jpg", "place": "Neuron Basin (Denver Basin prairie at dawn)",
         "source_photo": "Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain (commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg), edited",
         "prompt": "A cinemagraph of a bright, hand-painted painting of the Denver Basin prairie at dawn with the "
                   "snow-capped Front Range, grazing bison, a white dawn unicorn and curved glass greenhouses. The "
@@ -141,28 +141,28 @@ CINE = {
                               "beams of golden light from the mirrors gently glow, the hanging lantern glows softly, and the "
                               "meadow grass and pink wildflowers sway lightly in a breeze, everything else stays perfectly "
                               "still, seamless natural loop",
-    "region-fusion-canyon": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
+    "region-plasma-prairie": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
                             "fixed framing, the whole painting is a frozen still image, the steep canyon walls, the hovering "
                             "phoenix body and wings, the brick and brass workshop, the round green doors, the people and the "
                             "sky remain completely still, only the clear canyon river gently flows and ripples past the "
                             "copper water wheel, the white-gold star and fiery aura behind the phoenix softly shimmer, and "
                             "the wispy teal energy ribbons and hearth coals glow gently, everything else stays perfectly "
                             "still, seamless natural loop",
-    "region-space-peak": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
+    "region-fluxon-ridge": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
                          "fixed framing, the whole painting is a frozen still image, Cheyenne Mountain, the forested ridges, "
                          "the golden griffins, the small brass flying machines, the stone overlook, the brass telescope, the "
                          "figures and the clouds remain completely still, only the spinning rotors on the brass flying "
                          "machines whir smoothly in place, the thin curving white-gold contrails softly shimmer along their "
                          "arcs in the sky, and the foreground pine needles stir lightly in a breeze, everything else stays "
                          "perfectly still, seamless natural loop",
-    "region-therma-caldera": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
+    "region-therma-mesa": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
                              "fixed framing, the whole painting is a frozen still image, Florida Mesa, the jagged San Juan "
                              "Mountains, the two green sky brachiosaurs, the glass geothermal pavilion, the solar panels, the "
                              "stone terraces, the three small gentle giants, the trees and the sky remain completely still, "
                              "only soft sunlit white steam plumes rise and drift slowly from the terraced mineral hot-spring "
                              "pools and the surface of the pools and winding river ripples gently, everything else stays "
                              "perfectly still, seamless natural loop",
-    "region-helios-mesa": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
+    "region-zeolite-plateau": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
                           "fixed framing, the whole painting is a frozen still image, the red sandstone canyon cliffs, "
                           "snow-dusted flat-topped Grand Mesa, the two soaring golden solar falcons, the valley thermal "
                           "pavilions, the sunward builders, the gilded mirrors and the stone garden terraces remain "
@@ -170,14 +170,14 @@ CINE = {
                           "and valley solar arrays, the Colorado River ripples gently along the valley floor, and thin high "
                           "wisps of sunlit cloud drift slowly above Grand Mesa, everything else stays perfectly still, "
                           "seamless natural loop",
-    "region-aero-plateau": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
+    "region-graviton-upland": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
                            "fixed framing, the whole painting is a frozen still image, the white and coral launch hangars, "
                            "the sunlit plateau runway, the distant snow-dusted Front Range, the four launching white pegasi, "
                            "the red sandstone outcrop and the four winged figures remain completely still, only the thin "
                            "white-gold contrails behind the pegasi softly shimmer in the bright sky, warm sunlight glints "
                            "softly off the raised gold horns and hangar roofs, and the golden foreground prairie grass "
                            "ripples gently in a breeze, everything else stays perfectly still, seamless natural loop",
-    "region-genome-basin": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
+    "region-neuron-basin": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, "
                            "fixed framing, the whole painting is a frozen still image, the snow-capped Front Range, the "
                            "grazing bison herd, the white dawn unicorn, the curved glass greenhouses, the healers and the "
                            "dawn sky remain completely still, only the glowing teal spiral of light above the unicorn's horn "
@@ -211,36 +211,36 @@ CRESTS = {
         "what": "a winged gold crest: the head of a white dragon with curled ram horns on a gold field with rays of light",
         "ref": "the Light Fury of How to Train Your Dragon: The Hidden World, painted like World of Warcraft's dragons",
         "moves": f"The dragon's head does not move. Only the rays of light behind it slowly brighten and soften, and {GLEAM}."},
-    "crest-fusion-canyon": {
-        "still": "dist/crests/fusion-canyon-1024.png", "name": "Fusion Canyon's crest, the phoenix (decision 89)",
+    "crest-plasma-prairie": {
+        "still": "dist/crests/plasma-prairie-1024.png", "name": "Plasma Prairie's crest, the phoenix (decision 89)",
         "what": "a winged gold crest: an orange and gold phoenix with spread wings on a pale peach field",
         "ref": "Al'ar, the phoenix of World of Warcraft's Tempest Keep",
         "moves": "The phoenix keeps its pose and its wings stay spread. Only the flame feathers of its wings and tail "
                  "flicker gently like fire, and the white-gold star in its chest glows softly."},
-    "crest-space-peak": {
-        "still": "dist/crests/space-peak-1024.png", "name": "Space Peak's crest, the griffin (decision 89)",
+    "crest-fluxon-ridge": {
+        "still": "dist/crests/fluxon-ridge-1024.png", "name": "Fluxon Ridge's crest, the griffin (decision 89)",
         "what": "a winged gold crest: a golden griffin rampant under one white star on a sky-blue field",
         "ref": "the Wildhammer gryphons of World of Warcraft's Aerie Peak",
         "moves": f"The griffin does not move. Only the small white star above it twinkles softly, and {GLEAM}."},
-    "crest-therma-caldera": {
-        "still": "dist/crests/therma-caldera-1024.png", "name": "Therma Caldera's crest, the sky brachiosaur (decision 107)",
+    "crest-therma-mesa": {
+        "still": "dist/crests/therma-mesa-1024.png", "name": "Therma Mesa's crest, the sky brachiosaur (decision 107)",
         "what": "a winged gold crest: a long-necked brachiosaur on a green field, a small white cloud beside its head",
         "ref": "the Brachiosaurus of Jurassic Park, painted like the dinosaurs of World of Warcraft's Un'Goro Crater",
         "moves": f"The dinosaur does not move. Only the small white cloud billows gently in place, and {GLEAM}."},
-    "crest-aero-plateau": {
-        "still": "dist/crests/aero-plateau-1024.png", "name": "Aero Plateau's crest, the pegasus (decision 107)",
+    "crest-graviton-upland": {
+        "still": "dist/crests/graviton-upland-1024.png", "name": "Graviton Upland's crest, the pegasus (decision 107)",
         "what": "a winged gold crest: a white winged horse leaping on a coral field",
         "ref": "Pegasus of Disney's Hercules, painted like World of Warcraft's winged mounts",
         "moves": "The horse holds its leap and its wings stay still. Only its golden mane and tail stir gently in a light "
                  f"breeze, and {GLEAM}."},
-    "crest-genome-basin": {
-        "still": "dist/crests/genome-basin-1024.png", "name": "Genome Basin's crest, the dawn unicorn (decision 107)",
+    "crest-neuron-basin": {
+        "still": "dist/crests/neuron-basin-1024.png", "name": "Neuron Basin's crest, the dawn unicorn (decision 107)",
         "what": "a winged gold crest: a rearing white unicorn with a pink mane on a deep teal field",
         "ref": "the Last Unicorn of the 1982 film, painted like World of Warcraft's creatures",
         "moves": "The unicorn keeps its pose. Only its pink mane and tail stir gently in a light breeze, and its golden "
                  "horn glints softly, never flashing."},
-    "crest-helios-mesa": {
-        "still": "dist/crests/helios-mesa-1024.png", "name": "Helios Mesa's crest, the solar falcon (decision 144)",
+    "crest-zeolite-plateau": {
+        "still": "dist/crests/zeolite-plateau-1024.png", "name": "Zeolite Plateau's crest, the solar falcon (decision 144)",
         "what": "a winged gold crest: a golden solar falcon with raised wings on a sky-blue field with soft light rays",
         "ref": "World of Warcraft's Alliance race crests and golden sunhawks",
         "moves": f"The falcon holds its flight pose and does not move. Only the pale gold rays behind it slowly brighten "
@@ -577,14 +577,14 @@ def self_test():
             rec = json.loads((DIST / "crest-master.json").read_text())
             case("a crest export's poster is its frame-0 poster (decision 121)",
                  rec["poster"] == "dist/clips/crest-master-poster.jpg")
-            (OUT / "region-helios-mesa-12.mp4").write_bytes(b"raw")
-            save([{"clip": "region-helios-mesa", "seed": 12, "space": CINE_SPACE, "prompt": "p",
+            (OUT / "region-zeolite-plateau-12.mp4").write_bytes(b"raw")
+            save([{"clip": "region-zeolite-plateau", "seed": 12, "space": CINE_SPACE, "prompt": "p",
                    "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph", "lora_strength": 1.4, "pins": "8,-1",
                    "negative": CINE_NEGATIVE, "frame_check": {"pass": True}}])
-            export("region-helios-mesa", 12, 40, 28, "", "")
-            rrec = json.loads((DIST / "region-helios-mesa.json").read_text())
+            export("region-zeolite-plateau", 12, 40, 28, "", "")
+            rrec = json.loads((DIST / "region-zeolite-plateau.json").read_text())
             case("a T2I region export uses dist/regions/ and omits empty source_photo",
-                 rrec["still"] == "dist/regions/helios-mesa.jpg" and "source_photo" not in rrec)
+                 rrec["still"] == "dist/regions/zeolite-plateau.jpg" and "source_photo" not in rrec)
         finally:
             OUT, DIST, frame_check = saved
             if client is None:

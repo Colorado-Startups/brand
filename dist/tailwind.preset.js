@@ -85,18 +85,18 @@ const tokens = {
     "pine-wash": "#E8F9E7",
     "region-photon-mountain": "#FFD100",
     "on-region-photon-mountain": "#001970",
-    "region-space-peak": "#B296FF",
-    "on-region-space-peak": "#001970",
-    "region-fusion-canyon": "#FF9B5A",
-    "on-region-fusion-canyon": "#001970",
-    "region-therma-caldera": "#75E07C",
-    "on-region-therma-caldera": "#001970",
-    "region-helios-mesa": "#71BFFF",
-    "on-region-helios-mesa": "#001970",
-    "region-aero-plateau": "#FD7276",
-    "on-region-aero-plateau": "#001970",
-    "region-genome-basin": "#14DFE0",
-    "on-region-genome-basin": "#001970",
+    "region-fluxon-ridge": "#B296FF",
+    "on-region-fluxon-ridge": "#001970",
+    "region-plasma-prairie": "#FF9B5A",
+    "on-region-plasma-prairie": "#001970",
+    "region-therma-mesa": "#75E07C",
+    "on-region-therma-mesa": "#001970",
+    "region-zeolite-plateau": "#71BFFF",
+    "on-region-zeolite-plateau": "#001970",
+    "region-graviton-upland": "#FD7276",
+    "on-region-graviton-upland": "#001970",
+    "region-neuron-basin": "#14DFE0",
+    "on-region-neuron-basin": "#001970",
     "region-fill": "var(--cs-region-fill)",
     "region-ink": "var(--cs-region-ink)",
     "region-ground": "var(--cs-region-ground)",
@@ -115,37 +115,37 @@ const tokens = {
       "--cs-region-ground": "#FAF3DD",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"fusion-canyon\"]": {
+    "[data-region=\"plasma-prairie\"]": {
       "--cs-region-fill": "#FF9B5A",
       "--cs-region-ink": "#9A4901",
       "--cs-region-ground": "#FEF0E9",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"space-peak\"]": {
+    "[data-region=\"fluxon-ridge\"]": {
       "--cs-region-fill": "#B296FF",
       "--cs-region-ink": "#6D47B8",
       "--cs-region-ground": "#F4F1FF",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"therma-caldera\"]": {
+    "[data-region=\"therma-mesa\"]": {
       "--cs-region-fill": "#75E07C",
       "--cs-region-ink": "#03791F",
       "--cs-region-ground": "#E8F9E7",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"helios-mesa\"]": {
+    "[data-region=\"zeolite-plateau\"]": {
       "--cs-region-fill": "#71BFFF",
       "--cs-region-ink": "#0568A4",
       "--cs-region-ground": "#EBF5FE",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"aero-plateau\"]": {
+    "[data-region=\"graviton-upland\"]": {
       "--cs-region-fill": "#FD7276",
       "--cs-region-ink": "#C3002F",
       "--cs-region-ground": "#FEEFEF",
       "--cs-on-region-fill": "#001970"
     },
-    "[data-region=\"genome-basin\"]": {
+    "[data-region=\"neuron-basin\"]": {
       "--cs-region-fill": "#14DFE0",
       "--cs-region-ink": "#067272",
       "--cs-region-ground": "#DDFAFA",

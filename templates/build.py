@@ -60,8 +60,8 @@ import qr  # noqa: E402
 
 NAVY_CURVE = navy_point.NavyPoint(check_ink.read_navy(str(ROOT)))
 
-REGIONS = ("statewide", "photon-mountain", "fusion-canyon", "space-peak", "therma-caldera", "aero-plateau",
-           "genome-basin", "helios-mesa")  # decisions 105, 125 and 140: statewide and the seven locked regions
+REGIONS = ("statewide", "photon-mountain", "plasma-prairie", "fluxon-ridge", "therma-mesa", "graviton-upland",
+           "neuron-basin", "zeolite-plateau")  # decisions 105, 125, 140 and 152: statewide and the seven locked regions
 SPECTRUM = ("red-rocks", "alpenglow", "aspen-gold", "meadow", "hanging-lake", "bluebird", "columbine")
 DRIFT_LEVELS, DRIFT_SHARE = 8, 0.001  # --check: a cross-platform rasterizer may move a few pixels a few levels
 

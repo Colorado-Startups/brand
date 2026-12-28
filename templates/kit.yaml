@@ -8,26 +8,26 @@
 crest_slot:
   statewide: logo/emblem-1024.png
   photon-mountain: crests/photon-mountain-1024.png
-  fusion-canyon: crests/fusion-canyon-1024.png
-  space-peak: crests/space-peak-1024.png
-  therma-caldera: crests/therma-caldera-1024.png
-  helios-mesa: crests/helios-mesa-1024.png
-  aero-plateau: crests/aero-plateau-1024.png
-  genome-basin: crests/genome-basin-1024.png
+  plasma-prairie: crests/plasma-prairie-1024.png
+  fluxon-ridge: crests/fluxon-ridge-1024.png
+  therma-mesa: crests/therma-mesa-1024.png
+  zeolite-plateau: crests/zeolite-plateau-1024.png
+  graviton-upland: crests/graviton-upland-1024.png
+  neuron-basin: crests/neuron-basin-1024.png
 
 # The painting a region's landscape pieces carry beside their text; focus is the crop's left-right position, 0 to 1,
 # set so the region's creature stays in the crop. Each region shows its own painting from dist/regions/ (decision 91);
-# statewide shows Golden (decision 101). Space Peak's painting is Cheyenne Mountain: Tava (Pikes Peak) is never a
+# statewide shows Golden (decision 101). Fluxon Ridge's painting is Cheyenne Mountain: Tava (Pikes Peak) is never a
 # backdrop or a crop inside a layout (art/direction/13-photography.md). Decision 112.
 art:
   statewide: {file: places/golden.jpg, focus: 0.62}
   photon-mountain: {file: regions/photon-mountain.jpg, focus: 0.5}
-  fusion-canyon: {file: regions/fusion-canyon.jpg, focus: 0.5}
-  space-peak: {file: regions/space-peak.jpg, focus: 0.5}
-  therma-caldera: {file: regions/therma-caldera.jpg, focus: 0.1}
-  helios-mesa: {file: regions/helios-mesa.jpg, focus: 0.25}
-  aero-plateau: {file: regions/aero-plateau.jpg, focus: 0.25}
-  genome-basin: {file: regions/genome-basin.jpg, focus: 0.2}
+  plasma-prairie: {file: regions/plasma-prairie.jpg, focus: 0.5}
+  fluxon-ridge: {file: regions/fluxon-ridge.jpg, focus: 0.5}
+  therma-mesa: {file: regions/therma-mesa.jpg, focus: 0.1}
+  zeolite-plateau: {file: regions/zeolite-plateau.jpg, focus: 0.25}
+  graviton-upland: {file: regions/graviton-upland.jpg, focus: 0.25}
+  neuron-basin: {file: regions/neuron-basin.jpg, focus: 0.2}
 
 # The colored light behind a crest. A region's is its own glow (region-fill); statewide fill is navy, which fills
 # controls only, so statewide takes Hanging Lake, one of the two hues that lead there (plan section 6, region mode).
@@ -76,96 +76,96 @@ templates:
     size: 1920 × 1080
     use: "Section and content slides, statewide and for each region; title and closing slides for a region's deck, with its crest, and the joint line once the region has a site. Light grounds, for any deck tool"
     files: [templates/slide-section-1920x1080.png, templates/slide-section-photon-mountain-1920x1080.png,
-            templates/slide-section-fusion-canyon-1920x1080.png, templates/slide-section-space-peak-1920x1080.png,
-            templates/slide-section-therma-caldera-1920x1080.png, templates/slide-section-aero-plateau-1920x1080.png,
-            templates/slide-section-genome-basin-1920x1080.png, templates/slide-section-helios-mesa-1920x1080.png, templates/slide-content-1920x1080.png,
+            templates/slide-section-plasma-prairie-1920x1080.png, templates/slide-section-fluxon-ridge-1920x1080.png,
+            templates/slide-section-therma-mesa-1920x1080.png, templates/slide-section-graviton-upland-1920x1080.png,
+            templates/slide-section-neuron-basin-1920x1080.png, templates/slide-section-zeolite-plateau-1920x1080.png, templates/slide-content-1920x1080.png,
             templates/slide-content-photon-mountain-1920x1080.png,
-            templates/slide-content-fusion-canyon-1920x1080.png, templates/slide-content-space-peak-1920x1080.png,
-            templates/slide-content-therma-caldera-1920x1080.png, templates/slide-content-aero-plateau-1920x1080.png,
-            templates/slide-content-genome-basin-1920x1080.png, templates/slide-content-helios-mesa-1920x1080.png,
-            templates/slide-title-photon-mountain-1920x1080.png, templates/slide-title-fusion-canyon-1920x1080.png,
-            templates/slide-title-space-peak-1920x1080.png, templates/slide-title-therma-caldera-1920x1080.png,
-            templates/slide-title-aero-plateau-1920x1080.png, templates/slide-title-genome-basin-1920x1080.png, templates/slide-title-helios-mesa-1920x1080.png,
+            templates/slide-content-plasma-prairie-1920x1080.png, templates/slide-content-fluxon-ridge-1920x1080.png,
+            templates/slide-content-therma-mesa-1920x1080.png, templates/slide-content-graviton-upland-1920x1080.png,
+            templates/slide-content-neuron-basin-1920x1080.png, templates/slide-content-zeolite-plateau-1920x1080.png,
+            templates/slide-title-photon-mountain-1920x1080.png, templates/slide-title-plasma-prairie-1920x1080.png,
+            templates/slide-title-fluxon-ridge-1920x1080.png, templates/slide-title-therma-mesa-1920x1080.png,
+            templates/slide-title-graviton-upland-1920x1080.png, templates/slide-title-neuron-basin-1920x1080.png, templates/slide-title-zeolite-plateau-1920x1080.png,
             templates/slide-closing-photon-mountain-1920x1080.png,
-            templates/slide-closing-fusion-canyon-1920x1080.png, templates/slide-closing-space-peak-1920x1080.png,
-            templates/slide-closing-therma-caldera-1920x1080.png, templates/slide-closing-aero-plateau-1920x1080.png,
-            templates/slide-closing-genome-basin-1920x1080.png, templates/slide-closing-helios-mesa-1920x1080.png]
+            templates/slide-closing-plasma-prairie-1920x1080.png, templates/slide-closing-fluxon-ridge-1920x1080.png,
+            templates/slide-closing-therma-mesa-1920x1080.png, templates/slide-closing-graviton-upland-1920x1080.png,
+            templates/slide-closing-neuron-basin-1920x1080.png, templates/slide-closing-zeolite-plateau-1920x1080.png]
   - {id: email, name: Email signature, size: 600 px wide, use: "Paste into the mail client; replace NAME and ROLE", files: [templates/email-signature.html]}
   - id: social-square
     name: Social square
     size: 1080 × 1080
     use: "Posts on LinkedIn, Slack and Luma: the crest, the name and a white card for the title"
     files: [templates/social-square-1080x1080.png, templates/social-square-photon-mountain-1080x1080.png,
-            templates/social-square-fusion-canyon-1080x1080.png, templates/social-square-space-peak-1080x1080.png,
-            templates/social-square-therma-caldera-1080x1080.png, templates/social-square-aero-plateau-1080x1080.png,
-            templates/social-square-genome-basin-1080x1080.png, templates/social-square-helios-mesa-1080x1080.png]
+            templates/social-square-plasma-prairie-1080x1080.png, templates/social-square-fluxon-ridge-1080x1080.png,
+            templates/social-square-therma-mesa-1080x1080.png, templates/social-square-graviton-upland-1080x1080.png,
+            templates/social-square-neuron-basin-1080x1080.png, templates/social-square-zeolite-plateau-1080x1080.png]
   - id: social-landscape
     name: Social landscape
     size: 1200 × 630
     use: "Link and feed posts: the title beside the region's painting, or its crest"
     files: [templates/social-landscape-1200x630.png, templates/social-landscape-photon-mountain-1200x630.png,
-            templates/social-landscape-fusion-canyon-1200x630.png, templates/social-landscape-space-peak-1200x630.png,
-            templates/social-landscape-therma-caldera-1200x630.png,
-            templates/social-landscape-aero-plateau-1200x630.png,
-            templates/social-landscape-genome-basin-1200x630.png, templates/social-landscape-helios-mesa-1200x630.png]
+            templates/social-landscape-plasma-prairie-1200x630.png, templates/social-landscape-fluxon-ridge-1200x630.png,
+            templates/social-landscape-therma-mesa-1200x630.png,
+            templates/social-landscape-graviton-upland-1200x630.png,
+            templates/social-landscape-neuron-basin-1200x630.png, templates/social-landscape-zeolite-plateau-1200x630.png]
   - id: social-story
     name: Social story
     size: 1080 × 1920
     use: "Stories: the words sit clear of the app's own top and bottom controls"
     files: [templates/social-story-1080x1920.png, templates/social-story-photon-mountain-1080x1920.png,
-            templates/social-story-fusion-canyon-1080x1920.png, templates/social-story-space-peak-1080x1920.png,
-            templates/social-story-therma-caldera-1080x1920.png, templates/social-story-aero-plateau-1080x1920.png,
-            templates/social-story-genome-basin-1080x1920.png, templates/social-story-helios-mesa-1080x1920.png]
+            templates/social-story-plasma-prairie-1080x1920.png, templates/social-story-fluxon-ridge-1080x1920.png,
+            templates/social-story-therma-mesa-1080x1920.png, templates/social-story-graviton-upland-1080x1920.png,
+            templates/social-story-neuron-basin-1080x1920.png, templates/social-story-zeolite-plateau-1080x1920.png]
   - id: event-cover
     name: Event cover
     size: 1600 × 800
     use: "The 2:1 cover on an event page; a square event image takes the social square"
     files: [templates/event-cover-1600x800.png, templates/event-cover-photon-mountain-1600x800.png,
-            templates/event-cover-fusion-canyon-1600x800.png, templates/event-cover-space-peak-1600x800.png,
-            templates/event-cover-therma-caldera-1600x800.png, templates/event-cover-aero-plateau-1600x800.png,
-            templates/event-cover-genome-basin-1600x800.png, templates/event-cover-helios-mesa-1600x800.png]
+            templates/event-cover-plasma-prairie-1600x800.png, templates/event-cover-fluxon-ridge-1600x800.png,
+            templates/event-cover-therma-mesa-1600x800.png, templates/event-cover-graviton-upland-1600x800.png,
+            templates/event-cover-neuron-basin-1600x800.png, templates/event-cover-zeolite-plateau-1600x800.png]
   - id: event-poster
     name: Event poster
     size: 1800 × 2400
     use: "Print 18 × 24 in at 100 ppi, or 12 × 16 in at 150 ppi; a white tile holds the QR code"
     files: [templates/event-poster-1800x2400.png, templates/event-poster-photon-mountain-1800x2400.png,
-            templates/event-poster-fusion-canyon-1800x2400.png, templates/event-poster-space-peak-1800x2400.png,
-            templates/event-poster-therma-caldera-1800x2400.png, templates/event-poster-aero-plateau-1800x2400.png,
-            templates/event-poster-genome-basin-1800x2400.png, templates/event-poster-helios-mesa-1800x2400.png]
+            templates/event-poster-plasma-prairie-1800x2400.png, templates/event-poster-fluxon-ridge-1800x2400.png,
+            templates/event-poster-therma-mesa-1800x2400.png, templates/event-poster-graviton-upland-1800x2400.png,
+            templates/event-poster-neuron-basin-1800x2400.png, templates/event-poster-zeolite-plateau-1800x2400.png]
   - id: event-signage
     name: Event signage
     size: 2700 × 1800
     use: "Print 36 × 24 in at 75 ppi: welcome and direction signs"
     files: [templates/event-signage-2700x1800.png, templates/event-signage-photon-mountain-2700x1800.png,
-            templates/event-signage-fusion-canyon-2700x1800.png, templates/event-signage-space-peak-2700x1800.png,
-            templates/event-signage-therma-caldera-2700x1800.png, templates/event-signage-aero-plateau-2700x1800.png,
-            templates/event-signage-genome-basin-2700x1800.png, templates/event-signage-helios-mesa-2700x1800.png]
+            templates/event-signage-plasma-prairie-2700x1800.png, templates/event-signage-fluxon-ridge-2700x1800.png,
+            templates/event-signage-therma-mesa-2700x1800.png, templates/event-signage-graviton-upland-2700x1800.png,
+            templates/event-signage-neuron-basin-2700x1800.png, templates/event-signage-zeolite-plateau-2700x1800.png]
   - id: event-table-card
     name: Table card
     size: 1800 × 1200
     use: "Print 6 × 4 in at 300 ppi, twice, for a folded tent card"
     files: [templates/event-table-card-1800x1200.png, templates/event-table-card-photon-mountain-1800x1200.png,
-            templates/event-table-card-fusion-canyon-1800x1200.png,
-            templates/event-table-card-space-peak-1800x1200.png,
-            templates/event-table-card-therma-caldera-1800x1200.png,
-            templates/event-table-card-aero-plateau-1800x1200.png,
-            templates/event-table-card-genome-basin-1800x1200.png, templates/event-table-card-helios-mesa-1800x1200.png]
+            templates/event-table-card-plasma-prairie-1800x1200.png,
+            templates/event-table-card-fluxon-ridge-1800x1200.png,
+            templates/event-table-card-therma-mesa-1800x1200.png,
+            templates/event-table-card-graviton-upland-1800x1200.png,
+            templates/event-table-card-neuron-basin-1800x1200.png, templates/event-table-card-zeolite-plateau-1800x1200.png]
   - id: name-badge
     name: Name badge
     size: 1200 × 900
     use: "Print 4 × 3 in at 300 ppi for a badge sleeve; the name and company go on the white"
     files: [templates/name-badge-1200x900.png, templates/name-badge-photon-mountain-1200x900.png,
-            templates/name-badge-fusion-canyon-1200x900.png, templates/name-badge-space-peak-1200x900.png,
-            templates/name-badge-therma-caldera-1200x900.png, templates/name-badge-aero-plateau-1200x900.png,
-            templates/name-badge-genome-basin-1200x900.png, templates/name-badge-helios-mesa-1200x900.png]
+            templates/name-badge-plasma-prairie-1200x900.png, templates/name-badge-fluxon-ridge-1200x900.png,
+            templates/name-badge-therma-mesa-1200x900.png, templates/name-badge-graviton-upland-1200x900.png,
+            templates/name-badge-neuron-basin-1200x900.png, templates/name-badge-zeolite-plateau-1200x900.png]
   - id: member-badge
     name: Member badge
     size: 900 × 900
     use: "A 3 in round sticker or button at 300 ppi, and a profile badge: Startuper, the crest and a ring of light"
     files: [templates/member-badge-900x900.png, templates/member-badge-photon-mountain-900x900.png,
-            templates/member-badge-fusion-canyon-900x900.png, templates/member-badge-space-peak-900x900.png,
-            templates/member-badge-therma-caldera-900x900.png, templates/member-badge-aero-plateau-900x900.png,
-            templates/member-badge-genome-basin-900x900.png, templates/member-badge-helios-mesa-900x900.png]
+            templates/member-badge-plasma-prairie-900x900.png, templates/member-badge-fluxon-ridge-900x900.png,
+            templates/member-badge-therma-mesa-900x900.png, templates/member-badge-graviton-upland-900x900.png,
+            templates/member-badge-neuron-basin-900x900.png, templates/member-badge-zeolite-plateau-900x900.png]
   - id: swag-sheet
     name: Swag print sheet
     size: 2400 × 1600
@@ -175,7 +175,7 @@ templates:
     name: QR codes
     size: 1700 × 1000 sheet
     use: "The QR style, navy modules on white, and one code for each site"
-    files: [templates/qr-style-1700x1000.png, templates/qr-coloradostartups.org.png, templates/qr-photonmountain.co.png, templates/qr-fusioncanyon.co.png, templates/qr-spacepeak.co.png, templates/qr-genomebasin.co.png, templates/qr-aeroplateau.co.png, templates/qr-thermacaldera.co.png, templates/qr-heliosmesa.co.png]
+    files: [templates/qr-style-1700x1000.png, templates/qr-coloradostartups.org.png, templates/qr-photonmountain.co.png, templates/qr-fusioncanyon.co.png, templates/qr-spacepeak.co.png, templates/qr-genomebasin.co.png, templates/qr-aeroplateau.co.png, templates/qr-thermamesa.co.png, templates/qr-heliosmesa.co.png]
   - id: newsletter
     name: Startupers newsletter
     size: 600 px wide

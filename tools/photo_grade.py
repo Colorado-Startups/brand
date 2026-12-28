@@ -41,7 +41,7 @@ SET_PATH = os.path.join(ROOT, "art", "photos", "starter-set.json")
 OUT_DIR = os.path.join(ROOT, "dist", "photos")
 RULES_PATH = os.path.join(ROOT, "art", "direction", "13-photography.md")
 LONG_EDGE = 2400
-REGIONS = ("photon-mountain", "fusion-canyon", "space-peak", "statewide")
+REGIONS = ("photon-mountain", "plasma-prairie", "fluxon-ridge", "statewide")
 # What the rules allow (art/direction/13-photography.md, "Sources and licences"): public domain, CC0, CC BY.
 # Share-alike, non-commercial and no-derivatives are not here, and neither is anything unclear.
 LICENCES = {
