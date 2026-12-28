@@ -53,7 +53,7 @@ The four steps are a value ladder. A painting climbs it from navy at the bottom 
 | Air is light | Distance fades toward mist, so far ranges grow paler and bluer | Dark haze, smoke or fog banks |
 | Glows are light | A glowing thing is painted in its hue's glow with a white core, lighting what is near it | A glow against a dark sky to make it pop |
 | Daytime only | Sunrise, day, golden hour or dusk with the sky still lit in Bluebird and Columbine | Night, moonlight on a dark sky, starfields, dungeons, storms that darken the frame |
-| Stars and space | A star is a white-gold spark in a lit sky. Space Peak's "gateway to space" is a high, pale zenith of Columbine over Bluebird | Black space, a starfield on black |
+| Stars and space | A star is a white-gold spark in a lit sky. Fluxon Ridge's "gateway to space" is a high, pale zenith of Columbine over Bluebird | Black space, a starfield on black |
 | Outlines | Bold outlines on crests and icons are navy `#001970` | Black line art |
 
 ## Grounds
@@ -71,13 +71,17 @@ The last step before a file is encoded is the navy point, unit U13: a toe curve 
 
 ## The slices per region
 
-Each region paints in its slice of the spectrum (decision 68; plan section 6, region mode). The light story runs through them: light is made at Photon Mountain, stars burn at Fusion Canyon, light crosses space at Space Peak (decision 67).
+Each region paints in its slice of the spectrum (decision 68; plan section 6, region mode; locked names in decision 152). The light story runs across all seven regions: light is made at Photon Mountain, stars burn across Plasma Prairie, fluxon arcs cross space over Fluxon Ridge, geothermal warmth rises on Therma Mesa, crystalline water harvests sunlight on Zeolite Plateau, wings lift off Graviton Upland, and synaptic dawn grows life in Neuron Basin.
 
 | Region | Slice | Fill (navy text on it) | Ink | Ground | Accent | The light it paints |
 |---|---|---|---|---|---|---|
 | 🐉 Photon Mountain | White and Aspen Gold | Aspen Gold glow `#FFD100` | Aspen Gold ink `#786101` | Gold mist `#FAF3DD` | Alpenglow and Columbine | White light breaking into color: sunrise on the Flatirons, the dragon's glow, a prism's spectrum |
-| 🐦‍🔥 Fusion Canyon | Red Rocks and Alpenglow | Alpenglow glow `#FF9B5A` | Red Rocks ink `#C3002F` | Alpenglow mist `#FEF0E9` | Hanging Lake, for plasma | Star fire: the phoenix's plasma, a white-gold star, red canyon rock in warm light |
-| 🦅 Space Peak | Bluebird and Columbine | Bluebird glow `#71BFFF` | Columbine ink `#6D47B8` | Columbine mist `#F4F1FF` | Aspen Gold, for the eagle | Light crossing the sky: a high bluebird zenith, gold feathers, contrails of flying machines |
+| 🐦‍🔥 Plasma Prairie | Alpenglow | Alpenglow glow `#FF9B5A` | Alpenglow ink `#9A4901` | Alpenglow mist `#FEF0E9` | Hanging Lake, for plasma | Star fire over open prairie: the phoenix's plasma, a white-gold star, laser-fusion arcs |
+| 🦅 Fluxon Ridge | Bluebird and Columbine | Bluebird glow `#71BFFF` | Columbine ink `#6D47B8` | Columbine mist `#F4F1FF` | Aspen Gold, for the griffin | Light crossing the sky: a high bluebird zenith, fluxon orbital ribbons, Mesa Ridge bluffs |
+| 🦕 Therma Mesa | Meadow | Meadow glow `#75E07C` | Meadow ink `#03791F` | Meadow mist `#E8F9E7` | Amber sandstone | Sunlit geothermal steam pools and solar arrays across Florida Mesa |
+| 🦅 Zeolite Plateau | Bluebird | Bluebird glow `#71BFFF` | Bluebird ink `#0568A4` | Bluebird mist `#EBF5FE` | Aspen Gold, for the falcon | Sunlight refracting through crystalline zeolite water-harvesting towers above the Grand Valley |
+| 🪽 Graviton Upland | Red Rocks | Red Rocks glow `#FD7276` | State Red ink `#C3002F` | Red Rocks mist `#FEEFEF` | Aspen Gold, for lift rings | Sunrise over Cherry Creek Uplands hangars, graviton lift arcs, white-gold contrails |
+| 🦄 Neuron Basin | Hanging Lake | Hanging Lake glow `#14DFE0` | Hanging Lake ink `#067272` | Hanging Lake mist `#DDFAFA` | Dawn rose and Aspen Gold | Soft sunrise over the Denver Basin prairie with glowing teal bio-neural domes |
 | Statewide | All seven | Navy, white text | Navy | White | Meadow and Hanging Lake lead | The whole spectrum, in order |
 
 ## Prompt words

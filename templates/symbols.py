@@ -14,7 +14,7 @@ What it writes, and from what:
                                 the region's crest with its town band: a ledge under the field in the region ink, the
                                 town's real name in white Aileron (data/world.yaml crests.parts band; the five cities)
   dist/emoji/<id>.png           128 px crest emoji for Slack, cut to the shield, transparent, under 128 KB: the master
-                                and six regions
+                                and seven regions
   dist/emoji/emoji.json         data/emoji.yaml with the pillar emoji of data/strategy.yaml; a finding when a listed
                                 emoji is on its `never` list (black glyphs), is listed twice, or has no crest PNG
   dist/channels/<region>-avatar-512.png

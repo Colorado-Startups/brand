@@ -1,14 +1,14 @@
-region-aero-plateau.txt: the region art for Aero Plateau, and later its crest and 3D statue (owner S7, decisions 91 and 106).
+region-graviton-upland.txt: the crest, flat navy seal, region art, and 3D statue for Graviton Upland (decisions 91, 106, 144, 152, and 153).
 
-This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The region art below is copied from art/render/region_art.py REGIONS["aero-plateau"], which wins on what a render was told. The crest comes with unit U21b (decision 107) and the statue with unit U24.
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. art/render/fibo_cards.py (REGION_CREST_LIGHT["graviton-upland"], SEAL_CHARGE["graviton-upland"]), art/render/region_art.py (T2I_SCENES["graviton-upland"]), and art/render/statues.py (STATUES["graviton-upland"]) win on what renders were told.
 
 REGION (data/world.yaml regions; tokens/brand_tokens.yaml wins on every hex)
-name: Aero Plateau
-where: DIA and Watkins through Aurora to Centennial, on the Colorado High Plains plateau
-meaning: The high-plains plateau where Colorado builds and flies aircraft, rockets and spacecraft
+name: Graviton Upland (formerly Aero Plateau; aeroplateau.co $0 hold)
+where: Centennial, Lone Tree, and Greenwood Village across the USGS Cherry Creek Uplands (Watkins and Littleton nearby)
+meaning: The Cherry Creek Uplands corridor where Colorado builds aerospace, propulsion, rockets, and spacecraft
 symbol: pegasus
 theme: valkyries
-craft: wings and launch (its people are painted at work on it, craft_rule)
+craft: wings and launch
 slice: Red Rocks. Fill Red Rocks glow #FD7276; ink Red Rocks ink #C3002F; ground Red Rocks mist #FEEFEF; map mark Red Rocks ink #C3002F; navy #001970 is the darkest value
 
 REFERENCES (decisions 44 and 70)
@@ -16,15 +16,25 @@ place: World of Warcraft: Legion's Stormheim and the Halls of Valor
 creature: the winged horses of Disney's Hercules and Thor: Ragnarok
 people: the golden valkyrs of the Halls of Valor and the Valkyries of Thor: Ragnarok
 
-REGION ART (FIBO 2.0 text-to-image, decision 144, #295; entry art/render/region_art.py render_t2i --regions aero-plateau --seeds 7)
-source: art/render/region_art.py T2I_SCENES["aero-plateau"] (zero external photo downloads)
-prompt summary:
-  Wide 2:1 hand-painted bright morning landscape of the wide sunlit Colorado High Plains aviation plateau stretching east of Denver toward the distant snow-dusted Front Range on the horizon, with sleek white-and-coral horizontal-launch hangars, a sunlit plateau runway, and warm Red Rocks sandstone outcrops (#FD7276, #DE565D, #C3002F); three great pearl-white pegasi with white-gold wings launching upward into a luminous Red Rocks mist (#FEEFEF) and Bluebird (#71BFFF) sky with long thin white-gold contrails; five small Valkyries in bright silver-and-gold armor with feathered white wings preparing a flight harness and signaling with a gold horn; soft colored shadows with navy (#001970) as the darkest value, never black; no text, letters, numbers, signs or logos.
-order: the real place first and largest; the creature second; the people small and at work on the craft
-shipped: dist/regions/aero-plateau.jpg (seed 7, #295, decision 144)
+CREST (FIBO 2.0 edit of dist/logo/emblem-1024.png; entry art/render/fibo_cards.py region_crest --regions graviton-upland --seeds 9 --ground light)
+style: REGION_LIGHT_STYLE (World of Warcraft, hand-painted, light ground, plain pure white #FFFFFF)
+edit_instruction:
+  Plain smooth glossy Red Rocks coral (#FD7276) enamel field with thin State Red (#C3002F) keyline and one subtle thin curving white-gold graviton lift arc wholly inside the rim (no sky, no clouds, no landscape, no stone texture). One bold pearl-white pegasus leaping upward with white wings tipped Aspen Gold (#FFD100) and flowing Aspen Gold mane and tail, wholly inside gold rim. No sun, no disc, no mountains, no rocket, no stars.
 
-PRIOR PLACEHOLDER (superseded by decision 144)
-Roxborough red-fins CC BY 2.0 edit (dist/regions/aerospace-ridge.jpg, seed 7, decision 91) kept in git history.
+SEAL (FIBO 2.0 edit of dist/crests/graviton-upland-1024.png; entry art/render/fibo_cards.py seal --regions graviton-upland --seed 9)
+charge cutout: the winged horse leaping upward with its wings raised
+
+REGION ART (FIBO 2.0 text-to-image, decision 153; entry art/render/region_art.py render_t2i --regions graviton-upland --seeds 7)
+source: art/render/region_art.py T2I_SCENES["graviton-upland"] (zero external photo downloads)
+prompt summary:
+  Wide 2:1 bright morning landscape of the USGS Cherry Creek Uplands south/southeast of Denver (rolling golden grassland, scattered ponderosa pines, and sculpted warm Red Rocks sandstone outcrops looking west toward the distant snow-dusted Front Range). Sleek white-and-coral horizontal-launch aerospace hangars and a sunlit upland runway encircled by subtle shimmering white-gold and coral graviton lift rings; three pearl-white pegasi launching upward trailing thin white-gold contrails; five small Valkyries in bright silver-and-gold armor preparing a flight harness and raising a gold horn. Red Rocks mist (#FEEFEF) horizon to Bluebird sky; navy (#001970) deepest value.
+
+3D STATUE (FIBO 2.0 text-to-image + Meshy 7.5 image-to-3D, decision 153; entry art/render/statues.py)
+source: art/render/statues.py STATUES["graviton-upland"] (seed 9) -> Meshy Pro image-to-3D (meshy-7.5, meshy-7 2K texture, 30K triangle remesh, Private license)
+plinth: smooth glossy Red Rocks coral (#FD7276) enamel drum with gold rim (no rough rock)
+
+PRIOR RENDER (superseded by decision 153)
+Legacy Aero Plateau T2I (decision 144, #295) and Roxborough photo-edit (decision 91) kept in git history.
 
 NEVER
 black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; any war scene or weapon raised against anyone; the franchise names in any shipped file; franchise art as an input image (decision 44).

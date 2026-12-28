@@ -23,10 +23,10 @@ art:
   statewide: {file: places/golden.jpg, focus: 0.62}
   photon-mountain: {file: regions/photon-mountain.jpg, focus: 0.5}
   plasma-prairie: {file: regions/plasma-prairie.jpg, focus: 0.5}
-  fluxon-ridge: {file: regions/fluxon-ridge.jpg, focus: 0.5}
+  fluxon-ridge: {file: regions/fluxon-ridge.jpg, focus: 0.35}
   therma-mesa: {file: regions/therma-mesa.jpg, focus: 0.1}
-  zeolite-plateau: {file: regions/zeolite-plateau.jpg, focus: 0.25}
-  graviton-upland: {file: regions/graviton-upland.jpg, focus: 0.25}
+  zeolite-plateau: {file: regions/zeolite-plateau.jpg, focus: 0.3}
+  graviton-upland: {file: regions/graviton-upland.jpg, focus: 0.4}
   neuron-basin: {file: regions/neuron-basin.jpg, focus: 0.2}
 
 # The colored light behind a crest. A region's is its own glow (region-fill); statewide fill is navy, which fills

@@ -1,14 +1,14 @@
-region-therma-caldera.txt: the region art for Therma Caldera, and later its crest and 3D statue (owner S7, decisions 91 and 106).
+region-therma-mesa.txt: the crest, region art, and 3D statue record for Therma Mesa (decisions 91, 106, 144, and 152).
 
-This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. The region art below is copied from art/render/region_art.py REGIONS["therma-caldera"], which wins on what a render was told. The crest comes with unit U21b (decision 107) and the statue with unit U24.
+This file lives in art/, so it names its references outright, as decision 70 asks of every art prompt. A file that ships (data/, dist/, guide/, templates/, logo/) never carries these names; tools/franchise_gate.py enforces that. The look and color rules are art/direction/12-light-and-color.md. art/render/region_art.py T2I_SCENES["therma-mesa"] wins on what the painting render was told.
 
 REGION (data/world.yaml regions; tokens/brand_tokens.yaml wins on every hex)
-name: Therma Caldera
-where: Durango, Bayfield, Ignacio, and Pagosa Springs; Florida Mesa, the Animas Valley, and the San Juan Calderas in Southwest Colorado
-meaning: The caldera and basin of geothermal heat, solar and clean tech in Southwest Colorado
+name: Therma Mesa (restored from Therma Caldera in decision 152; thermamesa.co live)
+where: Durango, Bayfield, and Ignacio (Pagosa Springs nearby); Florida Mesa, the Animas Valley, and the San Juan Basin in Southwest Colorado
+meaning: The mesa and basin of geothermal heat, solar, and clean tech in Southwest Colorado
 symbol: sky brachiosaur
 theme: gentle giants
-craft: geothermal energy, solar, space and AI (its people are painted at work on trails, pools and solar terraces)
+craft: geothermal energy, solar, space, and AI (its people are painted at work on trails, pools, and solar terraces)
 slice: Meadow. Fill Meadow glow #75E07C; ink Meadow ink #03791F; ground Meadow mist #E8F9E7; map mark Meadow mark #269836; navy #001970 is the darkest value
 
 REFERENCES (decisions 44 and 70)
@@ -16,15 +16,14 @@ place: World of Warcraft's Un'Goro Crater and Thousand Needles, for the sunlit c
 creature: the Brachiosaurus of Jurassic Park, gentle and vast
 people: Roald Dahl's Big Friendly Giant and the kindly giants of World of Warcraft's Storm Peaks
 
-REGION ART (FIBO 2.0 text-to-image, decision 144, #295; entry art/render/region_art.py render_t2i --regions therma-caldera --seeds 7)
-source: art/render/region_art.py T2I_SCENES["therma-caldera"] (zero external photo downloads)
+REGION ART (FIBO 2.0 text-to-image, decision 144, #295; entry art/render/region_art.py render_t2i --regions therma-mesa --seeds 7)
+source: art/render/region_art.py T2I_SCENES["therma-mesa"] (zero external photo downloads)
 prompt summary:
-  Wide 2:1 hand-painted bright morning landscape of Durango, the Animas River valley, broad flat-topped Florida Mesa, and the jagged San Juan Mountains and San Juan Calderas in Southwest Colorado, with warm geothermal steam rising from terraced mineral hot-spring pools and modern glass-and-stone geothermal vents in Meadow green (#75E07C, #269836, #03791F) and warm amber sandstone; two gentle sage-and-Meadow-green sky brachiosaurs walking along the high Florida Mesa rim (heads near soft white clouds); three small gentle giants tending the terraced geothermal pools and sunlit solar panels in the valley; luminous Meadow mist (#E8F9E7) and Bluebird (#71BFFF) sky; soft colored shadows with navy (#001970) as the darkest value, never black; no text, letters, numbers, signs or logos.
-order: the real place first and largest; the creature second; the people small and at work on the craft
-shipped: dist/regions/therma-caldera.jpg (seed 7, #295, decision 144)
+  Wide 2:1 hand-painted bright morning landscape of Durango, the Animas River valley, broad flat-topped Florida Mesa, and the jagged San Juan Mountains in Southwest Colorado, with warm geothermal steam rising from terraced mineral hot-spring pools and modern glass-and-stone geothermal vents in Meadow green (#75E07C, #269836, #03791F) and warm amber sandstone; two gentle sage-and-Meadow-green sky brachiosaurs walking along the high Florida Mesa rim (heads near soft white clouds); three small gentle giants tending the terraced geothermal pools and sunlit solar panels in the valley; luminous Meadow mist (#E8F9E7) and Bluebird (#71BFFF) sky; soft colored shadows with navy (#001970) as the darkest value, never black; no text, letters, numbers, signs or logos.
+shipped: dist/regions/therma-mesa.jpg (seed 7, #295, decision 144; NOT re-rendered in decision 153 because art already depicts Florida Mesa)
 
-PRIOR PLACEHOLDER (superseded by decisions 144 and 145)
-Colorado National Monument NPS public-domain edit (dist/regions/outdoor-mesa.jpg, seed 11, decision 91) was retired for both Therma Caldera (decision 144) and Helios Mesa (decision 145).
+3D STATUE (asset.extras metadata refreshed from outdoor-mesa -> therma-mesa in decision 153 at $0)
+shipped: dist/3d/therma-mesa.glb and dist/3d/therma-mesa-poster.jpg
 
 NEVER
 black or near-black anywhere; a navy or dark ground; night or a dark sky; letters; a real person; a sacred place as decoration; the franchise names in any shipped file; franchise art as an input image (decision 44).

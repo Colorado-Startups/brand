@@ -1,15 +1,15 @@
 {
  "clip": "crest-fluxon-ridge",
- "crest": "Fluxon Ridge's crest, the griffin (decision 89)",
+ "crest": "Fluxon Ridge's crest, the griffin (decision 153)",
  "still": "dist/crests/fluxon-ridge-1024.png",
- "still_sha256": "ded6497155bd0535f7c31a1039cb735aab0ef930b38f0f1da7ce633037a29243",
+ "still_sha256": "c319edefa359f8dd39807103448347281d5b8a12312a24daefe58e7e7b7c01ee",
  "ground": "#FFFFFF",
  "poster": "dist/clips/crest-fluxon-ridge-poster.jpg",
  "references": "named in the prompt sent to the model and kept in art/render/ltx_clips.py CRESTS (decision 70); the prompt here leaves them out, as dist/ carries no franchise name",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
  "lane": "huggingface.co/spaces/paul-co-startups/brand-ltx, ZeroGPU on the HF PRO quota; encoded on paul-co-startups/brand-clips (free CPU)",
  "mode": "image-to-video with the Cinemagraph LoRA",
- "prompt": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, the whole picture is a frozen still image of a winged gold crest: a golden griffin rampant under one white star on a sky-blue field, centered on a plain white background. The shield, its thick gold rim and the two great gold wings stay completely still. The griffin does not move. Only the small white star above it twinkles softly, and a soft, slow gleam of light slides along the gold rim, never flashing. Everything else stays perfectly still, seamless natural loop",
+ "prompt": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, the whole picture is a frozen still image of a winged gold crest: a golden griffin rampant inside a thin violet-and-white orbital fluxon ring under one white star on a sky-blue field, centered on a plain white background. The shield, its thick gold rim and the two great gold wings stay completely still. The griffin does not move. Only the thin orbital ring and white star above it shimmer softly, and a soft, slow gleam of light slides along the gold rim, never flashing. Everything else stays perfectly still, seamless natural loop",
  "negative": "camera movement, pan, tilt, zoom, push in, parallax, whole image moving, background sliding, creatures moving, creatures merging, flash, strobe, flicker on entire image, text, letters, noisy texture, distorted, blurry, low quality",
  "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph at strength 1.4",
  "prompt_enhancer": false,
@@ -19,9 +19,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 1.04,
-  "ordinary_median": 0.06,
-  "ordinary_max": 0.18
+  "seam_change": 1.15,
+  "ordinary_median": 0.12,
+  "ordinary_max": 0.24
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -110,108 +110,108 @@
     0
    ]
   ],
-  "lowest_correlation": 0.984,
+  "lowest_correlation": 0.975,
   "trust": 0.9,
-  "crest_box_moved_px": 2.4,
+  "crest_box_moved_px": 0.0,
   "boxes_at_640": [
    [
-    15,
-    81,
-    625,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    80,
-    625,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    625,
-    539
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    625,
-    539
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    625,
-    539
+    25,
+    89,
+    614,
+    525
    ],
    [
-    13,
-    81,
-    625,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    14,
-    81,
-    625,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    14,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    14,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ],
    [
-    15,
-    81,
-    624,
-    540
+    25,
+    89,
+    614,
+    525
    ]
   ],
-  "largest_luma_step": 0.15,
+  "largest_luma_step": 0.17,
   "flash_limit": 2.0,
   "camera_holds": true,
   "no_flash": true,
@@ -219,9 +219,9 @@
  },
  "audio": "dropped",
  "label": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
- "raw_sha256": "4947f6ba8b598503c1eb072bab0f239bddbe253e9d11d4484a687bf52b5a4739",
- "approved": "Paul, in the orchestrator chat on 2026-12-07 (decision 105): \"Yes, run all of it (Recommended)\", which covers 7 LTX-V 2.5 crest loops in at most 12 calls; free lanes only",
- "spend": "huggingface.co/settings/billing, read in Chrome before the first call (14:15 MT) and after the last of 8 calls (14:32 MT): ZeroGPU 11.4 to 16.0 of 40 min, an upper bound as other sessions share the account; credit $2.00 to $2.00; period usage $0.00 to $0.00; December total $0.00; automatic recharge off",
+ "raw_sha256": "95d5d315acfb2039d2c5909e88abdf2f039d2faabd0f4da216a3ef9af125e50f",
+ "approved": "Paul, 2026-12-28 session request (Board #5 PVTI_lADOE8y6T84BrhKKzhVrQsI, decision 153): re-render renamed region art and motion loops on $0 free lanes",
+ "spend": "HF PRO ZeroGPU (paul-co-startups, huggingface.co/settings/billing): 0/40 -> 15.2/40 (FIBO) -> 20.6/40 min (LTX, +20.6 min total), credits $2.00 -> $2.00, recharge off, period/Dec usage $0.00; FIBO 2026-12: 94 -> 117/1950; Bria 0 mills; Comfy signed out (0 credits); Meshy Pro 528 -> 378 (-150 included credits, $0 extra billed)",
  "grade": {
   "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
   "tool": "tools/grade_clips.py",
@@ -230,10 +230,10 @@
    "bt709",
    "bt601"
   ],
-  "run": "https://github.com/Colorado-Startups/brand/actions/runs/47928911799",
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/52341419870",
   "from_sha256": {
-   "crest-fluxon-ridge.mp4": "519ba8853e8944ac240ece6a0ae90a7acafaef9a5a695088934489ceec03098b",
-   "crest-fluxon-ridge.webm": "b7d5f347569d116e085151940139dc34aeddbf9f1ea55f93445166a4b460cff6"
+   "crest-fluxon-ridge.mp4": "9c8cec3b8ed05985a9aef5d5c8ce03936477297190a4ad898c4c725aa8a8c847",
+   "crest-fluxon-ridge.webm": "89de177b7810056b441c3e90d8d644a6df3a0ac7b04cef1eabda84cbf6672b0f"
   },
   "headroom": {
    "crest-fluxon-ridge.mp4": {
@@ -250,28 +250,28 @@
    }
   },
   "settle_rounds": {
-   "crest-fluxon-ridge.mp4": 3,
-   "crest-fluxon-ridge.webm": 3
+   "crest-fluxon-ridge.mp4": 2,
+   "crest-fluxon-ridge.webm": 2
   },
   "worst_frame": {
    "crest-fluxon-ridge.mp4": {
-    "under": "0.0124%",
-    "patch_px": 6,
-    "under_bt601": "0.0207%",
-    "patch_px_bt601": 8
+    "under": "0.0231%",
+    "patch_px": 12,
+    "under_bt601": "0.0424%",
+    "patch_px_bt601": 14
    },
    "crest-fluxon-ridge.webm": {
-    "under": "0.0314%",
-    "patch_px": 7,
-    "under_bt601": "0.0524%",
-    "patch_px_bt601": 15
+    "under": "0.0419%",
+    "patch_px": 9,
+    "under_bt601": "0.0982%",
+    "patch_px_bt601": 13
    }
   }
  },
  "files": {
   "crest-fluxon-ridge.webm": {
-   "bytes": 65216,
-   "sha256": "aa858c8ce2510c43adeae14e39852bcb5e76305cdd7b8e5acf94e4217a420c72",
+   "bytes": 78291,
+   "sha256": "3da6376b8b599a3cfa78aa74d82a541126718681cfb35c2c2bcc19e989183bd2",
    "seconds": 4.04,
    "size": "768x768",
    "streams": [
@@ -286,8 +286,8 @@
    }
   },
   "crest-fluxon-ridge.mp4": {
-   "bytes": 81096,
-   "sha256": "5173ccc70e166ff5dd31a9dd7c36341ac115f76b6251f2b42ea60f793164d865",
+   "bytes": 88377,
+   "sha256": "cefda9ec53e36420cb0cb5361cf4564cbf25a0ce2699147a0e09952518845899",
    "seconds": 4.04,
    "size": "768x768",
    "streams": [

@@ -721,6 +721,8 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
     picks = spec.get("finalists", {})  # file stem: "finalist A" (decision 89); a finalists sheet names exact files
     for stem, label in spec["rows"].items():
         stems = _crest_stems(stem)
+        if spec.get("exact") and stems[0] != stem:
+            stems.reverse()
         if spec.get("exact"):
             found = [p for s in stems if (p := here / "out" / f"{s}.png").is_file()][:1]
             if not found:
@@ -867,20 +869,23 @@ REGION_CREST_LIGHT = {  # region: (the charge and its field, aesthetics.color_sc
         "gold rim, add a thin Red Rocks (#C3002F) keyline, and make the shield's enamel field a glossy light Alpenglow "
         "mist (#FEF0E9). Place one bold phoenix rising with its wings spread wide, like Al'ar, the phoenix of World of "
         "Warcraft's Tempest Keep, with a red-tailed hawk's build and a broad fanned tail. Paint its feathers as living "
-        "star plasma in Alpenglow orange (#FF9B5A) and Aspen Gold (#FFD100) with Red Rocks (#C3002F) tips, and set one "
-        "white-gold four-pointed star blazing in its chest. Shade it in warm rose and violet. No ring of fire, no sun, "
-        "no disc, no mountains.",
-        "Alpenglow (#FF9B5A), Red Rocks (#C3002F), Aspen Gold (#FFD100) on Alpenglow mist (#FEF0E9), navy (#001970) "
-        "as the darkest value"),
+        "star plasma in Alpenglow orange (#FF9B5A) and Aspen Gold (#FFD100) with Red Rocks (#C3002F) tips and subtle "
+        "Hanging Lake teal (#14DFE0) star-plasma edge sparks, and set one white-gold four-pointed star blazing in its "
+        "chest. Shade it in warm rose and violet. Draw the whole phoenix inside the gold rim with a small margin of "
+        "Alpenglow mist all around it so it reads clearly at 32 pixels. No ring of fire, no sun, no disc, no mountains, "
+        "no canyon.",
+        "Alpenglow (#FF9B5A), Aspen Gold (#FFD100), Red Rocks (#C3002F) and Hanging Lake teal (#14DFE0) sparks on "
+        "Alpenglow mist (#FEF0E9), navy (#001970) as the darkest value"),
     "fluxon-ridge": (
         "Turn this crest into a World of Warcraft race crest for Fluxon Ridge, on a plain white background. Inside the "
         "gold rim, add a thin Columbine violet (#6D47B8) keyline, and make the shield's enamel field glossy Bluebird "
-        "sky blue (#71BFFF), clear and empty like a high sky. Place one bold griffin rampant, rearing on its hind legs "
-        "with its wings raised, like the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of the "
-        "Great Eagles of The Lord of the Rings. Give it a golden eagle's head, wings and talons in Aspen Gold (#FFD100) "
-        "and warm brown-gold, and a mountain lion's tawny body and long tail, shaded in Columbine violet. Set one "
-        "white-gold four-pointed star above its head. No peak, no mountain, no horizon, no rock under its feet, no "
-        "sun, no disc.",
+        "sky blue (#71BFFF), clear and empty like a high sky, with one subtle thin Columbine-and-white-gold magnetic "
+        "fluxon orbital arc curving behind the creature. Place one bold griffin rampant, rearing on its hind legs with "
+        "its wings raised, like the Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of the Great "
+        "Eagles of The Lord of the Rings. Give it a golden eagle's head, wings and talons in Aspen Gold (#FFD100) and "
+        "warm brown-gold, and a mountain lion's tawny body and long tail, shaded in Columbine violet. Set one "
+        "white-gold four-pointed star above its head. Draw the whole griffin wholly inside the gold rim. No peak, no "
+        "mountain, no horizon, no rock under its feet, no sun, no disc.",
         "Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF) and Columbine violet (#6D47B8), navy (#001970) as the "
         "darkest value"),
 }
@@ -929,35 +934,39 @@ REGION_CREST_LIGHT.update({
         "darkest value"),
     "graviton-upland": (
         "Turn this crest into a World of Warcraft race crest for Graviton Upland, on a plain white background. Inside "
-        "the gold rim, add a thin State Red (#C3002F) keyline, and make the shield's enamel field one plain, glossy "
-        "Red Rocks coral (#FD7276), warm like sandstone fins at sunrise: no sky, no clouds, no landscape. Place one "
-        "bold pegasus leaping upward in flight from the bottom left toward the top right, as if launching, its great "
+        "the gold rim, add a thin State Red (#C3002F) keyline, and make the shield's enamel field one plain, smooth, "
+        "even, glossy Red Rocks coral (#FD7276), warm like sandstone at sunrise, with one subtle thin curving white-gold "
+        "graviton lift arc wholly inside the rim: no sky, no clouds, no landscape, no stone texture. Place one bold "
+        "pegasus leaping upward in flight from the bottom left toward the top right, as if launching, its great "
         "feathered wings spread wide and raised, like Pegasus of Disney's Hercules, painted like World of Warcraft's "
-        "winged mounts. Give it a pearl-white coat, white wings with Aspen Gold (#FFD100) tips, a flowing Aspen Gold "
-        "mane and tail, and one thin white-gold contrail streaming from its hooves, shaded in rose and sky blue. Its "
-        "wings are white, never gold like the crest's own wings. No sun, no disc, no mountains, no rocket, no stars.",
+        "winged mounts. Draw the whole pegasus, wings, hooves and tail, wholly inside the gold rim with a small margin "
+        "of coral all around it. Give it a pearl-white coat, white wings with Aspen Gold (#FFD100) tips, and a flowing "
+        "Aspen Gold mane and tail, shaded in rose and sky blue. Its wings are white, never gold like the crest's own "
+        "wings. No sun, no disc, no mountains, no rocket, no stars.",
         "Red Rocks coral (#FD7276), pearl white, Aspen Gold (#FFD100), State Red (#C3002F), navy (#001970) as the "
         "darkest value"),
     "neuron-basin": (
         "Turn this crest into a World of Warcraft race crest for Neuron Basin, on a plain white background. Inside "
         "the gold rim, add a thin deep Hanging Lake teal (#067272) keyline, and make the shield's enamel field one "
-        "plain, glossy Hanging Lake teal (#14DFE0), clear like the water of Hanging Lake: no landscape, no waterfall. "
-        "Place one bold dawn unicorn rampant, rearing on its hind legs with its forelegs raised, like the Last Unicorn "
-        "of the 1982 film, painted like World of Warcraft's creatures. Give it a pearl-white coat blushed with dawn "
-        "rose, one long spiral horn of Aspen Gold (#FFD100), and a flowing mane and tail in dawn colors, rose pink, "
-        "peach and gold, shaded in soft rose and violet. No wings, no sun, no disc, no rainbow, no mountains.",
-        "Hanging Lake teal (#14DFE0), pearl white, dawn rose and peach, Aspen Gold (#FFD100), navy (#001970) as the "
-        "darkest value"),
+        "plain, bright, luminous glossy Hanging Lake aqua-teal (#14DFE0), clear like sunlit glacial water, with subtle "
+        "shimmering pale-teal synaptic light filigree softly behind the creature: no landscape, no waterfall. Place "
+        "one bold dawn unicorn rampant, rearing on its hind legs with its forelegs raised, like the Last Unicorn "
+        "of the 1982 film, painted like World of Warcraft's creatures. Draw the whole unicorn wholly inside the gold "
+        "rim. Give it a pearl-white coat blushed with dawn rose, one glowing Aspen Gold (#FFD100) and pale-teal spiral "
+        "horn, and a flowing mane and tail in dawn colors, rose pink, peach and gold, shaded in soft rose and violet. "
+        "No wings, no sun, no disc, no rainbow, no mountains.",
+        "Hanging Lake aqua-teal (#14DFE0), pearl white, dawn rose and peach, Aspen Gold (#FFD100), navy (#001970) as "
+        "the darkest value"),
     "zeolite-plateau": (
-        "Turn this crest into a World of Warcraft race crest for Zeolite Plateau, on a plain white background. Inside the "
-        "gold rim, add a thin Bluebird ink (#0568A4) keyline, and make the shield's enamel field one plain, smooth, "
-        "glossy Bluebird sky blue (#71BFFF) with soft pale gold light rays fanning upward from behind the bird: no "
-        "landscape, no mesa, no clouds, no sun disc. Place one bold solar falcon, a Colorado prairie falcon, banking "
-        "upward in flight with both wings raised high, like the golden sunhawks and Alliance race crests of World of "
-        "Warcraft. Give it warm Aspen Gold (#FFD100) and pearl-white plumage with amber-gold wingtips, a sharp gold "
-        "beak and one bright keen eye, shaded in warm gold and sky blue, with a thick bold navy (#001970) outline. "
-        "Draw the whole falcon wholly inside the gold rim with a small margin of Bluebird all around it so it reads "
-        "clearly at 32 pixels. No sun, no disc, no mountains, no mesa, no text.",
+        "Turn this crest into a World of Warcraft race crest for Zeolite Plateau, on a plain white background. Inside "
+        "the gold rim, add a thin Bluebird ink (#0568A4) keyline, and make the shield's enamel field one plain, smooth, "
+        "glossy Bluebird sky blue (#71BFFF) with subtle crystalline hexagonal zeolite prism facets and soft pale gold "
+        "solar rays fanning upward from behind the bird: no landscape, no mesa, no clouds, no sun disc. Place one bold "
+        "solar falcon, a Colorado prairie falcon, banking upward in flight with both wings raised high, like the golden "
+        "sunhawks and Alliance race crests of World of Warcraft. Give it warm Aspen Gold (#FFD100) and pearl-white "
+        "plumage with amber-gold wingtips, a sharp gold beak and one bright keen eye, shaded in warm gold and sky blue, "
+        "with a thick bold navy (#001970) outline. Draw the whole falcon wholly inside the gold rim with a small margin "
+        "of Bluebird all around it so it reads clearly at 32 pixels. No sun, no disc, no mountains, no mesa, no text.",
         "Bluebird sky blue (#71BFFF), Aspen Gold (#FFD100), pearl white, Bluebird ink (#0568A4), navy (#001970) as "
         "the darkest value"),
 })
@@ -1043,14 +1052,14 @@ REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul pick
 }
 REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 89)
     "photon-mountain": "crest-photon-mountain-light2-9",
-    "plasma-prairie": "crest-fusion-canyon-light2-5",
-    "fluxon-ridge": "crest-space-peak-light-13",
+    "plasma-prairie": "crest-plasma-prairie-light-9",
+    "fluxon-ridge": "crest-fluxon-ridge-light-9",
     # Claude's pick under Paul's rule of 2026-12-07, "just pick the one and go"; the 32 px read decides (decision 107)
     "therma-mesa": "crest-outdoor-mesa-light-9",
-    "graviton-upland": "crest-aerospace-ridge-light3-5",
-    "neuron-basin": "crest-bioscience-basin-light-9",
-    # Custom solar falcon crest (#295, decision 144)
-    "zeolite-plateau": "crest-helios-mesa-light-9",
+    "graviton-upland": "crest-graviton-upland-light-9",
+    "neuron-basin": "crest-neuron-basin-light-13",
+    # Custom solar falcon crest (#295, decision 144; refreshed decision 153)
+    "zeolite-plateau": "crest-zeolite-plateau-light-9",
 }
 # The U21/U21b/U21c renders on disk carry the pre-rename slugs (decisions 125 and 152): a renamed region's sheets
 # and exports prefer a new-slug render when present and otherwise fall back to its recorded old stem.
@@ -1073,8 +1082,11 @@ def _crest_stems(stem: str) -> list[str]:
     return [stem]
 
 
-def _raw_png(out_dir, r, stem):
-    for s in _crest_stems(stem):
+def _exact_png(out_dir, stem):
+    stems = _crest_stems(stem)
+    if stems[0] != stem:
+        stems.reverse()
+    for s in stems:
         p = out_dir / f"{s}.png"
         if p.is_file():
             return p
@@ -1166,7 +1178,7 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets", regions: s
         picks = REGION_FINALISTS[r]
         d.text((M, y + big // 2 - 16), REGION_NAMES[r], font=h2, fill=ink)
         for i, (stem, ab) in enumerate(zip(picks, "AB")):
-            im = grade(Image.open(_raw_png(here / "out", r, stem)).convert("RGB"))
+            im = grade(Image.open(_exact_png(here / "out", stem)).convert("RGB"))
             x = M + 220 + i * (cell_w + 40)
             d.text((x, y), f"{ab}: {stem}", font=small, fill=ink)
             board.paste(im.resize((big, big), Image.LANCZOS), (x, y + 28))
@@ -1198,16 +1210,24 @@ def crest_export(picks: str = ""):
     here = pathlib.Path(__file__).parent
     root = here.parent.parent
     dest = root / "dist" / "crests"; dest.mkdir(parents=True, exist_ok=True)
-    # REGION_FINALS values are full source stems; the three renamed regions keep their pre-rename render
-    # stems on disk (decision 125), e.g. therma-mesa ships out/crest-outdoor-mesa-light-9.png.
+    # REGION_FINALS values are full source stems; untouched therma-mesa keeps its pre-rename render
+    # stem on disk (decision 125), i.e. out/crest-outdoor-mesa-light-9.png.
     chosen = dict(REGION_FINALS) if not picks else {}
     if picks:
         for pair in picks.split(","):
             r, v = pair.split("=")
             chosen[r] = v if v.startswith("crest-") else f"crest-{r}-{v}"
+    sources = [(r, stem, here / "out" / f"{stem}.png") for r, stem in chosen.items()]
+    missing = [str(p) for _, _, p in sources if not p.is_file()]
+    if missing:
+        raise SystemExit(
+            "crest_export: missing exact render(s) "
+            + ", ".join(missing)
+            + "; refusing stale rename fallback"
+        )
     written = []
-    for r, stem in chosen.items():
-        img = key_white(Image.open(_raw_png(here / "out", r, stem)))
+    for r, stem, path in sources:
+        img = key_white(Image.open(path))
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
                 "source": f"edit of {MASTER_CREST} (crest A, decision 88), itself an edit of {SHIELD}, the 2014 shield; "
                           "white ground keyed out"}
@@ -1650,8 +1670,8 @@ def hall_export(picks: str = ""):
 # in dist/places/ and dist/regions/: the raw renders in out/ are gitignored, so nothing here depends on them.
 REPO_CARDS = {
     "photon-mountain": ("places", "denver", "Photon Mountain"),
-    "fluxon-ridge": ("places", "springs", "Fluxon Ridge"),
-    "plasma-prairie": ("places", "fortcollins", "Plasma Prairie"),
+    "fluxon-ridge": ("regions", "fluxon-ridge", "Fluxon Ridge"),
+    "plasma-prairie": ("regions", "plasma-prairie", "Plasma Prairie"),
     "neuron-basin": ("regions", "neuron-basin", "Neuron Basin"),
     "graviton-upland": ("regions", "graviton-upland", "Graviton Upland"),
     "therma-mesa": ("regions", "therma-mesa", "Therma Mesa"),
@@ -1661,7 +1681,9 @@ REPO_CARDS = {
 
 
 REPO_CARD_ALIGN = {
-    "zeolite-plateau": "right",  # open sky above Grand Mesa; keeps both golden solar falcons clear of the plate (decision 57)
+    "zeolite-plateau": "right",  # open sky above Grand Mesa; keeps solar falcon clear of the plate (decision 57)
+    "fluxon-ridge": "right",  # open sky above right bluffs; keeps griffins clear of the plate
+    "graviton-upland": "right",  # open blue sky above right horizon; keeps launching pegasi clear of the plate
 }
 
 

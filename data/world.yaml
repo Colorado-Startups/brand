@@ -464,9 +464,8 @@ regions:
       craft: solar energy, water harvesting, thermal networks, clean tech and Western Slope startups
       area_source: decisions.md, decisions 140 and 152; Colorado-Startups/website#625 (2026-12-27)
       note: >-
-        Current solar falcon crest, flat navy seal, Rive scene, Cinemagraph loop, hero
-        painting and 3D statue shipped in decisions 144 and 145 (#295, #326); zeolite
-        water-harvesting art refresh tracked separately on Board #5.
+        Custom solar falcon crest, flat navy seal, Rive scene, Cinemagraph loop, desert
+        solar zeolite water-harvesting hero painting and 3D statue shipped in decision 153.
       industries:
         - name: thermal energy networks and higher education
           fact: >-
@@ -680,6 +679,13 @@ towns:
         - fact: Pikes Peak is made almost entirely of pink Pikes Peak granite.
           source: https://en.wikipedia.org/wiki/Pikes_Peak_granite (read 2026-11-02)
 
+    - id: fountain
+      name: Fountain
+      region: fluxon-ridge
+      facts:
+        - fact: Founded in 1859 and incorporated on April 23, 1903, in El Paso County south of Colorado Springs, with 29,802 residents at the 2020 U.S. Census.
+          source: https://en.wikipedia.org/wiki/Fountain,_Colorado (read 2026-12-28)
+
     - id: manitou-springs
       name: Manitou Springs
       region: fluxon-ridge
@@ -803,9 +809,17 @@ towns:
         - fact: 108,418 people at the 2020 census; home of United Launch Alliance and Arrow Electronics.
           source: https://en.wikipedia.org/wiki/Centennial,_Colorado (read 2026-12-07)
 
+    - id: greenwood-village
+      name: Greenwood Village
+      region: graviton-upland
+      facts:
+        - fact: Incorporated on September 19, 1950, in Arapahoe County along the I-25 corridor, with 15,691 residents at the 2020 U.S. Census.
+          source: https://en.wikipedia.org/wiki/Greenwood_Village,_Colorado (read 2026-12-28)
+
     - id: littleton
       name: Littleton
       region: graviton-upland
+      status: nearby town (website#625; Roxborough State Park and Waterton Canyon aerospace anchor per decision 125)
       facts:
         - fact: Named for Richard Sullivan Little, a New Hampshire engineer who came west to build irrigation systems and settled here in 1862. It incorporated on 1890-03-13 with 245 people.
           source: https://en.wikipedia.org/wiki/Littleton,_Colorado (read 2026-12-07)
@@ -826,6 +840,7 @@ towns:
     - id: watkins
       name: Watkins
       region: graviton-upland
+      status: nearby town (website#625; Colorado Air and Space Port anchor per decision 125)
       facts:
         - fact: A High Plains town east of Denver International Airport, home of Colorado Air and Space Port, a licensed horizontal-launch spaceport.
           source: decisions.md, decision 125 (Paul's locked anchors, 2026-12-09)
@@ -843,6 +858,20 @@ towns:
         - fact: Buckley Space Force Base, built in 1942 as Buckley Field, is the city's largest employer, with 12,100 people.
           source: https://en.wikipedia.org/wiki/Aurora,_Colorado (read 2026-12-07)
 
+    - id: glendale
+      name: Glendale
+      region: neuron-basin
+      facts:
+        - fact: Incorporated on May 19, 1952, as an enclave within Arapahoe County surrounded by Denver, with 4,613 residents at the 2020 U.S. Census.
+          source: https://en.wikipedia.org/wiki/Glendale,_Colorado (read 2026-12-28)
+
+    - id: cherry-hills-village
+      name: Cherry Hills Village
+      region: neuron-basin
+      facts:
+        - fact: Incorporated as a town on July 19, 1945, in Arapahoe County (later a home rule city), with 6,442 residents at the 2020 U.S. Census.
+          source: https://en.wikipedia.org/wiki/Cherry_Hills_Village,_Colorado (read 2026-12-28)
+
 crests:
   status: >-
     Each region's creature crest is its logo, and its site's logo (decision 72): the
@@ -852,11 +881,11 @@ crests:
     genomebasin.co (Neuron Basin), and the solar falcon crest for heliosmesa.co (Zeolite
     Plateau). All seven crests ship in dist/crests/ as <region>-1024.png and -512.png, on
     light grounds, each a FIBO 2.0 edit of the light master crest, crest A
-    (dist/logo/emblem-1024.png; decision 89). Photon Mountain, Plasma Prairie and Fluxon
-    Ridge are Paul's picks from #169 (decisions 89 and 105). Therma Mesa's sky brachiosaur,
-    Graviton Upland's pegasus and Neuron Basin's dawn unicorn shipped in #184 (decision
-    107), and Zeolite Plateau's solar falcon shipped in decision 144 (#295); all carry the
-    locked names of decision 152. Town crests wait; a town adds a row, not a new design.
+    (dist/logo/emblem-1024.png; decision 89). Photon Mountain is Paul's pick from #169
+    (decision 89). Therma Mesa's sky brachiosaur shipped in #184 (decision 107).
+    Plasma Prairie, Zeolite Plateau, Neuron Basin, Fluxon Ridge and Graviton Upland were
+    refreshed under the locked decision 152 names and landforms in decision 153. Town
+    crests wait; a town adds a row, not a new design.
   retired_site_marks:
     - mark: the Summit Sun
       region: photon-mountain
@@ -1204,31 +1233,28 @@ region_art:
     source_url: https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png
   - file: regions/plasma-prairie.jpg
     region: Plasma Prairie
-    caption: The Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop (current art; prairie refresh tracked on Board #5)
-    credit: Public-domain photo by USDA NRCS, edited
-    source_url: https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg
+    caption: Front Range shortgrass prairie near Fort Collins with a brass laser-fusion plasma pavilion, a rising plasma phoenix, gnomes tuning fusion coils and halflings tending sunlit prairie gardens
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (decision 153)
   - file: regions/fluxon-ridge.jpg
     region: Fluxon Ridge
-    caption: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines
-    credit: Public-domain photo by Fish Cop, edited
-    source_url: https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG
+    caption: Mesa Ridge and Austin Bluffs in Southern Colorado with electromagnetic fluxon launch rings, golden griffins, dwarves in brass gyrocopters and a ridge telescope
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (decision 153)
   - file: regions/therma-mesa.jpg
     region: Therma Mesa
     caption: Durango and Florida Mesa with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants
     credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#295, decision 144)
   - file: regions/zeolite-plateau.jpg
     region: Zeolite Plateau
-    caption: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (current art; zeolite refresh tracked on Board #5)
-    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#326, decision 145)
+    caption: The Colorado Plateau and sunlit Grand Valley below Grand Mesa with crystalline zeolite atmospheric water-harvesting towers, desert solar arrays, golden solar falcons and sunward builders
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (decision 153)
   - file: regions/graviton-upland.jpg
     region: Graviton Upland
-    caption: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns
-    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (#295, decision 144)
+    caption: The Cherry Creek Uplands southeast of Denver with horizontal-launch aerospace hangars, graviton lift rings, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (decision 153)
   - file: regions/neuron-basin.jpg
     region: Neuron Basin
-    caption: The plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens
-    credit: Public-domain photo by Stephanie Raine (USFWS Mountain-Prairie), edited
-    source_url: https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg
+    caption: The Denver Basin prairie at dawn with glowing glass bio-neural conservatories and synaptic domes, grazing bison, a dawn unicorn and elf healers tending glowing herb beds
+    credit: AI-made (FIBO 2.0, Bria), text-to-image painting (decision 153)
 
 # Each project repo's character, shown on its social card (decisions 39 and 40). AI-made, no copyright claimed;
 # nothing in the names and likenesses is reserved (TRADEMARKS.md, decision 65). Decision 64 and 147: each may appear on the website's Hero Agents

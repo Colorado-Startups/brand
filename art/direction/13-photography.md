@@ -41,8 +41,8 @@ A photo that FIBO has edited is a painting from then on, and never passes as a p
 |---|---|---|---|
 | Statewide | White `#FFFFFF` | Navy `#001970` | Archive photos of places and wildlife; never a photo of a person (decision 98) |
 | Photon Mountain | Gold mist `#FAF3DD` | Navy `#001970` | Region pages and posts |
-| Fusion Canyon | Alpenglow mist `#FEF0E9` | Navy `#001970` | Region pages and posts |
-| Space Peak | Columbine mist `#F4F1FF` | Navy `#001970` | Region pages and posts |
+| Plasma Prairie | Alpenglow mist `#FEF0E9` | Navy `#001970` | Region pages and posts |
+| Fluxon Ridge | Columbine mist `#F4F1FF` | Navy `#001970` | Region pages and posts |
 
 ## People: real, with consent, never generated
 
@@ -88,7 +88,7 @@ Real places from `data/world.yaml` (each sourced there, read 2026-11-28). Each s
 
 Arvada is a corridor town: it appears where the corridor does, never as a headline city (plan section 7).
 
-### 🐦‍🔥 Fusion Canyon: Fort Collins
+### 🐦‍🔥 Plasma Prairie: Fort Collins
 
 | Id | Shot | Town | Light | Industry it shows |
 |---|---|---|---|---|
@@ -101,9 +101,9 @@ Arvada is a corridor town: it appears where the corridor does, never as a headli
 | FC-07 | The Horsetooth Mountain Open Space ridge | Fort Collins | Morning | None; the place |
 | FC-08 | The Oval at Colorado State University, from public ground | Fort Collins | Day | Research |
 
-Loveland and Windsor are on hold: a real photo of either appears only where a page is about that town itself, with no theme (decision 84).
+Loveland, Windsor, and Greeley are on hold: a real photo of any of them appears only where a page is about that town itself, with no theme (decision 84).
 
-### 🦅 Space Peak: Southern Colorado
+### 🦅 Fluxon Ridge: Southern Colorado
 
 | Id | Shot | Town | Light | Industry it shows |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ Loveland and Windsor are on hold: a real photo of either appears only where a pa
 | SP-07 | Peterson Space Force Base, from a Space Force public-affairs image | Colorado Springs | Day | Military space operations |
 | SP-08 | The Space Foundation's Discovery Center exterior, from public ground | Colorado Springs | Day | The space industry |
 
-The towns list and the mapped loop wait for Paul's word (decision 84), so the shot list stays in Colorado Springs and Manitou Springs. Military sites, such as Peterson Space Force Base and the Cheyenne Mountain Complex, appear only through the public-domain images their own public affairs offices publish. We never photograph them. Great Sand Dunes sits under Statewide for the same reason.
+The mapped loop covers Colorado Springs and Fountain across Mesa Ridge and Austin Bluffs (website#625, decision 152); Manitou Springs stays nearby. Military sites, such as Peterson Space Force Base and the Cheyenne Mountain Complex, appear only through the public-domain images their own public affairs offices publish. We never photograph them. Great Sand Dunes sits under Statewide for the same reason.
 
 ### Statewide
 

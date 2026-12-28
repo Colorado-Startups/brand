@@ -1,13 +1,12 @@
 {
  "clip": "region-plasma-prairie",
  "still": "dist/regions/plasma-prairie.jpg",
- "still_sha256": "96b07d6f6867f814027bfa15da4d0c5b63fe4e0e8eeacfc1f0071ebd89f6fc91",
- "place": "Plasma Prairie (Cache la Poudre River canyon)",
- "source_photo": "Photo by USDA NRCS, public domain (commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg), edited",
+ "still_sha256": "c74136b3c91915c6140b927d53f8a8b4db46f24370a6a8860236ba7cf21ded4c",
+ "place": "Plasma Prairie (Front Range shortgrass prairie, Fort Collins)",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
  "lane": "huggingface.co/spaces/paul-co-startups/brand-ltx, ZeroGPU on the HF PRO quota; encoded on paul-co-startups/brand-clips (free CPU)",
  "mode": "image-to-video with the Cinemagraph LoRA",
- "prompt": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, fixed framing, the whole painting is a frozen still image, the steep canyon walls, the hovering phoenix body and wings, the brick and brass workshop, the round green doors, the people and the sky remain completely still, only the clear canyon river gently flows and ripples past the copper water wheel, the white-gold star and fiery aura behind the phoenix softly shimmer, and the wispy teal energy ribbons and hearth coals glow gently, everything else stays perfectly still, seamless natural loop",
+ "prompt": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, fixed framing, the whole painting is a frozen still image, the open shortgrass prairie, the distant Horsetooth Rock ridge, the brass laser-fusion pavilion, the soaring plasma phoenix, the gnomes, the halflings and the sky remain completely still, only the glowing teal plasma containment arcs above the pavilion softly shimmer, the winding river gently ripples, the small hearth fire glows softly, and the golden prairie grass sways lightly in a breeze, everything else stays perfectly still, seamless natural loop",
  "negative": "camera movement, pan, tilt, zoom, push in, parallax, whole image moving, background sliding, creatures moving, creatures merging, flash, strobe, flicker on entire image, text, letters, noisy texture, distorted, blurry, low quality",
  "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph at strength 1.4",
  "pins": "the still pinned again at latent frames 8,-1 (LTX2ConditionPipeline keyframes)",
@@ -18,9 +17,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 4.04,
-  "ordinary_median": 0.12,
-  "ordinary_max": 0.93
+  "seam_change": 2.85,
+  "ordinary_median": 0.11,
+  "ordinary_max": 0.6
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -109,11 +108,11 @@
     0
    ]
   ],
-  "lowest_correlation": 0.994,
+  "lowest_correlation": 0.997,
   "trust": 0.9,
   "crest_box_moved_px": null,
   "boxes_at_640": null,
-  "largest_luma_step": 0.3,
+  "largest_luma_step": 0.16,
   "flash_limit": 2.0,
   "camera_holds": true,
   "no_flash": true,
@@ -121,9 +120,9 @@
  },
  "audio": "dropped",
  "label": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
- "raw_sha256": "42a939e97478ae242ca33f00530b875b3c100fae1ef33db41beddce1bd15c963",
- "approved": "Paul, in the 2026-12-23 session chat (Board #5, decision 146): render sunlit BT.709 LTX-2.5 ambient hero video loops for all 7 Colorado regions strictly on $0 lanes",
- "spend": "huggingface.co/settings/billing, read in Chrome before (19:48 MT) and after (19:59 MT): ZeroGPU 2.4 to 8.5 of 40 min (+6.1 min, 7 calls on brand-ltx); credit $2.00 to $2.00; recharge off; period usage $0.00; December total $0.00; Comfy Cloud signed out, 0 credits used",
+ "raw_sha256": "292e46cfee33090585f59dcf90c7d3f8595ea5ed0be966e37724849f7fdbbfde",
+ "approved": "Paul, 2026-12-28 session request (Board #5 PVTI_lADOE8y6T84BrhKKzhVrQsI, decision 153): re-render renamed region art and motion loops on $0 free lanes",
+ "spend": "HF PRO ZeroGPU (paul-co-startups, huggingface.co/settings/billing): 0/40 -> 15.2/40 (FIBO) -> 20.6/40 min (LTX, +20.6 min total), credits $2.00 -> $2.00, recharge off, period/Dec usage $0.00; FIBO 2026-12: 94 -> 117/1950; Bria 0 mills; Comfy signed out (0 credits); Meshy Pro 528 -> 378 (-150 included credits, $0 extra billed)",
  "grade": {
   "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
   "tool": "tools/grade_clips.py",
@@ -132,10 +131,10 @@
    "bt709",
    "bt601"
   ],
-  "run": "https://github.com/Colorado-Startups/brand/actions/runs/51496997374",
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/52341419870",
   "from_sha256": {
-   "region-plasma-prairie.mp4": "9d4351722abac795c513c0ff5586f45da0c76c89a3016193b086ce5dae5f30e7",
-   "region-plasma-prairie.webm": "cb00d38a5a545af99c89c29bef672160c8a1d5aeb02195222ddee13551036343"
+   "region-plasma-prairie.mp4": "41d825022e6ab3d0aec391bbc7b860d3329e1ac8c8fa7c3b0e763cd52dc3d1aa",
+   "region-plasma-prairie.webm": "2980b18745c83f1ce49769789bab85858deacc9a6b944c8d702f7702271f3f99"
   },
   "headroom": {
    "region-plasma-prairie.mp4": {
@@ -152,28 +151,28 @@
    }
   },
   "settle_rounds": {
-   "region-plasma-prairie.mp4": 4,
-   "region-plasma-prairie.webm": 2
+   "region-plasma-prairie.mp4": 2,
+   "region-plasma-prairie.webm": 1
   },
   "worst_frame": {
    "region-plasma-prairie.mp4": {
-    "under": "0.0752%",
-    "patch_px": 5,
-    "under_bt601": "0.0875%",
-    "patch_px_bt601": 10
+    "under": "0.0554%",
+    "patch_px": 4,
+    "under_bt601": "0.0819%",
+    "patch_px_bt601": 13
    },
    "region-plasma-prairie.webm": {
     "under": "0.0593%",
-    "patch_px": 4,
-    "under_bt601": "0.0774%",
-    "patch_px_bt601": 10
+    "patch_px": 6,
+    "under_bt601": "0.0796%",
+    "patch_px_bt601": 12
    }
   }
  },
  "files": {
   "region-plasma-prairie.webm": {
-   "bytes": 313739,
-   "sha256": "c5baa8a857e8dbeb271ce95385771fe30e78765cfe6a82004a608c6e6d13d621",
+   "bytes": 184890,
+   "sha256": "4d09cd78176977c67fac7cb1444f69b7fd9c683aec3177b26bc4ae6f4f0f3c7d",
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [
@@ -188,8 +187,8 @@
    }
   },
   "region-plasma-prairie.mp4": {
-   "bytes": 466052,
-   "sha256": "9040a07794c5e4fac094686e78cde0d22611bc59ca249c439aaed38c06a3111d",
+   "bytes": 293162,
+   "sha256": "51dda1e57e97a99562c2c942763bd62ece85355d1881c3ba1cd7de70807ec34b",
    "seconds": 4.04,
    "size": "1280x640",
    "streams": [

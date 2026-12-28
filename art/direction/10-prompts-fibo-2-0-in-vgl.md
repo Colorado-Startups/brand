@@ -32,13 +32,17 @@ The ratios and sizes are v3's settings for the Bria node (recorded in v3), kept 
 
 ## Region prompts
 
-Three text files hold each region's crest, region painting and 3D statue (decision 86). Each names its references outright, every time (decision 70), and blends them with real Colorado. The crests rendered in unit U21 (decision 89; `REGION_CREST_LIGHT`, `REGION_CREST_LIGHT2`). Units U23 and U24 move the region art and statues into the entry points of `art/render/fibo_cards.py`. A fourth file, [`master-crest.txt`](../prompts/master-crest.txt), holds the master crest, banner and flat icon on light grounds, which rendered in unit U20 (decision 88); the code holds the same words and wins.
+Seven text files hold each region's crest, region painting and 3D statue (decisions 86, 144, 152, and 153). Each names its references outright, every time (decision 70), and blends them with real Colorado. The crests rendered in units U21/U21b/U21c and decision 153 (`REGION_CREST_LIGHT*`). An eighth file, [`master-crest.txt`](../prompts/master-crest.txt), holds the master crest, banner and flat icon on light grounds, which rendered in unit U20 (decision 88); the code holds the same words and wins.
 
 | File | Crest | Region art | 3D statue |
 |---|---|---|---|
 | [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | White dragon head in profile on Aspen Gold, rays and no disc | The white dragon and four angels over the Flatirons at first light | The dragon on Fountain Formation sandstone |
-| [`region-fusion-canyon.txt`](../prompts/region-fusion-canyon.txt) | Plasma phoenix rising, a white-gold star in its chest, on Alpenglow mist | The phoenix rising out of Poudre Canyon over gnome workshops and halfling gardens | The phoenix on Stout sandstone |
-| [`region-space-peak.txt`](../prompts/region-space-peak.txt) | Gold and violet griffin rampant on bluebird, one star above, no peak | Griffins, dwarf riders and gyrocopters climbing the bluebird sky over Cheyenne Mountain | The griffin on a flat drum of pink granite |
+| [`region-plasma-prairie.txt`](../prompts/region-plasma-prairie.txt) | Plasma phoenix with subtle teal sparks, white-gold star in chest, on Alpenglow mist | Shortgrass prairie, brass fusion plasma pavilion, phoenix, gnomes and halflings (decision 153) | The phoenix on smooth Alpenglow peach plinth |
+| [`region-fluxon-ridge.txt`](../prompts/region-fluxon-ridge.txt) | Gold and violet griffin rampant with fluxon arc on bluebird, one star above, no peak | Mesa Ridge and Austin Bluffs, fluxon launch rings, griffins, dwarves (decision 153) | The griffin on a flat smooth Bluebird drum |
+| [`region-therma-mesa.txt`](../prompts/region-therma-mesa.txt) | Sky brachiosaur on Meadow green | Durango, Florida Mesa, geothermal pools, solar arrays, brachiosaurs and gentle giants (decision 144) | The brachiosaur on Meadow green plinth |
+| [`region-zeolite-plateau.txt`](../prompts/region-zeolite-plateau.txt) | Solar falcon on Bluebird with hexagonal zeolite prism facets and pale gold rays | Colorado Plateau, Grand Mesa, crystalline zeolite water-harvesting towers, solar falcons (decision 153) | The solar falcon on crystalline Bluebird plinth |
+| [`region-graviton-upland.txt`](../prompts/region-graviton-upland.txt) | Pegasus leaping with graviton arc on smooth Red Rocks coral | Cherry Creek Uplands, horizontal-launch hangars, graviton lift rings, pegasi, Valkyries (decision 153) | The pegasus on smooth Red Rocks coral plinth |
+| [`region-neuron-basin.txt`](../prompts/region-neuron-basin.txt) | Dawn unicorn with synaptic filigree on luminous Hanging Lake aqua-teal | Denver Basin prairie, glowing glass bio-neural domes, bison, dawn unicorn, elf healers (decision 153) | The unicorn on smooth Hanging Lake teal plinth |
 
 | Rule for every region prompt | Source |
 |---|---|
