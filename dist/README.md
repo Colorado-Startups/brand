@@ -77,12 +77,12 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `resourzeus.jpg` | Resourzeus, an armored alpine atlas resource keeper holding a glowing golden lightning-halo staff overlooking a sunlit Colorado mountain valley, in the game style (decision 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `leaderbeard.jpg` | Leaderbeard, a braided red-beard mountain blacksmith and leaderboard keeper holding a golden trophy in a sunlit stone hall, in the game style (decisions 138 and 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `photon-mountain.jpg` | Denver: the downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
-| `fluxon-ridge.jpg` | Colorado Springs: Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
-| `plasma-prairie.jpg` | Fort Collins: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
-| `neuron-basin.jpg` | Neuron Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens (decision 126) | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
-| `graviton-upland.jpg` | Graviton Upland: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `fluxon-ridge.jpg` | Fluxon Ridge: Mesa Ridge and Austin Bluffs with electromagnetic fluxon launch rings, golden griffins, dwarves in brass gyrocopters and a ridge telescope (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `plasma-prairie.jpg` | Plasma Prairie: Front Range shortgrass prairie near Fort Collins with a brass laser-fusion plasma pavilion, rising plasma phoenix, gnomes and halflings (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `neuron-basin.jpg` | Neuron Basin: Denver Basin prairie at dawn with glowing glass bio-neural domes, grazing bison, a dawn unicorn and elf healers (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `graviton-upland.jpg` | Graviton Upland: Cherry Creek Uplands southeast of Denver with horizontal-launch hangars, graviton lift rings, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `therma-mesa.jpg` | Therma Mesa: Durango and Florida Mesa with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `zeolite-plateau.jpg` | Zeolite Plateau: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `zeolite-plateau.jpg` | Zeolite Plateau: Colorado Plateau and sunlit Grand Valley below Grand Mesa with crystalline zeolite atmospheric water-harvesting towers, desert solar arrays, golden solar falcons and sunward builders (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `startup-credits.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 
 ## Logo (`logo/`, decisions 50, 59 and 88)
@@ -256,12 +256,12 @@ One hero painting per region: the real place first and largest, the region's cre
 | File | Region | Credit |
 |---|---|---|
 | `photon-mountain.jpg` | Photon Mountain: the Flatirons above Boulder, a white dragon of light, angels with a prism and mirrors | Photo by Arjun Gopalakrishna, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ([source](https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png)), cropped and edited |
-| `plasma-prairie.jpg` | Plasma Prairie: the Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop (current art; prairie refresh tracked on Board #5) | Photo by USDA NRCS, public domain ([source](https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg)), edited |
-| `fluxon-ridge.jpg` | Fluxon Ridge: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines | Photo by Fish Cop, public domain ([source](https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG)), edited |
+| `plasma-prairie.jpg` | Plasma Prairie: Front Range shortgrass prairie near Fort Collins with a brass laser-fusion plasma pavilion, rising plasma phoenix, gnomes tuning fusion coils and halflings tending sunlit prairie gardens (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `fluxon-ridge.jpg` | Fluxon Ridge: Mesa Ridge and Austin Bluffs in Southern Colorado with electromagnetic fluxon launch rings, golden griffins, dwarves in brass gyrocopters and a ridge telescope (decision 153; no Pikes Peak / Tava) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `therma-mesa.jpg` | Therma Mesa: Durango and Florida Mesa with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `zeolite-plateau.jpg` | Zeolite Plateau: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326; zeolite refresh tracked on Board #5) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `graviton-upland.jpg` | Graviton Upland: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `neuron-basin.jpg` | Neuron Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
+| `zeolite-plateau.jpg` | Zeolite Plateau: Colorado Plateau and sunlit Grand Valley below Grand Mesa with crystalline zeolite atmospheric water-harvesting towers, desert solar arrays, golden solar falcons and sunward builders (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `graviton-upland.jpg` | Graviton Upland: Cherry Creek Uplands southeast of Denver with horizontal-launch hangars, graviton lift rings, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `neuron-basin.jpg` | Neuron Basin: Denver Basin prairie at dawn with glowing glass bio-neural conservatories and synaptic domes, grazing bison, a dawn unicorn and elf healers tending glowing herb beds (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
 
 ## Rive motion (`rive/`, decisions 117 and 121)
 
@@ -320,12 +320,12 @@ One model per symbol: the master crest and each region's creature, standing on a
 |---|---|
 | `colorado-startups.glb` | The winged shield crest |
 | `photon-mountain.glb` | The white dragon of light |
-| `plasma-prairie.glb` | The phoenix rising |
-| `fluxon-ridge.glb` | The griffin rampant |
-| `therma-mesa.glb` | The sky brachiosaur |
-| `graviton-upland.glb` | The pegasus rearing |
-| `neuron-basin.glb` | The dawn unicorn |
-| `zeolite-plateau.glb` | The solar falcon |
+| `plasma-prairie.glb` | The plasma phoenix rising (decision 153) |
+| `fluxon-ridge.glb` | The griffin rampant on flat Bluebird drum (decision 153) |
+| `therma-mesa.glb` | The sky brachiosaur (`asset.extras` refreshed decision 153) |
+| `graviton-upland.glb` | The pegasus rearing on smooth Red Rocks coral plinth (decision 153) |
+| `neuron-basin.glb` | The dawn unicorn with pale-teal spiral horn (decision 153) |
+| `zeolite-plateau.glb` | The solar falcon on crystalline zeolite plinth (decision 153) |
 | `<symbol>-poster.jpg` | The graded statue the model was made from, 512 px, AI-made label in its XMP: the still a page shows while the model loads or where WebGL2 is missing |
 
 ## `scenes/`

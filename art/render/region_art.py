@@ -92,6 +92,242 @@ REGIONS = {
             "brass telescope at the sky. Make the sky luminous and high: Bluebird (#71BFFF) above the horizon deepening to "
             "Columbine mist and violet (#B296FF) at the very top, the gateway to space, with one white-gold star shining "
             "in the lit sky. No black space, no starfield.")},
+    "plasma-prairie": {
+        "short_description": (
+            "Wide 2:1 hand-painted bright morning landscape of the wide open Front Range shortgrass prairie near Fort "
+            "Collins, Colorado, with rolling golden-green prairie grasses, the Cache la Poudre River winding gently across "
+            "open sunlit plains, and Horsetooth Rock and low foothills far on the western horizon (no steep canyon walls). "
+            "In the sunlit prairie midground stands a sleek brass-and-sandstone laser-fusion plasma research pavilion "
+            "radiating clean Alpenglow orange (#FF9B5A) and Hanging Lake teal (#14DFE0) plasma containment arcs; one "
+            "great plasma phoenix rises high over the open prairie with a white-gold star blazing in its chest, while "
+            "small gnomes in goggles tune gleaming plasma coils and curly-haired halflings tend sunlit prairie garden "
+            "terraces."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "one great plasma phoenix rising high over the open shortgrass prairie with spread wings, like Al'ar "
+                    "of World of Warcraft's Tempest Keep, its sculpted feathers of living star plasma in Alpenglow orange "
+                    "(#FF9B5A) and Aspen Gold (#FFD100) with crisp Hanging Lake teal (#14DFE0) plasma edges and a "
+                    "white-gold four-pointed star blazing in its chest"
+                ),
+                "location": "center sky rising gracefully above the open shortgrass prairie and fusion pavilion",
+                "relationship": "soaring above the broad open prairie, never crowded by canyon walls",
+                "relative_size": "medium-large within frame",
+            },
+            {
+                "description": (
+                    "a sleek brass, copper, and sandstone laser-fusion plasma pavilion (inspired by modern laser fusion "
+                    "research on the Foothills Campus) with curved solar-glass bays, glowing teal (#14DFE0) and warm "
+                    "Alpenglow (#FF9B5A) plasma containment rings, and gentle round green hillside terrace doors beside "
+                    "the winding prairie river"
+                ),
+                "location": "middle ground across the open rolling Front Range shortgrass prairie",
+                "relationship": "anchored openly on golden-green shortgrass plains beside the clear shallow river",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "small gnomes in brass goggles tuning copper laser-fusion plasma coils beside small curly-haired "
+                    "halflings tending sunlit prairie flower beds and warm hearth ovens along stone paths"
+                ),
+                "location": "foreground left and right prairie overlook paths",
+                "relationship": "small figures giving expansive scale to the wide open plains and far foothills",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "Expansive Front Range shortgrass prairie in Northern Colorado near Fort Collins, golden-green plains grass "
+            "and wildflower meadows stretching wide under a vast luminous sky, the Cache la Poudre River curving gently "
+            "through open flatlands, low foothills and Horsetooth Rock distant on the far left horizon, NO steep canyon "
+            "walls, NO narrow gorge, luminous Alpenglow mist (#FEF0E9) on the horizon rising to a bright Bluebird (#71BFFF) sky"
+        ),
+        "lighting": {
+            "conditions": "bright clear Colorado sunrise light across vast open shortgrass prairie",
+            "direction": "low warm sunrise sun from the right casting long soft golden rays",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 epic panoramic prairie vista, sweeping low horizon, vast open sky across the top half",
+            "color_scheme": (
+                "Alpenglow orange (#FF9B5A), Alpenglow mark (#D26600), Alpenglow ink (#9A4901), Alpenglow mist (#FEF0E9) "
+                "horizon, golden-green shortgrass prairie, crisp Hanging Lake teal (#14DFE0) plasma accents, Aspen Gold "
+                "(#FFD100) highlights, luminous Bluebird (#71BFFF) sky, navy (#001970) as the darkest value, never black"
+            ),
+            "mood_atmosphere": "bright, expansive, warm, radiant, optimistic, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated wide panoramic overlook across the open prairie",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art blending New Tinkertown and the Shire on Northern "
+            "Colorado's open shortgrass prairie as Plasma Prairie, laser fusion and plasma energy; bright daytime; "
+            "no canyon walls, no narrow gorge, no text, letters, numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
+    "fluxon-ridge": {
+        "short_description": (
+            "Wide 2:1 hand-painted crisp morning landscape of Mesa Ridge and Austin Bluffs in Southern Colorado, "
+            "featuring sweeping warm golden-tan sandstone bluffs and pine-studded ridge overlooks stretching across broad "
+            "open sunlit foothills (strictly no Pikes Peak / Tava, no towering central snow peak, no Garden of the Gods). "
+            "Along the ridge rise sleek brass-and-sandstone electromagnetic fluxon launch rings arcing shimmering Bluebird "
+            "(#71BFFF) and Columbine (#B296FF) orbital energy ribbons into a high pale sky with one bright white-gold star. "
+            "Three golden griffins spiral upward beside small dwarves flying brass gyrocopters and aligning a ridge brass "
+            "telescope."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "three great golden griffins, with golden eagle heads, wings, and talons in Aspen Gold (#FFD100) and "
+                    "mountain lion tawny bodies shaded in Columbine violet (#6D47B8), like the Wildhammer gryphons of "
+                    "World of Warcraft's Aerie Peak, spiraling upward into the luminous high sky"
+                ),
+                "location": "upper center-left and center sky above the sweeping sandstone bluff ridge",
+                "relationship": "soaring above the ridge and fluxon launch rings toward the high Columbine zenith",
+                "relative_size": "medium-large within frame",
+            },
+            {
+                "description": (
+                    "gleaming brass-and-sandstone electromagnetic fluxon launch rings anchored along flat Mesa Ridge "
+                    "and golden-tan Austin Bluffs sandstone terraces, arcing delicate shimmering Bluebird (#71BFFF) and "
+                    "Columbine (#B296FF) flux ribbons skyward"
+                ),
+                "location": "middle ground curving cleanly along the sweeping bluff ridge",
+                "relationship": "integrated along the warm flat-topped sandstone bluffs and ponderosa pines",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "small dwarves in flight gear: two flying small brass-and-copper gyrocopters trailing crisp white-gold "
+                    "contrails, and two standing on a flat stone bluff overlook beside a sturdy grounded brass telescope "
+                    "mounted on a stone tripod"
+                ),
+                "location": "foreground right stone overlook and airborne beside the griffins",
+                "relationship": "small figures giving expansive scale to the bluffs, ridge, and sky",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "Southern Colorado's Mesa Ridge and Austin Bluffs overlooking wide flat sunlit eastern plains and gentle low "
+            "rolling treeless grasslands on the horizon, warm tan sandstone bluffs and ponderosa pines, flat uninterrupted "
+            "horizon line with strictly NO mountain peaks, NO snow-capped peaks, NO conical peaks, NO Pikes Peak, NO "
+            "Garden of the Gods sandstone fins; luminous Bluebird (#71BFFF) morning sky deepening gently toward pale "
+            "Columbine mist (#F4F1FF) and soft violet (#B296FF) at the top with one white-gold star visible in the "
+            "bright daylight sky"
+        ),
+        "lighting": {
+            "conditions": "bright crisp Colorado morning sunlight across sandstone bluffs and high sky",
+            "direction": "clear morning sun from the upper left",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 panoramic ridge vista, horizontal sweeping bluff line, expansive luminous sky across the top half",
+            "color_scheme": (
+                "Bluebird sky blue (#71BFFF), Bluebird mark (#0689D7), Columbine violet (#B296FF), Columbine ink (#6D47B8), "
+                "Columbine mist (#F4F1FF), warm tan sandstone bluffs, ponderosa pine green, Aspen Gold (#FFD100) griffins "
+                "and brass, navy (#001970) as the darkest value, never black"
+            ),
+            "mood_atmosphere": "bright, soaring, crisp, uplifting, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated wide ridge overlook looking across flat bluffs and sunlit plains",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art blending Aerie Peak and the Eagles' Eyrie on Mesa "
+            "Ridge and Austin Bluffs as Fluxon Ridge, electromagnetic fluxon launch and space systems; bright daytime; "
+            "no Pikes Peak, no snow-capped central peak, no Garden of the Gods, no night, no black space, no text, letters, "
+            "numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
+    "neuron-basin": {
+        "short_description": (
+            "Wide 2:1 hand-painted bright sunrise landscape of the wide sunlit Denver Basin prairie east of Denver "
+            "looking west toward the distant snow-dusted Front Range, featuring sleek curved glass-and-sandstone "
+            "bio-neural conservatories and crystalline synaptic light-filament domes glowing softly with Hanging Lake "
+            "teal (#14DFE0), a calm herd of bison grazing on golden prairie grass in the middle distance, one great "
+            "pearl-white dawn unicorn with a glowing teal spiral horn, and small elf healers in white-and-teal robes "
+            "tending glowing synaptic herb beds and crystal neural arrays."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "one great pearl-white dawn unicorn walking calmly through golden wildflowers, like the unicorn of "
+                    "The Last Unicorn, its coat lit rose and gold by sunrise, one spiral horn glowing pale Hanging Lake "
+                    "teal (#14DFE0) with delicate branching light filaments suggesting neural synapses, wildflowers blooming "
+                    "around its hooves"
+                ),
+                "location": "foreground left-center across sunlit prairie wildflowers",
+                "relationship": "clear focal creature anchored harmoniously in the open basin prairie",
+                "relative_size": "medium within frame",
+            },
+            {
+                "description": (
+                    "sleek curved glass-and-sandstone bio-neural conservatories and translucent synaptic light-filament "
+                    "domes glowing softly Hanging Lake teal (#14DFE0) from within, evoking luminous life-sciences and "
+                    "neural-interface research pavilions set across terraced wildflower gardens"
+                ),
+                "location": "middle ground right across the Denver Basin corridor",
+                "relationship": "modern Colorado bio-innovation campus framed by open prairie and distant bison",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "small elf healers, like the high elves of World of Warcraft and Rivendell, in white and Hanging Lake "
+                    "teal robes tending glowing synaptic herb beds with glass water flasks and adjusting fine crystalline "
+                    "neural light filaments beside the conservatory domes"
+                ),
+                "location": "foreground right garden terrace beside the glass domes",
+                "relationship": "small figures giving expansive scale to the basin prairie and distant mountains",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "The broad sunlit Denver Basin shortgrass prairie east of Denver looking west toward the distant blue "
+            "snow-dusted Front Range mountains on the horizon, a peaceful herd of bison grazing in golden grass in the "
+            "midground, bright sunrise sky with soft rose-gold warmth along the horizon fading up into Hanging Lake mist "
+            "(#DDFAFA) and clear Bluebird (#71BFFF) sky"
+        ),
+        "lighting": {
+            "conditions": "soft bright Colorado sunrise light, whole sky already luminous",
+            "direction": "low warm dawn sun from the left warming the prairie and glass domes",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 epic basin landscape, low golden prairie horizon, generous luminous sky across the top third",
+            "color_scheme": (
+                "Hanging Lake teal (#14DFE0), Hanging Lake mark (#059394), Hanging Lake ink (#067272), Hanging Lake mist "
+                "(#DDFAFA) horizon, pearl white, dawn rose and Aspen Gold (#FFD100) sunlight, golden prairie grass, "
+                "Bluebird (#71BFFF) sky, navy (#001970) as the darkest value, never black"
+            ),
+            "mood_atmosphere": "bright, serene, luminous, hopeful, healing, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated wide prairie overlook looking west across the basin",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art blending Moonglade, Eversong Woods, and Suramar "
+            "glasswork on the Denver Basin prairie as Neuron Basin, neural interfaces and life sciences; bright dawn; "
+            "no night, no dark sky, no text, letters, numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
     "therma-mesa": {
         "name": "Therma Mesa", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
         "photo": "colorado-national-monument-nps-pd.jpg", "crop": (0.0, 0.03, 1.0, 0.78),
@@ -241,6 +477,242 @@ def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
 # Text-to-image custom region hero paintings (#295, decision 144): FIBO-2.0-dev on our ZeroGPU Space, zero external
 # photo downloads. Geography first and largest, creatures second, people small and at work on the region's craft.
 T2I_SCENES = {
+    "plasma-prairie": {
+        "short_description": (
+            "Wide 2:1 hand-painted bright morning landscape of the wide open Front Range shortgrass prairie near Fort "
+            "Collins, Colorado, with rolling golden-green prairie grasses, the Cache la Poudre River winding gently across "
+            "open sunlit plains, and Horsetooth Rock and low foothills far on the western horizon (no steep canyon walls). "
+            "In the sunlit prairie midground stands a sleek brass-and-sandstone laser-fusion plasma research pavilion "
+            "radiating clean Alpenglow orange (#FF9B5A) and Hanging Lake teal (#14DFE0) plasma containment arcs; one "
+            "great plasma phoenix rises high over the open prairie with a white-gold star blazing in its chest, while "
+            "small gnomes in goggles tune gleaming plasma coils and curly-haired halflings tend sunlit prairie garden "
+            "terraces."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "one great plasma phoenix rising high over the open shortgrass prairie with spread wings, like Al'ar "
+                    "of World of Warcraft's Tempest Keep, its sculpted feathers of living star plasma in Alpenglow orange "
+                    "(#FF9B5A) and Aspen Gold (#FFD100) with crisp Hanging Lake teal (#14DFE0) plasma edges and a "
+                    "white-gold four-pointed star blazing in its chest"
+                ),
+                "location": "center sky rising gracefully above the open shortgrass prairie and fusion pavilion",
+                "relationship": "soaring above the broad open prairie, never crowded by canyon walls",
+                "relative_size": "medium-large within frame",
+            },
+            {
+                "description": (
+                    "a sleek brass, copper, and sandstone laser-fusion plasma pavilion (inspired by modern laser fusion "
+                    "research on the Foothills Campus) with curved solar-glass bays, glowing teal (#14DFE0) and warm "
+                    "Alpenglow (#FF9B5A) plasma containment rings, and gentle round green hillside terrace doors beside "
+                    "the winding prairie river"
+                ),
+                "location": "middle ground across the open rolling Front Range shortgrass prairie",
+                "relationship": "anchored openly on golden-green shortgrass plains beside the clear shallow river",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "small gnomes in brass goggles tuning copper laser-fusion plasma coils beside small curly-haired "
+                    "halflings tending sunlit prairie flower beds and warm hearth ovens along stone paths"
+                ),
+                "location": "foreground left and right prairie overlook paths",
+                "relationship": "small figures giving expansive scale to the wide open plains and far foothills",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "Expansive Front Range shortgrass prairie in Northern Colorado near Fort Collins, golden-green plains grass "
+            "and wildflower meadows stretching wide under a vast luminous sky, the Cache la Poudre River curving gently "
+            "through open flatlands, low foothills and Horsetooth Rock distant on the far left horizon, NO steep canyon "
+            "walls, NO narrow gorge, luminous Alpenglow mist (#FEF0E9) on the horizon rising to a bright Bluebird (#71BFFF) sky"
+        ),
+        "lighting": {
+            "conditions": "bright clear Colorado sunrise light across vast open shortgrass prairie",
+            "direction": "low warm sunrise sun from the right casting long soft golden rays",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 epic panoramic prairie vista, sweeping low horizon, vast open sky across the top half",
+            "color_scheme": (
+                "Alpenglow orange (#FF9B5A), Alpenglow mark (#D26600), Alpenglow ink (#9A4901), Alpenglow mist (#FEF0E9) "
+                "horizon, golden-green shortgrass prairie, crisp Hanging Lake teal (#14DFE0) plasma accents, Aspen Gold "
+                "(#FFD100) highlights, luminous Bluebird (#71BFFF) sky, navy (#001970) as the darkest value, never black"
+            ),
+            "mood_atmosphere": "bright, expansive, warm, radiant, optimistic, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated wide panoramic overlook across the open prairie",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art blending New Tinkertown and the Shire on Northern "
+            "Colorado's open shortgrass prairie as Plasma Prairie, laser fusion and plasma energy; bright daytime; "
+            "no canyon walls, no narrow gorge, no text, letters, numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
+    "fluxon-ridge": {
+        "short_description": (
+            "Wide 2:1 hand-painted crisp morning landscape of Mesa Ridge and Austin Bluffs in Southern Colorado, "
+            "featuring sweeping warm golden-tan sandstone bluffs and pine-studded ridge overlooks stretching across broad "
+            "open sunlit foothills (strictly no Pikes Peak / Tava, no towering central snow peak, no Garden of the Gods). "
+            "Along the ridge rise sleek brass-and-sandstone electromagnetic fluxon launch rings arcing shimmering Bluebird "
+            "(#71BFFF) and Columbine (#B296FF) orbital energy ribbons into a high pale sky with one bright white-gold star. "
+            "Three golden griffins spiral upward beside small dwarves flying brass gyrocopters and aligning a ridge brass "
+            "telescope."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "three great golden griffins, with golden eagle heads, wings, and talons in Aspen Gold (#FFD100) and "
+                    "mountain lion tawny bodies shaded in Columbine violet (#6D47B8), like the Wildhammer gryphons of "
+                    "World of Warcraft's Aerie Peak, spiraling upward into the luminous high sky"
+                ),
+                "location": "upper center-left and center sky above the sweeping sandstone bluff ridge",
+                "relationship": "soaring above the ridge and fluxon launch rings toward the high Columbine zenith",
+                "relative_size": "medium-large within frame",
+            },
+            {
+                "description": (
+                    "gleaming brass-and-sandstone electromagnetic fluxon launch rings anchored along flat Mesa Ridge "
+                    "and golden-tan Austin Bluffs sandstone terraces, arcing delicate shimmering Bluebird (#71BFFF) and "
+                    "Columbine (#B296FF) flux ribbons skyward"
+                ),
+                "location": "middle ground curving cleanly along the sweeping bluff ridge",
+                "relationship": "integrated along the warm flat-topped sandstone bluffs and ponderosa pines",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "small dwarves in flight gear: two flying small brass-and-copper gyrocopters trailing crisp white-gold "
+                    "contrails, and two standing on a flat stone bluff overlook beside a sturdy grounded brass telescope "
+                    "mounted on a stone tripod"
+                ),
+                "location": "foreground right stone overlook and airborne beside the griffins",
+                "relationship": "small figures giving expansive scale to the bluffs, ridge, and sky",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "Southern Colorado's Mesa Ridge and Austin Bluffs overlooking wide flat sunlit eastern plains and gentle low "
+            "rolling treeless grasslands on the horizon, warm tan sandstone bluffs and ponderosa pines, flat uninterrupted "
+            "horizon line with strictly NO mountain peaks, NO snow-capped peaks, NO conical peaks, NO Pikes Peak, NO "
+            "Garden of the Gods sandstone fins; luminous Bluebird (#71BFFF) morning sky deepening gently toward pale "
+            "Columbine mist (#F4F1FF) and soft violet (#B296FF) at the top with one white-gold star visible in the "
+            "bright daylight sky"
+        ),
+        "lighting": {
+            "conditions": "bright crisp Colorado morning sunlight across sandstone bluffs and high sky",
+            "direction": "clear morning sun from the upper left",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 panoramic ridge vista, horizontal sweeping bluff line, expansive luminous sky across the top half",
+            "color_scheme": (
+                "Bluebird sky blue (#71BFFF), Bluebird mark (#0689D7), Columbine violet (#B296FF), Columbine ink (#6D47B8), "
+                "Columbine mist (#F4F1FF), warm tan sandstone bluffs, ponderosa pine green, Aspen Gold (#FFD100) griffins "
+                "and brass, navy (#001970) as the darkest value, never black"
+            ),
+            "mood_atmosphere": "bright, soaring, crisp, uplifting, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated wide ridge overlook looking across flat bluffs and sunlit plains",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art blending Aerie Peak and the Eagles' Eyrie on Mesa "
+            "Ridge and Austin Bluffs as Fluxon Ridge, electromagnetic fluxon launch and space systems; bright daytime; "
+            "no Pikes Peak, no snow-capped central peak, no Garden of the Gods, no night, no black space, no text, letters, "
+            "numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
+    "neuron-basin": {
+        "short_description": (
+            "Wide 2:1 hand-painted bright sunrise landscape of the wide sunlit Denver Basin prairie east of Denver "
+            "looking west toward the distant snow-dusted Front Range, featuring sleek curved glass-and-sandstone "
+            "bio-neural conservatories and crystalline synaptic light-filament domes glowing softly with Hanging Lake "
+            "teal (#14DFE0), a calm herd of bison grazing on golden prairie grass in the middle distance, one great "
+            "pearl-white dawn unicorn with a glowing teal spiral horn, and small elf healers in white-and-teal robes "
+            "tending glowing synaptic herb beds and crystal neural arrays."
+        ),
+        "objects": [
+            {
+                "description": (
+                    "one great pearl-white dawn unicorn walking calmly through golden wildflowers, like the unicorn of "
+                    "The Last Unicorn, its coat lit rose and gold by sunrise, one spiral horn glowing pale Hanging Lake "
+                    "teal (#14DFE0) with delicate branching light filaments suggesting neural synapses, wildflowers blooming "
+                    "around its hooves"
+                ),
+                "location": "foreground left-center across sunlit prairie wildflowers",
+                "relationship": "clear focal creature anchored harmoniously in the open basin prairie",
+                "relative_size": "medium within frame",
+            },
+            {
+                "description": (
+                    "sleek curved glass-and-sandstone bio-neural conservatories and translucent synaptic light-filament "
+                    "domes glowing softly Hanging Lake teal (#14DFE0) from within, evoking luminous life-sciences and "
+                    "neural-interface research pavilions set across terraced wildflower gardens"
+                ),
+                "location": "middle ground right across the Denver Basin corridor",
+                "relationship": "modern Colorado bio-innovation campus framed by open prairie and distant bison",
+                "relative_size": "large within frame",
+            },
+            {
+                "description": (
+                    "small elf healers, like the high elves of World of Warcraft and Rivendell, in white and Hanging Lake "
+                    "teal robes tending glowing synaptic herb beds with glass water flasks and adjusting fine crystalline "
+                    "neural light filaments beside the conservatory domes"
+                ),
+                "location": "foreground right garden terrace beside the glass domes",
+                "relationship": "small figures giving expansive scale to the basin prairie and distant mountains",
+                "relative_size": "small within frame",
+            },
+        ],
+        "background_setting": (
+            "The broad sunlit Denver Basin shortgrass prairie east of Denver looking west toward the distant blue "
+            "snow-dusted Front Range mountains on the horizon, a peaceful herd of bison grazing in golden grass in the "
+            "midground, bright sunrise sky with soft rose-gold warmth along the horizon fading up into Hanging Lake mist "
+            "(#DDFAFA) and clear Bluebird (#71BFFF) sky"
+        ),
+        "lighting": {
+            "conditions": "soft bright Colorado sunrise light, whole sky already luminous",
+            "direction": "low warm dawn sun from the left warming the prairie and glass domes",
+            "shadows": SHADOWS,
+        },
+        "aesthetics": {
+            "composition": "wide 2:1 epic basin landscape, low golden prairie horizon, generous luminous sky across the top third",
+            "color_scheme": (
+                "Hanging Lake teal (#14DFE0), Hanging Lake mark (#059394), Hanging Lake ink (#067272), Hanging Lake mist "
+                "(#DDFAFA) horizon, pearl white, dawn rose and Aspen Gold (#FFD100) sunlight, golden prairie grass, "
+                "Bluebird (#71BFFF) sky, navy (#001970) as the darkest value, never black"
+            ),
+            "mood_atmosphere": "bright, serene, luminous, hopeful, healing, heroic",
+        },
+        "photographic_characteristics": {
+            "depth_of_field": "deep",
+            "focus": "sharp throughout",
+            "camera_angle": "elevated wide prairie overlook looking west across the basin",
+            "lens_focal_length": "wide angle",
+        },
+        "style_medium": "digital illustration",
+        "text_render": [],
+        "context": (
+            "World of Warcraft hand-painted environment concept art blending Moonglade, Eversong Woods, and Suramar "
+            "glasswork on the Denver Basin prairie as Neuron Basin, neural interfaces and life sciences; bright dawn; "
+            "no night, no dark sky, no text, letters, numbers, signs or logos"
+        ),
+        "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
+    },
     "therma-mesa": {
         "short_description": (
             "Wide 2:1 hand-painted bright morning landscape of Durango, the Animas River valley, broad flat-topped "
@@ -317,32 +789,32 @@ T2I_SCENES = {
     },
     "graviton-upland": {
         "short_description": (
-            "Wide 2:1 hand-painted bright morning landscape of the wide sunlit Colorado High Plains aviation plateau "
-            "stretching east of Denver toward the distant snow-dusted Front Range on the horizon, with sleek white-and-"
-            "coral horizontal-launch hangars, a sunlit plateau runway, and warm Red Rocks sandstone outcrops; three great "
-            "pearl-white pegasi with white-gold wings launching upward into a luminous Red Rocks mist and Bluebird sky "
-            "leaving thin white-gold contrails, and five small Valkyries in bright silver-and-gold armor with feathered "
-            "white wings preparing a flight harness and signaling launch with a gold horn."
+            "Wide 2:1 hand-painted bright morning landscape of the USGS Cherry Creek Uplands south and southeast of "
+            "Denver, featuring rolling golden-grassland and ponderosa-pine uplands with warm sculpted Red Rocks sandstone "
+            "outcrops looking west toward the distant snow-dusted Front Range. Sleek white-and-coral horizontal-launch "
+            "aerospace hangars line a sunlit upland runway framed by subtle shimmering white-gold and coral graviton lift "
+            "rings; three great pearl-white pegasi with white-gold wings launch upward trailing thin white-gold contrails, "
+            "while five small Valkyries in bright silver-and-gold armor prepare a flight harness and raise a gold horn."
         ),
         "objects": [
             {
                 "description": (
                     "three great pearl-white pegasi with wide white-and-Aspen-Gold wings, like the winged horses of "
-                    "Disney's Hercules and Thor: Ragnarok, launching upward from the sunlit plateau and Red Rocks "
-                    "outcrops into the sky, trailing long thin white-gold contrails"
+                    "Disney's Hercules and Thor: Ragnarok, launching upward from the sunlit upland runway and graviton "
+                    "lift rings into the sky, trailing long thin white-gold contrails"
                 ),
-                "location": "center-left and upper center sky rising from the plateau runway",
-                "relationship": "dramatic upward motion anchored above the High Plains plateau",
+                "location": "center-left and upper center sky rising from the upland runway",
+                "relationship": "dramatic upward motion anchored above the Cherry Creek Uplands aerospace corridor",
                 "relative_size": "medium-large within frame",
             },
             {
                 "description": (
-                    "sleek white-and-coral horizontal-launch aviation hangars, a sunlit concrete plateau runway, and "
-                    "sculpted warm Red Rocks sandstone outcrops (#FD7276, #DE565D, #C3002F) set across golden High Plains "
-                    "grassland"
+                    "sleek white-and-coral horizontal-launch aerospace hangars, a sunlit concrete upland runway encircled "
+                    "by subtle shimmering white-gold and Red Rocks coral graviton lift rings, and warm sculpted Red Rocks "
+                    "sandstone outcrops (#FD7276, #DE565D, #C3002F) amid rolling golden upland grass and ponderosa pines"
                 ),
-                "location": "middle ground across the broad plateau",
-                "relationship": "modern Colorado aerospace plateau leading toward the distant Front Range",
+                "location": "middle ground across the broad Cherry Creek Uplands",
+                "relationship": "modern Colorado aerospace and graviton-launch corridor leading toward the distant Front Range",
                 "relative_size": "large within frame",
             },
             {
@@ -353,115 +825,119 @@ T2I_SCENES = {
                     "signal the launch"
                 ),
                 "location": "foreground right outcrop and airborne beside the pegasi",
-                "relationship": "small figures giving grand scale to the plateau and mountains",
+                "relationship": "small figures giving grand scale to the uplands and distant mountains",
                 "relative_size": "small within frame",
             },
         ],
         "background_setting": (
-            "The wide sunlit Colorado High Plains aviation plateau east of Denver looking west toward the distant "
-            "snow-dusted Front Range mountains on the horizon, luminous Red Rocks mist (#FEEFEF) near the horizon fading "
-            "up into a bright Bluebird (#71BFFF) morning sky, no night, no dark sky"
+            "The rolling sunlit USGS Cherry Creek Uplands southeast of Denver with golden prairie grass, scattered "
+            "ponderosa pines, and red sandstone outcrops looking west toward the distant snow-dusted Front Range on the "
+            "horizon, luminous Red Rocks mist (#FEEFEF) near the horizon fading up into a bright Bluebird (#71BFFF) morning "
+            "sky, no night, no dark sky"
         ),
         "lighting": {
-            "conditions": "bright crisp Colorado morning sunlight across the open plains and white hangars",
+            "conditions": "bright crisp Colorado morning sunlight across rolling uplands and white hangars",
             "direction": "warm low morning sun from the left",
             "shadows": SHADOWS,
         },
         "aesthetics": {
-            "composition": "wide 2:1 epic environment concept painting, sweeping High Plains horizon, calm bright sky across the upper third",
+            "composition": "wide 2:1 epic environment concept painting, rolling upland horizon, calm bright sky across the upper third",
             "color_scheme": (
                 "Red Rocks coral (#FD7276), Red Rocks mark (#DE565D), State Red ink (#C3002F) in accents and outcrops, "
-                "Red Rocks mist (#FEEFEF) horizon, pearl white and Aspen Gold (#FFD100) wings, golden prairie grass, "
-                "luminous Bluebird (#71BFFF) sky, navy (#001970) as the darkest shadow value, never black"
+                "Red Rocks mist (#FEEFEF) horizon, pearl white and Aspen Gold (#FFD100) wings and lift rings, golden "
+                "upland grass, luminous Bluebird (#71BFFF) sky, navy (#001970) as the darkest shadow value, never black"
             ),
             "mood_atmosphere": "bright, luminous, uplifting, heroic, optimistic",
         },
         "photographic_characteristics": {
             "depth_of_field": "deep",
             "focus": "sharp throughout",
-            "camera_angle": "elevated wide view along the plateau runway toward the Front Range",
+            "camera_angle": "elevated wide view along the upland runway toward the Front Range",
             "lens_focal_length": "wide angle",
         },
         "style_medium": "digital illustration",
         "text_render": [],
         "context": (
-            "World of Warcraft hand-painted environment concept art of the Colorado High Plains aviation plateau east of "
-            "Denver as Graviton Upland, where wings and spacecraft launch; bright daytime; no text, letters, numbers, signs or logos"
+            "World of Warcraft hand-painted environment concept art of the USGS Cherry Creek Uplands southeast of Denver "
+            "as Graviton Upland, aerospace and graviton launch; bright daytime; no text, letters, numbers, signs or logos"
         ),
         "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
     },
     "zeolite-plateau": {
         "short_description": (
-            "Wide 2:1 hand-painted bright morning landscape of the sunlit Grand Valley along the Colorado River below "
-            "the snow-dusted flat-topped Grand Mesa and the red sandstone canyons of Colorado National Monument, with "
-            "modern glass-and-sandstone geo-exchange thermal energy pavilions and clean sunlit solar panel arrays in "
-            "the valley, two golden solar falcons banking high above the mesa rim in a luminous Bluebird sky, and "
-            "three small sunward builders aligning gilded solar mirrors and tending thermal garden terraces in the "
-            "foreground."
+            "Wide 2:1 hand-painted bright morning landscape of the Colorado Plateau and sunlit Grand Valley along the "
+            "Colorado River below the snow-dusted flat-topped Grand Mesa and warm red sandstone plateau cliffs of Colorado "
+            "National Monument, featuring sleek translucent crystalline zeolite atmospheric water-harvesting towers with "
+            "glistening condensate channels and terraced desert solar-concentrator arrays beside geo-exchange pavilions "
+            "and Grand Valley orchards, two golden solar falcons banking high above the plateau rim in a luminous Bluebird "
+            "sky, and three small sunward builders tending the zeolite water harvesters and gilded solar mirrors."
         ),
         "objects": [
             {
                 "description": (
                     "two golden solar falcons, Colorado prairie falcons with warm Aspen Gold (#FFD100) and pearl-white "
                     "plumage and amber-gold wingtips, banking high in graceful flight with both wings spread wide "
-                    "above the mesa rim"
+                    "above the plateau rim"
                 ),
-                "location": "upper left and center-left sky soaring above the red sandstone canyon rim",
+                "location": "upper left and center-left sky soaring above the red sandstone plateau rim",
                 "relationship": "clearly readable against the bright Bluebird sky above Grand Mesa and the canyons",
                 "relative_size": "medium within frame",
             },
             {
                 "description": (
-                    "sleek modern glass-and-sandstone geo-exchange thermal energy pavilions and clean sunlit solar "
-                    "panel arrays set along the bright Colorado River corridor beside orchards and vineyards of the "
-                    "Grand Valley"
+                    "sleek translucent crystalline hexagonal zeolite atmospheric water-harvesting towers catching bright "
+                    "morning sunlight with glistening blue condensate channels flowing into terraced irrigation basins, "
+                    "flanked by clean desert solar-concentrator arrays and glass-and-sandstone geo-exchange pavilions "
+                    "beside Grand Valley orchards along the Colorado River"
                 ),
-                "location": "middle ground across the sunlit Grand Valley floor",
-                "relationship": "anchored naturally along the river below the red canyon cliffs and Grand Mesa",
+                "location": "middle ground across the sunlit Colorado Plateau and Grand Valley floor",
+                "relationship": "anchored naturally along the river below red sandstone plateau cliffs and Grand Mesa",
                 "relative_size": "large within frame",
             },
             {
                 "description": (
                     "three small sunward builders in bright pearl-white and Aspen Gold work coats with sky-blue trim, "
-                    "aligning gilded solar mirrors and tending stone thermal garden terraces on a sunny overlook"
+                    "tending crystalline zeolite water-harvesting lattice panels and aligning gilded solar mirrors beside "
+                    "clear shimmering water basins on a sunny plateau overlook"
                 ),
                 "location": "foreground right and center-right sandstone overlook",
-                "relationship": "small figures giving grand scale to the canyon, valley, and mesa",
+                "relationship": "small figures giving grand scale to the plateau, zeolite towers, valley, and mesa",
                 "relative_size": "small within frame",
             },
         ],
         "background_setting": (
-            "Western Colorado's Grand Valley along the Colorado River looking east toward the massive flat-topped "
-            "Grand Mesa dusted with morning snow, framed by the red sandstone cliffs and spires of Colorado National "
-            "Monument on the left, luminous Bluebird mist (#EBF5FE) low on the horizon rising to a clear Bluebird "
-            "(#71BFFF) morning sky"
+            "Western Colorado's Colorado Plateau and Grand Valley along the Colorado River looking east toward the massive "
+            "flat-topped Grand Mesa dusted with morning snow, framed by warm desert red sandstone plateau cliffs and spires "
+            "of Colorado National Monument on the left, luminous Bluebird mist (#EBF5FE) low on the horizon rising to a clear "
+            "Bluebird (#71BFFF) morning sky"
         ),
         "lighting": {
-            "conditions": "bright crisp Western Slope morning sunlight across red rock canyons, solar arrays, and snow-dusted mesa",
+            "conditions": "bright crisp Western Slope morning sunlight shimmering through crystalline zeolite towers, solar arrays, and water channels",
             "direction": "warm clear morning sun from the upper right",
             "shadows": SHADOWS,
         },
         "aesthetics": {
-            "composition": "wide 2:1 epic environment concept painting, sweeping valley vista, calm open Bluebird sky across the top third",
+            "composition": "wide 2:1 epic environment concept painting, sweeping plateau and valley vista, calm open Bluebird sky across the top third",
             "color_scheme": (
                 "Bluebird sky blue (#71BFFF), Bluebird mark (#0689D7), Bluebird ink (#0568A4), Bluebird mist (#EBF5FE) "
-                "horizon, warm Aspen Gold (#FFD100) sunward accents, Colorado red sandstone, crisp Colorado River blue, "
-                "navy (#001970) as the darkest shadow value, never black"
+                "horizon, crystalline translucent cyan-blue zeolite glass, warm Aspen Gold (#FFD100) solar accents, Colorado "
+                "red sandstone, crisp Colorado River blue, navy (#001970) as the darkest shadow value, never black"
             ),
-            "mood_atmosphere": "bright, luminous, solar-warmed, hopeful, heroic",
+            "mood_atmosphere": "bright, luminous, solar-warmed, crystalline, hopeful, heroic",
         },
         "photographic_characteristics": {
             "depth_of_field": "deep",
             "focus": "sharp throughout",
-            "camera_angle": "elevated panoramic canyon overlook",
+            "camera_angle": "elevated panoramic plateau overlook",
             "lens_focal_length": "wide angle",
         },
         "style_medium": "digital illustration",
         "text_render": [],
         "context": (
-            "World of Warcraft hand-painted environment concept art of Grand Mesa, Colorado National Monument, and "
-            "the Grand Valley as Zeolite Plateau, solar energy and thermal geo-exchange innovation; bright daytime; "
-            "no dinosaurs, no brachiosaurs, no text, letters, numbers, signs or logos"
+            "World of Warcraft hand-painted environment concept art of the Colorado Plateau, Grand Mesa, Colorado National "
+            "Monument, and the Grand Valley as Zeolite Plateau, desert solar zeolite atmospheric water harvesting and "
+            "thermal geo-exchange innovation; bright daytime; no dinosaurs, no brachiosaurs, no text, letters, numbers, "
+            "signs or logos"
         ),
         "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
     },
@@ -486,10 +962,10 @@ def render_t2i(regions: str = "therma-mesa,graviton-upland,zeolite-plateau", see
 
 # Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
 # stay in the gitignored out/, and the sheet is their record.
-# Therma Mesa, Graviton Upland, and Zeolite Plateau use custom T2I seed 7 (#295, decisions 144 and 145).
-PICKS = {"photon-mountain": 7, "plasma-prairie": 7, "fluxon-ridge": 7, "therma-mesa": 7, "graviton-upland": 7,
+# Therma Mesa (decision 144) and the 5 renamed regions refreshed in decision 153 use custom T2I seed 7 (or updated seed).
+PICKS = {"photon-mountain": 7, "plasma-prairie": 7, "fluxon-ridge": 13, "therma-mesa": 7, "graviton-upland": 7,
          "neuron-basin": 7, "zeolite-plateau": 7}
-T2I_REGIONS = {"therma-mesa", "graviton-upland", "zeolite-plateau"}
+T2I_REGIONS = {"plasma-prairie", "zeolite-plateau", "neuron-basin", "fluxon-ridge", "graviton-upland", "therma-mesa"}
 
 # The approved U23 raw renders on disk carry the pre-rename slugs (decisions 125 and 152); a re-render under the new
 # slug wins when both exist. RAW_SLUG is for photo-edit picks only; RAW_T2I_SLUG is for T2I picks only (never cross-fallback).

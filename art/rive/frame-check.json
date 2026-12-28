@@ -1,43 +1,17 @@
 {
  "crest-fluxon-ridge": {
   "pass": true,
-  "project_sha256": "ec4d4d340bdbfcbac3f27d20b460dddcb230b75c5fa799c178065e2f97b95505",
+  "project_sha256": "caf771ce233b9d1fd80cfbbb0daef406a4557736a96beed16b90ac04a92957e8",
   "scene": "crest-fluxon-ridge",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
-    "flash_swing_max": 0.0502,
+    "flash_swing_max": 0.0518,
     "frames": 120,
-    "motion_share_max": 0.0456,
+    "motion_share_max": 0.048,
     "pass": true,
-    "under_floor_patch_max": 2,
-    "under_floor_share_max": 3e-05
-   },
-   "idle": {
-    "edge_drift_max": 0.0,
-    "flash_swing_max": 0.0223,
-    "frames": 360,
-    "motion_share_max": 0.0008,
-    "moves_after_5s_max_delta": 0,
-    "pass": true,
-    "under_floor_patch_max": 2,
-    "under_floor_share_max": 3e-05
-   }
-  }
- },
- "crest-graviton-upland": {
-  "pass": true,
-  "project_sha256": "da2fa000fdec0b9aa80fc4608f51292261bc1448eefcc6871f614c59f7717c36",
-  "scene": "crest-graviton-upland",
-  "states": {
-   "hover": {
-    "edge_drift_max": 0.0,
-    "flash_swing_max": 0.0511,
-    "frames": 120,
-    "motion_share_max": 0.0497,
-    "pass": true,
-    "under_floor_patch_max": 1,
-    "under_floor_share_max": 2e-05
+    "under_floor_patch_max": 3,
+    "under_floor_share_max": 9e-05
    },
    "idle": {
     "edge_drift_max": 0.0,
@@ -46,8 +20,34 @@
     "motion_share_max": 0.0011,
     "moves_after_5s_max_delta": 0,
     "pass": true,
+    "under_floor_patch_max": 3,
+    "under_floor_share_max": 6e-05
+   }
+  }
+ },
+ "crest-graviton-upland": {
+  "pass": true,
+  "project_sha256": "07819cfa8adae678deb700ce10a01e5e327b4c901a9c8a38fabe61c18e9d4cd2",
+  "scene": "crest-graviton-upland",
+  "states": {
+   "hover": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.051,
+    "frames": 120,
+    "motion_share_max": 0.0529,
+    "pass": true,
     "under_floor_patch_max": 1,
-    "under_floor_share_max": 2e-05
+    "under_floor_share_max": 4e-05
+   },
+   "idle": {
+    "edge_drift_max": 0.0,
+    "flash_swing_max": 0.0216,
+    "frames": 360,
+    "motion_share_max": 0.0011,
+    "moves_after_5s_max_delta": 0,
+    "pass": true,
+    "under_floor_patch_max": 1,
+    "under_floor_share_max": 3e-05
    }
   }
  },
@@ -79,27 +79,27 @@
  },
  "crest-neuron-basin": {
   "pass": true,
-  "project_sha256": "db87cd40ab4c149ff24b7303a19e5aa2b8f3b36b7065731af64b3c1ce2f650a8",
+  "project_sha256": "20c9b1b01c160b989ee2dd7fd49ac1de555e0b2b2754dafb923b18163047b0e7",
   "scene": "crest-neuron-basin",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
-    "flash_swing_max": 0.0521,
+    "flash_swing_max": 0.052,
     "frames": 120,
-    "motion_share_max": 0.0468,
+    "motion_share_max": 0.0484,
     "pass": true,
-    "under_floor_patch_max": 2,
-    "under_floor_share_max": 8e-05
+    "under_floor_patch_max": 3,
+    "under_floor_share_max": 2e-05
    },
    "idle": {
     "edge_drift_max": 0.0,
-    "flash_swing_max": 0.022,
+    "flash_swing_max": 0.0224,
     "frames": 360,
-    "motion_share_max": 0.0011,
+    "motion_share_max": 0.001,
     "moves_after_5s_max_delta": 0,
     "pass": true,
     "under_floor_patch_max": 1,
-    "under_floor_share_max": 6e-05
+    "under_floor_share_max": 1e-05
    }
   }
  },
@@ -131,27 +131,27 @@
  },
  "crest-plasma-prairie": {
   "pass": true,
-  "project_sha256": "0817ae1331913feadba972f6cc83334b35e6a8c8bafccabde651adafb8ace2a5",
+  "project_sha256": "e984d71d4358fb5214c28b9f2eb1ac4d14bb7668c0d739fd63b09247faf1387b",
   "scene": "crest-plasma-prairie",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
-    "flash_swing_max": 0.052,
+    "flash_swing_max": 0.0509,
     "frames": 120,
-    "motion_share_max": 0.0463,
+    "motion_share_max": 0.0476,
     "pass": true,
-    "under_floor_patch_max": 2,
-    "under_floor_share_max": 6e-05
+    "under_floor_patch_max": 4,
+    "under_floor_share_max": 5e-05
    },
    "idle": {
     "edge_drift_max": 0.0,
-    "flash_swing_max": 0.0223,
+    "flash_swing_max": 0.0222,
     "frames": 360,
-    "motion_share_max": 0.0011,
+    "motion_share_max": 0.0009,
     "moves_after_5s_max_delta": 0,
     "pass": true,
     "under_floor_patch_max": 2,
-    "under_floor_share_max": 5e-05
+    "under_floor_share_max": 3e-05
    }
   }
  },
@@ -183,21 +183,21 @@
  },
  "crest-zeolite-plateau": {
   "pass": true,
-  "project_sha256": "a36236b4ac149ade7690cef4f057418908ffe05508215b106fac35b829ee6ffc",
+  "project_sha256": "bb28cb6c65ce84b4a8644b05fd7830d7313061bc3e721e972cfba287f6534781",
   "scene": "crest-zeolite-plateau",
   "states": {
    "hover": {
     "edge_drift_max": 0.0,
-    "flash_swing_max": 0.0515,
+    "flash_swing_max": 0.0522,
     "frames": 120,
-    "motion_share_max": 0.051,
+    "motion_share_max": 0.0525,
     "pass": true,
     "under_floor_patch_max": 1,
-    "under_floor_share_max": 3e-05
+    "under_floor_share_max": 5e-05
    },
    "idle": {
     "edge_drift_max": 0.0,
-    "flash_swing_max": 0.0217,
+    "flash_swing_max": 0.0221,
     "frames": 360,
     "motion_share_max": 0.0011,
     "moves_after_5s_max_delta": 0,

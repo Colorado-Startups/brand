@@ -1,34 +1,34 @@
-# Art direction v6: the land of light: The six regions and the five places
+# Art direction v6: the land of light: The seven regions and the five places
 
 Part 2 of 13 of [`DIRECTION.md`](../DIRECTION.md).
 
-## The six regions
+## The seven regions
 
 Each region is real Colorado first, with its theme on top (plan section 7). Its creature crest is its site's logo (decision 72). The prompts for each crest, region painting and 3D statue live in `art/prompts/`, and they name their references outright (decisions 70 and 86).
 
 | | 🐉 Photon Mountain | 🐦‍🔥 Plasma Prairie | 🦅 Fluxon Ridge |
 |---|---|---|---|
 | Where | The Boulder, Golden and Denver corridor | Fort Collins | Southern Colorado |
-| Meaning | The mountain of light | The place of fusion energy, the place of stars | The peak of flight, the gateway to space (decision 67) |
+| Meaning | The mountain of light | The shortgrass prairie of plasma and fusion energy | The ridge of orbital launch, space systems and flight (decisions 67 and 152) |
 | Symbol and logo | White dragon | Phoenix | Griffin, modeled on golden eagles |
 | Theme | The dragon and angels | Gnomes that build things; gnomes and halflings in nature | Dwarves, dwarven flying machines, griffins |
 | Slice ([Part 12](12-light-and-color.md#the-slices-per-region)) | White and Aspen Gold | Alpenglow | Bluebird and Columbine |
-| Real Colorado in the art | The Flatirons at first light; a bighorn ram's horns on the dragon; Fountain Formation sandstone under the statue | Poudre Canyon; a red-tailed hawk's build; Stout sandstone under the statue | The golden eagle and the mountain lion in the griffin; the bluebird sky; Cheyenne Mountain |
+| Real Colorado in the art | The Flatirons at first light; a bighorn ram's horns on the dragon; Fountain Formation sandstone under the statue | Front Range shortgrass prairie, Horsetooth Rock, and ATLAS-inspired laser fusion pavilion (decision 153) | The golden eagle and the mountain lion in the griffin; Mesa Ridge and Austin Bluffs (no Pikes Peak / Tava, decision 153) |
 | References (art/ only) | The Light Fury of How to Train Your Dragon: The Hidden World with World of Warcraft: Dragonflight's dragons; the Kyrian of World of Warcraft: Shadowlands with Diablo's archangels | World of Warcraft's New Tinkertown with The Lord of the Rings' Shire (decision 44); Al'ar, World of Warcraft's phoenix | World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie (decision 44); the Wildhammer gryphons with the Great Eagles' heads |
 | Prompts | [`region-photon-mountain.txt`](../prompts/region-photon-mountain.txt) | [`region-plasma-prairie.txt`](../prompts/region-plasma-prairie.txt) | [`region-fluxon-ridge.txt`](../prompts/region-fluxon-ridge.txt) |
-| Held | Arvada is a corridor town, never a headline city | Loveland and Windsor: no art, crest or lore while on hold (decision 84) | No peak in the crest: Pikes Peak is Tava, sacred to the Ute |
+| Held | Arvada is a corridor town, never a headline city | Loveland, Windsor and Greeley: no art, crest or lore while on hold (decision 84) | No peak in the crest: Pikes Peak is Tava, sacred to the Ute |
 
-Decision 105 added three regions, locked by decision 125 as Therma Mesa, Graviton Upland and Neuron Basin, each with corridor towns and a live `.co` site. Their sourced industries and places are in `data/world.yaml` `regions`.
+Decision 105 added three regions, decision 140 added the seventh, and decision 152 locked all seven USGS-verified names: Therma Mesa, Graviton Upland, Neuron Basin, and Zeolite Plateau. Their sourced industries and places are in `data/world.yaml` `regions`.
 
-| | 🦕 Therma Mesa | 🪽 Graviton Upland | 🦄 Neuron Basin |
-|---|---|---|---|
-| Where | Durango, Pagosa Springs | Centennial, Watkins, Littleton, Lone Tree | Aurora |
-| Meaning | The mesa of geothermal heat, solar and clean tech in Southwest Colorado | The high-plains plateau where Colorado builds and flies aircraft, rockets and spacecraft | The basin where Colorado builds genomics, cell and gene therapy, and life sciences |
-| Symbol and logo | Sky brachiosaur | Pegasus | Dawn unicorn |
-| Theme | Gentle giants | Valkyries | Elf healers |
-| Slice | Meadow | Red Rocks | Hanging Lake |
-| Crest | Shipped, decisions 107 and 125 | Shipped, decisions 107 and 125 | Shipped, decisions 107 and 125 |
-| Held | Durango geothermal art optional, #248 | None | None |
+| | 🦕 Therma Mesa | 🪽 Graviton Upland | 🦄 Neuron Basin | 🦅 Zeolite Plateau |
+|---|---|---|---|---|
+| Where | Durango, Bayfield, Ignacio (Pagosa Springs nearby) | Centennial, Lone Tree, Greenwood Village (Watkins, Littleton nearby) | Aurora, Glendale, Cherry Hills Village | Grand Junction, Fruita, Palisade |
+| Meaning | The mesa of geothermal heat, solar and clean tech in Southwest Colorado | The Cherry Creek Uplands corridor where Colorado builds aerospace, propulsion, rockets and spacecraft | The basin where Colorado builds neural interfaces, biotech, genomics, cell and gene therapy, and life sciences | The plateau of solar energy, desert zeolite water harvesting, thermal networks, and Western Slope founders |
+| Symbol and logo | Sky brachiosaur | Pegasus | Dawn unicorn | Solar falcon |
+| Theme | Gentle giants | Valkyries | Elf healers | Sunward builders |
+| Slice | Meadow | Red Rocks | Hanging Lake | Bluebird |
+| Crest | Shipped, decisions 107 and 125 | Refreshed, decision 153 | Refreshed, decision 153 | Refreshed, decision 153 |
+| Held | None | None | None | None |
 
 | Crest rule | Detail | Source |
 |---|---|---|

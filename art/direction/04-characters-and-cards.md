@@ -13,7 +13,7 @@ Each project card is a character (decision 39). The master-brand cards and the f
 | `claudius` | Claudius, a gnome engineer and loyal companion | Samwise (the loyal companion) and Mimiron (the titan-forged master engineer) (decision 40) |
 | `link` | Linken, a cobalt-tunic elf hero | A cobalt-tunic elf scout hero; the name also reads as short for LinkedIn (decisions 39 and 141) |
 | `legallas` | Legallas, an elf ranger | The Lord of the Rings' Legolas and Silvermoon's Ranger-General, Halduron Brightwing (decision 39) |
-| `photon-mountain`, `space-peak`, `fusion-canyon`, `startup-credits` | The Denver, Colorado Springs, Fort Collins and Golden paintings | Part 2 (decision 50) |
+| `photon-mountain`, `fluxon-ridge`, `plasma-prairie`, `startup-credits` | The Denver painting, Fluxon Ridge and Plasma Prairie region paintings (decision 153), and the Golden painting | Part 2 (decisions 50 and 153) |
 
 The characters borrow costume cues and carry their own gear (decision 39):
 
@@ -29,8 +29,8 @@ The characters borrow costume cues and carry their own gear (decision 39):
 |---|---|
 | The three character cards in `v3.0.0-alpha.4` | A first pass in a cinematic, realistic style, replaced in the next release |
 | Characters reconciled (decision 141) | Done (2026-12-22): Linken upgraded to hand-painted cobalt-tunic elf, Guildalf wizard replaces Communitas keeper still (Rive `.riv` awaits `rive login`), Resourzeus uses armored lightning-staff look, and Leaderbeard promoted to `dist/social/leaderbeard.jpg` + `data/world.yaml` |
-| Region crests | Shipped: all six regions in `dist/crests/` (decisions 89 and 107) |
-| Region paintings | Shipped: all six regions in `dist/regions/` (decision 91) |
+| Region crests | Shipped: all seven regions in `dist/crests/` (decisions 89, 107, 144, and 153) |
+| Region paintings | Shipped: all seven regions in `dist/regions/` (decisions 91, 144, 145, and 153) |
 | Keeper Rive rigs | Shipped: all three keepers in `dist/rive/` (decision 117) |
 | Place heroes | Deferred (decision 44) |
 | The character cards' navy skies | Regraded by the navy point (unit U13) and shown in a frame on a light page (plan section 6). A new render takes the light of [Part 12](12-light-and-color.md) |

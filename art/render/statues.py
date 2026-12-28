@@ -65,17 +65,18 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "a phoenix rising, perched upright with its great wings raised and half spread and its broad fanned tail "
         "sweeping down to the plinth; like Al'ar, the phoenix of World of Warcraft's Tempest Keep, with a red-tailed "
         "hawk's build; its feathers sculpted as solid flame shapes of living star plasma in Alpenglow orange (#FF9B5A) "
-        "and Aspen Gold (#FFD100) with Red Rocks (#C3002F) tips, one white-gold four-pointed star set in its chest, "
-        "shaded in warm rose; no loose fire, no smoke",
-        "light Alpenglow peach (#FDD8B2)", "Alpenglow orange (#FF9B5A), Aspen Gold (#FFD100), Red Rocks (#C3002F) and "
-        "warm rose, navy (#001970) as the darkest value"),
+        "and Aspen Gold (#FFD100) with Red Rocks (#C3002F) and subtle Hanging Lake teal (#14DFE0) plasma tips, one "
+        "white-gold four-pointed star set in its chest, shaded in warm rose; no loose fire, no smoke",
+        "smooth glossy Alpenglow peach (#FDD8B2)", "Alpenglow orange (#FF9B5A), Aspen Gold (#FFD100), Red Rocks (#C3002F), "
+        "Hanging Lake teal (#14DFE0) tips and warm rose, navy (#001970) as the darkest value"),
     "fluxon-ridge": (
         "a griffin rampant, rearing on its hind legs with its wings raised and its forelegs and talons lifted; like the "
         "Wildhammer gryphons of World of Warcraft's Aerie Peak, with the head of the Great Eagles of The Lord of the "
         "Rings; a golden eagle's head, wings and talons in Aspen Gold (#FFD100) and warm brown-gold, and a mountain "
-        "lion's tawny body and long tail, shaded in Columbine violet",
-        "Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF) and Columbine violet "
-        "(#6D47B8), navy (#001970) as the darkest value"),
+        "lion's tawny body and long tail, shaded in Columbine violet; perched on a flat smooth enamel drum with no peak "
+        "and no rock",
+        "flat smooth glossy Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), tawny gold, Bluebird (#71BFFF) and "
+        "Columbine violet (#6D47B8), navy (#001970) as the darkest value"),
     "therma-mesa": (
         "a gentle sky brachiosaur standing on all four legs, its very long neck rising steeply so its small head is "
         "high above its body; like the Brachiosaurus of Jurassic Park's first reveal, painted like the dinosaurs of "
@@ -88,23 +89,24 @@ STATUES = {  # symbol: (the statue, the plinth's field color, aesthetics.color_s
         "a pegasus rearing to launch, on its hind legs with its forelegs raised and its great feathered wings spread "
         "and raised; like Pegasus of Disney's Hercules, painted like World of Warcraft's winged mounts; a pearl-white "
         "coat, white wings with Aspen Gold (#FFD100) tips, a flowing Aspen Gold mane and tail, shaded in rose and sky "
-        "blue; no contrail, no smoke",
-        "Red Rocks coral (#D45841)", "pearl white, Aspen Gold (#FFD100), Red Rocks coral (#D45841) and sky blue, navy "
-        "(#001970) as the darkest value"),
+        "blue; standing on a smooth polished Red Rocks coral enamel plinth, no rough rock, no contrail, no smoke",
+        "smooth glossy Red Rocks coral (#FD7276)", "pearl white, Aspen Gold (#FFD100), Red Rocks coral (#FD7276) and "
+        "sky blue, navy (#001970) as the darkest value"),
     "neuron-basin": (
         "a dawn unicorn rampant, rearing on its hind legs with its forelegs raised; like the Last Unicorn of the 1982 "
-        "film, painted like World of Warcraft's creatures; a pearl-white coat blushed with dawn rose, one long spiral "
-        "horn of Aspen Gold (#FFD100), and a flowing mane and tail in dawn colors, rose pink, peach and gold, shaded in "
-        "soft rose and violet; no wings",
-        "Hanging Lake teal (#067272)", "pearl white, dawn rose and peach, Aspen Gold (#FFD100) and Hanging Lake teal "
-        "(#067272), navy (#001970) as the darkest value"),
+        "film, painted like World of Warcraft's creatures; a pearl-white coat blushed with dawn rose, one luminous "
+        "spiral horn of Aspen Gold (#FFD100) with a subtle pale Hanging Lake teal (#14DFE0) sheen, and a flowing mane "
+        "and tail in dawn colors, rose pink, peach and gold, shaded in soft rose and violet; no wings",
+        "smooth glossy Hanging Lake teal (#067272)", "pearl white, dawn rose and peach, Aspen Gold (#FFD100) and "
+        "Hanging Lake teal (#14DFE0), navy (#001970) as the darkest value"),
     "zeolite-plateau": (
         "a sculpted solar falcon, modeled on a Colorado prairie falcon, banking upward in flight with both wings raised "
         "high and tail feathers fanned cleanly; painted in the hand-painted game style; warm Aspen Gold (#FFD100) and "
         "pearl-white plumage with amber-gold wingtips, a sharp gold beak, and bold sculpted feathers, shaded in soft "
-        "sky blue and navy (#001970); no sun disc, no rays, no separate floating pieces",
-        "Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), pearl white, amber gold, Bluebird (#71BFFF) and "
-        "Bluebird ink (#0568A4), navy (#001970) as the darkest value"),
+        "sky blue and navy (#001970); standing on a solid faceted crystalline zeolite-inspired Bluebird enamel drum "
+        "plinth with a gold rim; no sun disc, no rays, no separate floating pieces",
+        "faceted crystalline glossy Bluebird sky blue (#71BFFF)", "Aspen Gold (#FFD100), pearl white, amber gold, "
+        "Bluebird (#71BFFF) and Bluebird ink (#0568A4), navy (#001970) as the darkest value"),
 }
 NAMES = {"colorado-startups": "the master crest", "photon-mountain": "a white dragon of light",
          "plasma-prairie": "a phoenix", "fluxon-ridge": "a griffin", "therma-mesa": "a sky brachiosaur",

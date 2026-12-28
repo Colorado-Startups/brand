@@ -184,6 +184,7 @@ def main(argv):
     if js:
         with open(js, "w") as fh:
             json.dump(results, fh, indent=1, sort_keys=True)
+            fh.write("\n")
     print(f"frame_check: {len(names) - bad} of {len(names)} scenes pass")
     return 1 if bad else 0
 

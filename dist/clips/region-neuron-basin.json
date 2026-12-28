@@ -1,13 +1,12 @@
 {
  "clip": "region-neuron-basin",
  "still": "dist/regions/neuron-basin.jpg",
- "still_sha256": "cc1da1bb44461f9d68ca41a20b84040eaeb4d310d52fa9a9d00511d580922baa",
+ "still_sha256": "48b5a34578aeb32497017fa2ddc4bf8694c34efd705fc767c7908ba533107f6a",
  "place": "Neuron Basin (Denver Basin prairie at dawn)",
- "source_photo": "Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain (commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg), edited",
  "model": "LTX-2.5 distilled 22B (Lightricks/LTX-2.5-Diffusers)",
  "lane": "huggingface.co/spaces/paul-co-startups/brand-ltx, ZeroGPU on the HF PRO quota; encoded on paul-co-startups/brand-clips (free CPU)",
  "mode": "image-to-video with the Cinemagraph LoRA",
- "prompt": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, fixed framing, the whole painting is a frozen still image, the snow-capped Front Range, the grazing bison herd, the white dawn unicorn, the curved glass greenhouses, the healers and the dawn sky remain completely still, only the glowing teal spiral of light above the unicorn's horn softly shimmers and pulses, the soft teal glow inside the glass greenhouses and watered herb beds gently brightens and dims, and the golden prairie grass and foreground wildflowers sway lightly in a dawn breeze, everything else stays perfectly still, seamless natural loop",
+ "prompt": "CINEMAGRAPH_MOTION, tripod locked-off static camera, zero camera movement, no zoom, no push in, fixed framing, the whole painting is a frozen still image, the snow-capped Front Range, the grazing bison herd, the white dawn unicorn, the curved glass bio-neural conservatory domes, the elf healers and the dawn sky remain completely still, only the branching teal synaptic light filaments inside the glass domes softly pulse and shimmer, the unicorn's glowing teal horn glints gently, and the golden prairie grass and foreground wildflowers sway lightly in a dawn breeze, everything else stays perfectly still, seamless natural loop",
  "negative": "camera movement, pan, tilt, zoom, push in, parallax, whole image moving, background sliding, creatures moving, creatures merging, flash, strobe, flicker on entire image, text, letters, noisy texture, distorted, blurry, low quality",
  "lora": "Lightricks/LTX-2.5-22b-LoRA-Cinemagraph at strength 1.4",
  "pins": "the still pinned again at latent frames 8,-1 (LTX2ConditionPipeline keyframes)",
@@ -18,9 +17,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 4.07,
-  "ordinary_median": 0.2,
-  "ordinary_max": 0.94
+  "seam_change": 2.64,
+  "ordinary_median": 0.13,
+  "ordinary_max": 0.6
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -109,11 +108,11 @@
     0
    ]
   ],
-  "lowest_correlation": 0.976,
+  "lowest_correlation": 0.997,
   "trust": 0.9,
   "crest_box_moved_px": null,
   "boxes_at_640": null,
-  "largest_luma_step": 0.28,
+  "largest_luma_step": 0.15,
   "flash_limit": 2.0,
   "camera_holds": true,
   "no_flash": true,
@@ -121,87 +120,17 @@
  },
  "audio": "dropped",
  "label": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
- "raw_sha256": "99478d2702183314b5a250fd4a3accd391c75bc20ed384ad645bd255c89186e6",
- "approved": "Paul, in the 2026-12-23 session chat (Board #5, decision 146): render sunlit BT.709 LTX-2.5 ambient hero video loops for all 7 Colorado regions strictly on $0 lanes",
- "spend": "huggingface.co/settings/billing, read in Chrome before (19:48 MT) and after (19:59 MT): ZeroGPU 2.4 to 8.5 of 40 min (+6.1 min, 7 calls on brand-ltx); credit $2.00 to $2.00; recharge off; period usage $0.00; December total $0.00; Comfy Cloud signed out, 0 credits used",
- "grade": {
-  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
-  "tool": "tools/grade_clips.py",
-  "matrix": "bt709",
-  "tested_as": [
-   "bt709",
-   "bt601"
-  ],
-  "run": "https://github.com/Colorado-Startups/brand/actions/runs/51496997374",
-  "from_sha256": {
-   "region-neuron-basin.mp4": "0a6b318c6b88c8c0a9ca403e29b77c0916de9e92c7bd12e893064c6f0146cd2d",
-   "region-neuron-basin.webm": "a907fbe5cff1c288857276c065d8fce1cc52a9776f4c079006249392064503e9"
-  },
-  "headroom": {
-   "region-neuron-basin.mp4": {
-    "target_L": 0.2972,
-    "raised_px": 0,
-    "share": "0.00%",
-    "darkest_L": 1.0
-   },
-   "region-neuron-basin.webm": {
-    "target_L": 0.2972,
-    "raised_px": 0,
-    "share": "0.00%",
-    "darkest_L": 1.0
-   }
-  },
-  "settle_rounds": {
-   "region-neuron-basin.mp4": 2,
-   "region-neuron-basin.webm": 1
-  },
-  "worst_frame": {
-   "region-neuron-basin.mp4": {
-    "under": "0.0836%",
-    "patch_px": 5,
-    "under_bt601": "0.0505%",
-    "patch_px_bt601": 6
-   },
-   "region-neuron-basin.webm": {
-    "under": "0.0967%",
-    "patch_px": 8,
-    "under_bt601": "0.0579%",
-    "patch_px_bt601": 8
-   }
-  }
- },
+ "raw_sha256": "a9a1c12a79f17c1d80122e6d0e72ea6140724687fcc5a4181473252aecda63a5",
+ "approved": "Paul, 2026-12-28 session request (Board #5 PVTI_lADOE8y6T84BrhKKzhVrQsI, decision 153): re-render renamed region art and motion loops on $0 free lanes",
+ "spend": "HF PRO ZeroGPU (paul-co-startups, huggingface.co/settings/billing): 0/40 -> 15.2/40 (FIBO) -> 20.6/40 min (LTX, +20.6 min total), credits $2.00 -> $2.00, recharge off, period/Dec usage $0.00; FIBO 2026-12: 94 -> 117/1950; Bria 0 mills; Comfy signed out (0 credits); Meshy Pro 528 -> 378 (-150 included credits, $0 extra billed)",
  "files": {
   "region-neuron-basin.webm": {
-   "bytes": 350575,
-   "sha256": "ba23ce18e7e7d54d1716bcc583dd23d7047f58df1cab378bba0d4f905f04c9cc",
-   "seconds": 4.04,
-   "size": "1280x640",
-   "streams": [
-    "video"
-   ],
-   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "color": {
-    "color_space": "bt709",
-    "color_range": "tv",
-    "color_primaries": "bt709",
-    "color_transfer": "bt709"
-   }
+   "bytes": 204689,
+   "sha256": "744d0f48d500217b724a828ac4f1b39be5d4400516d93ec9193f93c2a968b325"
   },
   "region-neuron-basin.mp4": {
-   "bytes": 477558,
-   "sha256": "5d23b99424ee5834b80ed9ac24e080228e74ef0f6de2e41aaa7b449cae583c86",
-   "seconds": 4.04,
-   "size": "1280x640",
-   "streams": [
-    "video"
-   ],
-   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
-   "color": {
-    "color_space": "bt709",
-    "color_range": "tv",
-    "color_primaries": "bt709",
-    "color_transfer": "bt709"
-   }
+   "bytes": 339437,
+   "sha256": "8e09d5f1685c3108477cea6cce865e44064ee0b60b8f3a40ebdaa5153074180b"
   }
  }
 }
