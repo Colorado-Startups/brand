@@ -491,9 +491,20 @@ PICKS = {"photon-mountain": 7, "plasma-prairie": 7, "fluxon-ridge": 7, "therma-m
          "neuron-basin": 7, "zeolite-plateau": 7}
 T2I_REGIONS = {"therma-mesa", "graviton-upland", "zeolite-plateau"}
 
-# The approved U23 raw renders on disk carry the pre-rename slugs (decision 125); a re-render under the new
-# slug wins when both exist. Used only for photo-edit picks, never for T2I picks.
-RAW_SLUG = {"therma-mesa": "outdoor-mesa", "graviton-upland": "aerospace-ridge", "neuron-basin": "bioscience-basin"}
+# The approved U23 raw renders on disk carry the pre-rename slugs (decisions 125 and 152); a re-render under the new
+# slug wins when both exist. RAW_SLUG is for photo-edit picks only; RAW_T2I_SLUG is for T2I picks only (never cross-fallback).
+RAW_SLUG = {
+    "plasma-prairie": "fusion-canyon",
+    "fluxon-ridge": "space-peak",
+    "therma-mesa": "outdoor-mesa",
+    "graviton-upland": "aerospace-ridge",
+    "neuron-basin": "bioscience-basin",
+}
+RAW_T2I_SLUG = {
+    "therma-mesa": "therma-caldera",
+    "graviton-upland": "aero-plateau",
+    "zeolite-plateau": "helios-mesa",
+}
 
 
 def _has_verified_t2i(region: str, seed: int) -> bool:
@@ -521,11 +532,17 @@ def ship(regions: str = "", dest: str = "dist/regions"):
     for r in targets:
         s = PICKS[r]
         if r in T2I_REGIONS:
+            matched_slug = r
             src = HERE / "out" / f"region-{r}-t2i-{s}.png"
+            if not src.exists() and r in RAW_T2I_SLUG:
+                old_slug = RAW_T2I_SLUG[r]
+                old_src = HERE / "out" / f"region-{old_slug}-t2i-{s}.png"
+                if old_src.exists():
+                    matched_slug, src = old_slug, old_src
             if not src.exists():
                 raise SystemExit(f"ship: missing custom T2I render {src}; refusing legacy photo-edit fallback")
-            if not _has_verified_t2i(r, s):
-                raise SystemExit(f"ship: no attribution 200 region-art-t2i row for {r} seed {s} in runs.json")
+            if not _has_verified_t2i(matched_slug, s):
+                raise SystemExit(f"ship: no attribution 200 region-art-t2i row for {matched_slug} seed {s} in runs.json")
             prov = {"type": "trainedAlgorithmicMedia", "seed": s,
                     "source": "FIBO 2.0 text-to-image painting (Colorado Startups brand, #295)"}
         else:

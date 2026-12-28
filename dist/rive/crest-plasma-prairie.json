@@ -49,7 +49,7 @@
   "how": "art/rive/frame_check.py: every frame of every state at 60 fps, rendered headless by the Rive CLI over white, from the project this file is compiled from (the CLI previews projects, not .riv files)",
   "results": "art/rive/frame-check.json",
   "pass": true,
-  "project_sha256": "76562e3595d2d80bdd03f90c66bf3fdaecff1c40ca17474c4676c8ade9e1a180",
+  "project_sha256": "0817ae1331913feadba972f6cc83334b35e6a8c8bafccabde651adafb8ace2a5",
   "scene": "crest-plasma-prairie",
   "states": {
    "hover": {

@@ -137,6 +137,16 @@ def render(symbols: str = "all", seed: str = "9"):
         print(sym, s, "attribution", res["attribution_status"], res["seconds"], flush=True)
 
 
+RAW_SLUG = {
+    "plasma-prairie": "fusion-canyon",
+    "fluxon-ridge": "space-peak",
+    "therma-mesa": "outdoor-mesa",
+    "graviton-upland": "aerospace-ridge",
+    "neuron-basin": "bioscience-basin",
+    "zeolite-plateau": "helios-mesa",
+}
+
+
 def grade(picks: str = ""):
     """The navy point (decision 82) on each pick, written as out/statue-<symbol>-meshy.png, the file Meshy gets.
     picks is <symbol>=<seed>,...; empty means seed 9 for every symbol."""
@@ -144,8 +154,11 @@ def grade(picks: str = ""):
     chosen = dict(p.split("=") for p in picks.split(",")) if picks else {s: "9" for s in STATUES}
     files = []
     for sym, seed in chosen.items():
+        src = OUT / f"statue-{sym}-{seed}.png"
+        if not src.exists():
+            src = OUT / f"statue-{RAW_SLUG.get(sym, sym)}-{seed}.png"
         dst = OUT / f"statue-{sym}-meshy.png"
-        shutil.copyfile(OUT / f"statue-{sym}-{seed}.png", dst)
+        shutil.copyfile(src, dst)
         files.append(str(dst))
     subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "navy_point.py"), *files], check=True)
 
@@ -160,7 +173,10 @@ def posters(picks: str = ""):
     dest = ROOT / "dist" / "3d"; dest.mkdir(parents=True, exist_ok=True)
     files = []
     for sym, seed in chosen.items():
-        img = Image.open(OUT / f"statue-{sym}-meshy.png").convert("RGB").resize((512, 512), Image.LANCZOS)
+        src = OUT / f"statue-{sym}-meshy.png"
+        if not src.exists():
+            src = OUT / f"statue-{RAW_SLUG.get(sym, sym)}-meshy.png"
+        img = Image.open(src).convert("RGB").resize((512, 512), Image.LANCZOS)
         buf = __import__("io").BytesIO(); img.save(buf, "JPEG", quality=90, optimize=True, progressive=True)
         prov = {"type": "trainedAlgorithmicMedia", "seed": int(seed),
                 "source": f"text to image, art/render/statues.py STATUES[{sym!r}]; the still Meshy modelled dist/3d/{sym}.glb from"}

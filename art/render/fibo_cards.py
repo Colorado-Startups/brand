@@ -1041,23 +1041,40 @@ REGION_NAMES = {"photon-mountain": "Photon Mountain", "plasma-prairie": "Plasma 
 REGION_UNIT = {r: ("U21c", 144) if r == "zeolite-plateau" else (("U21b", 107) if r in NEW_REGIONS else ("U21", 89)) for r in REGION_NAMES}
 REGION_FINALISTS = {  # Claude's legibility-first picks (decision 89); Paul picked A, A, A (REGION_FINALS)
     "photon-mountain": ("crest-photon-mountain-light2-9", "crest-photon-mountain-light2-13"),
-    "plasma-prairie": ("crest-plasma-prairie-light2-5", "crest-plasma-prairie-light-9"),
-    "fluxon-ridge": ("crest-fluxon-ridge-light-13", "crest-fluxon-ridge-light-9"),
+    "plasma-prairie": ("crest-fusion-canyon-light2-5", "crest-fusion-canyon-light-9"),
+    "fluxon-ridge": ("crest-space-peak-light-13", "crest-space-peak-light-9"),
 }
 REGION_FINALS = {  # Paul's pick, "A, A, A (Recommended)", in the orchestrator chat on 2026-12-07 (decision 89)
     "photon-mountain": "crest-photon-mountain-light2-9",
-    "plasma-prairie": "crest-plasma-prairie-light2-5",
-    "fluxon-ridge": "crest-fluxon-ridge-light-13",
+    "plasma-prairie": "crest-fusion-canyon-light2-5",
+    "fluxon-ridge": "crest-space-peak-light-13",
     # Claude's pick under Paul's rule of 2026-12-07, "just pick the one and go"; the 32 px read decides (decision 107)
     "therma-mesa": "crest-outdoor-mesa-light-9",
     "graviton-upland": "crest-aerospace-ridge-light3-5",
     "neuron-basin": "crest-bioscience-basin-light-9",
     # Custom solar falcon crest (#295, decision 144)
-    "zeolite-plateau": "crest-zeolite-plateau-light-9",
+    "zeolite-plateau": "crest-helios-mesa-light-9",
 }
-# The U21 renders on disk carry the pre-rename slugs (decision 125): a renamed region's sheets and exports
-# read its renders under the old stem, and ship them under the new one.
-RAW_SLUG = {"therma-mesa": "outdoor-mesa", "graviton-upland": "aerospace-ridge", "neuron-basin": "bioscience-basin"}
+# The U21/U21b/U21c renders on disk carry the pre-rename slugs (decisions 125 and 152): a renamed region's sheets
+# and exports prefer a new-slug render when present and otherwise fall back to its recorded old stem.
+RAW_SLUG = {
+    "plasma-prairie": "fusion-canyon",
+    "fluxon-ridge": "space-peak",
+    "therma-mesa": "outdoor-mesa",
+    "graviton-upland": "aerospace-ridge",
+    "neuron-basin": "bioscience-basin",
+    "zeolite-plateau": "helios-mesa",
+}
+
+
+def _raw_png(out_dir, r, stem):
+    if r in RAW_SLUG:
+        prefix = f"crest-{RAW_SLUG[r]}-"
+        if stem.startswith(prefix):
+            new_path = out_dir / f"{stem.replace(prefix, f'crest-{r}-', 1)}.png"
+            if new_path.exists():
+                return new_path
+    return out_dir / f"{stem}.png"
 REGION_ROWS = {
     "light": "round 1, prompt light",
     "light2": {"photon-mountain": "retry, prompt light2: a solid gold field, gold rays, never white",
@@ -1145,7 +1162,7 @@ def finalists_board(dest: str = "docs/brand-update/units/U21-sheets", regions: s
         picks = REGION_FINALISTS[r]
         d.text((M, y + big // 2 - 16), REGION_NAMES[r], font=h2, fill=ink)
         for i, (stem, ab) in enumerate(zip(picks, "AB")):
-            im = grade(Image.open(here / "out" / f"{stem}.png").convert("RGB"))
+            im = grade(Image.open(_raw_png(here / "out", r, stem)).convert("RGB"))
             x = M + 220 + i * (cell_w + 40)
             d.text((x, y), f"{ab}: {stem}", font=small, fill=ink)
             board.paste(im.resize((big, big), Image.LANCZOS), (x, y + 28))
@@ -1186,7 +1203,7 @@ def crest_export(picks: str = ""):
             chosen[r] = v if v.startswith("crest-") else f"crest-{r}-{v}"
     written = []
     for r, stem in chosen.items():
-        img = key_white(Image.open(here / "out" / f"{stem}.png"))
+        img = key_white(Image.open(_raw_png(here / "out", r, stem)))
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
                 "source": f"edit of {MASTER_CREST} (crest A, decision 88), itself an edit of {SHIELD}, the 2014 shield; "
                           "white ground keyed out"}
@@ -2001,7 +2018,10 @@ def symbols_export(seal_seed: int = SYMBOL_PICKS["seal"], icon_seed: int = SYMBO
         return path
     written = []
     for r in SEAL_CHARGE:
-        mark = _square(key_icon(Image.open(here / "out" / f"seal-{r}-{seal_seed}.png")), ICON_MARGIN)
+        seal_src = here / "out" / f"seal-{r}-{seal_seed}.png"
+        if not seal_src.exists():
+            seal_src = here / "out" / f"seal-{RAW_SLUG.get(r, r)}-{seal_seed}.png"
+        mark = _square(key_icon(Image.open(seal_src)), ICON_MARGIN)
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": seal_seed,
                 "source": f"edit of dist/crests/{r}-1024.png (decisions 89 and 107), flattened to one color; recolored to "
                           "navy #001970 and white"}
@@ -2043,7 +2063,10 @@ def seal_export(regions: str = "zeolite-plateau", seal_seed: int = SYMBOL_PICKS[
     root = here.parent.parent
     written = []
     for r in [x.strip() for x in regions.split(",") if x.strip()]:
-        mark = _square(key_icon(Image.open(here / "out" / f"seal-{r}-{seal_seed}.png")), ICON_MARGIN)
+        seal_src = here / "out" / f"seal-{r}-{seal_seed}.png"
+        if not seal_src.exists():
+            seal_src = here / "out" / f"seal-{RAW_SLUG.get(r, r)}-{seal_seed}.png"
+        mark = _square(key_icon(Image.open(seal_src)), ICON_MARGIN)
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(seal_seed),
                 "source": f"edit of dist/crests/{r}-1024.png (decision {int(decision)}), flattened to one color; recolored to "
                           "navy #001970 and white"}
