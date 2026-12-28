@@ -720,11 +720,7 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
     rows = []
     picks = spec.get("finalists", {})  # file stem: "finalist A" (decision 89); a finalists sheet names exact files
     for stem, label in spec["rows"].items():
-        stems = [stem]
-        for new_id, raw in RAW_SLUG.items():
-            if stem.startswith(f"crest-{new_id}-"):
-                stems.append(f"crest-{raw}-{stem[len(f'crest-{new_id}-'):]}")
-                break
+        stems = _crest_stems(stem)
         if spec.get("exact"):
             found = [p for s in stems if (p := here / "out" / f"{s}.png").is_file()][:1]
             if not found:
@@ -733,7 +729,8 @@ def sheet(symbol: str = "crest", dest: str = "docs/brand-update/units/U20-sheets
             found = list(dict.fromkeys(p for s in stems for p in here.glob(f"out/{s}-*.png")))
         for p in sorted(found, key=lambda p: int(p.stem.rsplit("-", 1)[1])):
             seed = int(p.stem.rsplit("-", 1)[1])
-            pick = f" ({picks[p.stem]})" if p.stem in picks else ""
+            pick_label = next((picks[s] for s in _crest_stems(p.stem) if s in picks), "")
+            pick = f" ({pick_label})" if pick_label else ""
             rows.append((f"{p.stem}{pick}: {label}, seed {seed}", grade(Image.open(p).convert("RGB"))))
     if not rows:
         raise SystemExit(f"sheet: no renders in art/render/out/ for {symbol}")
@@ -1067,13 +1064,20 @@ RAW_SLUG = {
 }
 
 
+def _crest_stems(stem: str) -> list[str]:
+    for new_id, raw in RAW_SLUG.items():
+        if stem.startswith(f"crest-{new_id}-"):
+            return [stem, f"crest-{raw}-{stem[len(f'crest-{new_id}-'):]}"]
+        if stem.startswith(f"crest-{raw}-"):
+            return [f"crest-{new_id}-{stem[len(f'crest-{raw}-'):]}", stem]
+    return [stem]
+
+
 def _raw_png(out_dir, r, stem):
-    if r in RAW_SLUG:
-        prefix = f"crest-{RAW_SLUG[r]}-"
-        if stem.startswith(prefix):
-            new_path = out_dir / f"{stem.replace(prefix, f'crest-{r}-', 1)}.png"
-            if new_path.exists():
-                return new_path
+    for s in _crest_stems(stem):
+        p = out_dir / f"{s}.png"
+        if p.is_file():
+            return p
     return out_dir / f"{stem}.png"
 REGION_ROWS = {
     "light": "round 1, prompt light",
