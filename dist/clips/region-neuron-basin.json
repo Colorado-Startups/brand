@@ -17,9 +17,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 2.64,
-  "ordinary_median": 0.13,
-  "ordinary_max": 0.6
+  "seam_change": 2.68,
+  "ordinary_median": 0.11,
+  "ordinary_max": 0.56
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -123,14 +123,84 @@
  "raw_sha256": "a9a1c12a79f17c1d80122e6d0e72ea6140724687fcc5a4181473252aecda63a5",
  "approved": "Paul, 2026-12-28 session request (Board #5 PVTI_lADOE8y6T84BrhKKzhVrQsI, decision 153): re-render renamed region art and motion loops on $0 free lanes",
  "spend": "HF PRO ZeroGPU (paul-co-startups, huggingface.co/settings/billing): 0/40 -> 15.2/40 (FIBO) -> 20.6/40 min (LTX, +20.6 min total), credits $2.00 -> $2.00, recharge off, period/Dec usage $0.00; FIBO 2026-12: 94 -> 117/1950; Bria 0 mills; Comfy signed out (0 credits); Meshy Pro 528 -> 378 (-150 included credits, $0 extra billed)",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/52341419870",
+  "from_sha256": {
+   "region-neuron-basin.mp4": "8e09d5f1685c3108477cea6cce865e44064ee0b60b8f3a40ebdaa5153074180b",
+   "region-neuron-basin.webm": "744d0f48d500217b724a828ac4f1b39be5d4400516d93ec9193f93c2a968b325"
+  },
+  "headroom": {
+   "region-neuron-basin.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "region-neuron-basin.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "region-neuron-basin.mp4": 2,
+   "region-neuron-basin.webm": 1
+  },
+  "worst_frame": {
+   "region-neuron-basin.mp4": {
+    "under": "0.0774%",
+    "patch_px": 6,
+    "under_bt601": "0.0725%",
+    "patch_px_bt601": 7
+   },
+   "region-neuron-basin.webm": {
+    "under": "0.0897%",
+    "patch_px": 7,
+    "under_bt601": "0.0784%",
+    "patch_px_bt601": 8
+   }
+  }
+ },
  "files": {
   "region-neuron-basin.webm": {
-   "bytes": 204689,
-   "sha256": "744d0f48d500217b724a828ac4f1b39be5d4400516d93ec9193f93c2a968b325"
+   "bytes": 185786,
+   "sha256": "287432b3383aa144b0b54eb3807c9ddf6d67c85f2bc9d5b55c55bc27e7174930",
+   "seconds": 4.04,
+   "size": "1280x640",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "region-neuron-basin.mp4": {
-   "bytes": 339437,
-   "sha256": "8e09d5f1685c3108477cea6cce865e44064ee0b60b8f3a40ebdaa5153074180b"
+   "bytes": 294394,
+   "sha256": "e2d57c2db13e6a530a793675dd8c98eca062b03fa69805b0e34fd57d4a282774",
+   "seconds": 4.04,
+   "size": "1280x640",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 painting (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

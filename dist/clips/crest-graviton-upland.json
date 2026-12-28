@@ -19,9 +19,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 1.14,
+  "seam_change": 1.16,
   "ordinary_median": 0.12,
-  "ordinary_max": 0.23
+  "ordinary_max": 0.22
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -222,14 +222,84 @@
  "raw_sha256": "e9c4add88c3483dc4fb672e4a4025c54cd6c11953d18c94458cdaaa4aa3168c8",
  "approved": "Paul, 2026-12-28 session request (Board #5 PVTI_lADOE8y6T84BrhKKzhVrQsI, decision 153): re-render renamed region art and motion loops on $0 free lanes",
  "spend": "HF PRO ZeroGPU (paul-co-startups, huggingface.co/settings/billing): 0/40 -> 15.2/40 (FIBO) -> 20.6/40 min (LTX, +20.6 min total), credits $2.00 -> $2.00, recharge off, period/Dec usage $0.00; FIBO 2026-12: 94 -> 117/1950; Bria 0 mills; Comfy signed out (0 credits); Meshy Pro 528 -> 378 (-150 included credits, $0 extra billed)",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/52341419870",
+  "from_sha256": {
+   "crest-graviton-upland.mp4": "c215826dd214f3b9d04720162321ab4c74888659e6de8850ebf06bea65cd1c2e",
+   "crest-graviton-upland.webm": "a0b5f01f3feec7141f1aa72ec1d13975796d49d4120bc45154d9c216836df3f7"
+  },
+  "headroom": {
+   "crest-graviton-upland.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "crest-graviton-upland.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "crest-graviton-upland.mp4": 2,
+   "crest-graviton-upland.webm": 2
+  },
+  "worst_frame": {
+   "crest-graviton-upland.mp4": {
+    "under": "0.0186%",
+    "patch_px": 7,
+    "under_bt601": "0.0317%",
+    "patch_px_bt601": 9
+   },
+   "crest-graviton-upland.webm": {
+    "under": "0.0449%",
+    "patch_px": 12,
+    "under_bt601": "0.0994%",
+    "patch_px_bt601": 15
+   }
+  }
+ },
  "files": {
   "crest-graviton-upland.webm": {
-   "bytes": 82525,
-   "sha256": "a0b5f01f3feec7141f1aa72ec1d13975796d49d4120bc45154d9c216836df3f7"
+   "bytes": 79436,
+   "sha256": "f8b830de96588d1b75bb7e09d211c095e0f1de91d824aa2531a91b3a6a01429b",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "crest-graviton-upland.mp4": {
-   "bytes": 99207,
-   "sha256": "c215826dd214f3b9d04720162321ab4c74888659e6de8850ebf06bea65cd1c2e"
+   "bytes": 90302,
+   "sha256": "78129dfe504ae1cdcb2d8da9944ee0621e9b57e2ef1ddbdce47128d4ef3788ab",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }

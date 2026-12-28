@@ -20,9 +20,9 @@
  "loop": "last 24 frames dissolved frame by frame into the first 24; 97 frames",
  "seam": {
   "loop_frames": 97,
-  "seam_change": 1.4,
-  "ordinary_median": 0.05,
-  "ordinary_max": 0.25
+  "seam_change": 1.39,
+  "ordinary_median": 0.04,
+  "ordinary_max": 0.23
  },
  "frame_check": {
   "camera_px": 0.0,
@@ -223,14 +223,84 @@
  "raw_sha256": "1d1af97f56313073392b84f23b9bea30360e049292dfd96e63f7bd17a607ee86",
  "approved": "Paul, 2026-12-28 session request (Board #5 PVTI_lADOE8y6T84BrhKKzhVrQsI, decision 153): re-render renamed region art and motion loops on $0 free lanes",
  "spend": "HF PRO ZeroGPU (paul-co-startups, huggingface.co/settings/billing): 0/40 -> 15.2/40 (FIBO) -> 20.6/40 min (LTX, +20.6 min total), credits $2.00 -> $2.00, recharge off, period/Dec usage $0.00; FIBO 2026-12: 94 -> 117/1950; Bria 0 mills; Comfy signed out (0 credits); Meshy Pro 528 -> 378 (-150 included credits, $0 extra billed)",
+ "grade": {
+  "how": "the navy point (decision 82) on every frame, the headroom, settled in BT.709, then every frame tested as shipped under BT.709 and BT.601 (decisions 99 and 93); the seam is measured again on the graded MP4",
+  "tool": "tools/grade_clips.py",
+  "matrix": "bt709",
+  "tested_as": [
+   "bt709",
+   "bt601"
+  ],
+  "run": "https://github.com/Colorado-Startups/brand/actions/runs/52341419870",
+  "from_sha256": {
+   "crest-plasma-prairie.mp4": "4d19e8aa2e18f46f36c613c07e17eadb556e138bf43653a5985c727d44404238",
+   "crest-plasma-prairie.webm": "8baa8d9fa1968c6fa034620bb9ca6722435823ac5853f927268d45f20d8b6c6c"
+  },
+  "headroom": {
+   "crest-plasma-prairie.mp4": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   },
+   "crest-plasma-prairie.webm": {
+    "target_L": 0.2972,
+    "raised_px": 0,
+    "share": "0.00%",
+    "darkest_L": 1.0
+   }
+  },
+  "settle_rounds": {
+   "crest-plasma-prairie.mp4": 3,
+   "crest-plasma-prairie.webm": 2
+  },
+  "worst_frame": {
+   "crest-plasma-prairie.mp4": {
+    "under": "0.0200%",
+    "patch_px": 4,
+    "under_bt601": "0.0412%",
+    "patch_px_bt601": 13
+   },
+   "crest-plasma-prairie.webm": {
+    "under": "0.0336%",
+    "patch_px": 6,
+    "under_bt601": "0.0699%",
+    "patch_px_bt601": 15
+   }
+  }
+ },
  "files": {
   "crest-plasma-prairie.webm": {
-   "bytes": 109539,
-   "sha256": "8baa8d9fa1968c6fa034620bb9ca6722435823ac5853f927268d45f20d8b6c6c"
+   "bytes": 100470,
+   "sha256": "0f78eca099f5759f50f394a2181cd21922fc8b1e535c5c05c8cc4fdec3ae1eda",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   },
   "crest-plasma-prairie.mp4": {
-   "bytes": 133118,
-   "sha256": "4d19e8aa2e18f46f36c613c07e17eadb556e138bf43653a5985c727d44404238"
+   "bytes": 119569,
+   "sha256": "70245806ad72df2abbdc23381549ee9c1356909945bccaba3829fbab5f3331e7",
+   "seconds": 4.04,
+   "size": "768x768",
+   "streams": [
+    "video"
+   ],
+   "comment": "AI-made: LTX-2.5 image-to-video of a FIBO 2.0 crest (Colorado Startups brand)",
+   "color": {
+    "color_space": "bt709",
+    "color_range": "tv",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709"
+   }
   }
  }
 }
