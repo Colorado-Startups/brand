@@ -1091,14 +1091,6 @@ def _exact_png(out_dir, stem):
         if p.is_file():
             return p
     return out_dir / f"{stem}.png"
-
-
-def _raw_png(out_dir, r, stem):
-    for s in _crest_stems(stem):
-        p = out_dir / f"{s}.png"
-        if p.is_file():
-            return p
-    return out_dir / f"{stem}.png"
 REGION_ROWS = {
     "light": "round 1, prompt light",
     "light2": {"photon-mountain": "retry, prompt light2: a solid gold field, gold rays, never white",
@@ -1218,18 +1210,23 @@ def crest_export(picks: str = ""):
     here = pathlib.Path(__file__).parent
     root = here.parent.parent
     dest = root / "dist" / "crests"; dest.mkdir(parents=True, exist_ok=True)
-    # REGION_FINALS values are full source stems; the three renamed regions keep their pre-rename render
-    # stems on disk (decision 125), e.g. therma-mesa ships out/crest-outdoor-mesa-light-9.png.
+    # REGION_FINALS values are full source stems; untouched therma-mesa keeps its pre-rename render
+    # stem on disk (decision 125), i.e. out/crest-outdoor-mesa-light-9.png.
     chosen = dict(REGION_FINALS) if not picks else {}
     if picks:
         for pair in picks.split(","):
             r, v = pair.split("=")
             chosen[r] = v if v.startswith("crest-") else f"crest-{r}-{v}"
+    sources = [(r, stem, here / "out" / f"{stem}.png") for r, stem in chosen.items()]
+    missing = [str(p) for _, _, p in sources if not p.is_file()]
+    if missing:
+        raise SystemExit(
+            "crest_export: missing exact render(s) "
+            + ", ".join(missing)
+            + "; refusing stale rename fallback"
+        )
     written = []
-    for r, stem in chosen.items():
-        path = here / "out" / f"{stem}.png"
-        if not path.is_file():
-            raise SystemExit(f"crest_export: missing exact render {path}; refusing stale rename fallback")
+    for r, stem, path in sources:
         img = key_white(Image.open(path))
         prov = {"type": "compositeWithTrainedAlgorithmicMedia", "seed": int(stem.rsplit("-", 1)[1]),
                 "source": f"edit of {MASTER_CREST} (crest A, decision 88), itself an edit of {SHIELD}, the 2014 shield; "
