@@ -403,13 +403,13 @@ def self_test(m, B):
         ("status with no word", lambda d: chart(d)["status"]["danger"].pop("word"), "icon and a word"),
         ("a sequential ramp that turns back", lambda d: chart(d)["sequential"].reverse(), "lightness must fall"),
         ("a casing that is not navy", lambda d: mp(d)["region_line"].update(casing="text-dim"), "must be navy"),
-        ("a region fill off region mode", lambda d: mp(d)["regions"]["space-peak"].update(fill="bluebird.mist"), "region-ground"),
-        ("a region line off region mode", lambda d: mp(d)["regions"]["fusion-canyon"].update(line="red-rocks.ink"), "map-mark"),
+        ("a region fill off region mode", lambda d: mp(d)["regions"]["fluxon-ridge"].update(fill="bluebird.mist"), "region-ground"),
+        ("a region line off region mode", lambda d: mp(d)["regions"]["plasma-prairie"].update(line="red-rocks.ink"), "map-mark"),
         ("a dark basemap", lambda d: mp(d)["basemap"].update(water="bluebird.glow"), "light basemap"),
-        ("a region pattern twice", lambda d: mp(d)["regions"]["space-peak"]["pattern"].update(name="dots"), "repeats"),
+        ("a region pattern twice", lambda d: mp(d)["regions"]["fluxon-ridge"]["pattern"].update(name="dots"), "repeats"),
         ("a band exception with no reason", lambda d: mp(d)["band_exempt"].update({"photon-mountain": ""}), "gives no reason"),
-        ("a stale band exception", lambda d: mp(d)["band_exempt"].update({"space-peak": "test"}), "drop it"),
-        ("a region the world lacks", lambda d: mp(d)["regions"].update({"atlantis": mp(d)["regions"]["space-peak"]}), "data/world.yaml"),
+        ("a stale band exception", lambda d: mp(d)["band_exempt"].update({"fluxon-ridge": "test"}), "drop it"),
+        ("a region the world lacks", lambda d: mp(d)["regions"].update({"atlantis": mp(d)["regions"]["fluxon-ridge"]}), "data/world.yaml"),
     ]
     errors = []
     try:

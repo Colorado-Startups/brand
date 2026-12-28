@@ -9,7 +9,7 @@ It lives in art/, so it names its references outright (decisions 44 and 70); not
 
 Reserve the calls first: python3 tools/fibo_budget.py reserve N. R is fibo_cards.py's alias (uv run --no-project --with
 modal==1.6.3 --with gradio_client==2.7.2 --with pillow python3):
-  R art/render/region_art.py paint --regions photon-mountain,fusion-canyon --seeds 7,11   out/region-<region>-<seed>.png
+  R art/render/region_art.py paint --regions photon-mountain,plasma-prairie --seeds 7,11   out/region-<region>-<seed>.png
   R art/render/region_art.py sheet --picks photon-mountain=7:11,...   docs/brand-update/units/U23-sheets/pick.jpg (A:B)
   R art/render/region_art.py ship                                       dist/regions/<region>.jpg from PICKS, no model call
 """
@@ -50,15 +50,15 @@ REGIONS = {
             "colors, two polishing tall gold mirrors that send beams of light across the meadow, one flying beside the dragon "
             "with a lantern of white-gold light. Make the sky luminous: white near the sun, gold mist (#FAF3DD) and bluebird "
             "(#71BFFF) above. Keep the meadow of grass and pink wildflowers in front as it is.")},
-    "fusion-canyon": {
-        "name": "Fusion Canyon", "creature": "phoenix", "people": "gnomes and halflings", "craft": "fire and energy",
+    "plasma-prairie": {
+        "name": "Plasma Prairie", "creature": "phoenix", "people": "gnomes and halflings", "craft": "fire and energy",
         "photo": "poudre-canyon-nrcs-pd.jpg", "crop": (0.0, 0.0, 1.0, 0.7547),
         "credit": "Cache la Poudre River canyon: USDA NRCS, public domain; repainted",
         "light": "warm sunrise light",
         "color_scheme": ("Alpenglow orange (#FF9B5A), Alpenglow mark (#D26600) and ink (#9A4901) in the shade, Alpenglow "
                          "mist (#FEF0E9) in the air, teal plasma (#14DFE0) as the one accent, a clear bright river, navy "
                          "(#001970) as the darkest value"),
-        "context": "World of Warcraft game environment concept art: Poudre Canyon as Fusion Canyon, where stars are forged",
+        "context": "World of Warcraft game environment concept art: Poudre Canyon as Plasma Prairie, where stars are forged",
         "instruction": (
             "warm sunrise light, blending World of Warcraft's New Tinkertown with The Lord of the Rings' Shire. Keep the "
             "canyon walls, the river and the far ridges exactly as they are, largest in the frame and clearly recognisable. "
@@ -71,15 +71,15 @@ REGIONS = {
             "flower gardens, like the Shire's, and small curly-haired halflings at work stoking warm hearth ovens and "
             "carrying baskets of glowing coals. Make the sky luminous Alpenglow mist (#FEF0E9) and bluebird. Turn the "
             "small brick building into a gnome workshop of brass and copper.")},
-    "space-peak": {
-        "name": "Space Peak", "creature": "griffins", "people": "dwarves", "craft": "flight and stars",
+    "fluxon-ridge": {
+        "name": "Fluxon Ridge", "creature": "griffins", "people": "dwarves", "craft": "flight and stars",
         "photo": "cheyenne-mountain-pd.jpg", "crop": (0.0, 0.0, 1.0, 0.7518),
         "credit": "Cheyenne Mountain, Colorado Springs: Fish Cop, public domain, via Wikimedia Commons; repainted",
         "light": "clear bright morning light",
         "color_scheme": ("Bluebird (#71BFFF) and Columbine (#B296FF), Columbine ink (#6D47B8) in the shade, Columbine mist "
                          "(#F4F1FF) high in the sky, Aspen Gold (#FFD100) for the griffins' feathers, navy (#001970) as "
                          "the darkest value"),
-        "context": "World of Warcraft game environment concept art: the bluebird sky over Southern Colorado as Space Peak, the gateway to space",
+        "context": "World of Warcraft game environment concept art: the bluebird sky over Southern Colorado as Fluxon Ridge, the gateway to space",
         "instruction": (
             "clear morning light, blending World of Warcraft's Aerie Peak with The Lord of the Rings' Eagles' Eyrie. Keep "
             "Cheyenne Mountain, its forested ridges and the neighbourhoods and parkland at its foot exactly as they are "
@@ -92,15 +92,15 @@ REGIONS = {
             "brass telescope at the sky. Make the sky luminous and high: Bluebird (#71BFFF) above the horizon deepening to "
             "Columbine mist and violet (#B296FF) at the very top, the gateway to space, with one white-gold star shining "
             "in the lit sky. No black space, no starfield.")},
-    "therma-caldera": {
-        "name": "Therma Caldera", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
+    "therma-mesa": {
+        "name": "Therma Mesa", "creature": "sky brachiosaurs", "people": "gentle giants", "craft": "trails and the open land",
         "photo": "colorado-national-monument-nps-pd.jpg", "crop": (0.0, 0.03, 1.0, 0.78),
         "credit": "Colorado National Monument: Victoria Stauffenberg, NPS, public domain; repainted",
         "light": "bright morning light",
         "color_scheme": ("Meadow green (#75E07C), Meadow mark (#269836) and ink (#03791F) in the pines and junipers, "
                          "Meadow mist (#E8F9E7) in the air, warm red canyon rock, a bluebird sky, navy (#001970) as the "
                          "darkest value"),
-        "context": "World of Warcraft game environment concept art: the canyons of the Colorado National Monument below Grand Mesa as Therma Caldera, the open land",
+        "context": "World of Warcraft game environment concept art: the canyons of the Colorado National Monument below Grand Mesa as Therma Mesa, the open land",
         "instruction": (
             "morning light, in the look of World of Warcraft's Un'Goro Crater and Thousand Needles. Keep the red rock "
             "canyon, its cliffs, spires and ledges exactly as they are, largest in the frame and clearly recognisable. Keep "
@@ -112,15 +112,15 @@ REGIONS = {
             "the canyon, one laying a timber footbridge across a gap, one planting a young pinyon pine beside the path. "
             "Make the canyon floor green with juniper, sage and spring grass. Make the sky luminous: Meadow mist (#E8F9E7) "
             "near the horizon and bluebird (#71BFFF) above.")},
-    "aero-plateau": {
-        "name": "Aero Plateau", "creature": "pegasi", "people": "Valkyries", "craft": "wings and launch",
+    "graviton-upland": {
+        "name": "Graviton Upland", "creature": "pegasi", "people": "Valkyries", "craft": "wings and launch",
         "photo": "roxborough-fins-ccby.jpg", "crop": (0.0, 0.08, 1.0, 0.8701),
         "credit": "Roxborough State Park: Thomas Shahan, CC BY 2.0, via Wikimedia Commons; cropped and repainted",
         "light": "bright morning light",
         "color_scheme": ("Red Rocks red (#FD7276), Red Rocks mark (#DE565D) and State Red ink (#C3002F) in the shade, Red "
                          "Rocks mist (#FEEFEF) in the air, white and gold wings, a bluebird sky, navy (#001970) as the "
                          "darkest value"),
-        "context": "World of Warcraft game environment concept art: the red fins of the Dakota Hogback and Roxborough as Aero Plateau, where wings launch",
+        "context": "World of Warcraft game environment concept art: the red fins of the Dakota Hogback and Roxborough as Graviton Upland, where wings launch",
         "instruction": (
             "morning light, in the look of World of Warcraft: Legion's Stormheim and the Halls of Valor. Keep the tall "
             "red sandstone fins, the pale lichen-covered rock spire in front, the green valley and the far blue ridges exactly as they are, largest in the frame and "
@@ -131,15 +131,15 @@ REGIONS = {
             "pegasi, two on a fin top fitting a feathered flight harness on a young pegasus, one standing on a ledge "
             "holding up a gold horn to signal the launch. Make the sky luminous: Red Rocks mist (#FEEFEF) near the horizon "
             "and bluebird (#71BFFF) above, with long white-gold flight trails curving up from the fins.")},
-    "genome-basin": {
-        "name": "Genome Basin", "creature": "dawn unicorn", "people": "elf healers", "craft": "healing and growth",
+    "neuron-basin": {
+        "name": "Neuron Basin", "creature": "dawn unicorn", "people": "elf healers", "craft": "healing and growth",
         "photo": "plains-bison-usfws-pd.jpg", "crop": (0.0547, 0.0, 0.9453, 1.0),
         "credit": "Bison on the plains below the Front Range: Stephanie Raine, USFWS, public domain; repainted",
         "light": "soft dawn light",
         "color_scheme": ("Hanging Lake teal (#14DFE0), Hanging Lake mark (#059394) and ink (#067272) in the shade, Hanging "
                          "Lake mist (#DDFAFA) in the air, golden prairie grass, rose and gold dawn light, a bluebird sky, "
                          "navy (#001970) as the darkest value"),
-        "context": "World of Warcraft game environment concept art: the plains at dawn east of Denver as Genome Basin, where life is healed and grown",
+        "context": "World of Warcraft game environment concept art: the plains at dawn east of Denver as Neuron Basin, where life is healed and grown",
         "instruction": (
             "dawn light, the sun just risen and the whole sky already lit, in the look of World of Warcraft's Moonglade and "
             "Eversong Woods. Keep the wide open prairie, the bison herd grazing on it, the town beyond and the far blue Front "
@@ -241,7 +241,7 @@ def sheet(picks: str, dest: str = "docs/brand-update/units/U23-sheets"):
 # Text-to-image custom region hero paintings (#295, decision 144): FIBO-2.0-dev on our ZeroGPU Space, zero external
 # photo downloads. Geography first and largest, creatures second, people small and at work on the region's craft.
 T2I_SCENES = {
-    "therma-caldera": {
+    "therma-mesa": {
         "short_description": (
             "Wide 2:1 hand-painted bright morning landscape of Durango, the Animas River valley, broad flat-topped "
             "Florida Mesa, and the jagged San Juan Mountains and San Juan Calderas in Southwest Colorado, with warm "
@@ -311,11 +311,11 @@ T2I_SCENES = {
         "text_render": [],
         "context": (
             "World of Warcraft hand-painted environment concept art of Durango, Florida Mesa, and the San Juan Calderas "
-            "as Therma Caldera, geothermal and solar innovation; bright daytime; no text, letters, numbers, signs or logos"
+            "as Therma Mesa, geothermal and solar innovation; bright daytime; no text, letters, numbers, signs or logos"
         ),
         "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
     },
-    "aero-plateau": {
+    "graviton-upland": {
         "short_description": (
             "Wide 2:1 hand-painted bright morning landscape of the wide sunlit Colorado High Plains aviation plateau "
             "stretching east of Denver toward the distant snow-dusted Front Range on the horizon, with sleek white-and-"
@@ -386,11 +386,11 @@ T2I_SCENES = {
         "text_render": [],
         "context": (
             "World of Warcraft hand-painted environment concept art of the Colorado High Plains aviation plateau east of "
-            "Denver as Aero Plateau, where wings and spacecraft launch; bright daytime; no text, letters, numbers, signs or logos"
+            "Denver as Graviton Upland, where wings and spacecraft launch; bright daytime; no text, letters, numbers, signs or logos"
         ),
         "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
     },
-    "helios-mesa": {
+    "zeolite-plateau": {
         "short_description": (
             "Wide 2:1 hand-painted bright morning landscape of the sunlit Grand Valley along the Colorado River below "
             "the snow-dusted flat-topped Grand Mesa and the red sandstone canyons of Colorado National Monument, with "
@@ -460,7 +460,7 @@ T2I_SCENES = {
         "text_render": [],
         "context": (
             "World of Warcraft hand-painted environment concept art of Grand Mesa, Colorado National Monument, and "
-            "the Grand Valley as Helios Mesa, solar energy and thermal geo-exchange innovation; bright daytime; "
+            "the Grand Valley as Zeolite Plateau, solar energy and thermal geo-exchange innovation; bright daytime; "
             "no dinosaurs, no brachiosaurs, no text, letters, numbers, signs or logos"
         ),
         "artistic_style": "World of Warcraft, hand-painted, stylized, painterly brushwork, soft colored shadows",
@@ -468,7 +468,7 @@ T2I_SCENES = {
 }
 
 
-def render_t2i(regions: str = "therma-caldera,aero-plateau,helios-mesa", seeds: str = "7"):
+def render_t2i(regions: str = "therma-mesa,graviton-upland,zeolite-plateau", seeds: str = "7"):
     """Text-to-image custom region hero paintings on Fibo-2.0-dev via our ZeroGPU Space (decision 144, #295)."""
     out = HERE / "out"; out.mkdir(exist_ok=True)
     jobs = [(r.strip(), int(s)) for r in regions.split(",") if r.strip() for s in seeds.split(",") if s.strip()]
@@ -486,14 +486,25 @@ def render_t2i(regions: str = "therma-caldera,aero-plateau,helios-mesa", seeds: 
 
 # Paul's picks, 2026-12-07: "All A (Recommended)" from the sheet (decision 91). Only these seeds ship; the B renders
 # stay in the gitignored out/, and the sheet is their record.
-# Therma Caldera, Aero Plateau, and Helios Mesa use custom T2I seed 7 (#295, decisions 144 and 145).
-PICKS = {"photon-mountain": 7, "fusion-canyon": 7, "space-peak": 7, "therma-caldera": 7, "aero-plateau": 7,
-         "genome-basin": 7, "helios-mesa": 7}
-T2I_REGIONS = {"therma-caldera", "aero-plateau", "helios-mesa"}
+# Therma Mesa, Graviton Upland, and Zeolite Plateau use custom T2I seed 7 (#295, decisions 144 and 145).
+PICKS = {"photon-mountain": 7, "plasma-prairie": 7, "fluxon-ridge": 7, "therma-mesa": 7, "graviton-upland": 7,
+         "neuron-basin": 7, "zeolite-plateau": 7}
+T2I_REGIONS = {"therma-mesa", "graviton-upland", "zeolite-plateau"}
 
-# The approved U23 raw renders on disk carry the pre-rename slugs (decision 125); a re-render under the new
-# slug wins when both exist. Used only for photo-edit picks, never for T2I picks.
-RAW_SLUG = {"therma-caldera": "outdoor-mesa", "aero-plateau": "aerospace-ridge", "genome-basin": "bioscience-basin"}
+# The approved U23 raw renders on disk carry the pre-rename slugs (decisions 125 and 152); a re-render under the new
+# slug wins when both exist. RAW_SLUG is for photo-edit picks only; RAW_T2I_SLUG is for T2I picks only (never cross-fallback).
+RAW_SLUG = {
+    "plasma-prairie": "fusion-canyon",
+    "fluxon-ridge": "space-peak",
+    "therma-mesa": "outdoor-mesa",
+    "graviton-upland": "aerospace-ridge",
+    "neuron-basin": "bioscience-basin",
+}
+RAW_T2I_SLUG = {
+    "therma-mesa": "therma-caldera",
+    "graviton-upland": "aero-plateau",
+    "zeolite-plateau": "helios-mesa",
+}
 
 
 def _has_verified_t2i(region: str, seed: int) -> bool:
@@ -521,11 +532,17 @@ def ship(regions: str = "", dest: str = "dist/regions"):
     for r in targets:
         s = PICKS[r]
         if r in T2I_REGIONS:
+            matched_slug = r
             src = HERE / "out" / f"region-{r}-t2i-{s}.png"
+            if not src.exists() and r in RAW_T2I_SLUG:
+                old_slug = RAW_T2I_SLUG[r]
+                old_src = HERE / "out" / f"region-{old_slug}-t2i-{s}.png"
+                if old_src.exists():
+                    matched_slug, src = old_slug, old_src
             if not src.exists():
                 raise SystemExit(f"ship: missing custom T2I render {src}; refusing legacy photo-edit fallback")
-            if not _has_verified_t2i(r, s):
-                raise SystemExit(f"ship: no attribution 200 region-art-t2i row for {r} seed {s} in runs.json")
+            if not _has_verified_t2i(matched_slug, s):
+                raise SystemExit(f"ship: no attribution 200 region-art-t2i row for {matched_slug} seed {s} in runs.json")
             prov = {"type": "trainedAlgorithmicMedia", "seed": s,
                     "source": "FIBO 2.0 text-to-image painting (Colorado Startups brand, #295)"}
         else:

@@ -60,11 +60,11 @@ done:
   - {id: card-legallas, what: "Card for Legallas, an elf ranger, in the game style", entry: compose_all, output: dist/social/legallas.jpg, decision: 50}
   # Repo cards: composed from the committed place paintings (decision 50) and region paintings (decision 126), with no new render.
   - {id: card-photon-mountain, what: "Card for photon-mountain, from the Denver painting", entry: repo_cards, output: dist/social/photon-mountain.jpg, decision: 50}
-  - {id: card-space-peak, what: "Card for space-peak, from the Colorado Springs painting", entry: repo_cards, output: dist/social/space-peak.jpg, decision: 50}
-  - {id: card-fusion-canyon, what: "Card for fusion-canyon, from the Fort Collins painting", entry: repo_cards, output: dist/social/fusion-canyon.jpg, decision: 50}
-  - {id: card-genome-basin, what: "Card for genome-basin, from the Genome Basin region painting", entry: repo_cards, output: dist/social/genome-basin.jpg, decision: 126}
-  - {id: card-aero-plateau, what: "Card for aero-plateau, from the Aero Plateau region painting", entry: repo_cards, output: dist/social/aero-plateau.jpg, decision: 126}
-  - {id: card-therma-caldera, what: "Card for therma-caldera, from the Therma Caldera region painting", entry: repo_cards, output: dist/social/therma-caldera.jpg, decision: 126}
+  - {id: card-fluxon-ridge, what: "Card for fluxon-ridge, from the Colorado Springs painting", entry: repo_cards, output: dist/social/fluxon-ridge.jpg, decision: 50}
+  - {id: card-plasma-prairie, what: "Card for plasma-prairie, from the Fort Collins painting", entry: repo_cards, output: dist/social/plasma-prairie.jpg, decision: 50}
+  - {id: card-neuron-basin, what: "Card for neuron-basin, from the Neuron Basin region painting", entry: repo_cards, output: dist/social/neuron-basin.jpg, decision: 126}
+  - {id: card-graviton-upland, what: "Card for graviton-upland, from the Graviton Upland region painting", entry: repo_cards, output: dist/social/graviton-upland.jpg, decision: 126}
+  - {id: card-therma-mesa, what: "Card for therma-mesa, from the Therma Mesa region painting", entry: repo_cards, output: dist/social/therma-mesa.jpg, decision: 126}
   - {id: card-startup-credits, what: "Card for startup-credits, from the Golden painting", entry: repo_cards, output: dist/social/startup-credits.jpg, decision: 50}
   # Characters in the game style: Claudius seed 7, Linken seed 13, Legallas seed 13, by majority of three blind votes.
   - {id: characters-game-style, what: "Claudius, Linken and Legallas re-rendered in the game style of the places", entry: character, calls: 6, output: "the three character cards above", decision: 50}
@@ -77,25 +77,25 @@ done:
   - {id: banner-light, what: "The banner on a white ground, a FIBO 2.0 edit of the shipped banner; seeds 5 and 9", entry: banner --crest light, calls: 2, output: "dist/logo/banner-960x1200.png and dist/logo/banner-480x600.png (banner-light-9, transparent ground)", decision: 88}
   - {id: icon-light, what: "A flat one-color navy icon on white; shield and winged treatments at seeds 5 and 9", entry: icon, calls: 4, output: "dist/logo/favicon.ico, icon-192.png and icon-512.png (transparent); apple-touch-icon.png, icon-192-tile.png, icon-512-tile.png and favicon-tile.ico (white tile); all from icon-winged-9 in navy #001970 and white", decision: 88}
   # Region art (decision 91): six regions, seeds 7 and 11; Paul picked all six A's (2026-12-07), and only they ship.
-  - {id: region-art, what: "One hero painting per region, six in all: the white dragon and angels over the Flatirons; the phoenix over Poudre Canyon; griffins and dwarves' flying machines over Cheyenne Mountain; brachiosaurs and gentle giants in the Colorado National Monument; pegasi and Valkyries on Roxborough's fins; the dawn unicorn and elf healers on the plains", entry: "art/render/region_art.py paint, then sheet", calls: 12, output: "dist/regions/<region>.jpg, six files", picks: "seed 7 for all but Therma Caldera, seed 11", record: docs/brand-update/units/U23-sheets/pick.jpg, decision: 91}
+  - {id: region-art, what: "One hero painting per region, six in all: the white dragon and angels over the Flatirons; the phoenix over Poudre Canyon; griffins and dwarves' flying machines over Cheyenne Mountain; brachiosaurs and gentle giants in the Colorado National Monument; pegasi and Valkyries on Roxborough's fins; the dawn unicorn and elf healers on the plains", entry: "art/render/region_art.py paint, then sheet", calls: 12, output: "dist/regions/<region>.jpg, six files", picks: "seed 7 for all but Therma Mesa, seed 11", record: docs/brand-update/units/U23-sheets/pick.jpg, decision: 91}
   # Custom region art pass (#295, decision 144): ZeroGPU only, 4 FIBO calls, $0 billed.
-  - {id: helios-mesa-crest, what: "Helios Mesa custom solar falcon crest on Bluebird enamel with pale gold rays (seed 9)", entry: region_crest, calls: 1, output: "dist/crests/helios-mesa-1024.png and -512.png", decision: 144}
-  - {id: helios-mesa-seal, what: "Helios Mesa flat navy solar falcon seal (seed 9)", entry: seal, calls: 1, output: "dist/crests/helios-mesa-seal-1024.png and -512.png", decision: 144}
-  - {id: helios-mesa-rive, what: "Helios Mesa Rive crest scene, frame check, sidecar, and poster", entry: "art/rive/build.py crest-helios-mesa", calls: 0, output: "dist/rive/crest-helios-mesa.riv, .json and -poster.jpg", decision: 144}
-  - {id: helios-mesa-clip, what: "Helios Mesa square crest loop on brand-ltx Cinemagraph LoRA (seed 12)", entry: "art/render/ltx_clips.py cinemagraph crest-helios-mesa", calls: 0, output: "dist/clips/crest-helios-mesa.webm, .mp4, .json and -poster.jpg", decision: 144}
-  - {id: therma-caldera-region-art, what: "Therma Caldera custom Durango / Florida Mesa / San Juan Calderas geothermal hero painting (FIBO 2.0 T2I, seed 7)", entry: "art/render/region_art.py render_t2i", calls: 1, output: "dist/regions/therma-caldera.jpg and dist/social/therma-caldera.jpg", decision: 144}
-  - {id: aero-plateau-region-art, what: "Aero Plateau custom Colorado High Plains aviation plateau hero painting (FIBO 2.0 T2I, seed 7)", entry: "art/render/region_art.py render_t2i", calls: 1, output: "dist/regions/aero-plateau.jpg and dist/social/aero-plateau.jpg", decision: 144}
-  # Helios Mesa full 7/7 parity pass (#295, #326, decision 145): 2 free FIBO calls + Meshy Pro included credits.
-  - {id: helios-mesa-region-art, what: "Helios Mesa custom Grand Mesa / Colorado National Monument / Grand Valley solar & thermal hero painting (FIBO 2.0 T2I, seed 7)", entry: "art/render/region_art.py render_t2i", calls: 1, output: "dist/regions/helios-mesa.jpg and dist/social/helios-mesa.jpg", decision: 145}
-  - {id: helios-mesa-statue-3d, what: "Helios Mesa solar falcon statue still (FIBO 2.0 T2I, seed 9) and Meshy 7.5 3D crest model", entry: "art/render/statues.py, then Meshy", calls: 1, output: "dist/3d/helios-mesa.glb and dist/3d/helios-mesa-poster.jpg", decision: 145}
+  - {id: zeolite-plateau-crest, what: "Zeolite Plateau custom solar falcon crest on Bluebird enamel with pale gold rays (seed 9)", entry: region_crest, calls: 1, output: "dist/crests/zeolite-plateau-1024.png and -512.png", decision: 144}
+  - {id: zeolite-plateau-seal, what: "Zeolite Plateau flat navy solar falcon seal (seed 9)", entry: seal, calls: 1, output: "dist/crests/zeolite-plateau-seal-1024.png and -512.png", decision: 144}
+  - {id: zeolite-plateau-rive, what: "Zeolite Plateau Rive crest scene, frame check, sidecar, and poster", entry: "art/rive/build.py crest-zeolite-plateau", calls: 0, output: "dist/rive/crest-zeolite-plateau.riv, .json and -poster.jpg", decision: 144}
+  - {id: zeolite-plateau-clip, what: "Zeolite Plateau square crest loop on brand-ltx Cinemagraph LoRA (seed 12)", entry: "art/render/ltx_clips.py cinemagraph crest-zeolite-plateau", calls: 0, output: "dist/clips/crest-zeolite-plateau.webm, .mp4, .json and -poster.jpg", decision: 144}
+  - {id: therma-mesa-region-art, what: "Therma Mesa custom Durango / Florida Mesa / San Juan Calderas geothermal hero painting (FIBO 2.0 T2I, seed 7)", entry: "art/render/region_art.py render_t2i", calls: 1, output: "dist/regions/therma-mesa.jpg and dist/social/therma-mesa.jpg", decision: 144}
+  - {id: graviton-upland-region-art, what: "Graviton Upland custom Colorado High Plains aviation plateau hero painting (FIBO 2.0 T2I, seed 7)", entry: "art/render/region_art.py render_t2i", calls: 1, output: "dist/regions/graviton-upland.jpg and dist/social/graviton-upland.jpg", decision: 144}
+  # Zeolite Plateau full 7/7 parity pass (#295, #326, decision 145): 2 free FIBO calls + Meshy Pro included credits.
+  - {id: zeolite-plateau-region-art, what: "Zeolite Plateau custom Grand Mesa / Colorado National Monument / Grand Valley solar & thermal hero painting (FIBO 2.0 T2I, seed 7)", entry: "art/render/region_art.py render_t2i", calls: 1, output: "dist/regions/zeolite-plateau.jpg and dist/social/zeolite-plateau.jpg", decision: 145}
+  - {id: zeolite-plateau-statue-3d, what: "Zeolite Plateau solar falcon statue still (FIBO 2.0 T2I, seed 9) and Meshy 7.5 3D crest model", entry: "art/render/statues.py, then Meshy", calls: 1, output: "dist/3d/zeolite-plateau.glb and dist/3d/zeolite-plateau-poster.jpg", decision: 145}
   # Region crests, symbols, 3D, clips and Rive scenes that ship in dist/.
-  - {id: region-crests-light, what: "First three region crests on light grounds: white dragon, plasma phoenix and griffin rampant", entry: region_crest, calls: 15, output: "dist/crests/photon-mountain, fusion-canyon and space-peak files", decision: 89}
-  - {id: region-crests-new, what: "Therma Caldera sky brachiosaur, Aero Plateau pegasus and Genome Basin dawn unicorn crests (renamed by decision 125)", entry: region_crest, calls: 21, output: "dist/crests/therma-caldera, aero-plateau and genome-basin files", unit: U21b, decision: 107}
+  - {id: region-crests-light, what: "First three region crests on light grounds: white dragon, plasma phoenix and griffin rampant", entry: region_crest, calls: 15, output: "dist/crests/photon-mountain, plasma-prairie and fluxon-ridge files", decision: 89}
+  - {id: region-crests-new, what: "Therma Mesa sky brachiosaur, Graviton Upland pegasus and Neuron Basin dawn unicorn crests (renamed by decision 125)", entry: region_crest, calls: 21, output: "dist/crests/therma-mesa, graviton-upland and neuron-basin files", unit: U21b, decision: 107}
   - {id: seals-icons, what: "Six flat navy crest seals, twelve icons, region favicons, emoji, channel avatars and town bands", entry: "templates/symbols.py", calls: 0, output: "dist/crests/*-seal-*.png, dist/icons/, dist/favicons/, dist/emoji/ and dist/channels/", unit: U22, decision: 90}
   - {id: statues-3d, what: "Seven creature statue stills and Meshy 3D crest models", entry: "art/render/statues.py, then Meshy", output: "dist/3d/*.glb and *-poster.jpg", unit: U24, decision: 92}
   - {id: crest-loops, what: "Seven square crest loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/crest-*.webm and .mp4", unit: U25, decision: 93}
-  - {id: place-clips-v5, what: "Photon Mountain, Fusion Canyon and Space Peak place-painting loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/photonics, fusion and space .webm and .mp4", unit: U25, decision: 119}
-  - {id: region-clips-v5, what: "All seven Colorado region hero painting loops (including Helios Mesa), pinned Cinemagraph seed 12, graded BT.709", entry: "art/render/ltx_clips.py cinemagraph", calls: 0, output: "dist/clips/region-*.webm, .mp4 and .json", decision: 146}
+  - {id: place-clips-v5, what: "Photon Mountain, Plasma Prairie and Fluxon Ridge place-painting loops, graded BT.709", entry: "art/render/ltx_clips.py", output: "dist/clips/photonics, fusion and space .webm and .mp4", unit: U25, decision: 119}
+  - {id: region-clips-v5, what: "All seven Colorado region hero painting loops (including Zeolite Plateau), pinned Cinemagraph seed 12, graded BT.709", entry: "art/render/ltx_clips.py cinemagraph", calls: 0, output: "dist/clips/region-*.webm, .mp4 and .json", decision: 146}
   - {id: team-scenes-colympus-parody, what: "6 sunlit 1200x800 startup-comedy tableaux starring all 10 Hero Agents (FIBO 2.0 on brand-fibo ZeroGPU, $0 billed; 9 calls logged in art/fibo-calls.yaml 2026-12: 79 -> 88 of 1950)", entry: "art/render/team_scenes.py", calls: 9, output: "dist/scenes/scene-*.jpg", decision: 148}
   - {id: karma-tier-mascots, what: "5 sunlit 512x512 hand-painted Colympus Karma Tier mascot portraits (Titan, Dwarf, Gnome, Gremlin, Goblin) in Colorado Prism hues (FIBO 2.0 on brand-fibo ZeroGPU, $0 billed; 6 calls logged in art/fibo-calls.yaml 2026-12: 88 -> 94 of 1950)", entry: "art/render/karma_tiers.py", calls: 6, output: "dist/karma-tiers/karma-tier-*.jpg", decision: 149}
   - {id: rive-scenes, what: "Eleven Rive scenes: seven crests, three keepers and the Golden hero, with posters and sidecars", entry: "art/rive/build.py", calls: 0, output: "dist/rive/*.riv, *.json and *-poster.jpg", unit: U25, decision: 117}
@@ -117,8 +117,8 @@ dropped:
   - {id: pilot-keeper-communitas, why: "A pilot of the old routes; the keepers' restyle is deferred (decision 48)"}
   - {id: still-hero-hall, why: "Same as pilot-hero-hall; hero art is deferred (decision 44)"}
   - {id: still-region-photon-mountain, why: "Folded into the deferred region-art item"}
-  - {id: still-region-space-peak, why: "Folded into the deferred region-art item"}
-  - {id: still-region-fusion-canyon, why: "Folded into the deferred region-art item"}
+  - {id: still-region-fluxon-ridge, why: "Folded into the deferred region-art item"}
+  - {id: still-region-plasma-prairie, why: "Folded into the deferred region-art item"}
   - {id: still-keeper-communitas, why: "Folded into the deferred keepers-restyle item"}
   - {id: still-keeper-resourcus, why: "Folded into the deferred keepers-restyle item"}
   - {id: still-keeper-publicus, why: "Folded into the deferred keepers-restyle item"}
@@ -134,5 +134,5 @@ dropped:
   - {id: upscale-finals, why: "A 2x upscale of the old stills; SeedVR2 stays in art/LICENSES.md for later"}
   - {id: clip-hero-hall-loop, why: "Folded into the deferred clips item"}
   - {id: clip-region-photon-mountain-loop, why: "Folded into the deferred clips item"}
-  - {id: clip-region-space-peak-loop, why: "Folded into the deferred clips item"}
-  - {id: clip-region-fusion-canyon-loop, why: "Folded into the deferred clips item"}
+  - {id: clip-region-fluxon-ridge-loop, why: "Folded into the deferred clips item"}
+  - {id: clip-region-plasma-prairie-loop, why: "Folded into the deferred clips item"}

@@ -39,41 +39,41 @@
    "emoji": "emoji/photon-mountain.png",
    "seal": "crests/photon-mountain-seal-512.png"
   },
-  "fusion-canyon": {
-   "avatar": "channels/fusion-canyon-avatar-512.png",
-   "favicons": "favicons/fusion-canyon/",
-   "emoji": "emoji/fusion-canyon.png",
-   "seal": "crests/fusion-canyon-seal-512.png"
+  "plasma-prairie": {
+   "avatar": "channels/plasma-prairie-avatar-512.png",
+   "favicons": "favicons/plasma-prairie/",
+   "emoji": "emoji/plasma-prairie.png",
+   "seal": "crests/plasma-prairie-seal-512.png"
   },
-  "space-peak": {
-   "avatar": "channels/space-peak-avatar-512.png",
-   "favicons": "favicons/space-peak/",
-   "emoji": "emoji/space-peak.png",
-   "seal": "crests/space-peak-seal-512.png"
+  "fluxon-ridge": {
+   "avatar": "channels/fluxon-ridge-avatar-512.png",
+   "favicons": "favicons/fluxon-ridge/",
+   "emoji": "emoji/fluxon-ridge.png",
+   "seal": "crests/fluxon-ridge-seal-512.png"
   },
-  "therma-caldera": {
-   "avatar": "channels/therma-caldera-avatar-512.png",
-   "favicons": "favicons/therma-caldera/",
-   "emoji": "emoji/therma-caldera.png",
-   "seal": "crests/therma-caldera-seal-512.png"
+  "therma-mesa": {
+   "avatar": "channels/therma-mesa-avatar-512.png",
+   "favicons": "favicons/therma-mesa/",
+   "emoji": "emoji/therma-mesa.png",
+   "seal": "crests/therma-mesa-seal-512.png"
   },
-  "helios-mesa": {
-   "avatar": "channels/helios-mesa-avatar-512.png",
-   "favicons": "favicons/helios-mesa/",
-   "emoji": "emoji/helios-mesa.png",
-   "seal": "crests/helios-mesa-seal-512.png"
+  "zeolite-plateau": {
+   "avatar": "channels/zeolite-plateau-avatar-512.png",
+   "favicons": "favicons/zeolite-plateau/",
+   "emoji": "emoji/zeolite-plateau.png",
+   "seal": "crests/zeolite-plateau-seal-512.png"
   },
-  "aero-plateau": {
-   "avatar": "channels/aero-plateau-avatar-512.png",
-   "favicons": "favicons/aero-plateau/",
-   "emoji": "emoji/aero-plateau.png",
-   "seal": "crests/aero-plateau-seal-512.png"
+  "graviton-upland": {
+   "avatar": "channels/graviton-upland-avatar-512.png",
+   "favicons": "favicons/graviton-upland/",
+   "emoji": "emoji/graviton-upland.png",
+   "seal": "crests/graviton-upland-seal-512.png"
   },
-  "genome-basin": {
-   "avatar": "channels/genome-basin-avatar-512.png",
-   "favicons": "favicons/genome-basin/",
-   "emoji": "emoji/genome-basin.png",
-   "seal": "crests/genome-basin-seal-512.png"
+  "neuron-basin": {
+   "avatar": "channels/neuron-basin-avatar-512.png",
+   "favicons": "favicons/neuron-basin/",
+   "emoji": "emoji/neuron-basin.png",
+   "seal": "crests/neuron-basin-seal-512.png"
   }
  },
  "master": {
@@ -84,11 +84,11 @@
  "emoji": {
   "colorado-startups": "emoji/colorado-startups.png",
   "photon-mountain": "emoji/photon-mountain.png",
-  "fusion-canyon": "emoji/fusion-canyon.png",
-  "space-peak": "emoji/space-peak.png",
-  "therma-caldera": "emoji/therma-caldera.png",
-  "helios-mesa": "emoji/helios-mesa.png",
-  "aero-plateau": "emoji/aero-plateau.png",
-  "genome-basin": "emoji/genome-basin.png"
+  "plasma-prairie": "emoji/plasma-prairie.png",
+  "fluxon-ridge": "emoji/fluxon-ridge.png",
+  "therma-mesa": "emoji/therma-mesa.png",
+  "zeolite-plateau": "emoji/zeolite-plateau.png",
+  "graviton-upland": "emoji/graviton-upland.png",
+  "neuron-basin": "emoji/neuron-basin.png"
  }
 }

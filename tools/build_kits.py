@@ -176,7 +176,7 @@ def self_test():
             return {n[len(kit) + 1:]: z.read(n) for n in z.namelist()}
 
     fixture = {
-        "logo/emblem-512.png": b"emblem", "logo/seal-512.png": b"a seal that lands later", "crests/space-peak-512.png": b"crest",
+        "logo/emblem-512.png": b"emblem", "logo/seal-512.png": b"a seal that lands later", "crests/fluxon-ridge-512.png": b"crest",
         "templates/slide-title-1920x1080.png": b"slide", "templates/event-poster-1800x2400.png": b"poster",
         "photos/aspens.jpg": b"aspens", "places/denver.jpg": b"denver", "regions/photon-mountain.jpg": b"region",
         "clips/space.mp4": b"a loop", "3d/dragon.glb": b"a model", "tokens.css": b":root{}", "figma/base.tokens.json": b"{}",
@@ -188,7 +188,7 @@ def self_test():
         "pyramid": [{"label": "Purpose", "statement": "Founders help founders."}],
         "positioning": {"descriptor": "A community of founders."},
         "words": {"boilerplates": [{"id": "short", "text": "Colorado Startups is a community of founders."}]},
-        "architecture": {"nodes": [{"name": "Space Peak", "plain": "the chapter for Southern Colorado", "parent": "regions"},
+        "architecture": {"nodes": [{"name": "Fluxon Ridge", "plain": "the chapter for Southern Colorado", "parent": "regions"},
                                    {"name": "the keepers", "plain": "AI helpers", "parent": "colorado-startups"}]},
         "color": {"primary": [{"name": "Blue", "hex": "#001970", "pms": "2748C", "cmyk": [100, 94, 24, 23]}],
                   "never": ["the State Seal"]},
@@ -200,7 +200,7 @@ def self_test():
                          "source_url": "https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png"}],
         "downloads": [{"file": f, "bytes": len(b), "sha256": sha(b)} for f, b in sorted(fixture.items())],
     }
-    logos = {"logo/emblem-512.png", "logo/seal-512.png", "crests/space-peak-512.png"}
+    logos = {"logo/emblem-512.png", "logo/seal-512.png", "crests/fluxon-ridge-512.png"}
     expect = {
         "brand-kit.zip": set(fixture) | {"brand.json"},
         "organizer-kit.zip": logos | {"templates/slide-title-1920x1080.png", "templates/event-poster-1800x2400.png",
@@ -246,7 +246,7 @@ def self_test():
                 text = files.get(doc, b"").decode()
                 check("\u2014" not in text and " \u2013 " not in text, f"{name}: {doc} has a dash the dash rule bans")
             check("release v9.9.9-test.1 of" in sheet, f"{name}: the fact sheet does not name the release")
-            check("| Space Peak | The chapter for Southern Colorado |" in sheet and "AI helpers" not in sheet,
+            check("| Fluxon Ridge | The chapter for Southern Colorado |" in sheet and "AI helpers" not in sheet,
                   f"{name}: the region table is wrong")
             check("Photo: A. Maker, CC0" in sheet, f"{name}: the photo credit is missing")
             check(("Public-domain photo, edited" in sheet) == ("places/denver.jpg" in files), f"{name}: place credit wrong")

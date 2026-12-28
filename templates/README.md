@@ -6,7 +6,7 @@
 | Inputs | Committed files only: `dist/tokens.json` (the Prism and region mode), the crest slot (`kit.yaml` `crest_slot`), `dist/regions/`, `dist/places/`, `art/render/solarpunk-cover-master.png` and `linkedin-cover-master.png`, `guide/public/fonts/` (Aileron, CC0; Atkinson Hyperlegible, OFL), `data/` and `research/color/state.yaml` |
 | Channel kit | The square avatar, the LinkedIn cover and the statewide title and closing slides are Paul's calls (decisions 96, 100 and 101, and the alpha.5 and alpha.6 avatar rules). `square()`, `linkedin_cover()` and `slides()` run as main has them, graded by `tools/navy_point.py` |
 | Look | The land of light (plan section 6): white or a region mist as ground, a glow or the seven glows as the band, white cards with a navy shadow at 16%, navy type, no pixel under navy |
-| Regions | The rest of the kit in seven variants: statewide and the six regions, from the region mode roles (decisions 102 and 112). A region with a site carries the joint line from `data/architecture.yaml`, word for word; a region with no site yet points to coloradostartups.org and has no QR code |
+| Regions | The rest of the kit in eight variants: statewide and the seven regions, from the region mode roles (decisions 102, 112, 140 and 152). A region with a site carries the joint line from `data/architecture.yaml`, word for word; a region with no site yet points to coloradostartups.org and has no QR code |
 | HTML | `email-signature.html` and `newsletter.html` are light only: `color-scheme: only light` and its metas, navy text, underlined Bluebird links, a navy focus outline and tap highlight |
 | Labels | Outputs built on AI-made art keep its IPTC label and every input's credit in their XMP (decisions 8 and 46) |
 | Guide rows | `kit.yaml` `templates`; `build.py` fails if a row and the built files disagree |
@@ -31,8 +31,8 @@ flowchart LR
 | `python3 templates/build.py` | Writes every template; a file whose pixels, XMP and density are unchanged is left as it is |
 | `python3 templates/build.py --check` | Rebuilds in memory and diffs with `dist/templates/`: pixels, XMP and density, each reported; 0 same, 1 differs, 3 no Pillow or PyYAML. Runs in the cloud: `gh workflow run cloud-test.yml --ref <branch> -f script=templates` |
 | `python3 templates/build.py --self-test` | The floor clamp, the crest cutout, text fitting, the XMP merge, the diff's report, the joint line and the light-only HTML; in `tools/verify.sh` |
-| `python3 templates/build.py fill event-poster --region fusion-canyon --set title="Demo night" --out poster.png` | One template with its text slots filled. Slots and their samples are in `dist/templates/slots.json` |
-| `python3 templates/build.py cutout space-peak --out crest.png` | A crest cut from its ground at 300 ppi, for a print vendor |
+| `python3 templates/build.py fill event-poster --region plasma-prairie --set title="Demo night" --out poster.png` | One template with its text slots filled. Slots and their samples are in `dist/templates/slots.json` |
+| `python3 templates/build.py cutout fluxon-ridge --out crest.png` | A crest cut from its ground at 300 ppi, for a print vendor |
 | `python3 templates/qr.py --self-test` | The QR encoder (byte mode, versions 1 to 10, level M), standard library only |
 
 | File | Size | Where it goes |
@@ -57,4 +57,4 @@ flowchart LR
 | `newsletter.html`, `newsletter-crest-192.png` | 600 px wide | The Startupers email; images load from the guide's site |
 | `slots.json` | JSON | Each file's text slots, crest slot and art box |
 
-A `*` is the statewide file, or a region before the size: `-photon-mountain`, `-fusion-canyon`, `-space-peak`, `-therma-caldera`, `-aero-plateau`, `-genome-basin` or `-helios-mesa`. Region pieces show the region's painting from `dist/regions/` beside the words, never behind them; statewide pieces show Golden (decision 101). Space Peak's painting is Cheyenne Mountain, so Tava (Pikes Peak) is never a backdrop (`art/direction/13-photography.md`).
+A `*` is the statewide file, or a region before the size: `-photon-mountain`, `-plasma-prairie`, `-fluxon-ridge`, `-therma-mesa`, `-graviton-upland`, `-neuron-basin` or `-zeolite-plateau`. Region pieces show the region's painting from `dist/regions/` beside the words, never behind them; statewide pieces show Golden (decision 101). Fluxon Ridge's painting is Cheyenne Mountain, so Tava (Pikes Peak) is never a backdrop (`art/direction/13-photography.md`).

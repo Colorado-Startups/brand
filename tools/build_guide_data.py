@@ -650,8 +650,8 @@ def self_test():
         row = next(r for r in d["contrast"] if r["fg"] == fg and r["bg"] == bg)
         row.update(min=1, ratio=round(contrast_ratio(value, "#FFFFFF"), 2))
 
-    def close_marks(d):  # Space Peak's map mark beside its neighbor Aero Plateau's, the records true, the minimum lowered
-        region(d, "space-peak")["map-mark"] = "red-rocks.mark"
+    def close_marks(d):  # Fluxon Ridge's map mark beside its neighbor Graviton Upland's, the records true, the minimum lowered
+        region(d, "fluxon-ridge")["map-mark"] = "red-rocks.mark"
         sep(d)["minimum"] = 0.01
         steps = spectrum(d, {c["name"]: c["hex"].upper() for c in base[2]["primary"]})
         marks = {r: steps[m["map-mark"]] for r, m in d["region_mode"].items() if "map-mark" in m}
@@ -667,15 +667,15 @@ def self_test():
         ("a role pair under its min", lambda d: d["contrast"][0].update(min=20), "is under 20"),
         ("an ink under 4.5 on white", lambda d: hue(d, "alpenglow").update(ink=step("#D26600")), "contrast matrix"),
         ("a mark under 3 on white", lambda d: hue(d, "columbine").update(mark=step("#B296FF")), "contrast matrix"),
-        ("navy under 4.5 on a glow", lambda d: (hue(d, "columbine").update(glow=step("#8F70E6")), d["contrast"].remove(next(r for r in d["contrast"] if r["bg"] == "region-space-peak"))), "navy on columbine.glow"),
+        ("navy under 4.5 on a glow", lambda d: (hue(d, "columbine").update(glow=step("#8F70E6")), d["contrast"].remove(next(r for r in d["contrast"] if r["bg"] == "region-fluxon-ridge"))), "navy on columbine.glow"),
         ("a mist too dark", lambda d: hue(d, "red-rocks").update(mist=step("#FAD2D2")), "red-rocks.mist"),
-        ("white text on a region glow", lambda d: region(d, "space-peak").update({"on-region-fill": "light"}), "region_mode.space-peak"),
-        ("a region value that is not a step", lambda d: region(d, "fusion-canyon").update({"region-ink": "#C3002F"}), "not a spectrum step"),
+        ("white text on a region glow", lambda d: region(d, "fluxon-ridge").update({"on-region-fill": "light"}), "region_mode.fluxon-ridge"),
+        ("a region value that is not a step", lambda d: region(d, "plasma-prairie").update({"region-ink": "#C3002F"}), "not a spectrum step"),
         ("map marks under the minimum", lambda d: sep(d).update(minimum=0.2), "is under 0.2"),
-        ("a separation record that drifted", lambda d: sep(d)["pairs"]["aero-plateau/space-peak"].update(grayscale=0.2), "recorded"),
-        ("a missing neighbor pair", lambda d: sep(d)["pairs"].pop("photon-mountain/aero-plateau"), "each neighbor pair"),
-        ("a pair that is not neighbors", lambda d: sep(d)["pairs"].update({"fusion-canyon/space-peak": dict(
-            sep(d)["pairs"]["aero-plateau/space-peak"])}), "each neighbor pair"),
+        ("a separation record that drifted", lambda d: sep(d)["pairs"]["graviton-upland/fluxon-ridge"].update(grayscale=0.2), "recorded"),
+        ("a missing neighbor pair", lambda d: sep(d)["pairs"].pop("photon-mountain/graviton-upland"), "each neighbor pair"),
+        ("a pair that is not neighbors", lambda d: sep(d)["pairs"].update({"plasma-prairie/fluxon-ridge": dict(
+            sep(d)["pairs"]["graviton-upland/fluxon-ridge"])}), "each neighbor pair"),
         ("a State web drop with no such step", lambda d: d["state_web_drop"].update({"primary-darkest": "test"}), "state_web_drop"),
         # Issue #100: a minimum lowered in the YAML, or a ground dropped from it, must not weaken a gate.
         ("ink minimum lowered to 1", lambda d: lowered(d, "ink", 1, lambda e: hue(e, "alpenglow").update(ink=step("#D26600"))),
@@ -683,7 +683,7 @@ def self_test():
         ("mark minimum lowered to 1", lambda d: lowered(d, "mark", 1, lambda e: hue(e, "columbine").update(mark=step("#B296FF"))),
          "columbine.mark on light 2.41 < 3"),
         ("navy-on-glow minimum lowered to 1",
-         lambda d: lowered(d, "navy-on-glow", 1, lambda e: (hue(e, "columbine").update(glow=step("#8F70E6")), e["contrast"].remove(next(r for r in e["contrast"] if r["bg"] == "region-space-peak")))), "columbine.glow 4.10 < 4.5"),
+         lambda d: lowered(d, "navy-on-glow", 1, lambda e: (hue(e, "columbine").update(glow=step("#8F70E6")), e["contrast"].remove(next(r for r in e["contrast"] if r["bg"] == "region-fluxon-ridge")))), "columbine.glow 4.10 < 4.5"),
         ("navy-on-mist minimum lowered to 1",
          lambda d: lowered(d, "navy-on-mist", 1, lambda e: hue(e, "red-rocks").update(mist=step("#F8EDED"))), "red-rocks.mist 13."),
         ("mist lightness minimum lowered to 0.5",
@@ -705,11 +705,11 @@ def self_test():
         return next(r for r in w["regions"]["list"] if r["id"] == name)
 
     bad_world = [  # (what, how to break data/world.yaml's neighbors, words the failure must contain)
-        ("neighbors that are not symmetric", lambda w: world_region(w, "space-peak")["neighbors"].clear(), "not symmetric"),
-        ("a neighbor that is not a region", lambda w: world_region(w, "therma-caldera")["neighbors"].append("durango"),
+        ("neighbors that are not symmetric", lambda w: world_region(w, "fluxon-ridge")["neighbors"].clear(), "not symmetric"),
+        ("a neighbor that is not a region", lambda w: world_region(w, "therma-mesa")["neighbors"].append("durango"),
          "not another region"),
-        ("a new neighbor pair with no record", lambda w: (world_region(w, "therma-caldera")["neighbors"].append("fusion-canyon"),
-                                                          world_region(w, "fusion-canyon")["neighbors"].append("therma-caldera")),
+        ("a new neighbor pair with no record", lambda w: (world_region(w, "therma-mesa")["neighbors"].append("plasma-prairie"),
+                                                          world_region(w, "plasma-prairie")["neighbors"].append("therma-mesa")),
          "each neighbor pair"),
     ]
     cases = [(0, *c) for c in bad] + [(3, *c) for c in bad_world]  # 0 breaks the tokens, 3 breaks data/world.yaml

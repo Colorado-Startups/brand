@@ -17,10 +17,10 @@
 #               line listed in band_exempt, which must name its reason and wear the casing.
 
 meta:
-  version: 1.1.0
-  date: "2026-12-07"
-  decided_by: Claude, under decision 4 (decisions 94 and 109)
-  used_by: [coloradostartups.org, photonmountain.co, fusioncanyon.co, spacepeak.co, genomebasin.co, aeroplateau.co, thermacaldera.co, heliosmesa.co]
+  version: 1.2.0
+  date: "2026-12-28"
+  decided_by: Claude, under decision 4 (decisions 94, 109 and 152)
+  used_by: [coloradostartups.org, photonmountain.co, fusioncanyon.co, spacepeak.co, genomebasin.co, aeroplateau.co, thermamesa.co, heliosmesa.co]
 
 basemap:
   land: light
@@ -49,37 +49,37 @@ regions:
     dash: []
     pattern: {name: dots, ink: aspen-gold.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  fusion-canyon:
+  plasma-prairie:
     fill: alpenglow.mist
     line: alpenglow.mark
     dash: [8, 4]
     pattern: {name: diagonal, ink: alpenglow.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  space-peak:
+  fluxon-ridge:
     fill: columbine.mist
     line: columbine.mark
     dash: [2, 3]
     pattern: {name: crosshatch, ink: columbine.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  therma-caldera:
+  therma-mesa:
     fill: meadow.mist
     line: meadow.mark
     dash: [12, 4]
     pattern: {name: horizontal, ink: meadow.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  helios-mesa:
+  zeolite-plateau:
     fill: bluebird.mist
     line: bluebird.mark
     dash: [4, 4]
     pattern: {name: grid, ink: bluebird.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  aero-plateau:
+  graviton-upland:
     fill: red-rocks.mist
     line: red-rocks.ink
     dash: [8, 3, 2, 3]
     pattern: {name: back-diagonal, ink: red-rocks.ink, line_width: 1, gap: 8}
     label: {text: navy, halo: light, halo_width: 2}
-  genome-basin:
+  neuron-basin:
     fill: hanging-lake.mist
     line: hanging-lake.mark
     dash: [8, 3, 2, 3, 2, 3]

@@ -641,7 +641,7 @@ banned_seat_words:
     - Costs a seat holder is repaid for are "reimbursed", never "paid".
     - '"Contributor" means a Startupers writer or a code contributor. It never names a community seat, so the pattern also catches it.'
     - 'Each of the four application seats, and the application form, says once: "An unpaid volunteer role."'
-    - '"Volunteer" is allowed on the four application seats only: Slack Community Lead and the Photon Mountain, Fusion Canyon and Space Peak Connectors. The other four seats keep website decision 44 until Paul says they are unpaid.'
+    - '"Volunteer" is allowed on the four application seats only: Slack Community Lead and the Photon Mountain, Plasma Prairie and Fluxon Ridge Connectors. The other four seats keep website decision 44 until Paul says they are unpaid.'
   source: [web-d67, web-d44, web-seats-test]
 
 off_limits_topics:
@@ -665,7 +665,7 @@ style:
     rule: Write "Colorado Startups" in public copy. "CS" is for internal notes only.
     source: s3
   - id: griffin-spelling
-    rule: Write "griffin" for Space Peak's crest creature, never "gryphon".
+    rule: Write "griffin" for Fluxon Ridge's crest creature, never "gryphon".
     pattern: '\bgryphons?\b'
     case_sensitive: false
     severity: warn

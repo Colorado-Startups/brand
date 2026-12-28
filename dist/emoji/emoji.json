@@ -17,46 +17,46 @@
    "meaning": "Photon Mountain"
   },
   {
-   "id": "fusion-canyon",
-   "slack": ":fusion-canyon:",
-   "file": "emoji/fusion-canyon.png",
+   "id": "plasma-prairie",
+   "slack": ":plasma-prairie:",
+   "file": "emoji/plasma-prairie.png",
    "stand_in": "🐦‍🔥",
-   "meaning": "Fusion Canyon"
+   "meaning": "Plasma Prairie"
   },
   {
-   "id": "space-peak",
-   "slack": ":space-peak:",
-   "file": "emoji/space-peak.png",
+   "id": "fluxon-ridge",
+   "slack": ":fluxon-ridge:",
+   "file": "emoji/fluxon-ridge.png",
    "stand_in": "🦅",
-   "meaning": "Space Peak"
+   "meaning": "Fluxon Ridge"
   },
   {
-   "id": "therma-caldera",
-   "slack": ":therma-caldera:",
-   "file": "emoji/therma-caldera.png",
+   "id": "therma-mesa",
+   "slack": ":therma-mesa:",
+   "file": "emoji/therma-mesa.png",
    "stand_in": "🦕",
-   "meaning": "Therma Caldera"
+   "meaning": "Therma Mesa"
   },
   {
-   "id": "helios-mesa",
-   "slack": ":helios-mesa:",
-   "file": "emoji/helios-mesa.png",
+   "id": "zeolite-plateau",
+   "slack": ":zeolite-plateau:",
+   "file": "emoji/zeolite-plateau.png",
    "stand_in": "🏜️",
-   "meaning": "Helios Mesa"
+   "meaning": "Zeolite Plateau"
   },
   {
-   "id": "aero-plateau",
-   "slack": ":aero-plateau:",
-   "file": "emoji/aero-plateau.png",
+   "id": "graviton-upland",
+   "slack": ":graviton-upland:",
+   "file": "emoji/graviton-upland.png",
    "stand_in": "🪽",
-   "meaning": "Aero Plateau"
+   "meaning": "Graviton Upland"
   },
   {
-   "id": "genome-basin",
-   "slack": ":genome-basin:",
-   "file": "emoji/genome-basin.png",
+   "id": "neuron-basin",
+   "slack": ":neuron-basin:",
+   "file": "emoji/neuron-basin.png",
    "stand_in": "🦄",
-   "meaning": "Genome Basin"
+   "meaning": "Neuron Basin"
   }
  ],
  "use": [

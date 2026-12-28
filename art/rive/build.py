@@ -33,12 +33,12 @@ LABEL = "AI-made: FIBO 2.0 art (Bria), cut into layers and animated in Rive (Col
 CRESTS = {
     "master": ("dist/logo/emblem-1024.png", "Colorado Startups"),
     "photon-mountain": ("dist/crests/photon-mountain-1024.png", "Photon Mountain"),
-    "fusion-canyon": ("dist/crests/fusion-canyon-1024.png", "Fusion Canyon"),
-    "space-peak": ("dist/crests/space-peak-1024.png", "Space Peak"),
-    "therma-caldera": ("dist/crests/therma-caldera-1024.png", "Therma Caldera"),
-    "aero-plateau": ("dist/crests/aero-plateau-1024.png", "Aero Plateau"),
-    "genome-basin": ("dist/crests/genome-basin-1024.png", "Genome Basin"),
-    "helios-mesa": ("dist/crests/helios-mesa-1024.png", "Helios Mesa"),
+    "plasma-prairie": ("dist/crests/plasma-prairie-1024.png", "Plasma Prairie"),
+    "fluxon-ridge": ("dist/crests/fluxon-ridge-1024.png", "Fluxon Ridge"),
+    "therma-mesa": ("dist/crests/therma-mesa-1024.png", "Therma Mesa"),
+    "graviton-upland": ("dist/crests/graviton-upland-1024.png", "Graviton Upland"),
+    "neuron-basin": ("dist/crests/neuron-basin-1024.png", "Neuron Basin"),
+    "zeolite-plateau": ("dist/crests/zeolite-plateau-1024.png", "Zeolite Plateau"),
 }
 
 

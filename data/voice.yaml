@@ -39,7 +39,7 @@
 meta:
   version: v3 draft
   owner: S3 Voice and words
-  updated: "2026-12-24: rename AI characters, keepers, and teammates to Hero Agents (decision 147)"
+  updated: "2026-12-28: lock 7 USGS-verified region names and Photonic Computer (decision 152)"
   sources:
     - id: v2-voice
       what: The v2 voice, baseline/v2/voice.md (website 01_doctrine/voice.md at 18b65a6).
@@ -96,7 +96,9 @@ meta:
     - id: web-d45
       what: Website decision 45 (2026-10-18). The first regions, Photon Mountain, Space Peak and Fusion Canyon, and their cities.
     - id: d105
-      what: "Decision 105 (2026-12-07), locked by decision 125 (2026-12-09), updated by decision 140 (2026-12-19). Seven regions: Therma Mesa renamed Therma Caldera and Helios Mesa added in Grand Junction."
+      what: "Decision 105 (2026-12-07), locked by decision 125 (2026-12-09), updated by decision 140 (2026-12-19) and decision 152 (2026-12-28). Seven USGS-verified regions: Photon Mountain, Fluxon Ridge, Plasma Prairie, Neuron Basin, Graviton Upland, Therma Mesa and Zeolite Plateau."
+    - id: d152
+      what: "Decision 152 (2026-12-28). Lock the 7 USGS-verified region names (matching website#625 and website#628) and the Photonic Computer rename (photonic-computer#18)."
     - id: web-d46
       what: Website decision 46 (2026-10-18). Founders first; the positioning line and the tagline.
     - id: web-d67
@@ -518,8 +520,8 @@ boilerplates:
   facts_used:
     - fact: Paul Foley founded Colorado Startups in 2014, and Colorado Startups, Ltd. runs it from Denver.
       source: web-llms
-    - fact: The seven regions are Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau, Therma Caldera and Helios Mesa, from Fort Collins to Colorado Springs, Durango and Grand Junction.
-      source: [web-d45, d105]
+    - fact: The seven regions are Photon Mountain, Plasma Prairie, Fluxon Ridge, Neuron Basin, Graviton Upland, Therma Mesa and Zeolite Plateau, from Fort Collins to Colorado Springs, Durango and Grand Junction.
+      source: [web-d45, d105, d152]
   items:
     - id: short
       target_words: 25
@@ -557,7 +559,7 @@ social:
       rule: One joke a post, at most. A second one hides the point.
       source: s3
     - id: lore-label
-      rule: A lore word always rides beside its plain label, in every post, because each post is read alone. "Fusion Canyon (the Fort Collins region)", "halflings (our nature characters)".
+      rule: A lore word always rides beside its plain label, in every post, because each post is read alone. "Plasma Prairie (the Fort Collins region)", "halflings (our nature characters)".
       source: [plan-u, brand-decisions]
     - id: colorado-first
       rule: Real Colorado first, theme second. The first sentence names a real place, person, industry or fact before any creature or lore word.
@@ -604,7 +606,7 @@ social:
       source: optics-2024
       text: >-
         Fort Collins is working toward star power. CSU broke ground on a laser fusion facility on its Foothills Campus in October
-        2024 (optics.org). We named our Fort Collins region Fusion Canyon, and the name is aging well. Founders in fusion, lasers
+        2024 (optics.org). We named our Fort Collins region Plasma Prairie, and the name is aging well. Founders in fusion, lasers
         and optics: say hello.
     - id: li-new-look
       channel: linkedin
@@ -635,18 +637,18 @@ social:
         Welcome, {name}. Founders come first here, and everyone else brings intros, advice and the occasional good snack. Tell
         #introductions what you're building and which Colorado town you build it in. Fort Collins to Colorado Springs, every
         town is on the map.
-    - id: slack-fusion-canyon
+    - id: slack-plasma-prairie
       channel: slack
-      source: [plan-u, d70]
+      source: [plan-u, d70, d152]
       text: >-
-        Fort Collins founders meet {day} at {venue}, in Fusion Canyon (our Fort Collins region). The real agenda: short founder
+        Fort Collins founders meet {day} at {venue}, in Plasma Prairie (our Fort Collins region). The real agenda: short founder
         updates, then questions. The lore agenda: the gnomes (our builder characters) bring tools and the halflings (our nature
         characters) bring the trail map. Both agendas end at the same table.
-    - id: slack-space-peak
+    - id: slack-fluxon-ridge
       channel: slack
-      source: [plan-u, d68]
+      source: [plan-u, d68, d152]
       text: >-
-        Southern Colorado's aerospace founders have a new crest. Space Peak (our Southern Colorado region) now flies a griffin
+        Southern Colorado's aerospace founders have a new crest. Fluxon Ridge (our Southern Colorado region) now flies a griffin
         (the region's crest creature), with a golden eagle's head and wings and a mountain lion's body. Both animals live here;
         the griffin just combined them. Post your company below so we can put you on the map.
     - id: luma-golden
@@ -658,18 +660,18 @@ social:
         means the mountain of light, so we booked a room with plenty of it.
     - id: luma-fort-collins
       channel: luma
-      source: plan-u
+      source: [plan-u, d152]
       text: >-
         Demo night in Fort Collins, {date}, at {venue}. Founders show what they built this month, and you ask the questions
-        nobody asked at their last pitch. Short demos, no slide marathons. Fusion Canyon (our Fort Collins region) is named for
+        nobody asked at their last pitch. Short demos, no slide marathons. Plasma Prairie (our Fort Collins region) is named for
         the energy of stars, and the demos bring some.
     - id: luma-colorado-springs
       channel: luma
-      source: [plan-u, d68]
+      source: [plan-u, d68, d152]
       text: >-
         Aerospace and space-tech founders, meet in Colorado Springs on {date} at {venue}. Short talks and long questions.
-        The altitude handles the cardio. Space Peak (our Southern Colorado region) means the peak of flight, the gateway
-        to space, and its griffin (the region's crest creature) approves of anything that flies.
+        The altitude handles the cardio. Fluxon Ridge (our Southern Colorado region) spans Mesa Ridge and Austin Bluffs, and
+        its griffin (the region's crest creature) approves of anything that flies.
     - id: luma-clean-energy
       channel: luma
       source: plan-u
@@ -705,9 +707,9 @@ social:
         builds.} Congratulations to {founder} and the team. We'd send a cake, but the altitude ruins the frosting.
     - id: news-events
       channel: newsletter
-      source: [web-d45, plan-u]
+      source: [web-d45, plan-u, d152]
       text: >-
-        Every region meets this month. Photon Mountain (Boulder to Denver), Fusion Canyon (Fort Collins) and Space Peak (Southern
+        Every region meets this month. Photon Mountain (Boulder to Denver), Plasma Prairie (Fort Collins) and Fluxon Ridge (Southern
         Colorado) each have a night on the calendar below. Pick the closest one. I-25 has opinions about the rest.
     - id: news-open-source
       channel: newsletter
@@ -801,8 +803,8 @@ glossary:
       means: The sentence each keeper carries wherever it appears, copied word for word from dwarves.yaml.
       source: [dwarves, claude-md]
     - term: region
-      means: "The website's word for each of the seven areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Fusion Canyon (Fort Collins, Loveland, Windsor, Greeley), Space Peak (Colorado Springs, Fountain), Therma Caldera (Durango, Bayfield, Ignacio), Aero Plateau (Centennial, Watkins, Littleton, Lone Tree), Genome Basin (Aurora) and Helios Mesa (Grand Junction, Fruita, Palisade)."
-      source: [web-d45, d105]
+      means: "The website's word for each of the seven areas: Photon Mountain (Boulder, Golden, Arvada, Denver), Plasma Prairie (Fort Collins, Loveland, Windsor, Greeley), Fluxon Ridge (Colorado Springs, Fountain), Therma Mesa (Durango, Bayfield, Ignacio), Graviton Upland (Centennial, Lone Tree, Greenwood Village), Neuron Basin (Aurora, Glendale, Cherry Hills Village) and Zeolite Plateau (Grand Junction, Fruita, Palisade)."
+      source: [web-d45, d105, d152]
     - term: seat
       means: A volunteer role a person fills, such as Slack Basecamp Captain or Connector.
       source: web-d67
@@ -828,7 +830,7 @@ glossary:
       means: A fixed arrangement of the logo and a name, such as "Colorado Startups · Golden".
       source: brand-decisions
     - term: endorsement lockup
-      means: The line "a Colorado Startups project", set with Photon Mountain and Fusion Canyon, which keep their own looks.
+      means: The line "a Colorado Startups project", set with Photon Mountain and Plasma Prairie, which keep their own looks.
       source: brand-decisions
     - term: plain label
       means: The everyday word set beside a lore word, such as "keeper (Hero Agent)".
@@ -879,11 +881,11 @@ glossary:
       means: The last grade on every photo, painting and clip. Tones darker than navy lift to just above it and take on navy's hue, so nothing ships black.
       source: plan-u
     - term: halflings
-      means: The public word for Fusion Canyon's small folk of the fields and woods, beside its gnomes. The trademarked word stays off public files (data/words.yaml never).
-      source: [d70, plan-u]
+      means: The public word for Plasma Prairie's small folk of the fields and woods, beside its gnomes. The trademarked word stays off public files (data/words.yaml never).
+      source: [d70, plan-u, d152]
     - term: griffin
-      means: Space Peak's crest creature, a golden eagle's head and wings on a mountain lion's body. Spelled griffin, as in Paul's brief.
-      source: plan-u
+      means: Fluxon Ridge's crest creature, a golden eagle's head and wings on a mountain lion's body. Spelled griffin, as in Paul's brief.
+      source: [plan-u, d152]
 
 site_words:
   source: [b0, d131]

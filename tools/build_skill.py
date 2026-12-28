@@ -45,8 +45,8 @@ HEX = re.compile(r"#[0-9A-Fa-f]{6}")
 DESCRIPTION = (
     "Apply the Colorado Startups brand. Colorado is the land of light, and navy #001970 is the darkest color "
     "anywhere: no black, no near-black, no pure grey, no dark mode. It holds the palette and token roles with hex "
-    "values, and the seven regions: Photon Mountain, Fusion Canyon, Space Peak, Genome Basin, Aero Plateau, "
-    "Therma Caldera and Helios Mesa. It also holds voice and humor rules, "
+    "values, and the seven regions: Photon Mountain, Fluxon Ridge, Plasma Prairie, Neuron Basin, Graviton Upland, "
+    "Therma Mesa and Zeolite Plateau. It also holds voice and humor rules, "
     "banned words, the four image tools, partner logos and the joint line with Colorado Compute. Load it before you "
     "write, design, build or review anything for Colorado Startups or a region. That covers a page, CSS, tokens, a "
     "post, newsletter, slide, template, card, image prompt, email or PR copy, even when the request never says brand."
@@ -762,14 +762,14 @@ def self_test():
     light_only = {  # the shape the light-only token builder writes (decision 80)
         "color": {"$type": "color", "night": {"$value": {"hex": "#EBF5FE"}, "$deprecated": "Removed in v6.0.0."}},
         "region": {"$type": "color", "region-fill": {"$value": "{spectrum.navy}", "$extensions": {ext: {
-            "css": "--cs-region-fill", "modes": {"space-peak": "{spectrum.bluebird.glow}"}}}}},
+            "css": "--cs-region-fill", "modes": {"fluxon-ridge": "{spectrum.bluebird.glow}"}}}}},
         "$extensions": {ext: {"contrast": [{"fg": "text", "bg": "ground"}], "matrix": {"ratios": {"navy": {"light": 15.29, "stone": 12.49}}}}},
     }
     expect("contrast reads the list form and the older light form",
            len(contrast_pairs(light_only)) == 1 and contrast_pairs({"$extensions": {ext: {"contrast": {"light": [1, 2]}}}}) == [1, 2])
     expect("the matrix's pairs are counted", matrix_pairs(light_only) == 2 and matrix_pairs(doc) == 0)
     expect("region mode is read with its CSS name and each region's step",
-           region_modes(light_only) == [("region-fill", "--cs-region-fill", "spectrum.navy", {"space-peak": "spectrum.bluebird.glow"})]
+           region_modes(light_only) == [("region-fill", "--cs-region-fill", "spectrum.navy", {"fluxon-ridge": "spectrum.bluebird.glow"})]
            and step_var("spectrum.bluebird.glow") == "--cs-bluebird-glow" and region_modes(doc) == [])
     expect("deprecated tokens are read with their reason", deprecated_tokens(light_only) == {"color.night": "Removed in v6.0.0."})
 

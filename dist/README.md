@@ -43,7 +43,7 @@ Built from the same checked tokens by `tools/build_exports.py`, through `tools/b
 | `tokens.tailwind.css` | Tailwind v4: `@import "tailwindcss";` then `@import` this file. Its `@theme` drops Tailwind's default palette, so `bg-bluebird-mist`, `text-navy` and `bg-region-fill` compile and black never does |
 | `tailwind.preset.js` | Tailwind v3: `presets: [require("./tailwind.preset.js")]`. The same colors; `theme.colors` replaces the default palette |
 | `figma/base.tokens.json` | Figma: import into a new collection named "Colorado Startups" (one mode) |
-| `figma/statewide.tokens.json`, `photon-mountain`, `fusion-canyon`, `space-peak`, `therma-caldera`, `aero-plateau`, `genome-basin`, `helios-mesa` | Figma: drop all eight into a second collection, "Region", for its eight modes. Each value aliases a base variable |
+| `figma/statewide.tokens.json`, `photon-mountain`, `plasma-prairie`, `fluxon-ridge`, `therma-mesa`, `graviton-upland`, `neuron-basin`, `zeolite-plateau` | Figma: drop all eight into a second collection, "Region", for its eight modes. Each value aliases a base variable |
 | `quality-tokens.css` | Bastion's Quality and Process pages: a repo's `quality/config.json` names it in `tokens_css`. Navy text on white; the page's strong fill is navy |
 
 ## Brand skill (`skill/`, decision 87)
@@ -77,12 +77,12 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `resourzeus.jpg` | Resourzeus, an armored alpine atlas resource keeper holding a glowing golden lightning-halo staff overlooking a sunlit Colorado mountain valley, in the game style (decision 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `leaderbeard.jpg` | Leaderbeard, a braided red-beard mountain blacksmith and leaderboard keeper holding a golden trophy in a sunlit stone hall, in the game style (decisions 138 and 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `photon-mountain.jpg` | Denver: the downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
-| `space-peak.jpg` | Colorado Springs: Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
-| `fusion-canyon.jpg` | Fort Collins: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
-| `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens (decision 126) | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
-| `aero-plateau.jpg` | Aero Plateau: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `therma-caldera.jpg` | Therma Caldera: Durango, Florida Mesa, and the San Juan Calderas with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `helios-mesa.jpg` | Helios Mesa: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `fluxon-ridge.jpg` | Colorado Springs: Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
+| `plasma-prairie.jpg` | Fort Collins: Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
+| `neuron-basin.jpg` | Neuron Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens (decision 126) | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
+| `graviton-upland.jpg` | Graviton Upland: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `therma-mesa.jpg` | Therma Mesa: Durango and Florida Mesa with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `zeolite-plateau.jpg` | Zeolite Plateau: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326) | AI-made (FIBO 2.0, Bria), text-to-image |
 | `startup-credits.jpg` | Golden: North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 
 ## Logo (`logo/`, decisions 50, 59 and 88)
@@ -105,12 +105,12 @@ One creature crest per region, on a light ground. Each ships as `<region>-1024.p
 | Region | Charge | Slice |
 |---|---|---|
 | Photon Mountain | White dragon | White and Aspen Gold |
-| Fusion Canyon | Phoenix | Alpenglow |
-| Space Peak | Griffin | Columbine |
-| Therma Caldera | Sky brachiosaur | Meadow |
-| Aero Plateau | Pegasus | Red Rocks |
-| Genome Basin | Dawn unicorn | Hanging Lake |
-| Helios Mesa | Solar falcon (decision 144, #295) | Bluebird |
+| Plasma Prairie | Phoenix | Alpenglow |
+| Fluxon Ridge | Griffin | Columbine |
+| Therma Mesa | Sky brachiosaur | Meadow |
+| Graviton Upland | Pegasus | Red Rocks |
+| Neuron Basin | Dawn unicorn | Hanging Lake |
+| Zeolite Plateau | Solar falcon (decision 144, #295) | Bluebird |
 
 | Use | Rule |
 |---|---|
@@ -189,8 +189,8 @@ Muted ambient loops, LTX-2.5 image-to-video (decision 37): three of place painti
 | File | Region and theme | Size | Length |
 |---|---|---|---|
 | `photonics.webm`, `photonics.mp4` | Photon Mountain, light: thin arcs of blue and gold light shimmer over Boulder's Flatirons (camera still) | 1280 × 640; 175 KB and 254 KB | 4.04 s, 97 frames at 24 fps |
-| `fusion.webm`, `fusion.mp4` | Fusion Canyon, river light: ribbons of blue and gold light shimmer over Fort Collins' canyon river (camera still) | 1280 × 640; 684 KB and 748 KB | 4.04 s, 97 frames at 24 fps |
-| `space.webm`, `space.mp4` | Space Peak, sky light: thin arcs of gold and blue light shimmer over Colorado Springs' domes and dishes (camera still) | 1280 × 640; 359 KB and 478 KB | 4.04 s, 97 frames at 24 fps |
+| `fusion.webm`, `fusion.mp4` | Plasma Prairie, river light: ribbons of blue and gold light shimmer over Fort Collins' river (camera still) | 1280 × 640; 684 KB and 748 KB | 4.04 s, 97 frames at 24 fps |
+| `space.webm`, `space.mp4` | Fluxon Ridge, sky light: thin arcs of gold and blue light shimmer over Colorado Springs' domes and dishes (camera still) | 1280 × 640; 359 KB and 478 KB | 4.04 s, 97 frames at 24 fps |
 
 All three use Lightricks' Cinemagraph LoRA (decision 62), with the still pinned again at latent frames 8 and -1. The camera holds at 0.0 px in each (decision 119).
 
@@ -199,12 +199,12 @@ The seven region hero loops (decision 146) animate each painting in `dist/region
 | File | Region and ambient motion | WebM, MP4 | Poster |
 |---|---|---|---|
 | `region-photon-mountain.webm`, `.mp4` | Photon Mountain: rainbow ribbon shimmers, mirror beams and lantern glow, meadow sways | 192 KB, 305 KB | `regions/photon-mountain.jpg` |
-| `region-fusion-canyon.webm`, `.mp4` | Fusion Canyon: river ripples past the copper wheel, phoenix star/aura shimmer, teal energy glows | 306 KB, 455 KB | `regions/fusion-canyon.jpg` |
-| `region-space-peak.webm`, `.mp4` | Space Peak: flying-machine rotors whir, white-gold contrails shimmer, foreground pines stir | 341 KB, 463 KB | `regions/space-peak.jpg` |
-| `region-therma-caldera.webm`, `.mp4` | Therma Caldera: sunlit steam rises from hot-spring pools, pool and river water ripples | 187 KB, 287 KB | `regions/therma-caldera.jpg` |
-| `region-helios-mesa.webm`, `.mp4` | Helios Mesa: sunlight glints across solar mirrors and arrays, river ripples, high wisps drift | 196 KB, 307 KB | `regions/helios-mesa.jpg` |
-| `region-aero-plateau.webm`, `.mp4` | Aero Plateau: contrails shimmer, gold horns and roofs glint, prairie grass ripples | 140 KB, 227 KB | `regions/aero-plateau.jpg` |
-| `region-genome-basin.webm`, `.mp4` | Genome Basin: teal horn spiral pulses, greenhouse glow breathes, prairie grass sways | 342 KB, 466 KB | `regions/genome-basin.jpg` |
+| `region-plasma-prairie.webm`, `.mp4` | Plasma Prairie: river ripples past the copper wheel, phoenix star/aura shimmer, teal energy glows | 306 KB, 455 KB | `regions/plasma-prairie.jpg` |
+| `region-fluxon-ridge.webm`, `.mp4` | Fluxon Ridge: flying-machine rotors whir, white-gold contrails shimmer, foreground pines stir | 341 KB, 463 KB | `regions/fluxon-ridge.jpg` |
+| `region-therma-mesa.webm`, `.mp4` | Therma Mesa: sunlit steam rises from hot-spring pools, pool and river water ripples | 187 KB, 287 KB | `regions/therma-mesa.jpg` |
+| `region-zeolite-plateau.webm`, `.mp4` | Zeolite Plateau: sunlight glints across solar mirrors and arrays, river ripples, high wisps drift | 196 KB, 307 KB | `regions/zeolite-plateau.jpg` |
+| `region-graviton-upland.webm`, `.mp4` | Graviton Upland: contrails shimmer, gold horns and roofs glint, prairie grass ripples | 140 KB, 227 KB | `regions/graviton-upland.jpg` |
+| `region-neuron-basin.webm`, `.mp4` | Neuron Basin: teal horn spiral pulses, greenhouse glow breathes, prairie grass sways | 342 KB, 466 KB | `regions/neuron-basin.jpg` |
 
 The crest loops (decision 93) are square, on a white ground, with the shield and the camera still. Use each clip's frame-0 poster `dist/clips/crest-<id>-poster.jpg` (decision 121). Each is 768 × 768, 4.04 s, 97 frames at 24 fps.
 
@@ -212,12 +212,12 @@ The crest loops (decision 93) are square, on a white ground, with the shield and
 |---|---|---|---|
 | `crest-master.webm`, `.mp4` | Colorado Startups (`logo/emblem-1024.png`): a gleam slides along the gold rim, the snow glints | 104 KB, 93 KB | `crest-master-poster.jpg` |
 | `crest-photon-mountain.webm`, `.mp4` | Photon Mountain, the white dragon: the rays behind it brighten, the wings sweep | 110 KB, 124 KB | `crest-photon-mountain-poster.jpg` |
-| `crest-fusion-canyon.webm`, `.mp4` | Fusion Canyon, the phoenix: its flame feathers flicker, the star in its chest glows | 55 KB, 67 KB | `crest-fusion-canyon-poster.jpg` |
-| `crest-space-peak.webm`, `.mp4` | Space Peak, the griffin: the star above it twinkles, a gleam slides along the rim | 65 KB, 81 KB | `crest-space-peak-poster.jpg` |
-| `crest-therma-caldera.webm`, `.mp4` | Therma Caldera, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB | `crest-therma-caldera-poster.jpg` |
-| `crest-aero-plateau.webm`, `.mp4` | Aero Plateau, the pegasus: its mane and tail stir, a gleam slides along the rim | 70 KB, 80 KB | `crest-aero-plateau-poster.jpg` |
-| `crest-genome-basin.webm`, `.mp4` | Genome Basin, the unicorn: its mane and tail stir, the horn glints | 57 KB, 66 KB | `crest-genome-basin-poster.jpg` |
-| `crest-helios-mesa.webm`, `.mp4` | Helios Mesa, the solar falcon: the pale gold rays brighten and soften, a gleam slides along the rim (decision 144, #295) | 102 KB, 106 KB | `crest-helios-mesa-poster.jpg` |
+| `crest-plasma-prairie.webm`, `.mp4` | Plasma Prairie, the phoenix: its flame feathers flicker, the star in its chest glows | 55 KB, 67 KB | `crest-plasma-prairie-poster.jpg` |
+| `crest-fluxon-ridge.webm`, `.mp4` | Fluxon Ridge, the griffin: the star above it twinkles, a gleam slides along the rim | 65 KB, 81 KB | `crest-fluxon-ridge-poster.jpg` |
+| `crest-therma-mesa.webm`, `.mp4` | Therma Mesa, the brachiosaur: the cloud billows in place, a gleam slides along the rim | 76 KB, 91 KB | `crest-therma-mesa-poster.jpg` |
+| `crest-graviton-upland.webm`, `.mp4` | Graviton Upland, the pegasus: its mane and tail stir, a gleam slides along the rim | 70 KB, 80 KB | `crest-graviton-upland-poster.jpg` |
+| `crest-neuron-basin.webm`, `.mp4` | Neuron Basin, the unicorn: its mane and tail stir, the horn glints | 57 KB, 66 KB | `crest-neuron-basin-poster.jpg` |
+| `crest-zeolite-plateau.webm`, `.mp4` | Zeolite Plateau, the solar falcon: the pale gold rays brighten and soften, a gleam slides along the rim (decision 144, #295) | 102 KB, 106 KB | `crest-zeolite-plateau-poster.jpg` |
 
 ## Photos (`photos/`, decisions 104 and 108)
 
@@ -246,8 +246,8 @@ Each real Colorado landmark in welcoming daylight; Boulder and Golden lead the S
 | `boulder.jpg` | Boulder (Photon Mountain): the Flatirons above a sunlit sandstone, timber and solar-glass Colorado innovation campus with photonic energy arcs | Photo by Jimbo Herndan, [public domain](https://commons.wikimedia.org/wiki/File:Flatirons_2007.jpg), edited |
 | `golden.jpg` | Golden (Photon Mountain): North and South Table Mountains above a terraced Colorado clean-energy and robotics campus in sandstone, timber and solar glass | Photo by James St. John, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Lava_flows_capping_North_Table_Mountain_%26_South_Table_Mountain_(Denver_Formation,_Upper_Cretaceous;_Golden,_Colorado,_USA).jpg)), edited |
 | `denver.jpg` | Denver (Photon Mountain): the downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
-| `springs.jpg` | Colorado Springs (Space Peak): Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
-| `fortcollins.jpg` | Fort Collins (Fusion Canyon): Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
+| `springs.jpg` | Colorado Springs (Fluxon Ridge): Cheyenne Mountain above a sandstone and solar-glass aerospace campus, with an observatory dome, satellite dishes and an electric glider | Photo by Thomson200, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([source](https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_viewed_from_Colorado_Springs,_July_2016.jpg)), edited |
+| `fortcollins.jpg` | Fort Collins (Plasma Prairie): Poudre Canyon's rock walls and pines above a riverside clean-energy research campus in sandstone, timber and solar glass | Photo by Charles Willgren, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Poudre_Canyon,_Greyrock_trail.jpg)), edited |
 
 ## Regions (`regions/`, 1440×720 JPEG, decision 91)
 
@@ -256,12 +256,12 @@ One hero painting per region: the real place first and largest, the region's cre
 | File | Region | Credit |
 |---|---|---|
 | `photon-mountain.jpg` | Photon Mountain: the Flatirons above Boulder, a white dragon of light, angels with a prism and mirrors | Photo by Arjun Gopalakrishna, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ([source](https://commons.wikimedia.org/wiki/File:Boulder_Flatirons_Wiknic.png)), cropped and edited |
-| `fusion-canyon.jpg` | Fusion Canyon: the Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop | Photo by USDA NRCS, public domain ([source](https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg)), edited |
-| `space-peak.jpg` | Space Peak: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines | Photo by Fish Cop, public domain ([source](https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG)), edited |
-| `therma-caldera.jpg` | Therma Caldera: Durango, Florida Mesa, and the San Juan Calderas with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `helios-mesa.jpg` | Helios Mesa: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `aero-plateau.jpg` | Aero Plateau: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
-| `genome-basin.jpg` | Genome Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
+| `plasma-prairie.jpg` | Plasma Prairie: the Cache la Poudre River canyon, a plasma phoenix, gnomes and halflings at a brass fusion workshop (current art; prairie refresh tracked on Board #5) | Photo by USDA NRCS, public domain ([source](https://commons.wikimedia.org/wiki/File:Post_Hewlett_Fire_Mitigation_-_Straw_Airdrop_(20120720-NRCS-LSC-1476).jpg)), edited |
+| `fluxon-ridge.jpg` | Fluxon Ridge: Cheyenne Mountain above Colorado Springs, griffins, dwarves with flying machines | Photo by Fish Cop, public domain ([source](https://commons.wikimedia.org/wiki/File:Cheyennemtn_0126.JPG)), edited |
+| `therma-mesa.jpg` | Therma Mesa: Durango and Florida Mesa with geothermal steam pools, solar arrays, sky brachiosaurs and gentle giants (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `zeolite-plateau.jpg` | Zeolite Plateau: Grand Mesa, Colorado National Monument, and the sunlit Grand Valley along the Colorado River with solar arrays, thermal geo-exchange pavilions, golden solar falcons and sunward builders (decision 145, #326; zeolite refresh tracked on Board #5) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `graviton-upland.jpg` | Graviton Upland: Colorado High Plains aviation plateau with horizontal-launch hangars, red sandstone outcrops, pegasi launching and Valkyries signaling with gold horns (decision 144, #295) | AI-made (FIBO 2.0, Bria), text-to-image |
+| `neuron-basin.jpg` | Neuron Basin: the plains east of Denver at dawn, a dawn unicorn, elf healers in glowing glass gardens | Photo by Stephanie Raine, USFWS Mountain-Prairie, public domain ([source](https://commons.wikimedia.org/wiki/File:Bison_Herd_(5119835170).jpg)), edited |
 
 ## Rive motion (`rive/`, decisions 117 and 121)
 
@@ -320,12 +320,12 @@ One model per symbol: the master crest and each region's creature, standing on a
 |---|---|
 | `colorado-startups.glb` | The winged shield crest |
 | `photon-mountain.glb` | The white dragon of light |
-| `fusion-canyon.glb` | The phoenix rising |
-| `space-peak.glb` | The griffin rampant |
-| `therma-caldera.glb` | The sky brachiosaur |
-| `aero-plateau.glb` | The pegasus rearing |
-| `genome-basin.glb` | The dawn unicorn |
-| `helios-mesa.glb` | The solar falcon |
+| `plasma-prairie.glb` | The phoenix rising |
+| `fluxon-ridge.glb` | The griffin rampant |
+| `therma-mesa.glb` | The sky brachiosaur |
+| `graviton-upland.glb` | The pegasus rearing |
+| `neuron-basin.glb` | The dawn unicorn |
+| `zeolite-plateau.glb` | The solar falcon |
 | `<symbol>-poster.jpg` | The graded statue the model was made from, 512 px, AI-made label in its XMP: the still a page shows while the model loads or where WebGL2 is missing |
 
 ## `scenes/`
