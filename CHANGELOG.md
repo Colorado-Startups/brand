@@ -4,6 +4,43 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-12-28
+
+Major release shipping Decisions 151 (`#347`), 152 (`#348`), and 153 (`#349`) plus Dependabot Actions update `#340` at `$0.00` extra billed across all lanes: redesigns Assistwen's canonical Hero Agent medallions to feminine starlight-elf Portrait B with zero navy-floor exemptions, locks the 7 USGS-verified region names and Photonic Computer rename across `data/`, `tokens/`, `dist/`, and `plugin/`, and re-renders paintings, crests, flat navy seals, Rive scenes, social repo cards, 3D GLBs, and BT.709 LTX-2.5 motion clips for the 5 prioritized renamed regions on `$0` free lanes.
+
+| Measure | `v5.13.0` | `v6.0.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `481` (`476`) | `481` (`476`) |
+| `dist/brand.json` SHA-256 | `2e2827e3...` | `9bbfba31...` |
+| Locked regions (7 distinct landforms) | `7` (legacy slugs) | `7` (USGS-verified lineup) |
+| Assistwen avatars (`dist/avatars/assistwen-{512,1024}.png`) | Legacy (`2` ink exemptions) | Portrait B (`0` ink exemptions) |
+| Re-rendered renamed regions (`art/` + `dist/`) | `0` | `5` + `therma-mesa.glb` metadata refresh |
+| `art/fibo-calls.yaml` (`2026-12`) | `94` of `1,950` | `117` of `1,950` (`+23`, `$0`) |
+| HF PRO ZeroGPU (`paul-co-startups`) | `0 / 40` min | `20.6 / 40` min (`$2.00` credit untouched, recharge off, `$0.00` billed) |
+| Meshy Pro included credits | `528` (after `website#639`) | `378` (`-150` across `5` GLBs, `$0` extra billed) |
+| Billed in dollars across all lanes | `$0.00` | `$0.00` |
+
+### Consumers must
+
+- Pin signed tag `v6.0.0` in `brand.lock.json` and verify every pulled file's SHA-256 against `dist/brand.json` (`476` tracked downloads; SHA-256 `9bbfba31ec9995f2d286b2f215cd353d39fc5b7ef75ec0be2354b1355645b613`).
+- **Decision 152 (`#348`)**: Migrate all 6 renamed region slugs, `dist/` paths (`crests/`, `regions/`, `social/`, `3d/`, `clips/`, `rive/`, `favicons/`, `emoji/`, `channels/`, `templates/`), Rive artboards (`Crest Fluxon Ridge`, `Crest Plasma Prairie`, `Crest Neuron Basin`, `Crest Graviton Upland`, `Crest Therma Mesa`, `Crest Zeolite Plateau`), and `dist/tokens.json` region color roles (`region-<slug>`, `on-region-<slug>`) from `space-peak` -> `fluxon-ridge`, `fusion-canyon` -> `plasma-prairie`, `genome-basin` -> `neuron-basin`, `aero-plateau` -> `graviton-upland`, `therma-caldera` -> `therma-mesa`, `helios-mesa` -> `zeolite-plateau` (`photon-mountain` unchanged). Adopt **Photonic Computer** (`Photon Computer` -> `Photonic Computer`, keeping `Photon Mountain` and `Photon Core` unchanged), retire obsolete Fusion Canyon / Poudre Canyon disclaimers, and remove stale legacy region asset files after pulling.
+- **Decision 153 (`#349`)**: Pull all refreshed assets for the 5 re-rendered regions (`plasma-prairie`, `zeolite-plateau`, `neuron-basin`, `fluxon-ridge`, `graviton-upland`) plus refreshed `dist/3d/therma-mesa.glb` (`asset.extras.coloradoStartups.source` updated from `outdoor-mesa` to `therma-mesa`), update `/credits/` and alt text so all 6 renamed region paintings are credited as FIBO 2.0 text-to-image (removing obsolete source-photo attributions), and ensure `fluxon-ridge` depicts Mesa Ridge and Austin Bluffs with strictly no Pikes Peak / Tava as decoration.
+- **Decision 151 (`#347`)**: Pull redesigned `dist/avatars/assistwen-{512,1024}.png` (`fa46ca3c...`, `666362a4...`) and `dist/avatars/manifest.json` (`23c33d4a...`) showing feminine starlight-elf Portrait B (Ledger & Quill), byte-identical to `Colorado-Startups/website#639` with zero navy-floor ink exemptions.
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| `#349` (decision 153) | `art/render/`, `art/prompts/`, `art/direction/`, `art/rive/`, `data/world.yaml`, `templates/`, `dist/`, `plugin/`, `decisions.md` | Re-render hero paintings, crests, flat navy seals, Rive scenes, social repo cards, 3D GLBs, and BT.709 LTX-2.5 motion clips for `plasma-prairie`, `zeolite-plateau`, `neuron-basin`, `fluxon-ridge` (no Pikes Peak / Tava), and `graviton-upland` on `$0` free lanes; refresh `therma-mesa.glb` metadata; clear `#348` non-blocking follow-ups |
+| `#348` (decision 152, closes `#345` and `#346`) | `data/`, `tokens/`, `art/`, `tools/`, `templates/`, `dist/`, `plugin/`, `decisions.md` | Lock all 7 USGS-verified region names and slugs plus the **Photonic Computer** rename (`photonic-computer#18`), retire obsolete Fusion Canyon / Poudre Canyon disclaimers, rename `dist/` and `art/` assets in place, and recompile 5 renamed Rive crest `.riv` binaries locally at `$0` |
+| `#347` (decision 151) | `dist/avatars/assistwen-{512,1024}.png`, `dist/avatars/manifest.json`, `tools/check_ink_exempt.json`, `dist/brand.json`, `decisions.md` | Redesign Assistwen's canonical gold-octagon portrait medallions to feminine starlight-elf Portrait B and remove her 2 obsolete `frozen-character-avatar` ink exemptions |
+
+### Maintenance
+
+| PR | Where | What |
+|---|---|---|
+| `#340` | `.github/workflows/claude-review.yml`, `.github/workflows/scorecard.yml`, `.github/workflows/actions.lock` | Bump `anthropics/claude-code-action` from `v1.0.294` to `v1.0.296` and `github/codeql-action/upload-sarif` from `v4.39.5` to `v4.39.6` |
+
 ## [5.13.0] - 2026-12-27
 
 Assumes canonical custody of all 10/10 approved `512 x 512` and `1024 x 1024` gold-octagon Hero Agent avatar PNGs and SHA-256 `dist/avatars/manifest.json` from `Colorado-Startups/character-kit` (BR-1, Decision 150; paired with `character-kit` CK-5), preserving all 20 PNGs byte-for-byte with zero pixel edits at `$0` spend.
