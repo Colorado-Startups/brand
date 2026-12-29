@@ -24,7 +24,7 @@ scenes:
       and Knowstor) gathered in a sunlit Colorado foothills house living room with the
       Flatirons outside, sticky notes, a floating golden prism, tangled cables, and towering
       playbook binders.
-    cast: [guildalf, gameia, webseidon, resourzeus]
+    cast: [guildalf, gameia, webseidon, knowstor]
     seed: 7
     attribution_id: "b362ec9244b34b8a8e6fdf81c5a59048"
     model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
@@ -59,7 +59,7 @@ scenes:
       AI-generated illustration of Knowstor, Leaderbeard, and Legallas debating an
       elaborate spiral flowchart on a sunlit glass whiteboard in a Colorado co-working studio
       overlooking golden autumn aspens and snowy mountain peaks.
-    cast: [resourzeus, leaderbeard, legallas]
+    cast: [knowstor, leaderbeard, legallas]
     seed: 7
     attribution_id: "56a7ba96d4354624bd8774fee3f97376"
     model: "FIBO 2.0 (Bria), briaai/Fibo-2.0-dev"
@@ -120,7 +120,7 @@ scenes:
       - legallas
       - linken
       - perkules
-      - resourzeus
+      - knowstor
       - webseidon
     seed: 13
     attribution_id: "5c0a1c39204d47db9951ada3daa537c9"

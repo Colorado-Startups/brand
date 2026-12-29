@@ -110,17 +110,17 @@ characters:
     website_preview: /art/avatars/leaderbeard-256.webp
     max_glb_bytes: 1572864
 
-  - slug: resourzeus
+  - slug: knowstor
     name: Knowstor
     what: A blue-robed alpine wisdom sage of guides and startup resources
-    repo: Colorado-Startups/resourzeus
-    brand_card: social/resourzeus.jpg
+    repo: Colorado-Startups/knowstor
+    brand_card: social/knowstor.jpg
     wave: 1B
     status: live
     prop: scroll
     meshy_rig_id: "01a29def-8c52-7305-ba5c-5c66e300f0ff"
-    website_glb: /art/quests/resourzeus.glb
-    website_preview: /art/avatars/resourzeus-256.webp
+    website_glb: /art/quests/knowstor.glb
+    website_preview: /art/avatars/knowstor-256.webp
     max_glb_bytes: 1572864
 
   - slug: webseidon

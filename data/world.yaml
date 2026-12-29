@@ -1305,9 +1305,9 @@ characters:
     agents_page: true
     disclosure: Calendriel is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify event dates, times, locations, and organizer links before attending.
   - name: Knowstor
-    card: social/resourzeus.jpg
+    card: social/knowstor.jpg
     what: A blue-robed alpine wisdom sage of guides and startup resources
-    repo: Colorado-Startups/resourzeus
+    repo: Colorado-Startups/knowstor
     agents_page: true
     disclosure: Knowstor is an open-source Hero Agent from Colorado Startups. It runs in your own AI tool and can make mistakes, so verify guides, listing links, categories, and coverage before publishing.
   - name: Leaderbeard

@@ -1594,3 +1594,13 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0` Brand render spend (`0` FIBO/Comfy/Meshy calls for portraits; paired 3D model and `You_Groove` dance in `website#665` spent `41` included Meshy Pro credits `372 -> 334 -> 331`, `$0` extra billed).
     - Reverse: revert this decision's PR.
+
+156. **2026-12-28, Paul. Approve full `resourzeus` -> `knowstor` slug, repo, and domain migration across all 8 repos while keeping permanent redirects, compatibility asset copies, and reserved Microsoft Store `9NC58FVRGBF2` (`ColoradoStartups.ResourzeusApp`).**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Supersede the Decision 154 slug hold and migrate canonical identifiers from `resourzeus` to `knowstor` across 8 repos: `Colorado-Startups/knowstor`, `Colorado-Startups/knowstor-app`, `knowstor.coloradostartups.org`, `/knowstor-app/`, `/mcp/knowstor`, `org.coloradostartups.knowstor*`, `io.github.Colorado-Startups/knowstor`, and Brand assets `dist/avatars/knowstor-{512,1024}.png` + `dist/social/knowstor.jpg` | `data/world.yaml`, `data/team-scenes.yaml`, `art/characters/manifest.yaml`, `dist/avatars/manifest.json`, `dist/avatars/knowstor-*.png`, `dist/social/knowstor.jpg`, `tools/check_ink_exempt.json`, `dist/README.md`, `dist/brand.json`, downstream repos | Unifies public display identity and internal repo/slug/domain/package identifiers under **Knowstor** at `$0.00` spend | Revert migration PRs |
+    | Keep byte-identical `dist/avatars/resourzeus-{512,1024}.png` and `dist/social/resourzeus.jpg` compatibility copies, permanent `301` web redirects from `resourzeus.*`, compat `/mcp` serving with `Deprecation` header, and keep reserved Microsoft Store `9NC58FVRGBF2` (`ColoradoStartups.ResourzeusApp`, display name `Knowstor App`) | `dist/`, `tools/check_ink_exempt.json`, Worker routes, Website routes, Partner Center | Zero broken pinned URLs, zero MCP `POST` redirect breakage, and `0` Partner Center clicks | Drop compat aliases once telemetry confirms zero traffic |
+
+    - Spend: `$0.00` across all render and cloud lanes (byte-for-byte asset copies only).
+    - Reverse: revert this PR.
