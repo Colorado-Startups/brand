@@ -111,8 +111,8 @@ characters:
     max_glb_bytes: 1572864
 
   - slug: resourzeus
-    name: Resourzeus
-    what: An armored alpine atlas resource keeper with a lightning staff
+    name: Knowstor
+    what: A blue-robed alpine wisdom sage of guides and startup resources
     repo: Colorado-Startups/resourzeus
     brand_card: social/resourzeus.jpg
     wave: 1B

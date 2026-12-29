@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "canonicalRepo": "Colorado-Startups/brand",
-  "brandTag": "v5.13.0",
+  "brandTag": "v6.1.0",
   "characters": [
     {
       "id": "assistwen",
@@ -165,7 +165,7 @@
     },
     {
       "id": "resourzeus",
-      "name": "Resourzeus",
+      "name": "Knowstor",
       "engineRepo": "Colorado-Startups/resourzeus",
       "publicUrl": "https://coloradostartups.org/art/avatars/resourzeus.png",
       "githubRaw512Url": "https://raw.githubusercontent.com/Colorado-Startups/brand/main/dist/avatars/resourzeus-512.png",
