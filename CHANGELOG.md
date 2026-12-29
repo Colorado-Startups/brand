@@ -4,6 +4,10 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed
+
+- **Decision 156**: Migrate canonical Knowstor identifiers in `data/world.yaml`, `data/team-scenes.yaml`, `art/characters/manifest.yaml`, `dist/avatars/manifest.json`, `dist/README.md`, and `dist/brand.json` from `resourzeus` to `knowstor` (`Colorado-Startups/knowstor`, `dist/avatars/knowstor-{512,1024}.png`, `dist/social/knowstor.jpg`). Byte-identical `resourzeus-*` files stay in `dist/` as compatibility copies (`$0.00` render spend).
+
 ## [6.1.0] - 2026-12-28
 
 Minor display-rename release shipping Decision 154 at `$0.00` extra spend across all lanes: renames the `Resourzeus` Hero Agent display name to **Knowstor** (`Know + Nestor`, Keeper of Guides & Resources; **Knowstor App**), matching the locked 2-engine split and pairing with `Colorado-Startups/website#654` (`7498b527`), while keeping internal slugs, routes, repos, store IDs, and `dist/` asset paths (`resourzeus` / `resourzeus-app`) stable.
