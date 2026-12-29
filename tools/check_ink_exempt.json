@@ -8,8 +8,6 @@
     {"path": "governance/audit/after.yaml", "pattern": "After-audit", "scope": "file", "reason": "Quoted audit: colors as found at v3.0.0-alpha.5"},
     {"path": "research/color/state.yaml", "pattern": "primary-darker: \"#001049\"", "reason": "Quoted source: the State's published web step, recorded as read; plan section 6 drops it from the tokens"},
     {"path": "research/color/state.md", "pattern": "primary-darker #001049", "reason": "Quoted source: the same State web step, in the research summary"},
-    {"path": "dist/avatars/calendriel-512.png", "kind": "frozen-character-avatar", "decision": "150", "reason": "BR-1 canonical custody transfer from character-kit; approved gold-octagon avatar pixels preserved byte-for-byte (Decision 150)"},
-    {"path": "dist/avatars/calendriel-1024.png", "kind": "frozen-character-avatar", "decision": "150", "reason": "BR-1 canonical custody transfer from character-kit; approved gold-octagon avatar pixels preserved byte-for-byte (Decision 150)"},
     {"path": "dist/avatars/gameia-512.png", "kind": "frozen-character-avatar", "decision": "150", "reason": "BR-1 canonical custody transfer from character-kit; approved gold-octagon avatar pixels preserved byte-for-byte (Decision 150)"},
     {"path": "dist/avatars/gameia-1024.png", "kind": "frozen-character-avatar", "decision": "150", "reason": "BR-1 canonical custody transfer from character-kit; approved gold-octagon avatar pixels preserved byte-for-byte (Decision 150)"},
     {"path": "dist/avatars/guildalf-512.png", "kind": "frozen-character-avatar", "decision": "150", "reason": "BR-1 canonical custody transfer from character-kit; approved gold-octagon avatar pixels preserved byte-for-byte (Decision 150)"},

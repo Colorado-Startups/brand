@@ -355,12 +355,12 @@ Five sunlit, hand-painted Colympus Karma Tier mascot portraits (Decision 149, `d
 
 ## `avatars/`
 
-Canonical custody of all 10 gold-octagon Hero Agent avatar portraits (9 transferred byte-for-byte from `Colorado-Startups/character-kit` under Decision 150, BR-1, `v5.13.0`, `$0` render spend, zero pixel edits; Assistwen redesigned as feminine starlight-elf Portrait B under Decision 151, graded through `tools/navy_point.py`, synced with `website#639`). `avatars/manifest.json` records each character's `id`, `name`, `engineRepo`, `publicUrl`, `githubRaw512Url`, `githubRaw1024Url`, `files`, exact byte counts, and SHA-256 checksums, matched by `dist/brand.json`. Assistwen's 2 redesigned PNGs pass `tools/check_ink.py --raster --block` with `0` exemptions; the other 18 PNGs (9 Hero Agents) carry literal-path `frozen-character-avatar` exemptions pinned to Decision 150 in `tools/check_ink_exempt.json`.
+Canonical custody of all 10 gold-octagon Hero Agent avatar portraits (8 transferred byte-for-byte from `Colorado-Startups/character-kit` under Decision 150, BR-1, `v5.13.0`, `$0` render spend, zero pixel edits; Assistwen redesigned as feminine starlight-elf Portrait B under Decision 151, graded through `tools/navy_point.py`, synced with `website#639`; Calendriel redesigned as luminous sunlit silver-blonde starlight high-elf Portrait A under Decision 155, graded through `tools/navy_point.py`, synced with `website#665`). `avatars/manifest.json` records each character's `id`, `name`, `engineRepo`, `publicUrl`, `githubRaw512Url`, `githubRaw1024Url`, `files`, exact byte counts, and SHA-256 checksums, matched by `dist/brand.json`. Assistwen's and Calendriel's 4 redesigned PNGs pass `tools/check_ink.py --raster --block` with `0` exemptions; the other 16 PNGs (8 Hero Agents) carry literal-path `frozen-character-avatar` exemptions pinned to Decision 150 in `tools/check_ink_exempt.json`.
 
 | Hero Agent | `512 x 512` PNG | `1024 x 1024` Master PNG | Engine Repo |
 | --- | --- | --- | --- |
 | Assistwen | `avatars/assistwen-512.png` (`407,579` bytes) | `avatars/assistwen-1024.png` (`1,424,263` bytes) | `Colorado-Startups/assistwen` |
-| Calendriel | `avatars/calendriel-512.png` (`520,411` bytes) | `avatars/calendriel-1024.png` (`1,614,362` bytes) | `Colorado-Startups/calendriel` |
+| Calendriel | `avatars/calendriel-512.png` (`463,829` bytes) | `avatars/calendriel-1024.png` (`1,586,314` bytes) | `Colorado-Startups/calendriel` |
 | Gameia | `avatars/gameia-512.png` (`542,460` bytes) | `avatars/gameia-1024.png` (`1,830,044` bytes) | `Colorado-Startups/gameia` |
 | Guildalf | `avatars/guildalf-512.png` (`472,634` bytes) | `avatars/guildalf-1024.png` (`1,458,085` bytes) | `Colorado-Startups/guildalf` |
 | Leaderbeard | `avatars/leaderbeard-512.png` (`511,350` bytes) | `avatars/leaderbeard-1024.png` (`1,571,962` bytes) | `Colorado-Startups/leaderbeard` |

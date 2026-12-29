@@ -35,12 +35,12 @@
         "png1024": "dist/avatars/calendriel-1024.png"
       },
       "sha256": {
-        "png512": "06819d17d258f8e4284b3e34d48c20d2aa46785722b36b4e1a4fa6ba36b586eb",
-        "png1024": "ea2f473155f97622011e136da90784d03f5f4aa84ce411274206d8b1b4941ca9"
+        "png512": "fbb7876438be6e7217bbf6fb1d053bcc222bd0438a43fb17ae43ca54501d4cce",
+        "png1024": "b2441195402b5f54227299f908528ae7c4ff3745fa606e550111f1f8456a3d63"
       },
       "bytes": {
-        "png512": 520411,
-        "png1024": 1614362
+        "png512": 463829,
+        "png1024": 1586314
       }
     },
     {
