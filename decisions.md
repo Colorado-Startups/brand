@@ -1584,3 +1584,13 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0.00` Brand render spend (`0` FIBO, Comfy, LTX, or Meshy calls; zero image re-renders). Paired `website#654` spent `6` included Meshy Pro credits across two takes (`378 -> 375 -> 372`, `$0.00` extra billed).
     - Reverse: revert this PR.
+
+155. **2026-12-28, Paul (paired with `Colorado-Startups/website#665`). Redesign Calendriel's canonical gold-octagon portrait medallions (`dist/avatars/calendriel-{512,1024}.png`) to the approved luminous sunlit silver-blonde starlight high-elf Portrait A (Starlight & Astrolabe), graded through `tools/navy_point.py` with zero ink exemptions.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Replace `dist/avatars/calendriel-1024.png` (`1,586,314` B, `sha256:b2441195...`) and `dist/avatars/calendriel-512.png` (`463,829` B, `sha256:fbb78764...`) with the approved original Colorado Light Portrait A artwork (pale aspen-gold flowing wavy hair, pointed elf ears, starlight filigree diadem, pearl-ivory and champagne-gold gown with ice-blue brocade trim, gleaming golden armillary astrolabe, winged mountain crest shield; zero franchise terms or actor likenesses), synced byte-for-byte with `Colorado-Startups/website#665` | `dist/avatars/calendriel-{512,1024}.png`, `dist/avatars/manifest.json`, `dist/brand.json`, `dist/README.md` | Separates Calendriel unmistakably from both Gameia (dark brown braids, laurel wreath, royal blue) and Assistwen (midnight-indigo hair, silver crescent circlet, white-and-cobalt scholar robe) | Revert PR |
+    | Remove the 2 obsolete `frozen-character-avatar` rows for `dist/avatars/calendriel-{512,1024}.png` from `tools/check_ink_exempt.json` | `tools/check_ink_exempt.json` | Both redesigned PNGs pass `tools/navy_point.py` and `tools/check_ink.py --raster --block` with `0` findings and require no exemption | Restore the 2 exemption rows if reverting |
+
+    - Spend: `$0` Brand render spend (`0` FIBO/Comfy/Meshy calls for portraits; paired 3D model and `You_Groove` dance in `website#665` spent `41` included Meshy Pro credits `372 -> 334 -> 331`, `$0` extra billed).
+    - Reverse: revert this decision's PR.
