@@ -24,7 +24,7 @@
 | Part | Sections | Words (`wc -w`, 2026-11-28) |
 |---|---|---|
 | 1 | [The idea; What changed from v5; What changed from v4 to v5](direction/01-the-idea.md) | 693 |
-| 2 | [The six regions; The five places; Places v2; Borrow and blend; What binds](direction/02-the-five-places.md) | 1,149 |
+| 2 | [The seven regions; The five places; Places v2; Borrow and blend; What binds](direction/02-the-five-places.md) | 1,149 |
 | 3 | [The look; Each place's colors; How a place is made](direction/03-the-look.md) | 646 |
 | 4 | [Characters and cards; Status; Layout](direction/04-characters-and-cards.md) | 462 |
 | 5 | [Palette by token role](direction/05-palette-by-token-role.md) | 494 |

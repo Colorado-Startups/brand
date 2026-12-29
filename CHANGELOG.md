@@ -6,7 +6,9 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ### Changed
 
+- **Decision 155 (`#353`)**: Redesign Calendriel's canonical gold-octagon portrait medallions (`dist/avatars/calendriel-{512,1024}.png`) to sunlit silver-blonde starlight elf Portrait A and remove her 2 obsolete `check_ink_exempt.json` rows (`$0.00` Brand render spend).
 - **Decision 156**: Migrate canonical Knowstor identifiers in `data/world.yaml`, `data/team-scenes.yaml`, `art/characters/manifest.yaml`, `dist/avatars/manifest.json`, `dist/README.md`, and `dist/brand.json` from `resourzeus` to `knowstor` (`Colorado-Startups/knowstor`, `dist/avatars/knowstor-{512,1024}.png`, `dist/social/knowstor.jpg`). Byte-identical `resourzeus-*` files stay in `dist/` as compatibility copies (`$0.00` render spend).
+- Brand Guide copy and release docs: fix remaining `six` -> `seven` region references in `guide/public/index.html` and `art/DIRECTION.md`, and update `space-peak` -> `fluxon-ridge` in `governance/releases/02-release-steps.md`.
 
 ## [6.1.0] - 2026-12-28
 
