@@ -74,7 +74,7 @@ Every card is AI-made (FIBO 2.0 for maintainers, Gemini Image Generation or Apac
 | `perkules.jpg` | Perkules, a mountain-forge vault champion holding credit tokens and a golden vault key in a sandstone hall, in the game style | AI-made, no photo |
 | `calendriel.jpg` | Calendriel, a starlight calendar keeper holding a golden astrolabe and sundial beside a constellation mirror basin in golden Colorado aspens, in the game style | AI-made, no photo |
 | `gameia.jpg` | Gameia (`ga-MAY-uh`), a primordial game-forge creator cradling a glowing holographic 3D polyhedron overlooking a sunlit Colorado mountain valley, in the game style | AI-made, no photo |
-| `resourzeus.jpg` | Resourzeus, an armored alpine atlas resource keeper holding a glowing golden lightning-halo staff overlooking a sunlit Colorado mountain valley, in the game style (decision 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
+| `resourzeus.jpg` | Knowstor (internal slug `resourzeus`), a blue-robed alpine wisdom sage of guides and startup resources holding a glowing golden lightning-halo staff overlooking a sunlit Colorado mountain valley, in the game style (decisions 141 and 154) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `leaderbeard.jpg` | Leaderbeard, a braided red-beard mountain blacksmith and leaderboard keeper holding a golden trophy in a sunlit stone hall, in the game style (decisions 138 and 141) | AI-made (`Gemini Image Generation (Google)`), no photo |
 | `photon-mountain.jpg` | Denver: the downtown skyline under the Front Range, behind a sunlit sandstone, timber and solar-glass innovation campus with an electric light rail | Photo by Rich Keen / DPRA for USFWS Mountain-Prairie, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) ([source](https://commons.wikimedia.org/wiki/File:Denver_Skyline_(15242286069).jpg)), edited |
 | `fluxon-ridge.jpg` | Fluxon Ridge: Mesa Ridge and Austin Bluffs with electromagnetic fluxon launch rings, golden griffins, dwarves in brass gyrocopters and a ridge telescope (decision 153) | AI-made (FIBO 2.0, Bria), text-to-image |
@@ -334,9 +334,9 @@ Six original sunlit startup-comedy tableaux starring the 10 Colympus Hero Agents
 
 | File | Size | Cast |
 | --- | --- | --- |
-| `scenes/scene-incubator-standup.jpg` | `1200 x 800` (`331 KB`) | Guildalf, Gameia, Webseidon, Resourzeus |
+| `scenes/scene-incubator-standup.jpg` | `1200 x 800` (`331 KB`) | Guildalf, Gameia, Webseidon, Knowstor |
 | `scenes/scene-demo-day-pitch.jpg` | `1200 x 800` (`254 KB`) | Linken, Perkules |
-| `scenes/scene-whiteboard-algorithm.jpg` | `1200 x 800` (`296 KB`) | Resourzeus, Leaderbeard, Legallas |
+| `scenes/scene-whiteboard-algorithm.jpg` | `1200 x 800` (`296 KB`) | Knowstor, Leaderbeard, Legallas |
 | `scenes/scene-pearl-street-vc-room.jpg` | `1200 x 800` (`316 KB`) | Assistwen, Legallas, Perkules |
 | `scenes/scene-garage-server-crunch.jpg` | `1200 x 800` (`291 KB`) | Webseidon, Gameia, Calendriel |
 | `scenes/scene-incubator-couch-group.jpg` | `1200 x 800` (`349 KB`) | All 10 Hero Agents |
@@ -367,5 +367,5 @@ Canonical custody of all 10 gold-octagon Hero Agent avatar portraits (9 transfer
 | Legallas | `avatars/legallas-512.png` (`469,255` bytes) | `avatars/legallas-1024.png` (`1,438,469` bytes) | `Colorado-Startups/legallas` |
 | Linken | `avatars/linken-512.png` (`422,035` bytes) | `avatars/linken-1024.png` (`1,435,931` bytes) | `Colorado-Startups/linken` |
 | Perkules | `avatars/perkules-512.png` (`455,393` bytes) | `avatars/perkules-1024.png` (`1,394,761` bytes) | `Colorado-Startups/perkules` |
-| Resourzeus | `avatars/resourzeus-512.png` (`523,239` bytes) | `avatars/resourzeus-1024.png` (`1,612,159` bytes) | `Colorado-Startups/resourzeus` |
+| Knowstor | `avatars/resourzeus-512.png` (`523,239` bytes) | `avatars/resourzeus-1024.png` (`1,612,159` bytes) | `Colorado-Startups/resourzeus` |
 | Webseidon | `avatars/webseidon-512.png` (`531,032` bytes) | `avatars/webseidon-1024.png` (`1,640,173` bytes) | `Colorado-Startups/webseidon` |

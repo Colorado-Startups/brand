@@ -4,6 +4,30 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [6.1.0] - 2026-12-28
+
+Minor display-rename release shipping Decision 154 at `$0.00` extra spend across all lanes: renames the `Resourzeus` Hero Agent display name to **Knowstor** (`Know + Nestor`, Keeper of Guides & Resources; **Knowstor App**), matching the locked 2-engine split and pairing with `Colorado-Startups/website#654` (`7498b527`), while keeping internal slugs, routes, repos, store IDs, and `dist/` asset paths (`resourzeus` / `resourzeus-app`) stable.
+
+| Measure | `v6.0.0` | `v6.1.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `481` (`476`) | `481` (`476`) |
+| `dist/brand.json` SHA-256 | `9bbfba31...` | `90e11844...` |
+| Render spend (`art/fibo-calls.yaml`) | `117` of `1,950` | `117` of `1,950` (`+0` calls, `$0.00`) |
+| Billed in dollars across all lanes | `$0.00` | `$0.00` |
+
+### Consumer migration notes
+
+- Pin signed tag `v6.1.0` in `brand.lock.json` and verify every pulled file's SHA-256 against `dist/brand.json` (`476` tracked downloads; SHA-256 `90e118444b28e0e8dc8b3daed869531f9c924da0a98197a4e8604503db20b81b`).
+- **Decision 154**: `Colorado-Startups/resourzeus` in `data/world.yaml` / `dist/brand.json` `characters`, `data/team-scenes.yaml` / `team_scenes` captions and alts, `art/characters/manifest.yaml`, `TRADEMARKS.md`, `dist/avatars/manifest.json` (`brandTag: "v6.1.0"`), and `dist/README.md` now carry display name **`Knowstor`** (`what`: `A blue-robed alpine wisdom sage of guides and startup resources`; updated `disclosure` covering guides, listing links, categories, and coverage).
+- All internal identifiers remain unchanged: `social/resourzeus.jpg`, `avatars/resourzeus-{512,1024}.png`, `id: "resourzeus"`, `cast:` entries (`resourzeus`), `repo: "Colorado-Startups/resourzeus"`, routes (`/mcp/resourzeus`, `/resourzeus-app/`, `/connect/#resourzeus`), and store IDs (`org.coloradostartups.resourzeus`, `org.coloradostartups.resourzeusapp`).
+- Note for `Colorado-Startups/website`: when bumping `brand.lock.json` from `v6.0.0` to `v6.1.0`, keep the `/agents/#resourzeus` anchor keyed by repo slug (`resourzeus`) rather than `c.name.toLowerCase()` and remove the temporary `CHARACTER_DISPLAY_OVERRIDES` entry once synced.
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| (this PR, decision 154) | `data/world.yaml`, `data/team-scenes.yaml`, `art/characters/manifest.yaml`, `TRADEMARKS.md`, `dist/avatars/manifest.json`, `dist/README.md`, `dist/brand.json`, `decisions.md`, `CHANGELOG.md` | Rename `Resourzeus` Hero Agent display name to `Knowstor` (Keeper of Guides & Resources) while keeping internal slugs and `dist/` asset paths (`resourzeus`) stable at `$0.00` Brand render spend |
+
 ## [6.0.0] - 2026-12-28
 
 Major release shipping Decisions 151 (`#347`), 152 (`#348`), and 153 (`#349`) plus Dependabot Actions update `#340` at `$0.00` extra billed across all lanes: redesigns Assistwen's canonical Hero Agent medallions to feminine starlight-elf Portrait B with zero navy-floor exemptions, locks the 7 USGS-verified region names and Photonic Computer rename across `data/`, `tokens/`, `dist/`, and `plugin/`, and re-renders paintings, crests, flat navy seals, Rive scenes, social repo cards, 3D GLBs, and BT.709 LTX-2.5 motion clips for the 5 prioritized renamed regions on `$0` free lanes.
