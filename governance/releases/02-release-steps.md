@@ -67,7 +67,7 @@ flowchart LR
 |---|---|---|
 | `website` | `brand.lock.json` and `scripts/brand/pull.mjs` | W1 |
 | `.github`, `.github-private` (org profiles) | Copies its images and links from a tag | S16 |
-| `photon-mountain`, `space-peak` | Whatever relationship the orchestrator sets for each; the brand has no fixed sub-brand rule (decision 21) | S17 |
+| `photon-mountain`, `fluxon-ridge` | Whatever relationship the orchestrator sets for each; the brand has no fixed sub-brand rule (decision 21) | S17 |
 | LinkedIn kit, `Volunteers/Roles`, `AI Initiatives/Pages` (local folders) | An autonomous agent copies from the tag | S15 |
 
 ## Changelog format
