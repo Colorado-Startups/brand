@@ -579,10 +579,12 @@ def skill_text(src):
 
     add("## Before you ship")
     add("")
+    os_strat = src["strategy"]["open_state"]
+    os_voice = src["voice"]["site_words"]["open_state"]
     for step in (
         "Every color comes from a token, and the navy floor check passes with `--block`.",
         "No franchise name in a shipped file.",
-        "Write in plain, direct founder-to-founder English; Colorado is the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).",
+        f"Write in plain, direct founder-to-founder English; {os_strat['anchor']} Use `{os_strat['light_side']['short_label']}` / `{os_strat['dark_side']['short_label']}` in short UI labels and `{os_strat['light_side']['full_label']}` / `{os_strat['dark_side']['full_label']}` on first mention and callouts (decision 157). Never say we support the Dark Side; use `{os_voice['dark_nudge']}` and exclude {', '.join(f'`{p}`' for p in os_strat['legal_exclusion'])} (`{'` / `'.join(os_voice['legal_pages_labels'])}` only).",
         "No one but you sees your data; keep detailed policy notes in `/privacy/` and engineering docs, not product banners.",
         "Every image came from one of the four tools and carries its AI-made label.",
         "Every keeper is named as a Hero Agent, with its disclosure.",
