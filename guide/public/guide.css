@@ -259,7 +259,12 @@ details { margin: .8rem 0; } summary { cursor: pointer; color: var(--link); }
 .open-state-panel { border-radius: 1rem; padding: clamp(1rem, 2.5vw, 1.4rem); border: 1px solid var(--line); background: var(--cs-aspen-gold-mist); }
 .open-state-panel[data-side="light"] { background: var(--cs-aspen-gold-mist); border-left: 4px solid var(--cs-aspen-gold-glow); color: var(--cs-navy); }
 .open-state-panel[data-side="dark"] { background: var(--cs-red-rocks-mist); border-color: var(--cs-red-rocks-mark); border-left: 4px solid var(--cs-red-rocks-ink); color: var(--cs-navy); }
-.open-state-card { display: grid; gap: .65rem; max-width: 68ch; }
+.open-state-layout { display: flex; flex-wrap: wrap; gap: 1.15rem; align-items: flex-start; }
+.open-state-mascot { margin: 0; flex: 0 0 120px; text-align: center; }
+.open-state-mascot img { display: block; width: 120px; height: 120px; object-fit: cover; border-radius: .85rem; border: 2px solid var(--cs-aspen-gold-glow); }
+.open-state-panel[data-side="dark"] .open-state-mascot img { border-color: var(--cs-red-rocks-ink); }
+.open-state-mascot figcaption { margin-top: .35rem; font-size: .78rem; line-height: 1.25; color: var(--cs-navy); }
+.open-state-card { display: grid; gap: .65rem; flex: 1 1 16rem; max-width: 68ch; }
 .open-state-card h3 { margin: 0; font: 700 clamp(1.15rem, 2.2vw, 1.4rem)/1.2 var(--text); color: var(--cs-navy); }
 .open-state-panel[data-side="dark"] .open-state-card h3 { color: var(--cs-red-rocks-ink); }
 .open-state-chip { justify-self: start; display: inline-block; padding: .22rem .65rem; border-radius: 999px; font: 700 .8rem/1.3 var(--text); letter-spacing: .01em; }

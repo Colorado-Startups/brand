@@ -271,7 +271,24 @@ function openState(d) {
         ),
       ),
     );
-    panel.replaceChildren(el("div", { class: "open-state-card" }, ...body));
+    const children = [el("div", { class: "open-state-card" }, ...body)];
+    if (s.mascot) {
+      children.unshift(
+        el(
+          "figure",
+          { class: "open-state-mascot" },
+          el("img", {
+            src: `dist/${s.mascot.image}`,
+            alt: s.mascot.alt,
+            width: "120",
+            height: "120",
+            loading: "lazy",
+          }),
+          el("figcaption", {}, el("b", { text: s.mascot.name }), el("br"), s.mascot.title),
+        ),
+      );
+    }
+    panel.replaceChildren(el("div", { class: "open-state-layout" }, ...children));
   });
   $("#open-state-rules").textContent = `${os.classification_rule} Excluded on legal pages: ${os.legal_exclusion.join(", ")}.`;
 }

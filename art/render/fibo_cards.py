@@ -458,6 +458,20 @@ CHARACTERS = {
         "background_setting": "a high Colorado aspen grove in autumn gold, white trunks, snow-capped Front Range peaks beyond",
         "aesthetics": {"composition": "wide 2:1; the ranger in the right half; the left 45 percent is soft gold aspens and sky", "color_scheme": "deep navy upper sky (#001970), aspen gold (#ffd100), crimson and gold armour, grey-green cloak, white aspen bark", "mood_atmosphere": "graceful, vigilant, noble"},
         **CHAR_STYLE},
+    "open-light": {
+        "short_description": "Rayla Sunstrider, a bright Solarpunk Frontier open-model scavenger-inventor mascot holding a glowing Aspen Gold solar photon blade in sunlit Colorado red-rock country",
+        "objects": [{"description": "an athletic young woman scavenger-inventor with warm determined eyes and a welcoming confident smile, her dark brown hair pulled back in braided half-up knots, wearing sunlit white and warm sandstone desert-alpine layered cloth wraps, a belted tunic, leather arm wraps and a canvas satchel strap across her shoulder, holding a sleek brushed-steel hilt emitting a luminous glowing Aspen Gold (#FFD100) solar photon energy blade diagonally across her shoulder, bright warm sunlit highlights on her face and wraps",
+                     "location": "center of frame, head and shoulders to waist bust portrait", "relationship": "the hero of the portrait, centered for clean square medallion cropping", "relative_size": "large within frame"}],
+        "background_setting": "sunlit Colorado red-rock mesas and golden alpine grasses under a wide bright bluebird sky (#0568A4) with soft cream mist clouds (#FAF3DD) and warm golden sunlight flaring gently behind her",
+        "aesthetics": {"composition": "centered bust portrait balanced horizontally so a center square crop frames her face, shoulders, and glowing gold blade cleanly", "color_scheme": "bright white (#FFFFFF), Aspen Gold mist (#FAF3DD), luminous Aspen Gold glow (#FFD100), bluebird sky (#0568A4), State Blue shadows (#001970), warm sandstone", "mood_atmosphere": "hopeful, open, sunlit, courageous, welcoming"},
+        **CHAR_STYLE},
+    "open-dark": {
+        "short_description": "Lord Silos, a hooded closed-vault sovereign mascot in deep State Blue ceremonial robes holding a glowing Red Rocks Crimson plasma energy blade inside a locked fortress vault",
+        "objects": [{"description": "a dramatic older hooded closed-vault sovereign with a weathered stern expression and sharp pale eyes half-shadowed beneath a heavy deep State Blue (#001970) ceremonial cowl and layered robes with subtle crimson trim and metallic clasp, raising one hand while holding a dark steel hilt emitting a luminous glowing Red Rocks Crimson (#C3002F) plasma energy blade diagonally beside his shoulder, dramatic crimson rim light across the hood folds and face; no pure black anywhere, darkest fabric is deep State Blue (#001970)",
+                     "location": "center of frame, head and shoulders to waist bust portrait", "relationship": "the focal figure of the portrait, centered for clean square medallion cropping", "relative_size": "large within frame"}],
+        "background_setting": "a towering closed-source steel-and-granite fortress vault interior washed in deep State Blue (#001970) ambient light with locked geometric vault doors and soft pale rose mist (#FEEFEF) illuminated by red-rocks crimson (#C3002F) light strips",
+        "aesthetics": {"composition": "centered bust portrait balanced horizontally so a center square crop frames his hooded face, shoulders, and glowing crimson blade cleanly", "color_scheme": "deep State Blue (#001970) as the darkest tone, Red Rocks Crimson (#C3002F), muted coral-red (#DE565D), soft rose mist (#FEEFEF), steel slate", "mood_atmosphere": "dramatic, theatrical, guarded, playfully ominous, comic-book villain charm"},
+        **CHAR_STYLE},
 }
 
 

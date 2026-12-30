@@ -1616,3 +1616,13 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0.00` across all render and cloud lanes.
     - Reverse: revert this PR.
+
+158. **2026-12-30, Paul. Add two original Decision 70 Open State echo mascots (Rayla Sunstrider and Lord Silos) rendered on the free FIBO 2.0 ZeroGPU lane.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Light Side mascot **`Rayla Sunstrider`** (*Open-Model Solar Weaver*): sunlit white and sandstone desert-alpine scavenger-inventor holding an Aspen Gold (`#FFD100`) solar photon blade against Colorado red-rock mesas (`dist/open-state/light-side-512.png`, `20,124` pixels lifted by `tools/navy_point.py`, `0` ink exemptions, IPTC `trainedAlgorithmicMedia` XMP embedded) | `art/render/fibo_cards.py`, `data/strategy.yaml`, `dist/open-state/light-side-512.png`, `guide/`, `dist/brand.json` | Gives the Light Side (Open Weight Models & Open Training Data) a warm, playful mascot using our borrow-and-blend echo rule (Decision 70) with zero third-party franchise trademarks or likenesses in shipped files | Revert this PR |
+    | Dark Side mascot **`Lord Silos`** (*Closed-Vault Sovereign*): hooded sovereign in deep State Blue (`#001970`) robes holding a Red Rocks Crimson (`#C3002F`) plasma energy blade before a locked fortress vault (`dist/open-state/dark-side-512.png`, `115,620` pixels lifted by `tools/navy_point.py`, `0` ink exemptions, IPTC `trainedAlgorithmicMedia` XMP embedded) | `art/render/fibo_cards.py`, `data/strategy.yaml`, `dist/open-state/dark-side-512.png`, `guide/`, `dist/brand.json` | Gives the Dark Side (Closed Weight Models & Closed Training Data) a theatrical, comic-charm mascot strictly inside the `#001970` Navy Floor with zero third-party franchise trademarks or likenesses in shipped files | Revert this PR |
+
+    - Spend: `2` free FIBO 2.0 calls (`art/fibo-calls.yaml` `2026-12`: `117 -> 119` of `1,950`), HF PRO ZeroGPU Space `paul-co-startups/brand-fibo`, Bria attribution `200` on both, `$0.00` billed.
+    - Reverse: revert this PR.

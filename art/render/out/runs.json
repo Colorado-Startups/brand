@@ -263,5 +263,7 @@
 {"card": "statue-zeolite-plateau", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.9}, "attribution_status": 200, "attribution": "3d1ff22b8a1d49e5bc13e155222134ff"},
 {"card": "statue-neuron-basin", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 33.0}, "attribution_status": 200, "attribution": "778a253888fc43cf8f979dd56e70ee00"},
 {"card": "statue-fluxon-ridge", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 33.1}, "attribution_status": 200, "attribution": "08f9c402bd5a4ff09bf2d65646310d60"},
-{"card": "statue-graviton-upland", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.9}, "attribution_status": 200, "attribution": "2ce4cf09ccfd472f906a81b54daef1a3"}
+{"card": "statue-graviton-upland", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.9}, "attribution_status": 200, "attribution": "2ce4cf09ccfd472f906a81b54daef1a3"},
+{"card": "open-light", "seed": 7, "mode": "character-game", "attribution_status": 200, "attribution": "6c12b53440164041b4e98092e724f070"},
+{"card": "open-dark", "seed": 7, "mode": "character-game", "attribution_status": 200, "attribution": "777d2ec8e4d04db18dd520e5d4a443cf"}
 ]
