@@ -340,7 +340,7 @@ Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy 
 
 - [ ] Every color comes from a token, and the navy floor check passes with `--block`.
 - [ ] No franchise name in a shipped file.
-- [ ] Write in plain, direct founder-to-founder English; Colorado is the Open State (own open-weight model on Cloudflare + built-in docs, then AI apps like Hermes, OpenCode, and Devin).
+- [ ] Write in plain, direct founder-to-founder English; Colorado is the Open State. Colorado Startups open-sources everything we build. Use `Light Side · Open Models & Open Data` / `Dark Side · Closed Models & Closed Data` in short UI labels and `Light Side (Open Weight Models & Open Training Data)` / `Dark Side (Closed Weight Models & Closed Training Data)` on first mention and callouts (decision 157). Never say we support the Dark Side; use `Using closed models? Well that's your choice, we're here to give you a steady nudge back toward the Light Side.` and exclude `/privacy/`, `/terms/`, `/code-of-conduct/` (`Open-weight & open-data` / `Closed-weight & closed-data` only).
 - [ ] No one but you sees your data; keep detailed policy notes in `/privacy/` and engineering docs, not product banners.
 - [ ] Every image came from one of the four tools and carries its AI-made label.
 - [ ] Every keeper is named as a Hero Agent, with its disclosure.
