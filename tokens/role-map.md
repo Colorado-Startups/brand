@@ -121,3 +121,12 @@ The rule: each role takes the Prism step nearest its old hue that does its job (
 | No dark theme | Drop any dark-theme toggle and its `data-theme` attribute; `dist/tokens.css` sets `color-scheme: only light` |
 | The night band is light | It now takes navy text; nothing else changes until `v6.0.0` removes the names |
 | CSS `navy` | Never write the CSS keyword: it is #000080, darker than our navy. Write `var(--cs-navy)` or `var(--c-text)` |
+
+## Open State: Light Side vs. Dark Side (decision 157)
+
+Reuses existing Prism roles with zero new keys in `brand_tokens.yaml`. Classify strictly by model and training-data openness, never geography. Exclude `/privacy/`, `/terms/`, and `/code-of-conduct/` from playful Light Side / Dark Side branding.
+
+| Side | Wording (short / full) | Roles & Hex | Contrast & 5-Vision Check |
+|---|---|---|---|
+| **Light Side** | `Light Side · Open Models & Open Data` / `Light Side (Open Weight Models & Open Training Data)` | `ground` (`#FFFFFF`), `molten` (`#FAF3DD`, `aspen-gold.mist`), `accent` (`#FFD100`, `aspen-gold.glow`), `text` (`#001970`, `navy`), `link` (`#0568A4`, `bluebird.ink`) | Navy on white `15.29:1`; Navy on Gold `10.47:1`; Bluebird ink on white `5.96:1`; `aspen-gold.glow` vs. `red-rocks.ink` min `0.338` |
+| **Dark Side** | `Dark Side · Closed Models & Closed Data` / `Dark Side (Closed Weight Models & Closed Training Data)` | `fire` (`#C3002F`, `red-rocks.ink`) for headings, badges, and active pills; `red-rocks.mark` (`#DE565D`) for borders; `red-rocks.mist` (`#FEEFEF`) for soft washes; `text` (`#001970`, `navy`) for body prose on mist | Red Rocks ink on white `6.25:1`; Navy vs. `red-rocks.ink` min `0.192` across normal, protan, deutan, tritan, and grayscale |
