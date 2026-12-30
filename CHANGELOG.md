@@ -4,11 +4,33 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [6.2.0] - 2026-12-30
+
+Minor brand-doctrine, character-slug, and guide release shipping Decisions 155 (`#353`), 156 (`#354`), 157 (`#356`), guide/release doc sync (`#355`), and the interactive `#open-state` Brand Guide section at `$0.00` extra billed across all lanes.
+
+| Measure | `v6.1.0` | `v6.2.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `481` (`476`) | `484` (`479`) |
+| `dist/brand.json` SHA-256 | `90e11844...` | `f3ac5c9b...` |
+| Render spend (`art/fibo-calls.yaml`) | `117` of `1,950` | `117` of `1,950` (`+0` calls, `$0.00`) |
+| Billed in dollars across all lanes | `$0.00` | `$0.00` |
+
+### Consumer migration notes
+
+- Pin signed tag `v6.2.0` in `brand.lock.json` and verify every pulled file's SHA-256 against `dist/brand.json` (`479` tracked downloads; SHA-256 `f3ac5c9bacf839edeec9f65887056ac7f63d8209efd8013337197653d96ad663`).
+- **Decision 155 (`#353`)**: Pull refreshed `dist/avatars/calendriel-{512,1024}.png` (sunlit silver-blonde starlight elf Portrait A) and updated `dist/avatars/manifest.json` (`brandTag: "v6.2.0"`).
+- **Decision 156 (`#354`)**: Adopt canonical `knowstor` identifiers (`Colorado-Startups/knowstor`, `dist/avatars/knowstor-{512,1024}.png`, `dist/social/knowstor.jpg`); byte-identical `resourzeus-*` files remain in `dist/` as compatibility copies.
+- **Decision 157 (`#356`)**: Adopt the canonical Open State anchor statement, two-tier Light Side vs. Dark Side wording, parent-style Dark Side nudge, Prism color roles (zero new `brand_tokens.yaml` keys), `Open Alignment` status label, and strict legal-page exclusion (`/privacy/`, `/terms/`, `/code-of-conduct/`). Consumers reading `dist/brand.json` can now read the structured `open_state` object directly.
+
 ### Changed
 
-- **Decision 155 (`#353`)**: Redesign Calendriel's canonical gold-octagon portrait medallions (`dist/avatars/calendriel-{512,1024}.png`) to sunlit silver-blonde starlight elf Portrait A and remove her 2 obsolete `check_ink_exempt.json` rows (`$0.00` Brand render spend).
-- **Decision 156**: Migrate canonical Knowstor identifiers in `data/world.yaml`, `data/team-scenes.yaml`, `art/characters/manifest.yaml`, `dist/avatars/manifest.json`, `dist/README.md`, and `dist/brand.json` from `resourzeus` to `knowstor` (`Colorado-Startups/knowstor`, `dist/avatars/knowstor-{512,1024}.png`, `dist/social/knowstor.jpg`). Byte-identical `resourzeus-*` files stay in `dist/` as compatibility copies (`$0.00` render spend).
-- Brand Guide copy and release docs: fix remaining `six` -> `seven` region references in `guide/public/index.html` and `art/DIRECTION.md`, and update `space-peak` -> `fluxon-ridge` in `governance/releases/02-release-steps.md`.
+| PR | Where | What |
+|---|---|---|
+| (this PR) | `tools/build_guide_data.py`, `guide/public/`, `dist/brand.json`, `dist/avatars/manifest.json`, `CHANGELOG.md` | Export `open_state` to `dist/brand.json`, add the interactive `#open-state` Light Side vs. Dark Side section (with copyable Prism swatches and CVD filter support) to the brand guide, bump `dist/avatars/manifest.json` `brandTag` to `v6.2.0`, and prepare `v6.2.0` release notes |
+| `#356` (decision 157) | `decisions.md`, `data/strategy.yaml`, `data/voice.yaml`, `tokens/role-map.md`, `tools/build_skill.py`, `dist/brand.json`, `dist/skill/`, `plugin/` | Lock Open State Light Side vs. Dark Side two-tier wording, parent-style Dark Side nudge, Prism color package, trademark hygiene (`Open Alignment`), and legal-page exclusion |
+| `#355` | `guide/public/index.html`, `art/DIRECTION.md`, `governance/releases/02-release-steps.md`, `CHANGELOG.md` | Sync seven-region copy, `fluxon-ridge` release doc link, and Decision 155 changelog |
+| `#354` (decision 156) | `data/world.yaml`, `data/team-scenes.yaml`, `art/characters/manifest.yaml`, `dist/avatars/`, `dist/social/`, `dist/README.md`, `dist/brand.json`, `decisions.md` | Migrate canonical Knowstor slug and assets from `resourzeus` while keeping byte-identical `resourzeus-*` compatibility copies |
+| `#353` (decision 155) | `dist/avatars/calendriel-{512,1024}.png`, `dist/avatars/manifest.json`, `tools/check_ink_exempt.json`, `dist/brand.json`, `decisions.md` | Redesign Calendriel gold-octagon portrait medallions to sunlit silver-blonde starlight elf Portrait A and remove her 2 obsolete ink exemptions |
 
 ## [6.1.0] - 2026-12-28
 
