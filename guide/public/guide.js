@@ -209,9 +209,88 @@ function color(d) {
   table.querySelector("td button").click();
   $("#vision").addEventListener("change", (e) => {
     const f = e.target.value ? `url(#cv-${e.target.value})` : "";
-    ["#swatches", "#contrast", "#contrast-preview"].forEach((s) => { $(s).style.filter = f; });
+    ["#swatches", "#contrast", "#contrast-preview", "#open-state-panel"].forEach((s) => { $(s).style.filter = f; });
   });
   $("#color-never").replaceChildren(...d.color.never.map((t) => el("li", { text: `Never ${t}.` })));
+}
+
+function openState(d) {
+  const os = d.open_state;
+  if (!os) return;
+  $("#open-state-anchor").textContent = os.anchor;
+  const sides = [
+    {
+      id: "light",
+      ...os.light_side,
+      swatches: [
+        { name: "Light", hex: "#FFFFFF" },
+        { name: "Aspen Gold mist", hex: "#FAF3DD" },
+        { name: "Aspen Gold glow", hex: "#FFD100" },
+        { name: "State Blue", hex: "#001970" },
+        { name: "Bluebird ink", hex: "#0568A4" },
+      ],
+    },
+    {
+      id: "dark",
+      ...os.dark_side,
+      swatches: [
+        { name: "Red Rocks ink", hex: "#C3002F" },
+        { name: "Red Rocks mark", hex: "#DE565D" },
+        { name: "Red Rocks mist", hex: "#FEEFEF" },
+        { name: "State Blue body ink", hex: "#001970" },
+      ],
+    },
+  ];
+  const panel = $("#open-state-panel");
+  chips($("#open-state-tabs"), sides, (s) => s.name, (s) => {
+    panel.dataset.side = s.id;
+    const body = [
+      el("span", { class: "open-state-chip", text: s.compact_chip }),
+      el("h3", { text: s.short_label }),
+      el("p", { class: "open-state-full", text: s.full_label }),
+    ];
+    if (s.nudge) {
+      body.push(el("blockquote", { class: "open-state-nudge", text: s.nudge }));
+    }
+    body.push(
+      el(
+        "div",
+        { class: "open-state-swatches" },
+        ...s.swatches.map((sw) =>
+          el(
+            "button",
+            {
+              class: "open-state-swatch",
+              type: "button",
+              "aria-label": `Copy ${sw.name} ${sw.hex}`,
+              on: { click: () => copy(sw.hex, `${sw.name} ${sw.hex}`) },
+            },
+            el("i", { style: `background:${sw.hex}` }),
+            el("span", {}, el("b", { text: sw.name }), el("br"), sw.hex),
+          ),
+        ),
+      ),
+    );
+    const children = [el("div", { class: "open-state-card" }, ...body)];
+    if (s.mascot) {
+      children.unshift(
+        el(
+          "figure",
+          { class: "open-state-mascot" },
+          el("img", {
+            src: `dist/${s.mascot.image}`,
+            alt: s.mascot.alt,
+            width: "120",
+            height: "120",
+            loading: "lazy",
+          }),
+          el("figcaption", {}, el("b", { text: s.mascot.name }), el("br"), s.mascot.title),
+        ),
+      );
+    }
+    panel.replaceChildren(el("div", { class: "open-state-layout" }, ...children));
+  });
+  $("#open-state-rules").textContent = `${os.classification_rule} Excluded on legal pages: ${os.legal_exclusion.join(", ")}.`;
 }
 
 function type(d) {
@@ -669,7 +748,7 @@ function sources(d) {
 }
 
 fetch("dist/brand.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
-  [sources, why, who, where, name, crests, color, type, voice, words, regions, places, photos, world, characters, family, templates, use, files].forEach((fn) => {
+  [sources, why, who, where, name, crests, color, openState, type, voice, words, regions, places, photos, world, characters, family, templates, use, files].forEach((fn) => {
     try { fn(d); } catch (e) { console.error("Guide section failed:", fn.name, e); }
   });
   const target = location.hash && document.querySelector(location.hash);

@@ -158,6 +158,7 @@ def build(blobs):
         "color": {"source": {k: (state["source"][0] if isinstance(state["source"], list) else state["source"])[k] for k in ("title", "url", "read")},
                   "primary": [{k: c[k] for k in ("name", "hex", "pms", "rgb", "cmyk")} for c in state["primary"]],
                   "never": state["never"]},
+        "open_state": s["open_state"],
         "type": [{"role": role, **{k: typ[role][k] for k in ("family", "use", "licence")}} for role in ("display", "body", "text", "mono") if role in typ],
         "places": w["place_art"],
         "regions_art": w["region_art"],

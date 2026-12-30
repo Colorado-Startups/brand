@@ -171,6 +171,11 @@ open_state:
     full_label: "Light Side (Open Weight Models & Open Training Data)"
     compact_chip: "Light Side · Open Models"
     hues: [light, aspen-gold, navy, bluebird]
+    mascot:
+      name: "Rayla Sunstrider"
+      title: "Open-Model Solar Weaver"
+      image: "open-state/light-side-512.png"
+      alt: "Rayla Sunstrider, Light Side Solarpunk Frontier mascot in sunlit white wraps holding a glowing Aspen Gold solar photon blade, AI-made"
   dark_side:
     name: "Dark Side"
     short_label: "Dark Side · Closed Models & Closed Data"
@@ -179,6 +184,11 @@ open_state:
     hues: [red-rocks]
     body_ink: navy
     nudge: "Using closed models? Well that's your choice, we're here to give you a steady nudge back toward the Light Side."
+    mascot:
+      name: "Lord Silos"
+      title: "Closed-Vault Sovereign"
+      image: "open-state/dark-side-512.png"
+      alt: "Lord Silos, Dark Side hooded closed-vault sovereign in deep State Blue robes holding a glowing Red Rocks Crimson plasma blade, AI-made"
   classification_rule: "Classify strictly by model and training-data openness, never geography."
   legal_exclusion: ["/privacy/", "/terms/", "/code-of-conduct/"]
   source: "decisions.md, decision 157 (2026-12-30)"
