@@ -1646,3 +1646,12 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `$0.00` billed across all lanes (HF PRO ZeroGPU daily quota; `0` FIBO calls added; `0` Comfy Cloud credits used).
     - Reverse: revert this PR.
+
+161. **2026-12-31, Paul. Rename Ray Sunwalker's Light Side title from Jedidiah Openus to Jedidiah Openah.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Rename Ray Sunwalker's Open State Light Side title from `Jedidiah Openus` to **`Jedidiah Openah`** (images and XMP metadata are unchanged; no re-render needed because neither the PNG nor WebPs carry the title string) | `data/strategy.yaml`, `art/render/src/SOURCES.md`, `dist/avatars/manifest.json`, `dist/brand.json`, `dist/skill/`, `plugin/`, `guide/`, `CHANGELOG.md` | The `-us` ending read masculine and echoed `Darkth Closidius`; the feminine `-ah` ending cleanly distances Light Side from Dark Side while keeping the playful Open AI / Oprah cadence Paul wants for the Open State story | Revert this PR |
+
+    - Spend: `$0.00` billed across all lanes (`0` render calls; metadata and copy update only).
+    - Reverse: revert this PR.

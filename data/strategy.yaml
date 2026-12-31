@@ -173,9 +173,9 @@ open_state:
     hues: [light, aspen-gold, navy, bluebird]
     mascot:
       name: "Ray Sunwalker"
-      title: "Jedidiah Openus"
+      title: "Jedidiah Openah"
       image: "open-state/light-side-512.png"
-      alt: "Ray Sunwalker (Jedidiah Openus), Light Side heroine holding her glowing gold-yellow blade, AI-made"
+      alt: "Ray Sunwalker (Jedidiah Openah), Light Side heroine holding her glowing gold-yellow blade, AI-made"
   dark_side:
     name: "Dark Side"
     short_label: "Dark Side · Closed Models & Closed Data"
@@ -191,7 +191,7 @@ open_state:
       alt: "Emperor Pimpletine (Darkth Closidius), Dark Side hooded sovereign holding his glowing red blade, AI-made"
   classification_rule: "Classify strictly by model and training-data openness, never geography."
   legal_exclusion: ["/privacy/", "/terms/", "/code-of-conduct/"]
-  source: "decisions.md, decisions 157, 158, and 160 (2026-12-30)"
+  source: "decisions.md, decisions 157, 158, 160, and 161 (2026-12-31)"
 
 state_of:
   note: "The six \"state of\" pillars. Each has an emoji, a Prism hue (its stem in the plan's palette, section 6) and real Colorado proof. A pillar with no outside proof ships as an aim and says so; today all six have outside proof. Order follows the plan's section 6."

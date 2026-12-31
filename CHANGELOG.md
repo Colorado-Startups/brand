@@ -4,6 +4,28 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [7.2.1] - 2026-12-31
+
+Renames Ray Sunwalker's Open State Light Side title from `Jedidiah Openus` to **`Jedidiah Openah`** under Decision **161**. Zero images were re-rendered because neither `dist/open-state/light-side-512.png` nor the derived WebPs contain the title in their XMP metadata.
+
+| Measure | `v7.2.0` | `v7.2.1` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `486` (`481`) | `486` (`481`) |
+| `dist/brand.json` SHA-256 | `365e94be...` | `687201d1...` |
+| Render spend (`art/fibo-calls.yaml`) | `119` of `1,950` | `119` of `1,950` (`+0` calls) |
+| Billed in dollars across all lanes | `$0.00` | `$0.00` |
+
+### Consumers must
+
+- Pin signed tag `v7.2.1` in `brand.lock.json` and verify every pulled file's SHA-256 against `dist/brand.json` (`481` tracked downloads; SHA-256 `687201d1b2a7d436201e93a84d65e17fead17a2b98494ee7857a4d97ff933dab`).
+- **Decision 161**: Update display names and alt text for the Light Side mascot from `Ray Sunwalker (Jedidiah Openus)` to **`Ray Sunwalker (Jedidiah Openah)`**.
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| (this PR, decision 161) | `data/strategy.yaml`, `art/render/src/SOURCES.md`, `dist/avatars/manifest.json`, `dist/brand.json`, `dist/skill/`, `plugin/`, `decisions.md`, `CHANGELOG.md` | Rename Ray Sunwalker's Light Side title from `Jedidiah Openus` to `Jedidiah Openah`; bump `brandTag` to `v7.2.1` (`$0.00` spend, no re-renders) |
+
 ## [7.2.0] - 2026-12-30
 
 Switches maintainer stills going forward to open-weights **FLUX 3 Image Klein** (`black-forest-labs/flux-3-image-klein` / `flux-3-image-klein-comfy`, FLUX Kommunity License v.1.0 `<$5M` revenue, `$0.00` HF PRO ZeroGPU + Comfy Cloud plan credits, mandatory prompt upsampler; never BFL pay-per-use API) under Decision **159** (superseding Decision 73 for stills), and updates the Decision 158 Open State characters to Paul's lawyer-cleared exact names and turnaround sheets under Decision **160**: **Ray Sunwalker (Jedidiah Openus)** and **Emperor Pimpletine (Darkth Closidius)**, re-rendered with FLUX 3 Image Klein, graded through `tools/navy_point.py` (`#001970` Navy Floor, `0` ink exemptions), and stamped with IPTC `trainedAlgorithmicMedia` XMP metadata.
