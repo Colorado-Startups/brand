@@ -1,4 +1,4 @@
-"""art/render/comfy_lane.py: render lane 2, open-weight FIBO 2.0 and LTX-2.5 on Comfy Cloud plan credits (decision 120).
+"""art/render/comfy_lane.py: render lane 2, open-weight FLUX 3 Image Klein (decision 159), FIBO 2.0, and LTX-2.5 on Comfy Cloud plan credits (decision 120).
 
 Lane order (art/LICENSES.md): our ZeroGPU Spaces, then this lane, then Modal's credit, then Bria's hosted API. Clients:
   R art/render/fibo_cards.py <entry> ... --lane comfy      FIBO stills: text to image and edits without a mask
@@ -26,9 +26,8 @@ NODES = {"UNETLoader", "CLIPLoader", "VAELoader", "TextEncodeFibo2", "KSampler",
          "LTXVAudioVAEDecode", "LatentUpscaleModelLoader", "RandomNoise", "KSamplerSelect", "ManualSigmas",
          "SamplerCustomAdvanced", "VAEDecodeTiled", "CreateVideo", "SaveVideo", "ResizeImageMaskNode",
          "ComfyMathExpression", "PrimitiveInt", "PrimitiveBoolean", "PrimitiveStringMultiline",
-         "EmptyFlux2LatentImage", "ModelSamplingFlux", "ReferenceMultiLatent", "RepeatLatentBatch",
-         "Flux3LayoutPrompt", "TextGenerate", "ComfySwitchNode", "StringTrim", "StringFormat",
-         "BatchImagesNode", "PrimitiveFloat"}
+         "EmptyFlux2LatentImage", "ModelSamplingFlux", "ReferenceMultiLatent", "TextGenerate",
+         "StringTrim", "BatchImagesNode"}
 MODELS = {"fibo2_dev_bf16.safetensors", "fibo2_edit_turbo_bf16.safetensors", "qwen3vl_4b_bf16.safetensors",
           "flux2-vae.safetensors", "ltx-2.5-22b-distilled-transformer-bf16.safetensors",
           "gemma4-12b-with-proj-ltx-2.5-bf16.safetensors", "ltx-2.5-video-vae-bf16.safetensors",
@@ -177,7 +176,9 @@ def fibo(space, prompt, negative, seed, size, steps, cfg, images=()):
 def flux3_graph(prompt, seed, size, steps=16, images=(), alpha=16.0):
     """FLUX 3 Image Klein open-weight bf16 graph with mandatory prompt upsampler (decision 159).
     Uses flux3-image-klein-bf16, qwen3.5_9b_flux3_prompt_upsampler_bf16, qwen3vl_4b_bf16, and flux2-vae.
-    When images are supplied (single or multi-reference), attaches them via ReferenceMultiLatent.
+    Bypasses Flux3LayoutPrompt for plain prompts, wires TextGenerate with sampling_mode and singular
+    `image` socket, and routes ReferenceMultiLatent conditioning outputs into KSampler while keeping
+    EmptyFlux2LatentImage as the sampler's latent_image at the requested (width, height).
     """
     import math
     node = lambda t, **i: {"class_type": t, "inputs": i}
@@ -188,10 +189,8 @@ def flux3_graph(prompt, seed, size, steps=16, images=(), alpha=16.0):
         "3": node("CLIPLoader", clip_name="qwen3.5_9b_flux3_prompt_upsampler_bf16.safetensors", type="flux3", device="default"),
         "4": node("VAELoader", vae_name="flux2-vae.safetensors"),
         "5": node("PrimitiveStringMultiline", value=prompt),
-        "6": node("Flux3LayoutPrompt", text=["5", 0]),
-        "7": node("TextGenerate", clip=["3", 0], prompt=["6", 0], max_length=3584, sampling="on",
-                  temperature=1.0, top_k=1, top_p=0.95, min_p=0.0, repetition_penalty=1.0,
-                  seed=seed, seed_offset=0, unload=False, enable_thinking=True, think_budget="off"),
+        "7": node("TextGenerate", clip=["3", 0], prompt=["5", 0], max_length=3584, sampling_mode="off",
+                  unload=False, enable_thinking=True, think_budget="off"),
         "8": node("StringTrim", string=["7", 0], mode="Both"),
         "9": node("CLIPTextEncode", clip=["2", 0], text=["8", 0]),
         "10": node("CLIPTextEncode", clip=["2", 0], text=""),
@@ -211,14 +210,22 @@ def flux3_graph(prompt, seed, size, steps=16, images=(), alpha=16.0):
             g[nid] = node("LoadImage", image="")
             ref_ids.append([nid, 0])
         if len(ref_ids) == 1:
-            g["16"] = node("ReferenceMultiLatent", images=ref_ids[0], vae=["4", 0],
-                           resize_mode="resize", scale=1.0)
+            g["7"]["inputs"]["image"] = ref_ids[0]
         else:
-            g["17"] = node("BatchImagesNode", **{f"image{i}": r for i, r in enumerate(ref_ids, 1)})
-            g["16"] = node("ReferenceMultiLatent", images=["17", 0], vae=["4", 0],
-                           resize_mode="resize", scale=1.0)
-        g["13"]["inputs"]["latent_image"] = ["16", 0]
-        g["7"]["inputs"]["images"] = ref_ids[0] if len(ref_ids) == 1 else ["17", 0]
+            g["17"] = node("BatchImagesNode", **{f"images.image{i}": r for i, r in enumerate(ref_ids)})
+            g["7"]["inputs"]["image"] = ["17", 0]
+        ref_inputs = {
+            "positive": ["9", 0],
+            "negative": ["10", 0],
+            "vae": ["4", 0],
+            "resolution": "resize",
+            "scale": 1.0,
+        }
+        for i, r in enumerate(ref_ids):
+            ref_inputs[f"images.image{i}"] = r
+        g["16"] = node("ReferenceMultiLatent", **ref_inputs)
+        g["13"]["inputs"]["positive"] = ["16", 0]
+        g["13"]["inputs"]["negative"] = ["16", 1]
     return g
 
 
@@ -266,6 +273,28 @@ def self_test():
         case(name, lambda: check(graph), want)
     edit = graphs[1][1]["4"]["inputs"]
     failed += not (edit["images.image_2"] == ["12", 0] and edit["vae"] == ["3", 0])
+    # Verify FLUX 3 T2I & I2I socket wiring matches ComfyUI core node schemas
+    f3_t2i = graphs[2][1]
+    f3_i2i = graphs[3][1]
+    f3_ok = (
+        f3_t2i["7"]["inputs"]["sampling_mode"] == "off"
+        and f3_t2i["7"]["inputs"]["prompt"] == ["5", 0]
+        and "image" not in f3_t2i["7"]["inputs"]
+        and f3_t2i["13"]["inputs"]["positive"] == ["9", 0]
+        and f3_t2i["13"]["inputs"]["negative"] == ["10", 0]
+        and f3_t2i["13"]["inputs"]["latent_image"] == ["11", 0]
+        and f3_i2i["7"]["inputs"]["image"] == ["21", 0]
+        and f3_i2i["16"]["inputs"]["positive"] == ["9", 0]
+        and f3_i2i["16"]["inputs"]["negative"] == ["10", 0]
+        and f3_i2i["16"]["inputs"]["vae"] == ["4", 0]
+        and f3_i2i["16"]["inputs"]["resolution"] == "resize"
+        and f3_i2i["16"]["inputs"]["images.image0"] == ["21", 0]
+        and f3_i2i["13"]["inputs"]["positive"] == ["16", 0]
+        and f3_i2i["13"]["inputs"]["negative"] == ["16", 1]
+        and f3_i2i["13"]["inputs"]["latent_image"] == ["11", 0]
+    )
+    failed += not f3_ok
+    print("ok  " if f3_ok else "FAIL", "flux3 socket wiring (T2I + I2I)")
     saved = COMFY, GUARD
     with tempfile.TemporaryDirectory() as tmp:
         def sh(name, body):

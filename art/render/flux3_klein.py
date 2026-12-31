@@ -191,8 +191,14 @@ def append_run(entry_id: str, cfg: dict, lane: str, seed: int, upsampled_prompt:
 
 
 def package_png(raw_bytes: bytes, dist_path: pathlib.Path, seed: int, source: str, size: int = 512) -> None:
-    """Center-crop to square, resize to 512x512 PNG, strip EXIF, embed IPTC XMP."""
+    """Center-crop to square, resize to 512x512, grade via tools/navy_point.py, strip EXIF, embed IPTC XMP."""
     from PIL import Image
+
+    tools_dir = str(ROOT / "tools")
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    import check_ink
+    import navy_point
 
     im = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
     w, h = im.size
@@ -200,18 +206,23 @@ def package_png(raw_bytes: bytes, dist_path: pathlib.Path, seed: int, source: st
     left = (w - side) // 2
     top = (h - side) // 2
     cropped = im.crop((left, top, left + side, top + side)).resize((size, size), Image.LANCZOS)
+    graded = navy_point.NavyPoint(check_ink.read_navy(str(ROOT))).image(cropped)
     buf = io.BytesIO()
-    cropped.save(buf, "PNG", optimize=True)
+    graded.save(buf, "PNG", optimize=True)
     packet = xmp_packet(seed=seed, source=source)
     final = inject_png_xmp(buf.getvalue(), packet)
     dist_path.parent.mkdir(parents=True, exist_ok=True)
     dist_path.write_bytes(final)
-    print(f"flux3_klein: wrote {dist_path.relative_to(ROOT)} ({len(final)} B, XMP embedded)")
+    print(f"flux3_klein: wrote {dist_path.relative_to(ROOT) if dist_path.is_relative_to(ROOT) else dist_path} ({len(final)} B, navy-graded, XMP embedded)")
 
 
 def self_test() -> int:
+    import tempfile
+
     sys.path.insert(0, str(ROOT / "tools" / "vendor"))
     import export_scan
+    sys.path.insert(0, str(ROOT / "tools"))
+    import check_ink
 
     pkt = xmp_packet(seed=101, source="art/render/src/open-state/ray-sunwalker-sheet.jpg")
     assert export_scan.provenance_only(pkt, raw=pkt), "XMP packet rejected by export_scan.provenance_only"
@@ -230,10 +241,29 @@ def self_test() -> int:
     assert b"XML:com.adobe.xmp\x00\x00\x00\x00\x00<x:xmpmeta" in stamped
     assert export_scan.image_metadata(stamped) is None, f"export_scan flagged stamped PNG: {export_scan.image_metadata(stamped)}"
 
+    # Verify runs.json parses cleanly
+    runs = json.loads(RUNS_PATH.read_text("utf-8"))
+    assert isinstance(runs, list) and len(runs) > 0, "runs.json must be a non-empty JSON list"
+
+    # Verify package_png() applies the navy floor to a dark input and preserves XMP
+    from PIL import Image
+    dark = Image.new("RGB", (64, 64), (10, 12, 25))
+    dark_buf = io.BytesIO()
+    dark.save(dark_buf, "PNG")
+    with tempfile.TemporaryDirectory() as tmp:
+        out_p = pathlib.Path(tmp) / "dark.png"
+        package_png(dark_buf.getvalue(), out_p, seed=1, source="test-sheet.jpg", size=32)
+        out_bytes = out_p.read_bytes()
+        assert export_scan.image_metadata(out_bytes) is None, "packaged PNG failed export_scan"
+        assert b"FLUX 3 Image Klein (Black Forest Labs)" in out_bytes
+        floor = check_ink.Floor(check_ink.read_navy(str(ROOT)))
+        findings, skipped = check_ink.scan_raster(str(out_p), "dark.png", floor)
+        assert findings == [] and skipped == [], f"packaged PNG raster check failed: {(findings, skipped)}"
+
     for eid, cfg in ENTRIES.items():
         assert (ROOT / cfg["ref"]).exists(), f"missing ref for {eid}: {cfg['ref']}"
         assert cfg["steps"] == 16 and cfg["guidance_scale"] == 1.0
-    print("flux3_klein self-test: PASS (XMP clean, refs present, mandatory upsampling)")
+    print("flux3_klein self-test: PASS (XMP clean, navy floor enforced, runs.json valid, refs present)")
     return 0
 
 
