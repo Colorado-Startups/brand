@@ -186,7 +186,8 @@ def append_run(entry_id: str, cfg: dict, lane: str, seed: int, upsampled_prompt:
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "cost_usd": 0.0,
     })
-    RUNS_PATH.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+    lines = ["["] + [json.dumps(r) + ("," if i < len(rows) - 1 else "") for i, r in enumerate(rows)] + ["]"]
+    RUNS_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def package_png(raw_bytes: bytes, dist_path: pathlib.Path, seed: int, source: str, size: int = 512) -> None:

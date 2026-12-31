@@ -266,7 +266,6 @@
 {"card": "statue-graviton-upland", "seed": 9, "mode": "statue", "seconds": {"vgl": 0.0, "space": 32.9}, "attribution_status": 200, "attribution": "2ce4cf09ccfd472f906a81b54daef1a3"},
 {"card": "open-light", "seed": 7, "mode": "character-game", "attribution_status": 200, "attribution": "6c12b53440164041b4e98092e724f070"},
 {"card": "open-dark", "seed": 7, "mode": "character-game", "attribution_status": 200, "attribution": "777d2ec8e4d04db18dd520e5d4a443cf"},
-]
-{"card": "open-light", "seed": 101, "mode": "flux3-klein-i2i", "model": "FLUX 3 Image Klein (Black Forest Labs)", "license": "FLUX Kommunity License", "lane": "hf", "ref": "art/render/src/open-state/ray-sunwalker-sheet.jpg", "prompt_upsampling": true, "upsampled_prompt_chars": 30, "raw_file": "open-light-flux3-101.png", "timestamp_utc": "2026-12-31T04:35:41+00:00", "cost_usd": 0.0},
+{"card": "open-light", "seed": 101, "mode": "flux3-klein-i2i", "model": "FLUX 3 Image Klein (Black Forest Labs)", "license": "FLUX Kommunity License", "lane": "hf", "ref": "art/render/src/open-state/ray-sunwalker-sheet.jpg", "prompt_upsampling": true, "upsampled_prompt_chars": 1296, "raw_file": "open-light-flux3-101.png", "timestamp_utc": "2026-12-31T04:34:53+00:00", "cost_usd": 0.0},
 {"card": "open-dark", "seed": 202, "mode": "flux3-klein-i2i", "model": "FLUX 3 Image Klein (Black Forest Labs)", "license": "FLUX Kommunity License", "lane": "hf", "ref": "art/render/src/open-state/emperor-pimpletine-sheet.jpg", "prompt_upsampling": true, "upsampled_prompt_chars": 1234, "raw_file": "open-dark-flux3-202.png", "timestamp_utc": "2026-12-31T04:36:04+00:00", "cost_usd": 0.0}
 ]
