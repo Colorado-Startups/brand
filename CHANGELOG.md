@@ -4,6 +4,30 @@ All notable changes to this repo are in this file. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+## [7.2.0] - 2026-12-30
+
+Switches maintainer stills going forward to open-weights **FLUX 3 Image Klein** (`black-forest-labs/flux-3-image-klein` / `flux-3-image-klein-comfy`, FLUX Kommunity License v.1.0 `<$5M` revenue, `$0.00` HF PRO ZeroGPU + Comfy Cloud plan credits, mandatory prompt upsampler; never BFL pay-per-use API) under Decision **159** (superseding Decision 73 for stills), and updates the Decision 158 Open State characters to Paul's lawyer-cleared exact names and turnaround sheets under Decision **160**: **Ray Sunwalker (Jedidiah Openus)** and **Emperor Pimpletine (Darkth Closidius)**, re-rendered with FLUX 3 Image Klein, graded through `tools/navy_point.py` (`#001970` Navy Floor, `0` ink exemptions), and stamped with IPTC `trainedAlgorithmicMedia` XMP metadata.
+
+| Measure | `v7.1.0` | `v7.2.0` |
+|---|---:|---:|
+| Files in `dist/` (`dist/brand.json` downloads) | `486` (`481`) | `486` (`481`) |
+| `dist/brand.json` SHA-256 | `2fbadcbc...` | `365e94be...` |
+| Maintainer still lane | FIBO 2.0 (Decision 73) | FLUX 3 Image Klein (Decision 159; FIBO 2.0 historical/fallback) |
+| Render spend (`art/fibo-calls.yaml`) | `119` of `1,950` | `119` of `1,950` (`+0` FIBO calls, `2` HF PRO ZeroGPU FLUX 3 calls, `$0.00`) |
+| Billed in dollars across all lanes | `$0.00` | `$0.00` |
+
+### Consumers must
+
+- Pin signed tag `v7.2.0` in `brand.lock.json` and verify every pulled file's SHA-256 against `dist/brand.json` (`481` tracked downloads; SHA-256 `365e94bea13165028b5178554a6e8c044649cda1686bb053ca5f2b7818616033`).
+- **Decision 160**: Pull updated Open State portraits `dist/open-state/light-side-512.png` (`a35075c6...`, `4,433` pixels moved, `0` ink exemptions) and `dist/open-state/dark-side-512.png` (`639f68a7...`, `226,083` pixels moved, `0` ink exemptions), and update display names/alt text from `Rayla Sunstrider` / `Lord Silos` to **Ray Sunwalker (`Jedidiah Openus`)** and **Emperor Pimpletine (`Darkth Closidius`)**.
+- **Decision 159**: Maintainer stills going forward use FLUX 3 Image Klein (`black-forest-labs/flux-3-image-klein` / `flux-3-image-klein-comfy`) under the FLUX Kommunity License v.1.0 (`<$5M` revenue) with mandatory prompt upsampling (`art/LICENSES.md`).
+
+### Changed
+
+| PR | Where | What |
+|---|---|---|
+| (this PR, decisions 159 and 160) | `art/LICENSES.md`, `art/DIRECTION.md`, `art/render/src/open-state/`, `art/render/src/SOURCES.md`, `art/render/comfy_lane.py`, `art/render/flux3_klein.py`, `art/render/out/runs.json`, `dist/open-state/`, `dist/avatars/manifest.json`, `data/strategy.yaml`, `tools/build_skill.py`, `dist/`, `plugin/`, `decisions.md`, `CHANGELOG.md` | Switch maintainer stills to FLUX 3 Image Klein (`$0.00` HF PRO ZeroGPU + Comfy Cloud lanes, mandatory prompt upsampler); add lawyer-cleared character sheets and re-render **Ray Sunwalker (Jedidiah Openus)** (`seed=101`) and **Emperor Pimpletine (Darkth Closidius)** (`seed=202`) with `tools/navy_point.py` grading (`0` ink exemptions) and IPTC `trainedAlgorithmicMedia` XMP (`AISystemUsed="FLUX 3 Image Klein (Black Forest Labs)"`, `csart:ModelLicense="FLUX Kommunity License"`); bump `brandTag` to `v7.2.0` |
+
 ## [7.1.0] - 2026-12-30
 
 First published v7 major release (remote tag `v7.0.0` on `6f1d5f0` was cancelled prior to publication with no GitHub Release). Ships Decision 156 (`#354`, breaking `resourzeus` -> `knowstor` character ID rename) alongside Decisions 155 (`#353`), 157 (`#356`), 158 (`#357`, **Rayla Sunstrider** & **Lord Silos** Open State echo mascots), guide/release doc sync (`#355`), Knowstor social nameplate repaint (`#358`), and the interactive `#open-state` Brand Guide section (`#357`) at `$0.00` extra billed across all lanes.

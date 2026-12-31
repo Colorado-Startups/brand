@@ -514,20 +514,20 @@ def skill_text(src):
 
     add("## Images: four tools")
     add("")
-    add("Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy and animation from Rive "
-        "(decision 73); external contributors may edit stills with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100) "
-        "or Gemini Image Generation (decision 101).")
+    add("Every new maintainer still comes from FLUX 3 Image Klein (decision 159; historical stills used FIBO 2.0), "
+        "video from LTX-V 2.5, 3D from Meshy and animation from Rive (decision 73); external contributors may edit "
+        "stills with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100) or Gemini Image Generation (decision 101).")
     add("")
     L += table(("Kind", "Tool", "In this repo"), [
-        ("Stills, crests, icons, paintings", "FIBO 2.0, `Qwen/Qwen-Image-Edit`, or Gemini Image Generation",
-         "`art/render/fibo_cards.py` and `art/render/solarpunk-cover-master.png`; run `fibo_budget.py` before FIBO"),
+        ("Stills, crests, icons, paintings", "FLUX 3 Image Klein (going forward), FIBO 2.0 (historical/fallback), `Qwen/Qwen-Image-Edit`, or Gemini Image Generation",
+         "`art/render/flux3_klein.py`, `art/render/fibo_cards.py`, and `art/render/solarpunk-cover-master.png`"),
         ("Video loops", "LTX-V 2.5", "`art/render/ltx_clips.py`; `art/motion.md` for the motion rules"),
-        ("3D models", "Meshy", "Image to 3D from a FIBO statue (decision 74)"),
+        ("3D models", "Meshy", "Image to 3D from a maintainer still (decision 74)"),
         ("Animation", "Rive", "Animation only; 11 `.riv` scenes (7 crests, 3 keepers, Golden hero) in `dist/rive/` (decisions 117, 121)"),
     ])
     add("")
     add("- Still code, not images: layout, type, swatches, data charts, diagrams, maps drawn from data, the 3D viewer, "
-        "real photographs and the finishing steps on a FIBO image. No SVG or code-drawn art.")
+        "real photographs and the finishing steps on a model-made image. No SVG or code-drawn art.")
     add("- Every model-made image and clip carries its AI-made label in its metadata, keeps its provenance, and is "
         "never used to train a model (`art/LICENSES.md`).")
     add("- Feed a model only images the brand holds the rights to: its own art and public-domain, CC0 or CC BY "
@@ -618,7 +618,7 @@ def block_text(src):
                         "`python3 -I <brand checkout>/tools/check_ink.py --dir . --block`"),
         ("Words", "Plain, founder-to-founder English (non-blocking). Humor lands the point and never mocks the brand or a member. "
                   "No franchise name in a shipped file: `python3 -I <brand checkout>/tools/franchise_gate.py --dir .`"),
-        ("Images", "FIBO 2.0, Apache-2.0 Qwen-Image-Edit, or Gemini Image Generation stills, LTX-V 2.5 video, Meshy 3D, Rive"),
+        ("Images", "FLUX 3 Image Klein (new maintainer stills), FIBO 2.0 (historical), Apache-2.0 Qwen-Image-Edit, or Gemini Image Generation stills, LTX-V 2.5 video, Meshy 3D, Rive"),
         ("Partners", f'A partner\'s logo as sent, the one place black may appear. Region sites carry "{joint}"'),
         ("The skill", f"Every rule with its hex values is the `{NAME}` skill. Install it with `/plugin marketplace "
                       f"add {REPO}`, then `/plugin install {NAME}@{NAME}`; on Claude Code 2.1.275 or later, "

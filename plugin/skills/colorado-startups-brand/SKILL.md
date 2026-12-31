@@ -284,16 +284,16 @@ Every keeper is labeled cleanly as a Hero Agent wherever it appears, in words or
 
 ## Images: four tools
 
-Every maintainer still comes from FIBO 2.0, video from LTX-V 2.5, 3D from Meshy and animation from Rive (decision 73); external contributors may edit stills with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100) or Gemini Image Generation (decision 101).
+Every new maintainer still comes from FLUX 3 Image Klein (decision 159; historical stills used FIBO 2.0), video from LTX-V 2.5, 3D from Meshy and animation from Rive (decision 73); external contributors may edit stills with Apache-2.0 `Qwen/Qwen-Image-Edit` (decision 100) or Gemini Image Generation (decision 101).
 
 | Kind | Tool | In this repo |
 |---|---|---|
-| Stills, crests, icons, paintings | FIBO 2.0, `Qwen/Qwen-Image-Edit`, or Gemini Image Generation | `art/render/fibo_cards.py` and `art/render/solarpunk-cover-master.png`; run `fibo_budget.py` before FIBO |
+| Stills, crests, icons, paintings | FLUX 3 Image Klein (going forward), FIBO 2.0 (historical/fallback), `Qwen/Qwen-Image-Edit`, or Gemini Image Generation | `art/render/flux3_klein.py`, `art/render/fibo_cards.py`, and `art/render/solarpunk-cover-master.png` |
 | Video loops | LTX-V 2.5 | `art/render/ltx_clips.py`; `art/motion.md` for the motion rules |
-| 3D models | Meshy | Image to 3D from a FIBO statue (decision 74) |
+| 3D models | Meshy | Image to 3D from a maintainer still (decision 74) |
 | Animation | Rive | Animation only; 11 `.riv` scenes (7 crests, 3 keepers, Golden hero) in `dist/rive/` (decisions 117, 121) |
 
-- Still code, not images: layout, type, swatches, data charts, diagrams, maps drawn from data, the 3D viewer, real photographs and the finishing steps on a FIBO image. No SVG or code-drawn art.
+- Still code, not images: layout, type, swatches, data charts, diagrams, maps drawn from data, the 3D viewer, real photographs and the finishing steps on a model-made image. No SVG or code-drawn art.
 - Every model-made image and clip carries its AI-made label in its metadata, keeps its provenance, and is never used to train a model (`art/LICENSES.md`).
 - Feed a model only images the brand holds the rights to: its own art and public-domain, CC0 or CC BY photos, never franchise art. No model ever draws a real person; real people appear only in real photos, with consent.
 - Every painting starts from a real photo of a real Colorado landmark, which stays recognisable (`art/DIRECTION.md`). Renders run on the free lanes in `art/LICENSES.md`, after Paul's yes.
