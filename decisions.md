@@ -1626,3 +1626,23 @@ Numbers 79 to 95 are reserved for the brand update's units; `docs/brand-update/p
 
     - Spend: `2` free FIBO 2.0 calls (`art/fibo-calls.yaml` `2026-12`: `117 -> 119` of `1,950`), HF PRO ZeroGPU Space `paul-co-startups/brand-fibo`, Bria attribution `200` on both, `$0.00` billed.
     - Reverse: revert this PR.
+
+159. **2026-12-30, Paul. Switch maintainer stills going forward to open-weights FLUX 3 Image Klein (`black-forest-labs/flux-3-image-klein` / `black-forest-labs/flux-3-image-klein-comfy`) under the FLUX Kommunity License v.1.0 (<$5M revenue) on `$0.00` HF PRO ZeroGPU and Comfy Cloud plan credits, superseding Decision 73 for stills.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Switch primary maintainer still generation going forward to **FLUX 3 Image Klein** (`black-forest-labs/flux-3-image-klein` on HF PRO ZeroGPU Space and `black-forest-labs/flux-3-image-klein-comfy` bf16 open weights on Comfy Cloud Standard plan credits; never BFL pay-per-use API or partner-API nodes). Mandatory prompt upsampler (`prompt_upsampling=True` / `qwen3.5_9b_flux3_prompt_upsampler_bf16.safetensors`) stays enabled on every run | `art/LICENSES.md`, `art/DIRECTION.md`, `art/render/flux3_klein.py`, `art/render/comfy_lane.py`, `tools/build_skill.py`, `data/strategy.yaml` | FLUX Kommunity License v.1.0 grants royalty-free commercial use for Qualifying Users under US$5,000,000 gross annualized revenue with affiliates (§1.e, §2.a, §2.e) and claims no ownership in Outputs (§2.d); supports multi-reference consistency directly from character sheets at `$0.00` extra billed | Revert this PR and restore FIBO 2.0 as primary still lane |
+    | Keep LTX-V 2.5 (video), Meshy Pro (3D), and Rive Cadet (animation only) unchanged; retain FIBO 2.0 for historical shipped stills and optional fallback, and retain contributor lanes (`Qwen/Qwen-Image-Edit`, Gemini Image Generation) | `art/LICENSES.md`, `art/DIRECTION.md` | Avoids churning already-shipped FIBO art while standardizing new maintainer stills on FLUX 3 Image Klein | Revert this PR |
+
+    - Spend: `$0.00` billed (uses HF PRO daily ZeroGPU minutes and/or Comfy Cloud included plan credits; recharge stays off; never BFL pay-per-use API).
+    - Reverse: revert this PR.
+
+160. **2026-12-30, Paul. Update Decision 158 Open State characters with Paul's lawyer-cleared exact names and character reference sheets: Ray Sunwalker (Jedidiah Openus) and Emperor Pimpletine (Darkth Closidius), re-rendered with FLUX 3 Image Klein.**
+
+    | Call | Where | Why | Reverse |
+    |---|---|---|---|
+    | Light Side mascot updated from `Rayla Sunstrider` to **`Ray Sunwalker` (`Jedidiah Openus`)**, rendered from Paul's lawyer-cleared turnaround sheet `art/render/src/open-state/ray-sunwalker-sheet.jpg` holding her gold/yellow blade via FLUX 3 Image Klein (`$0.00` HF PRO ZeroGPU Space), center-cropped to `512x512`, graded through `tools/navy_point.py` (`#001970` Navy Floor, `0` ink exemptions), with IPTC `trainedAlgorithmicMedia` XMP (`AISystemUsed="FLUX 3 Image Klein (Black Forest Labs)"`, `csart:ModelLicense="FLUX Kommunity License"`) | `art/render/src/open-state/ray-sunwalker-sheet.jpg`, `art/render/src/SOURCES.md`, `art/render/flux3_klein.py`, `dist/open-state/light-side-512.png`, `data/strategy.yaml`, `dist/brand.json`, `guide/` | Paul confirmed legal clearance on 2026-12-30 to use the exact character sheet and name; aligns Brand with Website's live 3D duel fighters | Revert this PR |
+    | Dark Side mascot updated from `Lord Silos` to **`Emperor Pimpletine` (`Darkth Closidius`)**, rendered from Paul's lawyer-cleared turnaround sheet `art/render/src/open-state/emperor-pimpletine-sheet.jpg` holding his red blade via FLUX 3 Image Klein (`$0.00` HF PRO ZeroGPU Space), center-cropped to `512x512`, graded through `tools/navy_point.py` (`#001970` Navy Floor, `0` ink exemptions), with IPTC `trainedAlgorithmicMedia` XMP (`AISystemUsed="FLUX 3 Image Klein (Black Forest Labs)"`, `csart:ModelLicense="FLUX Kommunity License"`) | `art/render/src/open-state/emperor-pimpletine-sheet.jpg`, `art/render/src/SOURCES.md`, `art/render/flux3_klein.py`, `dist/open-state/dark-side-512.png`, `data/strategy.yaml`, `dist/brand.json`, `guide/` | Paul confirmed legal clearance on 2026-12-30 to use the exact character sheet and name; aligns Brand with Website's live 3D duel fighters | Revert this PR |
+
+    - Spend: `$0.00` billed across all lanes (HF PRO ZeroGPU daily quota; `0` FIBO calls added; `0` Comfy Cloud credits used).
+    - Reverse: revert this PR.

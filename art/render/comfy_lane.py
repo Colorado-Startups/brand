@@ -25,11 +25,16 @@ NODES = {"UNETLoader", "CLIPLoader", "VAELoader", "TextEncodeFibo2", "KSampler",
          "LTXVEmptyLatentAudio", "LTXVConcatAVLatent", "LTXVSeparateAVLatent", "LTXVLatentUpsampler", "LTXVDualCFGGuider",
          "LTXVAudioVAEDecode", "LatentUpscaleModelLoader", "RandomNoise", "KSamplerSelect", "ManualSigmas",
          "SamplerCustomAdvanced", "VAEDecodeTiled", "CreateVideo", "SaveVideo", "ResizeImageMaskNode",
-         "ComfyMathExpression", "PrimitiveInt", "PrimitiveBoolean", "PrimitiveStringMultiline"}
+         "ComfyMathExpression", "PrimitiveInt", "PrimitiveBoolean", "PrimitiveStringMultiline",
+         "EmptyFlux2LatentImage", "ModelSamplingFlux", "ReferenceMultiLatent", "RepeatLatentBatch",
+         "Flux3LayoutPrompt", "TextGenerate", "ComfySwitchNode", "StringTrim", "StringFormat",
+         "BatchImagesNode", "PrimitiveFloat"}
 MODELS = {"fibo2_dev_bf16.safetensors", "fibo2_edit_turbo_bf16.safetensors", "qwen3vl_4b_bf16.safetensors",
           "flux2-vae.safetensors", "ltx-2.5-22b-distilled-transformer-bf16.safetensors",
           "gemma4-12b-with-proj-ltx-2.5-bf16.safetensors", "ltx-2.5-video-vae-bf16.safetensors",
-          "ltx-2.5-audio-vae-bf16.safetensors", "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"}
+          "ltx-2.5-audio-vae-bf16.safetensors", "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors",
+          "flux3-image-klein-bf16.safetensors", "flux3-image-klein-base-bf16.safetensors",
+          "qwen3.5_9b_flux3_prompt_upsampler_bf16.safetensors"}
 
 
 def check(graph):
@@ -169,6 +174,54 @@ def fibo(space, prompt, negative, seed, size, steps, cfg, images=()):
     return pathlib.Path(png).read_bytes(), int(status), attribution, info
 
 
+def flux3_graph(prompt, seed, size, steps=16, images=(), alpha=16.0):
+    """FLUX 3 Image Klein open-weight bf16 graph with mandatory prompt upsampler (decision 159).
+    Uses flux3-image-klein-bf16, qwen3.5_9b_flux3_prompt_upsampler_bf16, qwen3vl_4b_bf16, and flux2-vae.
+    When images are supplied (single or multi-reference), attaches them via ReferenceMultiLatent.
+    """
+    import math
+    node = lambda t, **i: {"class_type": t, "inputs": i}
+    shift = round(math.log(float(alpha)), 5)
+    g = {
+        "1": node("UNETLoader", unet_name="flux3-image-klein-bf16.safetensors", weight_dtype="default"),
+        "2": node("CLIPLoader", clip_name="qwen3vl_4b_bf16.safetensors", type="flux3", device="default"),
+        "3": node("CLIPLoader", clip_name="qwen3.5_9b_flux3_prompt_upsampler_bf16.safetensors", type="flux3", device="default"),
+        "4": node("VAELoader", vae_name="flux2-vae.safetensors"),
+        "5": node("PrimitiveStringMultiline", value=prompt),
+        "6": node("Flux3LayoutPrompt", text=["5", 0]),
+        "7": node("TextGenerate", clip=["3", 0], prompt=["6", 0], max_length=3584, sampling="on",
+                  temperature=1.0, top_k=1, top_p=0.95, min_p=0.0, repetition_penalty=1.0,
+                  seed=seed, seed_offset=0, unload=False, enable_thinking=True, think_budget="off"),
+        "8": node("StringTrim", string=["7", 0], mode="Both"),
+        "9": node("CLIPTextEncode", clip=["2", 0], text=["8", 0]),
+        "10": node("CLIPTextEncode", clip=["2", 0], text=""),
+        "11": node("EmptyFlux2LatentImage", width=size[0], height=size[1], batch_size=1),
+        "12": node("ModelSamplingFlux", model=["1", 0], max_shift=shift, base_shift=shift,
+                   width=size[0], height=size[1]),
+        "13": node("KSampler", model=["12", 0], positive=["9", 0], negative=["10", 0],
+                   latent_image=["11", 0], seed=seed, steps=steps, cfg=1.0,
+                   sampler_name="euler", scheduler="simple", denoise=1.0),
+        "14": node("VAEDecode", samples=["13", 0], vae=["4", 0]),
+        "15": node("SaveImage", images=["14", 0], filename_prefix="brand-flux3"),
+    }
+    if images:
+        ref_ids = []
+        for i, _ in enumerate(images, 1):
+            nid = f"2{i}"
+            g[nid] = node("LoadImage", image="")
+            ref_ids.append([nid, 0])
+        if len(ref_ids) == 1:
+            g["16"] = node("ReferenceMultiLatent", images=ref_ids[0], vae=["4", 0],
+                           resize_mode="resize", scale=1.0)
+        else:
+            g["17"] = node("BatchImagesNode", **{f"image{i}": r for i, r in enumerate(ref_ids, 1)})
+            g["16"] = node("ReferenceMultiLatent", images=["17", 0], vae=["4", 0],
+                           resize_mode="resize", scale=1.0)
+        g["13"]["inputs"]["latent_image"] = ["16", 0]
+        g["7"]["inputs"]["images"] = ref_ids[0] if len(ref_ids) == 1 else ["17", 0]
+    return g
+
+
 def ltx_graph(prompt, seed, width, height, seconds, fps):
     """LTX-2.5 distilled image to video, two stages, from the pinned graph. Node 395 loads the still."""
     g = json.loads(LTX.read_text())
@@ -203,9 +256,12 @@ def self_test():
 
     graphs = [("fibo text to image", fibo_graph("p", "n", 1, (1440, 720), 50, 5.0), True),
               ("fibo edit with a reference", fibo_graph("p", "", 1, (1024, 1024), 4, 1.0, ["a", "b"]), True),
+              ("flux3 text to image", flux3_graph("p", 1, (1024, 1024)), True),
+              ("flux3 edit with reference", flux3_graph("p", 1, (1024, 1024), images=["ref.jpg"]), True),
               ("ltx pinned graph", ltx_graph("p", 1, 1280, 640, 5, 24), True),
               ("partner node", {"1": {"class_type": "BriaImageEditNode", "inputs": {}}}, False),
-              ("int8 weights", {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "fibo2_dev_int8_convrot.safetensors"}}}, False)]
+              ("int8 weights", {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "fibo2_dev_int8_convrot.safetensors"}}}, False),
+              ("flux3 int8 rejected", {"1": {"class_type": "UNETLoader", "inputs": {"unet_name": "flux3-image-klein-int8-convrot.safetensors"}}}, False)]
     for name, graph, want in graphs:
         case(name, lambda: check(graph), want)
     edit = graphs[1][1]["4"]["inputs"]

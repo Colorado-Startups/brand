@@ -172,10 +172,10 @@ open_state:
     compact_chip: "Light Side · Open Models"
     hues: [light, aspen-gold, navy, bluebird]
     mascot:
-      name: "Rayla Sunstrider"
-      title: "Open-Model Solar Weaver"
+      name: "Ray Sunwalker"
+      title: "Jedidiah Openus"
       image: "open-state/light-side-512.png"
-      alt: "Rayla Sunstrider, Light Side Solarpunk Frontier mascot in sunlit white wraps holding a glowing Aspen Gold solar photon blade, AI-made"
+      alt: "Ray Sunwalker (Jedidiah Openus), Light Side heroine holding her glowing gold-yellow blade, AI-made"
   dark_side:
     name: "Dark Side"
     short_label: "Dark Side · Closed Models & Closed Data"
@@ -185,13 +185,13 @@ open_state:
     body_ink: navy
     nudge: "Using closed models? Well that's your choice, we're here to give you a steady nudge back toward the Light Side."
     mascot:
-      name: "Lord Silos"
-      title: "Closed-Vault Sovereign"
+      name: "Emperor Pimpletine"
+      title: "Darkth Closidius"
       image: "open-state/dark-side-512.png"
-      alt: "Lord Silos, Dark Side hooded closed-vault sovereign in deep State Blue robes holding a glowing Red Rocks Crimson plasma blade, AI-made"
+      alt: "Emperor Pimpletine (Darkth Closidius), Dark Side hooded sovereign holding his glowing red blade, AI-made"
   classification_rule: "Classify strictly by model and training-data openness, never geography."
   legal_exclusion: ["/privacy/", "/terms/", "/code-of-conduct/"]
-  source: "decisions.md, decision 157 (2026-12-30)"
+  source: "decisions.md, decisions 157, 158, and 160 (2026-12-30)"
 
 state_of:
   note: "The six \"state of\" pillars. Each has an emoji, a Prism hue (its stem in the plan's palette, section 6) and real Colorado proof. A pillar with no outside proof ships as an aim and says so; today all six have outside proof. Order follows the plan's section 6."
@@ -216,7 +216,7 @@ state_of:
           source:
             - { url: "https://coloradocompute.org/ai-for-all/", read: "2026-12-09" }
             - { url: "https://github.com/Colorado-Compute/colorado-compute-policies/blob/main/policies/open_weight_transparency_mandate.md", read: "2026-12-09" }
-        - text: "NSF NCAR in Boulder publishes open-weight AI Earth-system models through its CREDIT platform, and this brand's maintainer stills come from open-weight FIBO 2.0."
+        - text: "NSF NCAR in Boulder publishes open-weight AI Earth-system models through its CREDIT platform, and this brand's maintainer stills come from open-weight FLUX 3 Image Klein (with historical stills from open-weight FIBO 2.0)."
           source:
             - { url: "https://ncarprojects.ucar.edu/ai/modeling-tools/credit", read: "2026-12-09" }
             - { path: "art/LICENSES.md", read: "2026-12-09" }
