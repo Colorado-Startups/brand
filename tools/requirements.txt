@@ -4,4 +4,4 @@
 # of those checks is a note in tools/verify.sh, not a finding.
 Pillow==13.0.0
 numpy==2.5.5
-PyYAML==6.0.4
+PyYAML==6.0.5
